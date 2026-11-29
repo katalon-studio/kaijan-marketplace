@@ -26622,6 +26622,17 @@ var reportTraceOutputSchema = external_exports.union([
   reportReadFailureSchema
 ]);
 
+// ../contracts/dist/plan-test-types.js
+init_define_LOKI_ADVISORY_NATIVE_OUTPUT_SCHEMAS();
+init_define_LOKI_CHANGE_RISK_INPUT_SCHEMA();
+init_define_LOKI_COMPUTER_RUNNER_PINS();
+init_define_LOKI_MAC_RUNNER_PINS();
+init_define_LOKI_PLANNER_LOOP_PINS();
+init_define_LOKI_PR_CONTEXT_PINS();
+init_define_LOKI_TEST_PLANNING_PINS();
+init_define_LOKI_WORK_ITEM_RISK_INPUT_SCHEMA();
+init_define_LOKI_WORK_ITEM_RISK_PINS();
+
 // ../contracts/dist/report-results.js
 init_define_LOKI_ADVISORY_NATIVE_OUTPUT_SCHEMAS();
 init_define_LOKI_CHANGE_RISK_INPUT_SCHEMA();
@@ -29101,7 +29112,7 @@ var recordingStatusSchema = external_exports.discriminatedUnion("phase", [
     evidence: external_exports.strictObject({
       id: external_exports.uuid(),
       workItemId: external_exports.uuid(),
-      reviewUrl: external_exports.url()
+      reviewUrl: external_exports.url().optional()
     })
   })
 ]);
