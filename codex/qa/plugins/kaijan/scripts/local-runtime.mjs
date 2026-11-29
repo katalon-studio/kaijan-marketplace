@@ -45430,7 +45430,7 @@ var recordingStatusSchema = external_exports.discriminatedUnion("phase", [
     evidence: external_exports.strictObject({
       id: external_exports.uuid(),
       workItemId: external_exports.uuid(),
-      reviewUrl: external_exports.url()
+      reviewUrl: external_exports.url().optional()
     })
   })
 ]);
