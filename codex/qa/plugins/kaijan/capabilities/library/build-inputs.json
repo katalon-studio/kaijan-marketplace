@@ -330,7 +330,7 @@
     "apps/core/ui/local-capabilities/test-plan/run-card-copy.ts": "e395c5ee2374518b98e6305098786b35b8180be99b71375160bf5c4662f6a5f9",
     "apps/core/ui/local-capabilities/test-plan/sections.ts": "67c8da958b98894595d958b630a4db473dc072d839107dfad24e2d2b01492191",
     "apps/core/ui/local-capabilities/test-plan/status.ts": "2d97251715241d30ac3168cdc895de8bfc05a759d1ff219e9712a79867bbc1ca",
-    "apps/core/ui/local-capabilities/test-plan/views.tsx": "7c40ad4f3bad4faf78e7b3e275d52c39e1258200c4eb80c34019257c0dc440a3",
+    "apps/core/ui/local-capabilities/test-plan/views.tsx": "e23b9e1483c8e2b33d33adf56b870c4c9040fc4f1682c576f8e036b460c1d111",
     "apps/core/ui/local-capabilities/test-plan/assets/kaijan.svg": "8e2d4705e4f2f9ad8766f4235610365b75be66130d3b1e73e0a72ea353a9d065",
     "apps/core/ui/local-capabilities/test-plan/assets/provenance.json": "6056891055274824f05d9428b4d19dadab76f8a322043020f024f5a67e966687",
     "apps/core/build-test-plan-ui.mjs": "0a0b12cd31779012a543df915d196266118d4a82a4196073f69f645ba61b2762",
