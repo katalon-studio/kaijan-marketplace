@@ -15,7 +15,11 @@ source and the testing goal already known, so the person can correct them.
 Keep the saved summary and any follow-up in chat. Do not open a Setup card,
 the legacy onboarding panel or a native Question for Setup.
 
-In Codex, when the installed Local MCP provides `kaijan_connection_connect`, use it during Setup to establish the shared Kaijan connection. The broker reuses a valid sign-in for Core tools and the Client. After Setup, continue the user’s request in the same chat using the installed Plan and Run tools.
+When the installed Local MCP offers `kaijan_client_work` and
+`kaijan_connection_connect`, use the connection tool during Setup. The desktop
+broker reuses a valid sign-in for Core tools and the Client. After Setup,
+continue the user’s request in the same chat using the installed Plan and Run
+tools.
 
 When Core offers `kaijan_environment_create` with `repositories`, use
 [Configurations](../configurations/SKILL.md) for the target and its repository
