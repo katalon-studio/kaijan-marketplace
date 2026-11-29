@@ -36,7 +36,7 @@
     "packages/contracts/dist/app-model.js": "e0bd0d0a569cfb6097eef32da003e69cdcd6556cb34ec6ea3732c6574af71e79",
     "packages/contracts/dist/workspace-customer.js": "6dfbc5f0e18fe2b80dbb2b194cc0ddfc1d5d1334cb2e32c8530a8f873e3d7614",
     "packages/contracts/dist/source-model.js": "79991cd859a5f152311ec6f5f739e9cf804096eaf37589c57721387a095f08fc",
-    "packages/contracts/dist/index.js": "9a4673fdb5507936b4fa8cb9f96159f0b0e6783fa89adf36ce2b8c2ebf841d0e",
+    "packages/contracts/dist/index.js": "9d69cb334b51b09ad1e91be590842f94de6e90884093a1dd2b723d08ce5c2206",
     "packages/capabilities/src/storage.ts": "95a4079dfa8911f53712db64e237df188f1d68526085725296427abbdd68f471",
     "packages/contracts/dist/report-evidence.js": "4bba1af10e64c1a1bcdbda606d8d4ba05cef2d63dddddac730e8ceafc0dcc7fa",
     "packages/contracts/dist/terminal-checks.js": "cb41687c6ebcd7daecc2bd986e44e2c71e63ad650bcaa483bd095f7eeed34273",

@@ -26127,8 +26127,7 @@ var allowedScopes = /* @__PURE__ */ new Set([
   "results:write",
   "maps:read",
   "maps:write",
-  "github:credential",
-  "testing:execute"
+  "github:credential"
 ]);
 var bindingId = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 var BrokerAuthorization = class {
@@ -29319,9 +29318,7 @@ var permissionSchema = external_exports.enum([
   "results:write",
   "maps:read",
   "maps:write",
-  "github:credential",
-  "testing:start",
-  "testing:execute"
+  "github:credential"
 ]);
 var permissions = permissionSchema.options;
 var opaqueSchema = external_exports.string().regex(/^[A-Za-z0-9_-]{43}$/);
