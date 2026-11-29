@@ -47093,9 +47093,7 @@ var permissionSchema = external_exports.enum([
   "results:write",
   "maps:read",
   "maps:write",
-  "github:credential",
-  "testing:start",
-  "testing:execute"
+  "github:credential"
 ]);
 var permissions = permissionSchema.options;
 var opaqueSchema = external_exports.string().regex(/^[A-Za-z0-9_-]{43}$/);
