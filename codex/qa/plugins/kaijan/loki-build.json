@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "buildId": "03387d9e-1621-4f51-9c07-26b9649bbdaf",
-  "builtAt": "2026-11-29T10:02:03.105Z",
-  "sourceRevision": "c5982bc0a78d04d9f967c8587806ba54cf283575",
+  "buildId": "21df3472-bf93-4547-a69d-236f3d7a6f90",
+  "builtAt": "2026-11-29T14:55:42.772Z",
+  "sourceRevision": "7d84182ebf18ec46c508caf5c1c17afcf89f3237",
   "sourceDirty": false,
   "profile": "production",
+  "cloudTesting": true,
   "profileMode": "runtime-env/1",
   "coreOrigin": "https://kaijan.ai",
   "mcpUrl": "https://kaijan.ai/mcp",
@@ -18,11 +19,11 @@
     "ai:invoke",
     "github:credential"
   ],
-  "runtimeClientId": "kaijan-codex-runtime",
+  "runtimeClientId": "kaijan-cloud-desktop",
   "pluginName": "kaijan",
-  "pluginVersion": "2026.1129.95512",
+  "pluginVersion": "2026.1129.144229",
   "marketplaceName": "kaijan",
-  "capabilityDigest": "a2455da8eb4140aa510c0c13abc7636b7fba51c263acfcce78d130501d8a5e69",
+  "capabilityDigest": "28fce2a9826e6e5fdd3e8b06292054b000b67cc8ba5632a05ccfb2853066102f",
   "browserViewer": true,
   "chromeRunExtensions": {
     "qa": "ncpbpaldhmidgpcaoanagkjdhdlpcmlg"

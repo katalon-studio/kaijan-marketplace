@@ -11,15 +11,40 @@ to plan useful observable checks and expected results for the original task.
 
 <!-- codex-only -->
 
-When Core advertises `kaijan_plan_get`, use its Plan tools. Select the AUT and
-Environment using `kaijan_aut_list` and `kaijan_environment_list`. Call
+When Core returns `planId` and `attemptId` from Plan Create or Update, pass
+that pair to the installed `kaijan_client_work` tool in the original chat.
+If the Client handoff is interrupted, retry only the handoff with the exact
+IDs from that tool result.
+
+If the reply to `kaijan_plan_update` was lost before the chat received those
+IDs, tell the person their requested update is unconfirmed. You may use
+`kaijan_plan_get` with the known `planId` to show the latest saved Plan as
+context. It can show an earlier attempt or a later refresh. Never infer an
+attempt ID or automatically repeat Update. If the person explicitly requests
+another refresh, treat it as a new update even when the changes are identical.
+
+When Core advertises `kaijan_plan_get`, use its Plan tools. Select the Test
+Environment using `kaijan_environment_list`. Call
 `kaijan_plan_create` with `environmentId`, the person's `objective`, and,
 when the task concerns a PR, `pullRequest: { repository, number }`. Use the
-repository slug and PR number. Core reads the connected GitHub source.
-Read the returned `planId` with `kaijan_plan_get`. Give the person the
-saved tests or the progress message. If Core returns `plan.reportId`, use it
-with `kaijan_report_show` to show the saved Plan. A Run requires a separate
-request.
+repository slug and PR number. Include `testDataId` when the tester selects a
+saved local data set. Core reads the connected GitHub source.
+
+Read the returned `planId` with `kaijan_plan_get`. Create can return an
+existing Plan for the same PR and Environment. If the tester selected data,
+compare its ID with `plan.testDataId`. When they differ, call
+`kaijan_plan_update` on that Plan with the selected `changes.testDataId`
+and read the updated attempt before presenting its tests.
+
+Updates keep the previous selection when `changes.testDataId` is omitted.
+If the assigned Client cannot find that data, ask which locally available
+data set to use, or whether to continue without one. Update the same Plan
+with the chosen ID or clear it with `changes.testDataId: null`.
+A selected Run uses the data retained with its Plan attempt.
+
+Give the person the saved tests or the progress message. If Core returns
+`plan.reportId`, use it with `kaijan_report_show` to show the saved Plan.
+A Run requires a separate request.
 
 The remaining planning input instructions apply to servers advertising
 the earlier Plan schema. When such a Core advertises `kaijan_session_get`,
@@ -43,7 +68,8 @@ if it is missing or needs an update. For a supplied `.app` path or first-time
 desktop setup, use the [macOS setup guide](../run-test/references/macos-appium-setup.md).
 
 For a chat-only task, pass the person's request as `testObjective`
-with a `requestKey`, the saved `testEnvironmentId` and `testDataId` when needed. Kaijan uses the
+with the saved `testEnvironmentId` and `testDataId` when needed. Include a
+`requestKey` only when the Plan tool advertises that input. Kaijan uses the
 saved target, account and data in Plan and Run. After Setup, use its saved
 `application.workItem` as the objective and its resolved target to find or save
 the environment for the selected AUT.
@@ -132,7 +158,7 @@ application context.
 A known pre-dispatch context-input refusal asks for corrected arguments.
 Reuse the saved task. Follow
 [completed-answer reading](../../references/RESULT-READING.md) for cancellation
-and result paging. Recover a lost reply with the original `requestKey` and
-identical arguments. An offered `new_analysis_if_needed` is a separate
+and result paging. On servers whose Plan tool accepts `requestKey`, recover
+a lost reply using the key supplied in the original call and identical arguments. An offered `new_analysis_if_needed` is a separate
 read-only attempt that requires caller scope for new analysis. Preserve the
 original result or uncertainty.

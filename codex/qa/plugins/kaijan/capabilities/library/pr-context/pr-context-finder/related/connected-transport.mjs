@@ -13,6 +13,12 @@ import { sourceAdmissionReason } from "./source-page-api.mjs";
 
 export const PROTOCOL = "pcf-github-get/3";
 export const PARTIAL_PROTOCOL = "pcf-github-get/4";
+export const githubResponseHeaderNames = Object.freeze([
+  "link",
+  "retry-after",
+  "x-ratelimit-remaining",
+  "x-ratelimit-reset",
+]);
 
 /** Caller-declared lineage is validated; missing original bytes are not invented. */
 export function subsetProvenance(value, body, endpoint, unavailable = false) {
@@ -316,12 +322,7 @@ export function connectedReader({
             !Array.isArray(headers) &&
             Object.entries(headers).every(
               ([k, v]) =>
-                [
-                  "link",
-                  "retry-after",
-                  "x-ratelimit-remaining",
-                  "x-ratelimit-reset",
-                ].includes(k) &&
+                githubResponseHeaderNames.includes(k) &&
                 typeof v === "string" &&
                 !/[\r\n]/.test(v),
             )),

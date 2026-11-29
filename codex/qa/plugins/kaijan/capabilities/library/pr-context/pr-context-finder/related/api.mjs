@@ -95,6 +95,7 @@ export function createNormalizedRelatedWorkOperation(args, context) {
       context.evaluateModel ??
       ((...values) => evaluate(...values, providerTransport)),
     nativeTransport: context.nativeTransport,
+    requestResponses: context.requestResponses,
     createChannel: context.createChannel,
     credentialEnvNames,
   };
@@ -158,6 +159,7 @@ async function runEngine(
     signal,
     createChannel,
     nativeTransport,
+    requestResponses,
     credentialEnvNames,
   } = {},
 ) {
@@ -465,7 +467,7 @@ async function runEngine(
                 result.resource_preflight.query = capacity;
                 queryStore.write("capacity.json", capacity);
                 check(capacity.status === "admitted", "request_too_large");
-                const config = providerConfig(env);
+                const config = providerConfig(env, requestResponses);
                 result.query_selection.status = "requested";
                 querySignal = globalThis.AbortSignal.any([
                   controller.signal,
@@ -648,7 +650,7 @@ async function runEngine(
       result.resource_preflight.ranking = capacity;
       store.write("ranking-capacity.json", capacity);
       check(capacity.status === "admitted", "request_too_large");
-      const config = providerConfig(env);
+      const config = providerConfig(env, requestResponses);
       const rankingRequestHash = available
         ? hash(JSON.stringify(rankingRequest))
         : null;

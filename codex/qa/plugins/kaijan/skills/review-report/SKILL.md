@@ -8,14 +8,15 @@ description: Read a saved Kaijan Test plan or report, inspect a saved observatio
 Use the [shared Product MCP guidance](../../references/local-capabilities.md).
 <!-- codex-only -->
 
-For a Run saved by Core, use the original chat and the Core server that
-returned the `runId`. Read its result with `kaijan_run_get`. To display it,
+For a Run saved by Core, use the signed-in organization that owns the Plan.
+Any member can open its Runs and screenshots from All Plans or use the saved `runId` in Codex. Read its result with `kaijan_run_get`. To display it,
 use `kaijan_ui_show_report` with the same `runId`. To inspect evidence, use
 `kaijan_run_read_artifact` with the Run ID, then select an `artifactId`
 from its listing.
 
-For a cloud Plan, read its public `planId` with `kaijan_plan_get` in the
-original chat. If Core returns `plan.reportId`, use it with
+For a cloud Plan shared in the signed-in organization, read its public
+`planId` with `kaijan_plan_get` from the current chat. If Core returns
+`plan.reportId`, use it with
 `kaijan_report_show` for the panel or `kaijan_report_get` for data in chat.
 Otherwise, use the saved tests returned by Plan Get.
 

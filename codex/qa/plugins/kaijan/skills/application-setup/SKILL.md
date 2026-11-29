@@ -7,8 +7,15 @@ description: Save the selected application source, original work item and option
 
 Use the selected project and original task in this conversation. Follow the
 [shared Product MCP guidance](../../references/local-capabilities.md).
-Setup saves source and task context. A target is optional. This release
-does not build or require application maps.
+When Core offers `kaijan_environment_create` with `repositories`, use
+[Configurations](../configurations/SKILL.md) to find or save the target and
+link the selected connected repositories. For a Plan, pass the Environment ID
+and the person's task to [Plan tests](../plan-tests/SKILL.md).
+
+## Setup with Local tools
+
+When `kaijan_app_config_prepare` is available, Setup saves source and task
+context. A target is optional.
 
 - Use `kaijan_app_config_list` for a possible saved configuration at the selected
   canonical source directory. For a new configuration, use

@@ -15,6 +15,16 @@ source and the testing goal already known, so the person can correct them.
 Keep the saved summary and any follow-up in chat. Do not open a Setup card,
 the legacy onboarding panel or a native Question for Setup.
 
+In Codex, when the installed Local MCP provides `kaijan_connection_connect`, use it during Setup to establish the shared Kaijan connection. The broker reuses a valid sign-in for Core tools and the Client. After Setup, continue the user’s request in the same chat using the installed Plan and Run tools.
+
+When Core offers `kaijan_environment_create` with `repositories`, use
+[Configurations](../configurations/SKILL.md) for the target and its repository
+links. For a setup summary, read the saved Environment. For a Plan request,
+continue with [Plan tests](../plan-tests/SKILL.md) using its ID and the
+person's original objective.
+
+## Setup with Local tools
+
 In Claude, an explicit Setup skill invocation includes connecting Kaijan.
 Check `kaijan_connection_get` before asking for a testing goal. If Kaijan is
 disconnected or its grant expired, call the available
@@ -48,7 +58,7 @@ selected Git checkout, follow `application-setup` to save the source,
 original goal and optional target. Source Setup saves configuration without a
 map.
 
-When the person wants to set up a browser or Mac app without selected Git
+For the older local workflow, when the person wants to set up a browser or Mac app without selected Git
 source and the Local tools are available, use `kaijan_test_inputs_read` to find
 its saved application and Test Environment. Reuse matching records. If needed,
 save the application with `kaijan_aut_manage` and its target with

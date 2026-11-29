@@ -67,7 +67,7 @@ var init_define_LOKI_CHANGE_RISK_INPUT_SCHEMA = __esm({
 var define_LOKI_COMPUTER_RUNNER_PINS_default;
 var init_define_LOKI_COMPUTER_RUNNER_PINS = __esm({
   "<define:LOKI_COMPUTER_RUNNER_PINS>"() {
-    define_LOKI_COMPUTER_RUNNER_PINS_default = { package: "@katalon-loki/computer-runner", version: "0.1.1", sourceRevision: "38333a8e98e24352e7a5d8b93aed6faff1ed6821", integration: "public Node run(input, options)", relocation: { originalFiles: { "experiments/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "experiments/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "experiments/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "experiments/computer-runner/README.md": "c64f57ad22a14b734bdb3e3a6fe708b9ea6602d9ba118b49c1c4234a7b49d4f2", "experiments/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "experiments/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, decision: "https://github.com/katalon-studio/loki/issues/2002#issuecomment-6469411525", scope: "Initial relocation preserved code/manifest/workflow bytes and corrected the README diagram link. Subsequent HTTP(S) validator adoption is recorded separately in httpTargetAdmission; originalPins retain the pre-adoption identities." }, originalPins: { package: "@katalon-loki/computer-runner", version: "0.1.0", sourceRevision: "43dd836b466fef346fb0e78030c526aa00537157", integration: "public Node run(input, options)", files: { "packages/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "packages/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "8cf7aa3319755b33c6837bffbdd29a400f51b2877d0f3f79092778c4d5849580", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, relocation: { originalFiles: { "experiments/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "experiments/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "experiments/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "experiments/computer-runner/README.md": "c64f57ad22a14b734bdb3e3a6fe708b9ea6602d9ba118b49c1c4234a7b49d4f2", "experiments/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "experiments/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, decision: "https://github.com/katalon-studio/loki/issues/2002#issuecomment-6469411525", scope: "Code, manifest and native workflow bytes unchanged. README historical diagram link corrected for packages/ relocation." } }, httpTargetAdmission: { decision: "https://github.com/katalon-studio/loki/issues/2065#issuecomment-6475910609", adoptionRequest: "https://github.com/katalon-studio/loki/issues/2065#issuecomment-6476612534", sourceCommit: "2de819061abecfc6d5d837e8586e8f8c919d98b5", mergedCommit: "12f6a06124d3e1b28cae06edc528a3cf9330a5f7", attribution: "Runner-owner agent compatibility correction of its incidental HTTPS-only target restriction; no governing human HTTPS-only target policy was found. Not a change to Hai's native Luna model decision.", scope: "Admit absolute HTTP(S) target URLs without embedded username/password; malformed/non-web URLs remain rejected. Only native validate(config) bytes changed. Model/prompt/action/provider/trace/Stop/cleanup bytes outside that function remain exact. Provider TLS and browser certificate verification are unchanged.", baselineRunnerSha256: "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", runnerSha256: "ed34d80fd45696dab9ab556ac6cd559179c6a6bd65a322d08c53f569b373e55f", ownerReadmeSha256: "05e710b4767b044de7c995f7fea1397c0b61a5192ae4522b326626a948938c83", ownerURLTests: { sourcePath: "experiments/computer-runner/test/url.test.mjs", promotedPath: "packages/computer-runner/test/url.test.mjs", sha256: "3d1f6c58749aec7b12104fa3a7bccc0790449acc1f7440ec9c21d4a41a260717" }, readmeDerivation: "Exact owner URL-contract paragraph adopted into existing relocated README; its earlier relocation diagram-link correction remains." }, filesBeforeStandards: { "packages/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "packages/computer-runner/src/runner.mjs": "ed34d80fd45696dab9ab556ac6cd559179c6a6bd65a322d08c53f569b373e55f", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "5f4a89fc690993148f6e44ea38a26dde38b09c07a058cd397f8a4e0b2b1dfbfa", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "standards-derivation.json", scope: "Browser document global declaration comment and formatting only in runtime; whole runtime AST identical. Public Node type declarations/package inclusion added. Owner HTTP(S) admission remains exact in runtime AST." }, browserProvisioning: { decision: "https://github.com/katalon-studio/loki/issues/2135", baseline: "a811364584", previousFiles: { "packages/computer-runner/package.json": "e9e6dc7a769a0558026376f5a3b9d32376154ae4b582fd12243b05cd752d72b8", "packages/computer-runner/src/runner.mjs": "fcb2901b49ad77c8e7802936b6fa99eedc2d9d224e1b53febeeb8192c19c7263", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "5f4a89fc690993148f6e44ea38a26dde38b09c07a058cd397f8a4e0b2b1dfbfa", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a", "packages/computer-runner/src/runner.d.mts": "444598bb8e074d14f3dca94aec84c2de5795536a547dae4fc2fe7a8c7e26b1b7" }, scope: "On-demand pinned Playwright Chromium provisioning, cache reuse, cancellation and evidence. Uses official installer; Runner prompts, action selection, provider/model settings and public scenario contract are unchanged." }, modelRestoration: { decision: "https://github.com/katalon-studio/loki/issues/2161", model: "gpt-6-luna", reasoning: "low", scope: "Restore Luna low and its standard cached-token accounting. Native prompts, tools, action selection, Stop, no-replay and cleanup behavior remain unchanged." }, providerRetry: { issue: 2144, decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6512911171", candidate: "6467fb306e181ecf68d409cd948fc8581d6c588d", scope: "Bounded quiet retry for complete transient browser provider HTTP responses; current host transport, redirect rejection, Stop/deadline and per-attempt accounting retained. Browser actions and uncertain transport are never replayed. Every retry consumes the existing caller model-call budget." }, mcpInputCancellation: { issue: 2144, finding: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567146922", decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567174067", sdk: "@openai/agents-core 0.21.0 MCPCallToolOptions.signal", scope: "Pass existing operator Stop and remaining run deadline to active official MCP browser calls. On interruption skip terminal UI capture with a private manifest receipt before owned cleanup; do not wait for a pending document. Preserve provider retries, prompts, action selection, original result/error evidence and public signatures. Stop acknowledgment is not cleanup confirmation or proof of rolled-back effects." }, browserLaunchMode: { decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567386637", option: "headless: boolean (optional trusted host selection)", default: false, scope: "Use Playwright launch headless option on the same owned Chromium profile. No public MCP/model argument or global environment override; mode is explicit in private validation binding, worker options/receipt, operation configuration and native protocol. Native input identity and provider/model/action semantics are unchanged." }, applicationContextQuery: { wireSchema: "loki.runner.application-context/1", agreement: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6567064668", producerMerge: "498314c1327b03785b0518e6613f9916061825ca", reviewedProducerHead: "22254e47f39552c81a049efad8c1fcd22b1b455b", scope: "Optional host descriptor/callback and separate context evidence only. Preserve producer retry, requestAI transport, SDK cancellation, terminal cleanup, validation/headless boundaries and native-input digest. Exact composed source is identified by files; sourceRevision above retains historical component provenance." }, workerFailureContainment: { issue: 2022, decision: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6569770725", userOutcomeCorrection: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6569850224", baselineHead: "268c605073f6e20dce9bcb4895b58b27113ecfec", scope: "Supported AbortSignal reason distinguishes internal worker rejection from operator Stop. Existing native finally/owned cleanup and original provider/context pairing remain; no replay or success inferred. Exact derivative bytes are recorded in files; historical provenance is retained." }, reasoningEffort: "low", activeModel: "gpt-6.1-terra", modelSelection: { model: "gpt-6.1-terra", reasoningEffort: "low", authority: "Hai selected Terra 6.1 low for Runner in Head chat on 2026-11-03.", scope: "Active browser and macOS Runner Responses use native OpenAI Terra low. Historical model rollback and source provenance remain unchanged; analysis capabilities use Luna medium." }, providerCacheDefaults: { issue: 2234, decision: "https://github.com/katalon-studio/loki/issues/2234#issuecomment-6585944525", baseSourceRevision: "5ff1cbb2724a61f8fe2f6ab5e15f66023ca99391", scope: "Remove the browser producer unconditional prompt_cache_options default and record provider-default cache policy; no fixed TTL, cache hit or fee claim. Direct and managed transport bodies remain caller-owned. macOS Runner is unchanged.", files: { "packages/computer-runner/src/runner.mjs": "5e96cf70ee4da31c4ee9ea32723ab7205c85043a113b3ff50695c3082fe2692a", "packages/computer-runner/README.md": "5c8e81bd345210bffb77bd8b311e9762d03b8c41c9c4116edeb044ae9b90c46d" } }, caseEvidence: { task: 2316, baseSourceRevision: "835d4c3d0d15ceb44d60f84276acae10bb6c1204", scope: "Explicit selected Plan case boundaries and official trace groups. Existing Runner screenshots are indexed by the active case; no extra captures, screenshot overlays or before/after report controls. Grouping is Runner-declared, not a semantic verdict; unassigned activity stays Run-level. Provider, Stop, no-replay and cleanup policies remain." }, readOnlyClarificationContext: { issue: 3271, scope: "A read-only viewing-path question binds the requested task excerpt and the observed application control. Preserve historical presentation shapes, exact source digests, original pending exchanges and answer correlation; public question kind remains task-scope." }, browserViewer: { issue: 6570, decision: "https://github.com/katalon-studio/loki/issues/6570", baseline: "fa1378e2a75c684db4fb8c01e0a40bd3bd5b186b", previousFiles: { "packages/computer-runner/package.json": "d82c06c2a71b051bfae2428b5e3d8672b263a4573289c6af3407738809242f20", "packages/computer-runner/src/runner.mjs": "cfc57aec28364037c99e05c364cd7a41c5074c0a673270ea4034020f22f82229", "packages/computer-runner/README.md": "fdd07c078503f115c76e2584d221db652151792c96ea5ee7f3acff26990536aa", "packages/computer-runner/src/runner.d.mts": "98bda9450f9b24b310c7461a42d32431f7a6d8c97c55e7dcd0379659edd51eef", "packages/computer-runner/src/provider.mjs": "71cca386d4388223ff15addfa32cda7c29cfa9f1231e5e83f7e5f55ba06a05f6", "packages/computer-runner/src/application-context.mjs": "2a5617852c2b187b5362083b240baa18043e455ddf5eecd4e756ed549b0a4673", "packages/computer-runner/src/execution-status.mjs": "4b151154704043d491ff69de80a43ea7666d5ca5f7fa71d3ed1cf73bd98964f8", "packages/computer-runner/src/navigation-policy.mjs": "32a9ddcf441d48a03d44603e3d99e2b72aed02a624a59bd0780175b04906d0df" }, scope: "Optional trusted local viewer: cooperative input ownership, deterministic same-session resume, active execution clock and private handoff evidence. Public execute/get/stop and original cleanup remain. Empty viewer-release.json means ordinary plugin activation remains off pending a qualified signed/notarized companion. Historical sourceRevision remains provenance; files bind this derivative." }, files: { "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275", "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451", "packages/computer-runner/src/private.mjs": "529c42686dbf207aedd71c7cb54660738b4e8068987614c756132718f2c8312a", "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a", "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59", "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5", "packages/computer-runner/src/browser.mjs": "d83be7e69cbf71a26992c23c5a361fc7c1daac72747b6ac0fd639f41cfb3cf55", "packages/computer-runner/src/browser.d.mts": "4054f55a9f38c99a9317dd39bf6ec6fbf00bd14ecb6854c7d56ea7c1a05a8be6", "packages/computer-runner/src/provider.mjs": "154dc4d74f0ea8d6453e46ef83ac62a481d940c144858eed56c38258be6337c1", "packages/computer-runner/src/retry.mjs": "aabd63a571e73283a3f514c0f775eb432c5a6c6030bca8b65fbdf2005ab87496", "packages/computer-runner/src/application-context.mjs": "7e5a48cb94676333db713a9ae8413ce5fe668fd5b89b397925d84b423cf28bdd", "packages/computer-runner/src/execution-status.mjs": "d3c573c3ce052bbfbc739d0f8bc2aa50760955e8330f9a0f424228f2d5bfeae9", "packages/computer-runner/src/redaction.mjs": "8deb05107d62271818d9da530b12dce1e2376ea3b0026a247b2344586a7f67ec", "packages/computer-runner/src/redaction.d.mts": "4aadda6216ccd788401b33f721dd748011c308296e1a974a1f195e9a72bd57af", "packages/computer-runner/src/navigation-policy.mjs": "db8303e95474207e243efdf20df3162cc2cd53dcac32a9813a2e427dfab8f992", "packages/computer-runner/src/case-evidence.mjs": "1a17816286b65d60c268eb896fdda0fcffe97bab8c023b9c16e27dc2a527982f", "packages/computer-runner/src/model-settings.mjs": "51909dee37f8996c6b983c711bbf15dff7b4cbcb99cfeae67fc3489fc115e425", "packages/computer-runner/src/browser-target.mjs": "d3f022796c845fc4dad75ff810df697c75186b114ac6c40dbffaa28d79cd09a5", "packages/computer-runner/src/browser-tool-catalog.mjs": "3522fbde2b9960fc13216b763aa8fb79376205320dbb992db477982cfb0fa74e", "packages/computer-runner/src/ui-observation.mjs": "040a43783f6c86f92f765609361a7c96b94892e5a27fb9e6827ddcc751fdc263", "packages/computer-runner/src/clarification-presentation.mjs": "08e8331222015d16b22cb4fff5e179904befab5476b407322568e1cf9bf29767", "packages/computer-runner/src/clarification-presentation.d.mts": "d52a007830e3b5e4635894f614f89916d6bcbc4549fe46fe16f9bec5568b781c", "packages/computer-runner/src/browser-hosts.mjs": "83c6798d744ed14cdb61dca7ab3cc3016154e3eab0979dc1a4c56de5bcd337b8", "packages/computer-runner/src/browser-hosts.d.mts": "8309a19c129347e105b5cec99da369dc28d38ac15f2ef42abfbd11602bfee34a", "packages/computer-runner/src/request-instructions.mjs": "c35e6646f411c7771b96903f8401f62539c6567ab575cdc97b88716d95ed8819", "packages/computer-runner/src/browser-agent.mjs": "7fccfc336aef685c92bd99c2e9c118f19badf8ccbbc66933f6b6f889d0103300", "packages/computer-runner/src/browser-recap.mjs": "aaee04bf2da11a89f4daabf888d52637c9a4381acb40c866005dabceb1881884", "packages/provider-transport/responses-session.mjs": "530b4efc9cdb33176bfbacc5e829d6b34631dd1b8eecdf20c940af32f99796d9", "packages/provider-transport/responses-session.d.mts": "645480e0b0845e8e436df2634723d8319a3d1c3ebad83eb29208881ba494e319", "packages/provider-transport/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "packages/provider-transport/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "packages/provider-transport/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4", "packages/computer-runner/src/browser-explorer.d.mts": "955ea98e0ce31dce769f85212d4b6716c3e395da2f193d7601083a3a91c10a50", "packages/computer-runner/src/agent-context.mjs": "c2ccd40da1419d225f25924913663e4fe7ed22599e5a8301530ce54093528b91", "packages/computer-runner/src/application-ui-model.mjs": "7ad3387cc5f4d67ceb85217c8a2fea7c384009fcc026c0f2d23884b9024cffcd", "packages/computer-runner/src/browser-explorer.mjs": "17c276ac4f0f05a5e0574f9e9d56f879c64de32a8c9608f02ec3be9af14baf31", "packages/computer-runner/src/browser-inputs.mjs": "d67935e895af2ccb0aa62e0fac5f8b16b2241cf05780d8fef62647fd64fdaee8", "packages/computer-runner/src/exploration-map.mjs": "ed9268fd8371124ad079ea6ccb1db8b624fa85de6516a45c727b3d14b4c4270d", "packages/computer-runner/src/browser-handoff.mjs": "6a831ce81f3f83fab720126ae09ee79b40b09199b1c681cb1f23973bc14506c9", "packages/computer-runner/src/browser-handoff.d.mts": "b8b06efed2b35742712dd83e00d510183975fe55ee2dede52bc7a87db7a3b057", "packages/computer-runner/src/browser-dashboard.mjs": "c517919479fd6948bf1091826fd0736bccedffd8a99cb31c9316d5793cadbe2d", "packages/computer-runner/src/browser-companion.mjs": "c0a0d370aa091dfe070a03c2cd1a65f439194cd166606b528b733c75bf134deb", "packages/computer-runner/src/browser-companion.d.mts": "1a496b49970bd5cb9c4942096f35e7392bb19a8e37fe0bcca19a5ed53076afe9", "packages/computer-runner/src/viewer-release.json": "f1ddeeea291a748ca0cb57c9a2a38cde30350122774569c5b1e1a71b528c331d", "packages/computer-runner/src/browser-explorer-driver.mjs": "ad062f628760e802028758430c0f1a823ef6deeb6285d2ecbc759147b22b2d61", "packages/computer-runner/src/agent-loop.mjs": "974f30f6ff820b4e629093c699f9cf561c30138fb974d52a16cdaff768e5ac30" }, providerRetryPolicy: { maxAttempts: 3, backoffMs: [1e3, 2e3], maxRetryAfterMs: 3e4, requestTimeoutMs: 12e4 } };
+    define_LOKI_COMPUTER_RUNNER_PINS_default = { package: "@katalon-loki/computer-runner", version: "0.1.1", sourceRevision: "38333a8e98e24352e7a5d8b93aed6faff1ed6821", integration: "public Node run(input, options)", relocation: { originalFiles: { "experiments/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "experiments/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "experiments/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "experiments/computer-runner/README.md": "c64f57ad22a14b734bdb3e3a6fe708b9ea6602d9ba118b49c1c4234a7b49d4f2", "experiments/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "experiments/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, decision: "https://github.com/katalon-studio/loki/issues/2002#issuecomment-6469411525", scope: "Initial relocation preserved code/manifest/workflow bytes and corrected the README diagram link. Subsequent HTTP(S) validator adoption is recorded separately in httpTargetAdmission; originalPins retain the pre-adoption identities." }, originalPins: { package: "@katalon-loki/computer-runner", version: "0.1.0", sourceRevision: "43dd836b466fef346fb0e78030c526aa00537157", integration: "public Node run(input, options)", files: { "packages/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "packages/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "8cf7aa3319755b33c6837bffbdd29a400f51b2877d0f3f79092778c4d5849580", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, relocation: { originalFiles: { "experiments/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "experiments/computer-runner/src/runner.mjs": "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", "experiments/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "experiments/computer-runner/README.md": "c64f57ad22a14b734bdb3e3a6fe708b9ea6602d9ba118b49c1c4234a7b49d4f2", "experiments/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "experiments/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, decision: "https://github.com/katalon-studio/loki/issues/2002#issuecomment-6469411525", scope: "Code, manifest and native workflow bytes unchanged. README historical diagram link corrected for packages/ relocation." } }, httpTargetAdmission: { decision: "https://github.com/katalon-studio/loki/issues/2065#issuecomment-6475910609", adoptionRequest: "https://github.com/katalon-studio/loki/issues/2065#issuecomment-6476612534", sourceCommit: "2de819061abecfc6d5d837e8586e8f8c919d98b5", mergedCommit: "12f6a06124d3e1b28cae06edc528a3cf9330a5f7", attribution: "Runner-owner agent compatibility correction of its incidental HTTPS-only target restriction; no governing human HTTPS-only target policy was found. Not a change to Hai's native Luna model decision.", scope: "Admit absolute HTTP(S) target URLs without embedded username/password; malformed/non-web URLs remain rejected. Only native validate(config) bytes changed. Model/prompt/action/provider/trace/Stop/cleanup bytes outside that function remain exact. Provider TLS and browser certificate verification are unchanged.", baselineRunnerSha256: "53faddb129de8df90ed67dacc63b5e1e7de50f4d8f7ac8bd28b65d75f15927f9", runnerSha256: "ed34d80fd45696dab9ab556ac6cd559179c6a6bd65a322d08c53f569b373e55f", ownerReadmeSha256: "05e710b4767b044de7c995f7fea1397c0b61a5192ae4522b326626a948938c83", ownerURLTests: { sourcePath: "experiments/computer-runner/test/url.test.mjs", promotedPath: "packages/computer-runner/test/url.test.mjs", sha256: "3d1f6c58749aec7b12104fa3a7bccc0790449acc1f7440ec9c21d4a41a260717" }, readmeDerivation: "Exact owner URL-contract paragraph adopted into existing relocated README; its earlier relocation diagram-link correction remains." }, filesBeforeStandards: { "packages/computer-runner/package.json": "e7255b42cb5137311e7ae629de1e2017b2965e13fbfcaee7520275f0402f0b1a", "packages/computer-runner/src/runner.mjs": "ed34d80fd45696dab9ab556ac6cd559179c6a6bd65a322d08c53f569b373e55f", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "5f4a89fc690993148f6e44ea38a26dde38b09c07a058cd397f8a4e0b2b1dfbfa", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a" }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "standards-derivation.json", scope: "Browser document global declaration comment and formatting only in runtime; whole runtime AST identical. Public Node type declarations/package inclusion added. Owner HTTP(S) admission remains exact in runtime AST." }, browserProvisioning: { decision: "https://github.com/katalon-studio/loki/issues/2135", baseline: "a811364584", previousFiles: { "packages/computer-runner/package.json": "e9e6dc7a769a0558026376f5a3b9d32376154ae4b582fd12243b05cd752d72b8", "packages/computer-runner/src/runner.mjs": "fcb2901b49ad77c8e7802936b6fa99eedc2d9d224e1b53febeeb8192c19c7263", "packages/computer-runner/src/private.mjs": "f3e7a88babf797f4ca4b0a40612e4e1d5a65659c16548d1958bbdae67ecac3a5", "packages/computer-runner/README.md": "5f4a89fc690993148f6e44ea38a26dde38b09c07a058cd397f8a4e0b2b1dfbfa", "packages/computer-runner/flow.md": "01840f57448b317c06a8ed2ffbce455957aa5f6d7567301b1bb5c91cee476f7b", "packages/computer-runner/bin/runner.mjs": "6821329486c0da686e12fa705876a65b2392e7c6e7a2d8cd1e62866c90ef215a", "packages/computer-runner/src/runner.d.mts": "444598bb8e074d14f3dca94aec84c2de5795536a547dae4fc2fe7a8c7e26b1b7" }, scope: "On-demand pinned Playwright Chromium provisioning, cache reuse, cancellation and evidence. Uses official installer; Runner prompts, action selection, provider/model settings and public scenario contract are unchanged." }, modelRestoration: { decision: "https://github.com/katalon-studio/loki/issues/2161", model: "gpt-6-luna", reasoning: "low", scope: "Restore Luna low and its standard cached-token accounting. Native prompts, tools, action selection, Stop, no-replay and cleanup behavior remain unchanged." }, providerRetry: { issue: 2144, decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6512911171", candidate: "6467fb306e181ecf68d409cd948fc8581d6c588d", scope: "Bounded quiet retry for complete transient browser provider HTTP responses; current host transport, redirect rejection, Stop/deadline and per-attempt accounting retained. Browser actions and uncertain transport are never replayed. Every retry consumes the existing caller model-call budget." }, mcpInputCancellation: { issue: 2144, finding: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567146922", decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567174067", sdk: "@openai/agents-core 0.21.0 MCPCallToolOptions.signal", scope: "Pass existing operator Stop and remaining run deadline to active official MCP browser calls. On interruption skip terminal UI capture with a private manifest receipt before owned cleanup; do not wait for a pending document. Preserve provider retries, prompts, action selection, original result/error evidence and public signatures. Stop acknowledgment is not cleanup confirmation or proof of rolled-back effects." }, browserLaunchMode: { decision: "https://github.com/katalon-studio/loki/issues/2144#issuecomment-6567386637", option: "headless: boolean (optional trusted host selection)", default: false, scope: "Use Playwright launch headless option on the same owned Chromium profile. No public MCP/model argument or global environment override; mode is explicit in private validation binding, worker options/receipt, operation configuration and native protocol. Native input identity and provider/model/action semantics are unchanged." }, applicationContextQuery: { wireSchema: "loki.runner.application-context/1", agreement: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6567064668", producerMerge: "498314c1327b03785b0518e6613f9916061825ca", reviewedProducerHead: "22254e47f39552c81a049efad8c1fcd22b1b455b", scope: "Optional host descriptor/callback and separate context evidence only. Preserve producer retry, requestAI transport, SDK cancellation, terminal cleanup, validation/headless boundaries and native-input digest. Exact composed source is identified by files; sourceRevision above retains historical component provenance." }, workerFailureContainment: { issue: 2022, decision: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6569770725", userOutcomeCorrection: "https://github.com/katalon-studio/loki/issues/2022#issuecomment-6569850224", baselineHead: "268c605073f6e20dce9bcb4895b58b27113ecfec", scope: "Supported AbortSignal reason distinguishes internal worker rejection from operator Stop. Existing native finally/owned cleanup and original provider/context pairing remain; no replay or success inferred. Exact derivative bytes are recorded in files; historical provenance is retained." }, reasoningEffort: "low", activeModel: "gpt-6.1-terra", modelSelection: { model: "gpt-6.1-terra", reasoningEffort: "low", authority: "Hai selected Terra 6.1 low for Runner in Head chat on 2026-11-03.", scope: "Active browser and macOS Runner Responses use native OpenAI Terra low. Historical model rollback and source provenance remain unchanged; analysis capabilities use Luna medium." }, providerCacheDefaults: { issue: 2234, decision: "https://github.com/katalon-studio/loki/issues/2234#issuecomment-6585944525", baseSourceRevision: "5ff1cbb2724a61f8fe2f6ab5e15f66023ca99391", scope: "Remove the browser producer unconditional prompt_cache_options default and record provider-default cache policy; no fixed TTL, cache hit or fee claim. Direct and managed transport bodies remain caller-owned. macOS Runner is unchanged.", files: { "packages/computer-runner/src/runner.mjs": "5e96cf70ee4da31c4ee9ea32723ab7205c85043a113b3ff50695c3082fe2692a", "packages/computer-runner/README.md": "5c8e81bd345210bffb77bd8b311e9762d03b8c41c9c4116edeb044ae9b90c46d" } }, caseEvidence: { task: 2316, baseSourceRevision: "835d4c3d0d15ceb44d60f84276acae10bb6c1204", scope: "Explicit selected Plan case boundaries and official trace groups. Existing Runner screenshots are indexed by the active case; no extra captures, screenshot overlays or before/after report controls. Grouping is Runner-declared, not a semantic verdict; unassigned activity stays Run-level. Provider, Stop, no-replay and cleanup policies remain." }, readOnlyClarificationContext: { issue: 3271, scope: "A read-only viewing-path question binds the requested task excerpt and the observed application control. Preserve historical presentation shapes, exact source digests, original pending exchanges and answer correlation; public question kind remains task-scope." }, browserViewer: { issue: 6570, decision: "https://github.com/katalon-studio/loki/issues/6570", baseline: "fa1378e2a75c684db4fb8c01e0a40bd3bd5b186b", previousFiles: { "packages/computer-runner/package.json": "d82c06c2a71b051bfae2428b5e3d8672b263a4573289c6af3407738809242f20", "packages/computer-runner/src/runner.mjs": "cfc57aec28364037c99e05c364cd7a41c5074c0a673270ea4034020f22f82229", "packages/computer-runner/README.md": "fdd07c078503f115c76e2584d221db652151792c96ea5ee7f3acff26990536aa", "packages/computer-runner/src/runner.d.mts": "98bda9450f9b24b310c7461a42d32431f7a6d8c97c55e7dcd0379659edd51eef", "packages/computer-runner/src/provider.mjs": "71cca386d4388223ff15addfa32cda7c29cfa9f1231e5e83f7e5f55ba06a05f6", "packages/computer-runner/src/application-context.mjs": "2a5617852c2b187b5362083b240baa18043e455ddf5eecd4e756ed549b0a4673", "packages/computer-runner/src/execution-status.mjs": "4b151154704043d491ff69de80a43ea7666d5ca5f7fa71d3ed1cf73bd98964f8", "packages/computer-runner/src/navigation-policy.mjs": "32a9ddcf441d48a03d44603e3d99e2b72aed02a624a59bd0780175b04906d0df" }, scope: "Optional trusted local viewer: cooperative input ownership, deterministic same-session resume, active execution clock and private handoff evidence. Public execute/get/stop and original cleanup remain. Empty viewer-release.json means ordinary plugin activation remains off pending a qualified signed/notarized companion. Historical sourceRevision remains provenance; files bind this derivative." }, files: { "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275", "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451", "packages/computer-runner/src/private.mjs": "529c42686dbf207aedd71c7cb54660738b4e8068987614c756132718f2c8312a", "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a", "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59", "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5", "packages/computer-runner/src/browser.mjs": "d83be7e69cbf71a26992c23c5a361fc7c1daac72747b6ac0fd639f41cfb3cf55", "packages/computer-runner/src/browser.d.mts": "4054f55a9f38c99a9317dd39bf6ec6fbf00bd14ecb6854c7d56ea7c1a05a8be6", "packages/computer-runner/src/provider.mjs": "154dc4d74f0ea8d6453e46ef83ac62a481d940c144858eed56c38258be6337c1", "packages/computer-runner/src/retry.mjs": "aabd63a571e73283a3f514c0f775eb432c5a6c6030bca8b65fbdf2005ab87496", "packages/computer-runner/src/application-context.mjs": "7e5a48cb94676333db713a9ae8413ce5fe668fd5b89b397925d84b423cf28bdd", "packages/computer-runner/src/execution-status.mjs": "d3c573c3ce052bbfbc739d0f8bc2aa50760955e8330f9a0f424228f2d5bfeae9", "packages/computer-runner/src/redaction.mjs": "8deb05107d62271818d9da530b12dce1e2376ea3b0026a247b2344586a7f67ec", "packages/computer-runner/src/redaction.d.mts": "4aadda6216ccd788401b33f721dd748011c308296e1a974a1f195e9a72bd57af", "packages/computer-runner/src/navigation-policy.mjs": "db8303e95474207e243efdf20df3162cc2cd53dcac32a9813a2e427dfab8f992", "packages/computer-runner/src/case-evidence.mjs": "8c9625f6be6ac19abfdad28e1cd9b21ecab0a9c06a6656cdaaf944b9390e8e7a", "packages/computer-runner/src/model-settings.mjs": "51909dee37f8996c6b983c711bbf15dff7b4cbcb99cfeae67fc3489fc115e425", "packages/computer-runner/src/browser-target.mjs": "d3f022796c845fc4dad75ff810df697c75186b114ac6c40dbffaa28d79cd09a5", "packages/computer-runner/src/browser-tool-catalog.mjs": "3522fbde2b9960fc13216b763aa8fb79376205320dbb992db477982cfb0fa74e", "packages/computer-runner/src/ui-observation.mjs": "040a43783f6c86f92f765609361a7c96b94892e5a27fb9e6827ddcc751fdc263", "packages/computer-runner/src/clarification-presentation.mjs": "08e8331222015d16b22cb4fff5e179904befab5476b407322568e1cf9bf29767", "packages/computer-runner/src/clarification-presentation.d.mts": "d52a007830e3b5e4635894f614f89916d6bcbc4549fe46fe16f9bec5568b781c", "packages/computer-runner/src/browser-hosts.mjs": "83c6798d744ed14cdb61dca7ab3cc3016154e3eab0979dc1a4c56de5bcd337b8", "packages/computer-runner/src/browser-hosts.d.mts": "8309a19c129347e105b5cec99da369dc28d38ac15f2ef42abfbd11602bfee34a", "packages/computer-runner/src/request-instructions.mjs": "c35e6646f411c7771b96903f8401f62539c6567ab575cdc97b88716d95ed8819", "packages/computer-runner/src/browser-agent.mjs": "7fccfc336aef685c92bd99c2e9c118f19badf8ccbbc66933f6b6f889d0103300", "packages/computer-runner/src/browser-recap.mjs": "aaee04bf2da11a89f4daabf888d52637c9a4381acb40c866005dabceb1881884", "packages/provider-transport/responses-session.mjs": "530b4efc9cdb33176bfbacc5e829d6b34631dd1b8eecdf20c940af32f99796d9", "packages/provider-transport/responses-session.d.mts": "645480e0b0845e8e436df2634723d8319a3d1c3ebad83eb29208881ba494e319", "packages/provider-transport/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "packages/provider-transport/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "packages/provider-transport/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4", "packages/computer-runner/src/browser-explorer.d.mts": "955ea98e0ce31dce769f85212d4b6716c3e395da2f193d7601083a3a91c10a50", "packages/computer-runner/src/agent-context.mjs": "c2ccd40da1419d225f25924913663e4fe7ed22599e5a8301530ce54093528b91", "packages/computer-runner/src/application-ui-model.mjs": "7ad3387cc5f4d67ceb85217c8a2fea7c384009fcc026c0f2d23884b9024cffcd", "packages/computer-runner/src/browser-explorer.mjs": "17c276ac4f0f05a5e0574f9e9d56f879c64de32a8c9608f02ec3be9af14baf31", "packages/computer-runner/src/browser-inputs.mjs": "d67935e895af2ccb0aa62e0fac5f8b16b2241cf05780d8fef62647fd64fdaee8", "packages/computer-runner/src/exploration-map.mjs": "ed9268fd8371124ad079ea6ccb1db8b624fa85de6516a45c727b3d14b4c4270d", "packages/computer-runner/src/browser-handoff.mjs": "6a831ce81f3f83fab720126ae09ee79b40b09199b1c681cb1f23973bc14506c9", "packages/computer-runner/src/browser-handoff.d.mts": "b8b06efed2b35742712dd83e00d510183975fe55ee2dede52bc7a87db7a3b057", "packages/computer-runner/src/browser-dashboard.mjs": "c517919479fd6948bf1091826fd0736bccedffd8a99cb31c9316d5793cadbe2d", "packages/computer-runner/src/browser-companion.mjs": "c0a0d370aa091dfe070a03c2cd1a65f439194cd166606b528b733c75bf134deb", "packages/computer-runner/src/browser-companion.d.mts": "1a496b49970bd5cb9c4942096f35e7392bb19a8e37fe0bcca19a5ed53076afe9", "packages/computer-runner/src/viewer-release.json": "f1ddeeea291a748ca0cb57c9a2a38cde30350122774569c5b1e1a71b528c331d", "packages/computer-runner/src/browser-explorer-driver.mjs": "ad062f628760e802028758430c0f1a823ef6deeb6285d2ecbc759147b22b2d61", "packages/computer-runner/src/agent-loop.mjs": "f2abfd8064b298e3822b83a99f6b8b1994018d5372be94c1000a982e563de6d9" }, providerRetryPolicy: { maxAttempts: 3, backoffMs: [1e3, 2e3], maxRetryAfterMs: 3e4, requestTimeoutMs: 12e4 } };
   }
 });
 
@@ -75,7 +75,7 @@ var init_define_LOKI_COMPUTER_RUNNER_PINS = __esm({
 var define_LOKI_MAC_RUNNER_PINS_default;
 var init_define_LOKI_MAC_RUNNER_PINS = __esm({
   "<define:LOKI_MAC_RUNNER_PINS>"() {
-    define_LOKI_MAC_RUNNER_PINS_default = { package: "@katalon-loki/mac-computer-runner", version: "0.1.0", driver: "Appium 3.9.0 / Mac2 4.5.1", files: { "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275", "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451", "packages/computer-runner/src/private.mjs": "529c42686dbf207aedd71c7cb54660738b4e8068987614c756132718f2c8312a", "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a", "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59", "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5", "packages/computer-runner/src/browser.mjs": "d83be7e69cbf71a26992c23c5a361fc7c1daac72747b6ac0fd639f41cfb3cf55", "packages/computer-runner/src/browser.d.mts": "4054f55a9f38c99a9317dd39bf6ec6fbf00bd14ecb6854c7d56ea7c1a05a8be6", "packages/computer-runner/src/provider.mjs": "154dc4d74f0ea8d6453e46ef83ac62a481d940c144858eed56c38258be6337c1", "packages/computer-runner/src/retry.mjs": "aabd63a571e73283a3f514c0f775eb432c5a6c6030bca8b65fbdf2005ab87496", "packages/computer-runner/src/application-context.mjs": "7e5a48cb94676333db713a9ae8413ce5fe668fd5b89b397925d84b423cf28bdd", "packages/computer-runner/src/execution-status.mjs": "d3c573c3ce052bbfbc739d0f8bc2aa50760955e8330f9a0f424228f2d5bfeae9", "packages/computer-runner/src/redaction.mjs": "8deb05107d62271818d9da530b12dce1e2376ea3b0026a247b2344586a7f67ec", "packages/computer-runner/src/redaction.d.mts": "4aadda6216ccd788401b33f721dd748011c308296e1a974a1f195e9a72bd57af", "packages/computer-runner/src/navigation-policy.mjs": "db8303e95474207e243efdf20df3162cc2cd53dcac32a9813a2e427dfab8f992", "packages/computer-runner/src/case-evidence.mjs": "1a17816286b65d60c268eb896fdda0fcffe97bab8c023b9c16e27dc2a527982f", "packages/computer-runner/src/model-settings.mjs": "51909dee37f8996c6b983c711bbf15dff7b4cbcb99cfeae67fc3489fc115e425", "packages/computer-runner/src/browser-target.mjs": "d3f022796c845fc4dad75ff810df697c75186b114ac6c40dbffaa28d79cd09a5", "packages/computer-runner/src/browser-tool-catalog.mjs": "3522fbde2b9960fc13216b763aa8fb79376205320dbb992db477982cfb0fa74e", "packages/computer-runner/src/ui-observation.mjs": "040a43783f6c86f92f765609361a7c96b94892e5a27fb9e6827ddcc751fdc263", "packages/computer-runner/src/clarification-presentation.mjs": "08e8331222015d16b22cb4fff5e179904befab5476b407322568e1cf9bf29767", "packages/computer-runner/src/clarification-presentation.d.mts": "d52a007830e3b5e4635894f614f89916d6bcbc4549fe46fe16f9bec5568b781c", "packages/computer-runner/src/browser-hosts.mjs": "83c6798d744ed14cdb61dca7ab3cc3016154e3eab0979dc1a4c56de5bcd337b8", "packages/computer-runner/src/browser-hosts.d.mts": "8309a19c129347e105b5cec99da369dc28d38ac15f2ef42abfbd11602bfee34a", "packages/computer-runner/src/request-instructions.mjs": "c35e6646f411c7771b96903f8401f62539c6567ab575cdc97b88716d95ed8819", "packages/computer-runner/src/browser-agent.mjs": "7fccfc336aef685c92bd99c2e9c118f19badf8ccbbc66933f6b6f889d0103300", "packages/computer-runner/src/browser-recap.mjs": "aaee04bf2da11a89f4daabf888d52637c9a4381acb40c866005dabceb1881884", "packages/provider-transport/responses-session.mjs": "530b4efc9cdb33176bfbacc5e829d6b34631dd1b8eecdf20c940af32f99796d9", "packages/provider-transport/responses-session.d.mts": "645480e0b0845e8e436df2634723d8319a3d1c3ebad83eb29208881ba494e319", "packages/provider-transport/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "packages/provider-transport/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "packages/provider-transport/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4", "packages/computer-runner/src/browser-explorer.d.mts": "955ea98e0ce31dce769f85212d4b6716c3e395da2f193d7601083a3a91c10a50", "packages/computer-runner/src/agent-context.mjs": "c2ccd40da1419d225f25924913663e4fe7ed22599e5a8301530ce54093528b91", "packages/computer-runner/src/application-ui-model.mjs": "7ad3387cc5f4d67ceb85217c8a2fea7c384009fcc026c0f2d23884b9024cffcd", "packages/computer-runner/src/browser-explorer.mjs": "17c276ac4f0f05a5e0574f9e9d56f879c64de32a8c9608f02ec3be9af14baf31", "packages/computer-runner/src/browser-inputs.mjs": "d67935e895af2ccb0aa62e0fac5f8b16b2241cf05780d8fef62647fd64fdaee8", "packages/computer-runner/src/exploration-map.mjs": "ed9268fd8371124ad079ea6ccb1db8b624fa85de6516a45c727b3d14b4c4270d", "packages/computer-runner/src/browser-handoff.mjs": "6a831ce81f3f83fab720126ae09ee79b40b09199b1c681cb1f23973bc14506c9", "packages/computer-runner/src/browser-handoff.d.mts": "b8b06efed2b35742712dd83e00d510183975fe55ee2dede52bc7a87db7a3b057", "packages/computer-runner/src/browser-dashboard.mjs": "c517919479fd6948bf1091826fd0736bccedffd8a99cb31c9316d5793cadbe2d", "packages/computer-runner/src/browser-companion.mjs": "c0a0d370aa091dfe070a03c2cd1a65f439194cd166606b528b733c75bf134deb", "packages/computer-runner/src/browser-companion.d.mts": "1a496b49970bd5cb9c4942096f35e7392bb19a8e37fe0bcca19a5ed53076afe9", "packages/computer-runner/src/viewer-release.json": "f1ddeeea291a748ca0cb57c9a2a38cde30350122774569c5b1e1a71b528c331d", "packages/computer-runner/src/browser-explorer-driver.mjs": "ad062f628760e802028758430c0f1a823ef6deeb6285d2ecbc759147b22b2d61", "packages/computer-runner/src/agent-loop.mjs": "974f30f6ff820b4e629093c699f9cf561c30138fb974d52a16cdaff768e5ac30", "packages/mac-computer-runner/package.json": "95c73bab8d84101f6064389dc702e92e333d2eed8a5ac312171780523269a82b", "packages/mac-computer-runner/src/runner.mjs": "8318c7b71bb3f49ebee01548412e04c71da94a9d5692af177450edf4a284c245", "packages/mac-computer-runner/src/runner.d.mts": "4c9d2d566b298d19bb837a83c0a71cec693211869420f4b712d0b0f147c6d5f4", "packages/mac-computer-runner/src/appium.mjs": "33c917056f548dfae8c2d675760d14fdaf1679c04cde26d2fd1f89224ee0b5cd", "packages/mac-computer-runner/src/explorer.mjs": "01b04ebdbbb3fa1f24fa5619ec657e1fdfa6a96c1c63be388fc82fb107cb71fa", "packages/mac-computer-runner/src/explorer.d.mts": "3a0c5c1558946e576659c2b59bba0c2f2c8a42a355cf2120709630ab35ed7a54", "packages/mac-computer-runner/src/display.swift": "d06133d3ab08ced887bb700efad335a5d060b0a6d5450dd7df69b23aeea13051", "packages/mac-computer-runner/src/model-screenshot.mjs": "bbaf75edd7e31a4bc07612ad500606722066df65c6bf9c1bd0dc1ccdafb7bc7d", "packages/mac-computer-runner/src/private.mjs": "aecdaa6ad2beb325137c5b750eccd5935424c795a8ab66e2e0b64fbf7345d630" } };
+    define_LOKI_MAC_RUNNER_PINS_default = { package: "@katalon-loki/mac-computer-runner", version: "0.1.0", driver: "Appium 3.9.0 / Mac2 4.5.1", files: { "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275", "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451", "packages/computer-runner/src/private.mjs": "529c42686dbf207aedd71c7cb54660738b4e8068987614c756132718f2c8312a", "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a", "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59", "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5", "packages/computer-runner/src/browser.mjs": "d83be7e69cbf71a26992c23c5a361fc7c1daac72747b6ac0fd639f41cfb3cf55", "packages/computer-runner/src/browser.d.mts": "4054f55a9f38c99a9317dd39bf6ec6fbf00bd14ecb6854c7d56ea7c1a05a8be6", "packages/computer-runner/src/provider.mjs": "154dc4d74f0ea8d6453e46ef83ac62a481d940c144858eed56c38258be6337c1", "packages/computer-runner/src/retry.mjs": "aabd63a571e73283a3f514c0f775eb432c5a6c6030bca8b65fbdf2005ab87496", "packages/computer-runner/src/application-context.mjs": "7e5a48cb94676333db713a9ae8413ce5fe668fd5b89b397925d84b423cf28bdd", "packages/computer-runner/src/execution-status.mjs": "d3c573c3ce052bbfbc739d0f8bc2aa50760955e8330f9a0f424228f2d5bfeae9", "packages/computer-runner/src/redaction.mjs": "8deb05107d62271818d9da530b12dce1e2376ea3b0026a247b2344586a7f67ec", "packages/computer-runner/src/redaction.d.mts": "4aadda6216ccd788401b33f721dd748011c308296e1a974a1f195e9a72bd57af", "packages/computer-runner/src/navigation-policy.mjs": "db8303e95474207e243efdf20df3162cc2cd53dcac32a9813a2e427dfab8f992", "packages/computer-runner/src/case-evidence.mjs": "8c9625f6be6ac19abfdad28e1cd9b21ecab0a9c06a6656cdaaf944b9390e8e7a", "packages/computer-runner/src/model-settings.mjs": "51909dee37f8996c6b983c711bbf15dff7b4cbcb99cfeae67fc3489fc115e425", "packages/computer-runner/src/browser-target.mjs": "d3f022796c845fc4dad75ff810df697c75186b114ac6c40dbffaa28d79cd09a5", "packages/computer-runner/src/browser-tool-catalog.mjs": "3522fbde2b9960fc13216b763aa8fb79376205320dbb992db477982cfb0fa74e", "packages/computer-runner/src/ui-observation.mjs": "040a43783f6c86f92f765609361a7c96b94892e5a27fb9e6827ddcc751fdc263", "packages/computer-runner/src/clarification-presentation.mjs": "08e8331222015d16b22cb4fff5e179904befab5476b407322568e1cf9bf29767", "packages/computer-runner/src/clarification-presentation.d.mts": "d52a007830e3b5e4635894f614f89916d6bcbc4549fe46fe16f9bec5568b781c", "packages/computer-runner/src/browser-hosts.mjs": "83c6798d744ed14cdb61dca7ab3cc3016154e3eab0979dc1a4c56de5bcd337b8", "packages/computer-runner/src/browser-hosts.d.mts": "8309a19c129347e105b5cec99da369dc28d38ac15f2ef42abfbd11602bfee34a", "packages/computer-runner/src/request-instructions.mjs": "c35e6646f411c7771b96903f8401f62539c6567ab575cdc97b88716d95ed8819", "packages/computer-runner/src/browser-agent.mjs": "7fccfc336aef685c92bd99c2e9c118f19badf8ccbbc66933f6b6f889d0103300", "packages/computer-runner/src/browser-recap.mjs": "aaee04bf2da11a89f4daabf888d52637c9a4381acb40c866005dabceb1881884", "packages/provider-transport/responses-session.mjs": "530b4efc9cdb33176bfbacc5e829d6b34631dd1b8eecdf20c940af32f99796d9", "packages/provider-transport/responses-session.d.mts": "645480e0b0845e8e436df2634723d8319a3d1c3ebad83eb29208881ba494e319", "packages/provider-transport/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "packages/provider-transport/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "packages/provider-transport/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4", "packages/computer-runner/src/browser-explorer.d.mts": "955ea98e0ce31dce769f85212d4b6716c3e395da2f193d7601083a3a91c10a50", "packages/computer-runner/src/agent-context.mjs": "c2ccd40da1419d225f25924913663e4fe7ed22599e5a8301530ce54093528b91", "packages/computer-runner/src/application-ui-model.mjs": "7ad3387cc5f4d67ceb85217c8a2fea7c384009fcc026c0f2d23884b9024cffcd", "packages/computer-runner/src/browser-explorer.mjs": "17c276ac4f0f05a5e0574f9e9d56f879c64de32a8c9608f02ec3be9af14baf31", "packages/computer-runner/src/browser-inputs.mjs": "d67935e895af2ccb0aa62e0fac5f8b16b2241cf05780d8fef62647fd64fdaee8", "packages/computer-runner/src/exploration-map.mjs": "ed9268fd8371124ad079ea6ccb1db8b624fa85de6516a45c727b3d14b4c4270d", "packages/computer-runner/src/browser-handoff.mjs": "6a831ce81f3f83fab720126ae09ee79b40b09199b1c681cb1f23973bc14506c9", "packages/computer-runner/src/browser-handoff.d.mts": "b8b06efed2b35742712dd83e00d510183975fe55ee2dede52bc7a87db7a3b057", "packages/computer-runner/src/browser-dashboard.mjs": "c517919479fd6948bf1091826fd0736bccedffd8a99cb31c9316d5793cadbe2d", "packages/computer-runner/src/browser-companion.mjs": "c0a0d370aa091dfe070a03c2cd1a65f439194cd166606b528b733c75bf134deb", "packages/computer-runner/src/browser-companion.d.mts": "1a496b49970bd5cb9c4942096f35e7392bb19a8e37fe0bcca19a5ed53076afe9", "packages/computer-runner/src/viewer-release.json": "f1ddeeea291a748ca0cb57c9a2a38cde30350122774569c5b1e1a71b528c331d", "packages/computer-runner/src/browser-explorer-driver.mjs": "ad062f628760e802028758430c0f1a823ef6deeb6285d2ecbc759147b22b2d61", "packages/computer-runner/src/agent-loop.mjs": "f2abfd8064b298e3822b83a99f6b8b1994018d5372be94c1000a982e563de6d9", "packages/mac-computer-runner/package.json": "95c73bab8d84101f6064389dc702e92e333d2eed8a5ac312171780523269a82b", "packages/mac-computer-runner/src/runner.mjs": "8318c7b71bb3f49ebee01548412e04c71da94a9d5692af177450edf4a284c245", "packages/mac-computer-runner/src/runner.d.mts": "4c9d2d566b298d19bb837a83c0a71cec693211869420f4b712d0b0f147c6d5f4", "packages/mac-computer-runner/src/appium.mjs": "33c917056f548dfae8c2d675760d14fdaf1679c04cde26d2fd1f89224ee0b5cd", "packages/mac-computer-runner/src/explorer.mjs": "01b04ebdbbb3fa1f24fa5619ec657e1fdfa6a96c1c63be388fc82fb107cb71fa", "packages/mac-computer-runner/src/explorer.d.mts": "3a0c5c1558946e576659c2b59bba0c2f2c8a42a355cf2120709630ab35ed7a54", "packages/mac-computer-runner/src/display.swift": "d06133d3ab08ced887bb700efad335a5d060b0a6d5450dd7df69b23aeea13051", "packages/mac-computer-runner/src/model-screenshot.mjs": "bbaf75edd7e31a4bc07612ad500606722066df65c6bf9c1bd0dc1ccdafb7bc7d", "packages/mac-computer-runner/src/private.mjs": "aecdaa6ad2beb325137c5b750eccd5935424c795a8ab66e2e0b64fbf7345d630" } };
   }
 });
 
@@ -91,7 +91,7 @@ var init_define_LOKI_PLANNER_LOOP_PINS = __esm({
 var define_LOKI_PR_CONTEXT_PINS_default;
 var init_define_LOKI_PR_CONTEXT_PINS = __esm({
   "<define:LOKI_PR_CONTEXT_PINS>"() {
-    define_LOKI_PR_CONTEXT_PINS_default = { savedResultProducers: [{ packageVersion: "2026.10.27-2", filesSha256: "cecfacb65b88e2732a7b455a61809bfc95a421c6b153d69d534cdcc43f463458", sourceCommit: "3a6e7f283eff6632eaeb72a5144b1f05398a143a" }, { packageVersion: "2026.10.27-2", filesSha256: "456896f483a81746c52f6708985756461accf6a6c03ddd4aaf2fc02911163dde", sourceCommit: "640b2400067ce1b2cc214f7ac6c5598b28465a33" }, { packageVersion: "2026.10.27-2", filesSha256: "0bfd497dc37e175e43e44cc2e330c88c96816d67d2ad4bff23eb753ec121c30b", sourceCommit: "ddc2201a6853aea09ca39efdc568ece588969376" }, { packageVersion: "2026.10.27-2", filesSha256: "17181240511e2a030b8c3b38b161f76f699214869313d31932c9590ff2603fdd", sourceCommit: "6cf96e5314e7a624f48fa7752bb49ef6a27df48d" }, { packageVersion: "2026.10.27-2", filesSha256: "aa0f439108f9f2c81ccca76eba87df12b9830280a056ec888319408977cbe98c", sourceCommit: "7cb31e9d0bfd67127446fd4762b14c6dea331512" }, { packageVersion: "2026.10.27-2", filesSha256: "cd0f551598625019ac1887a58982aebc7aac37195c03ec86bc7ff7ef6505c541", sourceCommit: "c0eba0a3453c10c1d0368c2e5e2d83f9107efeb1" }], sourceCommit: "008184b0a616b16768fb0e727e7679e8534aaf97", sourceTree: "f262fe41b11b2e28da53765564478e323e54e610", packageVersion: "2026.10.27-2", archiveSha256: "1da0b30ee23aaa4fa9afb63d426e2f5df2805f43a3cbf270e8821969bc17c9c2", buildCommit: "681b3466b84a72019828dc98c584edc00e96d939", sharedSourceCommit: "c6cf6ab2e0a35d3b9026ff19ff90c9f7a688ac08", sourceQualification: "Complete accepted related26-6 archive from1756; canonical source identity accepts repository case-only URL differences with exact original bytes and preserves negative identity admission. Public MCP retains its existing four query modes; inactive task-subject research remains unexposed. Producer build681b remains distinct from merge2a891. Transport-only overlay #1441: original baseline source/build identities above are retained. transportMigration binds the new communication code and unchanged baseline members; no newer PCF research algorithm is adopted. #1935 source overlay removes unsupported active input admission limits; module VERSION now follows unchanged owning-source version metadata2026.10.27-2. All unlisted native members remain baseline.", apiDirectory: "pr-context-finder/related", sharedDependency: { name: "@katalon-experiments/github-authored-records@2026.10.26-2", sourceCommit: "695fff6b5b9855743a8943edc3a2862a299b2ce1", archiveSha256: "12eb952b9b6e49e7fb376181fabe7c42789ce2baa70f7e2c8894c63f7681dc00", scope: "Existing helper2 authored/JSON/Unicode/offline payloads unchanged; reference parser and REFERENCES.md corrected from1748 are separately bound below.", referenceParserCorrection: { sourceCommit: "c6cf6ab2e0a35d3b9026ff19ff90c9f7a688ac08", path: "github-capture/github_references.mjs", sha256: "62a6e2339563895ed8eb71297a5e2186765fa9e7d1d54c9fa9c70f47f9fba7b4" } }, transportMigration: { baselineArchiveSha256: "1a9b17fef59da24af37f228a100649fa1ff498b029c016fd2e66089771fc605b", producerCommit: "61fc0b3c7e01f8272829f5137a9222b397f03c46", changedBaselineMembers: ["INTEGRITY.json", "package.json", "pr-context-finder/package.json", "pr-context-finder/planning/pcf_comment_filter.mjs", "pr-context-finder/planning/pcf_native.mjs", "pr-context-finder/planning/pcf_provider.mjs", "pr-context-finder/related/provider.mjs", "pr-context-finder/related/records.mjs"], unchangedBaselineMembers: 80, sharedPackage: "@katalon-experiments/ai-client@0.1.0", recipe: "scripts/pcf-transport-overlay.mjs" }, packagingEvidence: { baselineReferenceArchiveSha256: "e7fd2446205fa1e977d3eaa5117ddb5afd737e4f9c65033148d46c7eb203979e", stagingRecipe: "Existing #1441 source overlay applied to verified preview25 member closure; all declared current member hashes match.", overlayArchiveBytesVerified: false, limitation: "Later declared overlay archive bytes were not recovered; tracked metadata alone is not acceptance." }, baselineSourceCommit: "2a891d5502a39be38d94eac7e6c8d95f07a8f443", inputLimitCleanup: { sourceCommit: "026e5eb5f15aa589c33ae96cd8029bab37cc5ec8", files: { "pr-context-finder/planning/pcf_comment_filter.mjs": "b751ea02199016d21248f70e11c651788cc43879c75061c42eab056bf07e1520", "pr-context-finder/planning/pcf_parent_select.mjs": "3b55512eae6f938dc4c2c906c202efb1f21a795e1c5e49748d128b5cd9c1e6d2", "pr-context-finder/related/PROGRAMMATIC.md": "8a99b5eaf1254b9d30c1fd76b11578f953f8e67725f38cc5ffbd3e03f1ede8de", "pr-context-finder/related/README.md": "02eb723eff56a8173ac8ffb2af4a058c44ba0aa61d39c67aa2ae75d34fca3b07", "pr-context-finder/related/budgets.mjs": "67a77bdb4016ecf14232bea32e5ebc55e4a5bb04fa236395d13d8afea6406072", "pr-context-finder/related/followthrough.mjs": "035e69c6324f796e956852a9b5c5b22c7f008ac1a38fd42e01c503b8d9074157", "pr-context-finder/related/module-service.mjs": "aa1060478972fa18d9c3ca961cea5cefa4b312ff33622ce54655f10516670fe7", "pr-context-finder/related/provider.mjs": "e9336cbe986e9ff7ddd1491780a08ae7ccc009656a6a99bb4e0b476328e5f21b", "pr-context-finder/related/records.mjs": "399e3ed518dc084d50ea76289b9bb05e6741e7a9fa8c0718041a9031030f12e9", "pr-context-finder/related/service-adapters.mjs": "17be36821be7adfc92121fb3e182b6a891dbee47f3538d1195f0ff7d8849936d", "pr-context-finder/related/source-screen.mjs": "dcd361b8fd0e76cab71c61b504d5846a2988edc2305a5b9b6fed08e718cddbd0" }, scope: "Unsupported active input caps removed without pruning/segmentation. Published JEV255-choice bound, source/search semantics, paid-call/output/deadline/security contracts preserved. Prior metadata retains baseline provenance.", helpCorrection: "CLI help now describes removed local request-byte cap; earlier source commit identifies the producer logic." }, sourceResponseLimitCleanup: { sourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", files: { "pr-context-finder/planning/pcf_comment_filter.mjs": "b1fb5b4fd77342a430c7921c3a6ebe100424b9edf8b1bbcce16cc70e4101d65b", "pr-context-finder/planning/pcf_parent_select.mjs": "bd99d78cc9b21697c3c1b106d898ef01a43a419575e9c9ac1bb8084dc0222c35", "pr-context-finder/planning/pcf_provider.mjs": "04d025a643a667202f5837652038dc06fa3443df6bcebfe8cb371fc4a9ab4080", "pr-context-finder/planning/pcf_records.mjs": "d2f3b8d08932fb1bfd712b69442d9aed28cdd6719113d09b17b41bd26e71fa9e", "pr-context-finder/related/README.md": "c27c981abc04837c3122372c7e9dd07987e3abdd03ca37d06eb8d2a783da5e7a", "pr-context-finder/related/api.d.mts": "fb5280aa7869c612f042a9328bf27db4954199d7124e0e0a698eed27b636b074", "pr-context-finder/related/api.mjs": "4fd16438da429706b1725e1c07185ec1762ad246e6844f0d6d7d654c1b3a960c", "pr-context-finder/related/budgets.mjs": "45737f17632e7aafd67ec82862ceaef4302690a81331acecc918a6c900023e07", "pr-context-finder/related/capture.mjs": "cc7a3beed7390fc543eb8df7271af3dc176aa25d0959064e654409caae61031d", "pr-context-finder/related/connected-transport.mjs": "9d0dc6b8c71efafcbc2d936503e4d72cf851cc1f0955cabd2615acfb1fa81e2a", "pr-context-finder/related/followthrough.mjs": "979badee41b0c0fe0c6c19596a75d639fb65e037329f8cd08c9b4fa2aba4f049", "pr-context-finder/related/module-service.mjs": "fb7bb97cedb89ebba4852131c871316524324744b009673d3f993b60e3f861dc", "pr-context-finder/related/provider.mjs": "838b7d5b1afd5b51a523ba42284bc0f33b4ac7841b02a8068399e1ace260dced", "pr-context-finder/related/source-control.mjs": "a721155d152fbaac9a5364e364329506221eb9c2816cfde192b01274062a9ec6", "pr-context-finder/related/source-page.mjs": "3a78e2ca4ca1fd79329479234a04e32124d868d54adc352dbbca2b12a1026edf", "pr-context-finder/related/source-screen.mjs": "6ef3f7763f92d9771c3ab70a583ab5d5bde95d71b08dfdf7be4c7f93408733ce", "pr-context-finder/related/output.schema.json": "83114297e23fbad2686900ca5240d5bad6a2019423edd9aaf83478a9e7e8aade" }, scope: "No implicit source body/frame or first-response preservation byte ceilings; protocols /3 and /4; explicit budgets, privacy, identity, Stop and semantic algorithms preserved. All unlisted members remain accepted preview35 bytes.", resultProtocolSource: "008184b0a616b16768fb0e727e7679e8534aaf97" }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "../capabilities/standards-derivation.json", scope: "Current staged file identities; original source/version/overlay provenance remains historical and immutable." }, componentExtraction: { issue: 2173, manifest: "experiments/context-finder/2173-native-methods/relocation.json", base: "2204b9a46bd1ca4adda674f0f8bed6f797e33fb6", scope: "Unselected research engines/profiles extracted; selected methods and original request semantics retained." }, componentAudit: { issue: 2173, base: "88fe131f00a7de6bdfab70dddfa0127745d6d46f", record: "../capabilities/component-audit.json", scope: "Unselected methods/frontends extracted; selected methods and original upstream identities retained." }, files: { "github-capture/authored_eligibility.mjs": "d06340eb38575279a85497c8d1f9c77b379459b512b48d5f3412e553b3f9fca6", "github-capture/data/CaseFolding-15.0.0.txt": "cdd49e55eae3bbf1f0a3f6580c974a0263cb86a6a08daa10fbf705b4808a56f7", "github-capture/data/DecimalDigits-15.0.0.json": "88b9925a9b4ba88054322c2bc9842ae55bc7b6dfa9423e16bbbc34357453679a", "github-capture/data/GeneralCategory-15.0.0.json": "ed7fc2d78025d0bd6f7a90d09bc4e14cb01da904d14092d848c6bf96efa05a42", "github-capture/data/PYTHON-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf", "github-capture/data/PYTHON-NOTICES.txt": "3bb3315e006851a6d7fc74cefe98f5b1404ccd3d3ffdba4a259ac5668498e002", "github-capture/data/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96", "github-capture/data/UNICODE-NOTICES.txt": "700c68e92cca6906c977617b0341239bbf6be590d61d52e43e8f0048beaa2ba3", "github-capture/errors.mjs": "30fb8d67965f3f74ead4d605738080ec4d735a1cd28398ae5444dbde79fc5529", "github-capture/github_identity.mjs": "4e036979eacf24d5437e2d335ca08fd9e9f49661c8871d8490409ac7cb43a659", "github-capture/github_references.mjs": "9ca02939a31554602844f0aaf2adafa0e8bfe1cef1f0af442c22457c668f95c8", "github-capture/json_bytes.mjs": "9272aae23f8a179f36ae885e2159a2d8a646c74082ba6647f1cfd74a61c0518b", "github-capture/markdown/THIRD_PARTY_NOTICES.txt": "2c0bbf7ccb00d8b72cfdac72da36bebd44994eee7f416936c8526f3ed8478fd0", "github-capture/markdown/parser.mjs": "611f312c7fc3f699f25d89b6832458400b6b4de88943312943bffb5740b5114a", "github-capture/python_integer.mjs": "1d3341948089022f8c955c49eea14195c30f90a37ed1b2b0e2623776f504d664", "github-capture/unicode_bytes.mjs": "39b63c8199c79bbde04171c9759bb0eff592982e704842e62341898c9bf6c59c", "github-capture/unicode_properties.mjs": "7cbd7c76e2e6c03925b7f0c48dd7ec6ea19ea7f86b332cef444a7201de7f2d7e", "node_modules/@katalon-experiments/ai-client/README.md": "ccf0f2712a2e0f9cd61b24ae8e6ff6799378d1948dc0ff80a1ca0b01d843e4be", "node_modules/@katalon-experiments/ai-client/index.d.mts": "d026db4bf45abb01eaa06cd2c886f8ea38d842f441c67f9170895268d0096cec", "node_modules/@katalon-experiments/ai-client/index.mjs": "f3a780378f61e8eda0560467134e5fa0d0667bdc1414c967328e92facb20bec4", "node_modules/@katalon-experiments/ai-client/litellm-route.d.mts": "1185e7db338618f634b45836c5dfeb063cf40d1fa3a2ec4a106b26e258796a03", "node_modules/@katalon-experiments/ai-client/litellm-route.mjs": "7cfa9317584f2737160f82fe12d2a4d4233c3cdf9b26aa6128f223c6113c1a48", "node_modules/@katalon-experiments/ai-client/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "pr-context-finder/comment-origin.mjs": "a237bafd7ad08ee5b878ca0f3a40a7a98ec3bb555340b01dac52e4c676069f0b", "pr-context-finder/core.mjs": "5116743c941ef50ab6749121f3f4b6ce4a1a62b38e7ec391bbd826262fd4c43a", "pr-context-finder/planning/pcf_comment_filter.mjs": "a102e96092562523dfea4b08cdfb60bf1c5d2b8f1c5f54bcb8d4f31cba229360", "pr-context-finder/planning/pcf_comment_origin.mjs": "0f35c964e0892441d7d028ac12a7a17f5bae29f247eddb9fb6a21f3d693391dc", "pr-context-finder/planning/pcf_native.mjs": "bd13cfeac468ea1aa8cb498abbab1e29f9e70a9eaaf96bb89dbc3ec4aba868d8", "pr-context-finder/planning/pcf_parent_select.mjs": "84e1e50da98a7dd36ff30b5e5d43bfd5db4fca8df4fc2dfd949bfa6459a4ce1c", "pr-context-finder/planning/semantics.mjs": "8447994fae491749d1d607689b04010f7abbb1692be6bfd58ea9d2f0a49bd963", "pr-context-finder/planning/shared.mjs": "d1c4ffb05f85ccc2c19b87ab4195919f7967c95f196731664b00704b2eaaf231", "pr-context-finder/reference-parser.mjs": "ab90362617cde6f555d8b0e4551ed7ecf20dc8341f585bf08e5aff3eefb7be50", "pr-context-finder/related/JSON-PARSER-NOTICES.txt": "6d8e1b601699abfbfda173eb93c34796a7a9e1d73f3c54d4e3282753ae2a972b", "pr-context-finder/related/PYTHON-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf", "pr-context-finder/related/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96", "pr-context-finder/related/UNICODE-WORD-NOTICES.txt": "088d142dd4b54eaa6e14f8f1dd13ee507b76fa68c672e62c7ada6a8960875cb5", "pr-context-finder/related/URL-PARSER-NOTICES.txt": "71d40c21b9b20e49292432d1612ee99c967b232656c668f694424b96e8c33abc", "pr-context-finder/related/admission.mjs": "7dbb2b8d2cf139fb165f641814b9f8ad84403281aeb1cd44d3ccbfb954f7b501", "pr-context-finder/related/api.d.mts": "ebda8762c3a0e7467b666c5bc44a06b8fbeafac6272d7debd3317b4267089eca", "pr-context-finder/related/api.mjs": "c13339ed6a3b9718f7f015626a5ef3962bfe18b69b8efc4b486571b7ece07ba2", "pr-context-finder/related/budgets.mjs": "45737f17632e7aafd67ec82862ceaef4302690a81331acecc918a6c900023e07", "pr-context-finder/related/capture.mjs": "5002f09151c56b3c19fd64a1dd19033d8e62b9b0c1a0e644901eb8ee016a2b6b", "pr-context-finder/related/connected-transport.mjs": "46ee1ec059e8a3941a68a0200df88f873a4f665f4afb8ca3620f3932c96f2985", "pr-context-finder/related/followthrough.mjs": "336de57334b3b4d56ac868f6a4ca0ab9a32c393b255b5adfa6b11748785aee4b", "pr-context-finder/related/github-response.mjs": "244dbea1477546948601dcf076561031499ee4b7e7e580be57ea3bf976bcc1d4", "pr-context-finder/related/index.mjs": "859fd6671bdcf6d7dc06d42e50e6808b7938c8d52475e8f33c8995ef7c64bdf1", "pr-context-finder/related/input.mjs": "aaee29779da22416f19a6b4c58ab91340e796cb656fb611e7743c151c239a4f2", "pr-context-finder/related/input.schema.json": "c95d5e316fc6afc90a85477401756f58ad5abf93b1b72a1c0ec31583d505fb6b", "pr-context-finder/related/intent-query.mjs": "6f1d45bbd383d6a2e64b6e200fcb540680f5d47c0a3ab176a64072e5b6bd7c9f", "pr-context-finder/related/json.d.mts": "52c43a87c833def6cf616e7f6bd9dd9d4ed331a055647b26886732083dc0fa92", "pr-context-finder/related/json.mjs": "ecbfbbcf5552f81572d18f22686e52cc59ef2f2f2edd534d48382f2e2c8ea770", "pr-context-finder/related/module-service.mjs": "f0d9d1e9e842ec477a41cc77c84bb0ad191c730633fc17656c5ac4c72fdad27d", "pr-context-finder/related/node-runtime.json": "70af5b77a1853512015799fb16e0489ae0c163a2a57b238d7277b1bfc3281081", "pr-context-finder/related/output.schema.json": "97f5975435c47576f7b709608339cde021742a6016dc3b64daf462386756d84f", "pr-context-finder/related/provider.mjs": "00060a48f61b9a53a31ffc3c0ebcf1aa40e628c79bc61fa5184b9cee8e599194", "pr-context-finder/related/query-availability.mjs": "b97cbd0eb33d1e7c8a1d34414ef04769bc5e69e61f29a421826bc6d211ed7ffa", "pr-context-finder/related/rank.mjs": "2a77deab2fa7f430bbe947f3e1fe3b3af9355e6b7b089b0e38c9d65f090feff9", "pr-context-finder/related/records.mjs": "399e3ed518dc084d50ea76289b9bb05e6741e7a9fa8c0718041a9031030f12e9", "pr-context-finder/related/retrieval.mjs": "572f255466471da2bdffa7c16dc9984be662ebacaa0db09d5c4a2e0be06995a1", "pr-context-finder/related/search-intent.mjs": "3ae1b2d640fa4814fd65cd2e2d3450185de393cf56870f536870bb1982649a52", "pr-context-finder/related/service-adapters.mjs": "dd12d4d5e375ae71aa2628c70672eeecde638c4c772f39e44b5a60e3af8fdb52", "pr-context-finder/related/source-screen.mjs": "8d50a1cc74fa9b4dadbf48bf2ee0bb9d37e6214b6e3d9af49f7240c9975e1f61", "pr-context-finder/related/unicode-word-13.0.0.json": "c8c94049ba4e5670afb8f6fb4966cdd1b544c97905f3c7c2e3806f5749eaa148", "pr-context-finder/related/unicode-word-15.0.0.json": "70f9d51c5067a1d96b51e5a6fc3041fd5d5dc17bb79b61d054b2c5a2b80e3aa8", "pr-context-finder/related/unicode-word.mjs": "01522146279c30b566c9149efee0d64dd3589814f07e3f3b8170fb90b79bc33b", "pr-context-finder/related/urlsplit.mjs": "859689b5b61f26a3e6a59c892cb547a08388a12bb174bf363c013c721aed7020", "pr-context-finder/related/source-sanitizer-api.mjs": "1e0b010918167911210a8eb5555dc93d5001aa68d23d5c3465387c665747e035", "pr-context-finder/related/source-page-api.mjs": "085b60c845a49c046b3f76458adc4ffd7df4ee30c0d604a97e6e18291255f2b8", "pr-context-finder/related/reference-api.mjs": "2ca06bcab6fe9fbf76cdc13579574c70c6b86c3af661aa2088d639ce88a0ad1a", "pr-context-finder/github-references/github_references.mjs": "2581011d203165076268f96bb753d4feb43fe7bdf81409e9b7871530f972672f", "pr-context-finder/related/source-sanitizer-api.d.mts": "7d7b9eb5fd7987b68d924da70d52c5a1e69df00b6cac790656a788569513a84d", "node_modules/@katalon-experiments/ai-client/broker-channel.mjs": "9e2365939892879e7e59fdcd654ad002a385e53decee47eed7bd9f06783e0669", "pr-context-finder/related/query-prompt.mjs": "ab907e721b1f870ae11c6aeddb5a6658cf51b4bab11b6776a94abeddf1fe54aa", "pr-context-finder/related/query-agent.mjs": "d330e729fa7998ed92167f09cd3637f5eb54846334d26522ecba4dd1ada0cafe", "node_modules/@katalon-experiments/ai-client/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "node_modules/@katalon-experiments/ai-client/agents.d.mts": "3560e04eefcaaee3854c20450714b1a9d19693bb5f2e44d9feebca1f7368ee60", "pr-context-finder/related/related-work-planner.mjs": "d292a62fe8ffcb416c0b9dd81f1f64f701aeb1ad2794397193cb1c32ecc53d5b", "node_modules/@katalon-experiments/ai-client/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4" } };
+    define_LOKI_PR_CONTEXT_PINS_default = { savedResultProducers: [{ packageVersion: "2026.10.27-2", filesSha256: "cecfacb65b88e2732a7b455a61809bfc95a421c6b153d69d534cdcc43f463458", sourceCommit: "3a6e7f283eff6632eaeb72a5144b1f05398a143a" }, { packageVersion: "2026.10.27-2", filesSha256: "456896f483a81746c52f6708985756461accf6a6c03ddd4aaf2fc02911163dde", sourceCommit: "640b2400067ce1b2cc214f7ac6c5598b28465a33" }, { packageVersion: "2026.10.27-2", filesSha256: "0bfd497dc37e175e43e44cc2e330c88c96816d67d2ad4bff23eb753ec121c30b", sourceCommit: "ddc2201a6853aea09ca39efdc568ece588969376" }, { packageVersion: "2026.10.27-2", filesSha256: "17181240511e2a030b8c3b38b161f76f699214869313d31932c9590ff2603fdd", sourceCommit: "6cf96e5314e7a624f48fa7752bb49ef6a27df48d" }, { packageVersion: "2026.10.27-2", filesSha256: "aa0f439108f9f2c81ccca76eba87df12b9830280a056ec888319408977cbe98c", sourceCommit: "7cb31e9d0bfd67127446fd4762b14c6dea331512" }, { packageVersion: "2026.10.27-2", filesSha256: "cd0f551598625019ac1887a58982aebc7aac37195c03ec86bc7ff7ef6505c541", sourceCommit: "c0eba0a3453c10c1d0368c2e5e2d83f9107efeb1" }], sourceCommit: "008184b0a616b16768fb0e727e7679e8534aaf97", sourceTree: "f262fe41b11b2e28da53765564478e323e54e610", packageVersion: "2026.10.27-2", archiveSha256: "1da0b30ee23aaa4fa9afb63d426e2f5df2805f43a3cbf270e8821969bc17c9c2", buildCommit: "681b3466b84a72019828dc98c584edc00e96d939", sharedSourceCommit: "c6cf6ab2e0a35d3b9026ff19ff90c9f7a688ac08", sourceQualification: "Complete accepted related26-6 archive from1756; canonical source identity accepts repository case-only URL differences with exact original bytes and preserves negative identity admission. Public MCP retains its existing four query modes; inactive task-subject research remains unexposed. Producer build681b remains distinct from merge2a891. Transport-only overlay #1441: original baseline source/build identities above are retained. transportMigration binds the new communication code and unchanged baseline members; no newer PCF research algorithm is adopted. #1935 source overlay removes unsupported active input admission limits; module VERSION now follows unchanged owning-source version metadata2026.10.27-2. All unlisted native members remain baseline.", apiDirectory: "pr-context-finder/related", sharedDependency: { name: "@katalon-experiments/github-authored-records@2026.10.26-2", sourceCommit: "695fff6b5b9855743a8943edc3a2862a299b2ce1", archiveSha256: "12eb952b9b6e49e7fb376181fabe7c42789ce2baa70f7e2c8894c63f7681dc00", scope: "Existing helper2 authored/JSON/Unicode/offline payloads unchanged; reference parser and REFERENCES.md corrected from1748 are separately bound below.", referenceParserCorrection: { sourceCommit: "c6cf6ab2e0a35d3b9026ff19ff90c9f7a688ac08", path: "github-capture/github_references.mjs", sha256: "62a6e2339563895ed8eb71297a5e2186765fa9e7d1d54c9fa9c70f47f9fba7b4" } }, transportMigration: { baselineArchiveSha256: "1a9b17fef59da24af37f228a100649fa1ff498b029c016fd2e66089771fc605b", producerCommit: "61fc0b3c7e01f8272829f5137a9222b397f03c46", changedBaselineMembers: ["INTEGRITY.json", "package.json", "pr-context-finder/package.json", "pr-context-finder/planning/pcf_comment_filter.mjs", "pr-context-finder/planning/pcf_native.mjs", "pr-context-finder/planning/pcf_provider.mjs", "pr-context-finder/related/provider.mjs", "pr-context-finder/related/records.mjs"], unchangedBaselineMembers: 80, sharedPackage: "@katalon-experiments/ai-client@0.1.0", recipe: "scripts/pcf-transport-overlay.mjs" }, packagingEvidence: { baselineReferenceArchiveSha256: "e7fd2446205fa1e977d3eaa5117ddb5afd737e4f9c65033148d46c7eb203979e", stagingRecipe: "Existing #1441 source overlay applied to verified preview25 member closure; all declared current member hashes match.", overlayArchiveBytesVerified: false, limitation: "Later declared overlay archive bytes were not recovered; tracked metadata alone is not acceptance." }, baselineSourceCommit: "2a891d5502a39be38d94eac7e6c8d95f07a8f443", inputLimitCleanup: { sourceCommit: "026e5eb5f15aa589c33ae96cd8029bab37cc5ec8", files: { "pr-context-finder/planning/pcf_comment_filter.mjs": "b751ea02199016d21248f70e11c651788cc43879c75061c42eab056bf07e1520", "pr-context-finder/planning/pcf_parent_select.mjs": "3b55512eae6f938dc4c2c906c202efb1f21a795e1c5e49748d128b5cd9c1e6d2", "pr-context-finder/related/PROGRAMMATIC.md": "8a99b5eaf1254b9d30c1fd76b11578f953f8e67725f38cc5ffbd3e03f1ede8de", "pr-context-finder/related/README.md": "02eb723eff56a8173ac8ffb2af4a058c44ba0aa61d39c67aa2ae75d34fca3b07", "pr-context-finder/related/budgets.mjs": "67a77bdb4016ecf14232bea32e5ebc55e4a5bb04fa236395d13d8afea6406072", "pr-context-finder/related/followthrough.mjs": "035e69c6324f796e956852a9b5c5b22c7f008ac1a38fd42e01c503b8d9074157", "pr-context-finder/related/module-service.mjs": "aa1060478972fa18d9c3ca961cea5cefa4b312ff33622ce54655f10516670fe7", "pr-context-finder/related/provider.mjs": "e9336cbe986e9ff7ddd1491780a08ae7ccc009656a6a99bb4e0b476328e5f21b", "pr-context-finder/related/records.mjs": "399e3ed518dc084d50ea76289b9bb05e6741e7a9fa8c0718041a9031030f12e9", "pr-context-finder/related/service-adapters.mjs": "17be36821be7adfc92121fb3e182b6a891dbee47f3538d1195f0ff7d8849936d", "pr-context-finder/related/source-screen.mjs": "dcd361b8fd0e76cab71c61b504d5846a2988edc2305a5b9b6fed08e718cddbd0" }, scope: "Unsupported active input caps removed without pruning/segmentation. Published JEV255-choice bound, source/search semantics, paid-call/output/deadline/security contracts preserved. Prior metadata retains baseline provenance.", helpCorrection: "CLI help now describes removed local request-byte cap; earlier source commit identifies the producer logic." }, sourceResponseLimitCleanup: { sourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", files: { "pr-context-finder/planning/pcf_comment_filter.mjs": "b1fb5b4fd77342a430c7921c3a6ebe100424b9edf8b1bbcce16cc70e4101d65b", "pr-context-finder/planning/pcf_parent_select.mjs": "bd99d78cc9b21697c3c1b106d898ef01a43a419575e9c9ac1bb8084dc0222c35", "pr-context-finder/planning/pcf_provider.mjs": "04d025a643a667202f5837652038dc06fa3443df6bcebfe8cb371fc4a9ab4080", "pr-context-finder/planning/pcf_records.mjs": "d2f3b8d08932fb1bfd712b69442d9aed28cdd6719113d09b17b41bd26e71fa9e", "pr-context-finder/related/README.md": "c27c981abc04837c3122372c7e9dd07987e3abdd03ca37d06eb8d2a783da5e7a", "pr-context-finder/related/api.d.mts": "fb5280aa7869c612f042a9328bf27db4954199d7124e0e0a698eed27b636b074", "pr-context-finder/related/api.mjs": "4fd16438da429706b1725e1c07185ec1762ad246e6844f0d6d7d654c1b3a960c", "pr-context-finder/related/budgets.mjs": "45737f17632e7aafd67ec82862ceaef4302690a81331acecc918a6c900023e07", "pr-context-finder/related/capture.mjs": "cc7a3beed7390fc543eb8df7271af3dc176aa25d0959064e654409caae61031d", "pr-context-finder/related/connected-transport.mjs": "9d0dc6b8c71efafcbc2d936503e4d72cf851cc1f0955cabd2615acfb1fa81e2a", "pr-context-finder/related/followthrough.mjs": "979badee41b0c0fe0c6c19596a75d639fb65e037329f8cd08c9b4fa2aba4f049", "pr-context-finder/related/module-service.mjs": "fb7bb97cedb89ebba4852131c871316524324744b009673d3f993b60e3f861dc", "pr-context-finder/related/provider.mjs": "838b7d5b1afd5b51a523ba42284bc0f33b4ac7841b02a8068399e1ace260dced", "pr-context-finder/related/source-control.mjs": "a721155d152fbaac9a5364e364329506221eb9c2816cfde192b01274062a9ec6", "pr-context-finder/related/source-page.mjs": "3a78e2ca4ca1fd79329479234a04e32124d868d54adc352dbbca2b12a1026edf", "pr-context-finder/related/source-screen.mjs": "6ef3f7763f92d9771c3ab70a583ab5d5bde95d71b08dfdf7be4c7f93408733ce", "pr-context-finder/related/output.schema.json": "83114297e23fbad2686900ca5240d5bad6a2019423edd9aaf83478a9e7e8aade" }, scope: "No implicit source body/frame or first-response preservation byte ceilings; protocols /3 and /4; explicit budgets, privacy, identity, Stop and semantic algorithms preserved. All unlisted members remain accepted preview35 bytes.", resultProtocolSource: "008184b0a616b16768fb0e727e7679e8534aaf97" }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "../capabilities/standards-derivation.json", scope: "Current staged file identities; original source/version/overlay provenance remains historical and immutable." }, componentExtraction: { issue: 2173, manifest: "experiments/context-finder/2173-native-methods/relocation.json", base: "2204b9a46bd1ca4adda674f0f8bed6f797e33fb6", scope: "Unselected research engines/profiles extracted; selected methods and original request semantics retained." }, componentAudit: { issue: 2173, base: "88fe131f00a7de6bdfab70dddfa0127745d6d46f", record: "../capabilities/component-audit.json", scope: "Unselected methods/frontends extracted; selected methods and original upstream identities retained." }, files: { "github-capture/authored_eligibility.mjs": "d06340eb38575279a85497c8d1f9c77b379459b512b48d5f3412e553b3f9fca6", "github-capture/data/CaseFolding-15.0.0.txt": "cdd49e55eae3bbf1f0a3f6580c974a0263cb86a6a08daa10fbf705b4808a56f7", "github-capture/data/DecimalDigits-15.0.0.json": "88b9925a9b4ba88054322c2bc9842ae55bc7b6dfa9423e16bbbc34357453679a", "github-capture/data/GeneralCategory-15.0.0.json": "ed7fc2d78025d0bd6f7a90d09bc4e14cb01da904d14092d848c6bf96efa05a42", "github-capture/data/PYTHON-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf", "github-capture/data/PYTHON-NOTICES.txt": "3bb3315e006851a6d7fc74cefe98f5b1404ccd3d3ffdba4a259ac5668498e002", "github-capture/data/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96", "github-capture/data/UNICODE-NOTICES.txt": "700c68e92cca6906c977617b0341239bbf6be590d61d52e43e8f0048beaa2ba3", "github-capture/errors.mjs": "30fb8d67965f3f74ead4d605738080ec4d735a1cd28398ae5444dbde79fc5529", "github-capture/github_identity.mjs": "4e036979eacf24d5437e2d335ca08fd9e9f49661c8871d8490409ac7cb43a659", "github-capture/github_references.mjs": "9ca02939a31554602844f0aaf2adafa0e8bfe1cef1f0af442c22457c668f95c8", "github-capture/json_bytes.mjs": "9272aae23f8a179f36ae885e2159a2d8a646c74082ba6647f1cfd74a61c0518b", "github-capture/markdown/THIRD_PARTY_NOTICES.txt": "2c0bbf7ccb00d8b72cfdac72da36bebd44994eee7f416936c8526f3ed8478fd0", "github-capture/markdown/parser.mjs": "611f312c7fc3f699f25d89b6832458400b6b4de88943312943bffb5740b5114a", "github-capture/python_integer.mjs": "1d3341948089022f8c955c49eea14195c30f90a37ed1b2b0e2623776f504d664", "github-capture/unicode_bytes.mjs": "39b63c8199c79bbde04171c9759bb0eff592982e704842e62341898c9bf6c59c", "github-capture/unicode_properties.mjs": "7cbd7c76e2e6c03925b7f0c48dd7ec6ea19ea7f86b332cef444a7201de7f2d7e", "node_modules/@katalon-experiments/ai-client/README.md": "ccf0f2712a2e0f9cd61b24ae8e6ff6799378d1948dc0ff80a1ca0b01d843e4be", "node_modules/@katalon-experiments/ai-client/index.d.mts": "d026db4bf45abb01eaa06cd2c886f8ea38d842f441c67f9170895268d0096cec", "node_modules/@katalon-experiments/ai-client/index.mjs": "f3a780378f61e8eda0560467134e5fa0d0667bdc1414c967328e92facb20bec4", "node_modules/@katalon-experiments/ai-client/litellm-route.d.mts": "1185e7db338618f634b45836c5dfeb063cf40d1fa3a2ec4a106b26e258796a03", "node_modules/@katalon-experiments/ai-client/litellm-route.mjs": "7cfa9317584f2737160f82fe12d2a4d4233c3cdf9b26aa6128f223c6113c1a48", "node_modules/@katalon-experiments/ai-client/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "pr-context-finder/comment-origin.mjs": "a237bafd7ad08ee5b878ca0f3a40a7a98ec3bb555340b01dac52e4c676069f0b", "pr-context-finder/core.mjs": "5116743c941ef50ab6749121f3f4b6ce4a1a62b38e7ec391bbd826262fd4c43a", "pr-context-finder/planning/pcf_comment_filter.mjs": "a102e96092562523dfea4b08cdfb60bf1c5d2b8f1c5f54bcb8d4f31cba229360", "pr-context-finder/planning/pcf_comment_origin.mjs": "0f35c964e0892441d7d028ac12a7a17f5bae29f247eddb9fb6a21f3d693391dc", "pr-context-finder/planning/pcf_native.mjs": "bd13cfeac468ea1aa8cb498abbab1e29f9e70a9eaaf96bb89dbc3ec4aba868d8", "pr-context-finder/planning/pcf_parent_select.mjs": "84e1e50da98a7dd36ff30b5e5d43bfd5db4fca8df4fc2dfd949bfa6459a4ce1c", "pr-context-finder/planning/semantics.mjs": "8447994fae491749d1d607689b04010f7abbb1692be6bfd58ea9d2f0a49bd963", "pr-context-finder/planning/shared.mjs": "d1c4ffb05f85ccc2c19b87ab4195919f7967c95f196731664b00704b2eaaf231", "pr-context-finder/reference-parser.mjs": "ab90362617cde6f555d8b0e4551ed7ecf20dc8341f585bf08e5aff3eefb7be50", "pr-context-finder/related/JSON-PARSER-NOTICES.txt": "6d8e1b601699abfbfda173eb93c34796a7a9e1d73f3c54d4e3282753ae2a972b", "pr-context-finder/related/PYTHON-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf", "pr-context-finder/related/UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96", "pr-context-finder/related/UNICODE-WORD-NOTICES.txt": "088d142dd4b54eaa6e14f8f1dd13ee507b76fa68c672e62c7ada6a8960875cb5", "pr-context-finder/related/URL-PARSER-NOTICES.txt": "71d40c21b9b20e49292432d1612ee99c967b232656c668f694424b96e8c33abc", "pr-context-finder/related/admission.mjs": "7dbb2b8d2cf139fb165f641814b9f8ad84403281aeb1cd44d3ccbfb954f7b501", "pr-context-finder/related/api.d.mts": "f73f107a873dca33b7f992e5ddc567886772b77c9bcce5d36081bf4627be3e6d", "pr-context-finder/related/api.mjs": "460fa27a4f45d44de2c3089bcd337c4f0edb149ee3fe2d24560c7a429491cc4c", "pr-context-finder/related/budgets.mjs": "45737f17632e7aafd67ec82862ceaef4302690a81331acecc918a6c900023e07", "pr-context-finder/related/capture.mjs": "5002f09151c56b3c19fd64a1dd19033d8e62b9b0c1a0e644901eb8ee016a2b6b", "pr-context-finder/related/connected-transport.mjs": "6bc2cf2dd305c44ecd796db93aede1b1203e2199756a57fa4eec9304914c3475", "pr-context-finder/related/followthrough.mjs": "336de57334b3b4d56ac868f6a4ca0ab9a32c393b255b5adfa6b11748785aee4b", "pr-context-finder/related/github-response.mjs": "244dbea1477546948601dcf076561031499ee4b7e7e580be57ea3bf976bcc1d4", "pr-context-finder/related/index.mjs": "859fd6671bdcf6d7dc06d42e50e6808b7938c8d52475e8f33c8995ef7c64bdf1", "pr-context-finder/related/input.mjs": "aaee29779da22416f19a6b4c58ab91340e796cb656fb611e7743c151c239a4f2", "pr-context-finder/related/input.schema.json": "c95d5e316fc6afc90a85477401756f58ad5abf93b1b72a1c0ec31583d505fb6b", "pr-context-finder/related/intent-query.mjs": "6f1d45bbd383d6a2e64b6e200fcb540680f5d47c0a3ab176a64072e5b6bd7c9f", "pr-context-finder/related/json.d.mts": "52c43a87c833def6cf616e7f6bd9dd9d4ed331a055647b26886732083dc0fa92", "pr-context-finder/related/json.mjs": "ecbfbbcf5552f81572d18f22686e52cc59ef2f2f2edd534d48382f2e2c8ea770", "pr-context-finder/related/module-service.mjs": "f0d9d1e9e842ec477a41cc77c84bb0ad191c730633fc17656c5ac4c72fdad27d", "pr-context-finder/related/node-runtime.json": "70af5b77a1853512015799fb16e0489ae0c163a2a57b238d7277b1bfc3281081", "pr-context-finder/related/output.schema.json": "97f5975435c47576f7b709608339cde021742a6016dc3b64daf462386756d84f", "pr-context-finder/related/provider.mjs": "4ca9ee6d3eb7408534315ed7c8ab6a1b376f88c98fad119aa43b01aa02f04f6b", "pr-context-finder/related/query-availability.mjs": "b97cbd0eb33d1e7c8a1d34414ef04769bc5e69e61f29a421826bc6d211ed7ffa", "pr-context-finder/related/rank.mjs": "2a77deab2fa7f430bbe947f3e1fe3b3af9355e6b7b089b0e38c9d65f090feff9", "pr-context-finder/related/records.mjs": "399e3ed518dc084d50ea76289b9bb05e6741e7a9fa8c0718041a9031030f12e9", "pr-context-finder/related/retrieval.mjs": "572f255466471da2bdffa7c16dc9984be662ebacaa0db09d5c4a2e0be06995a1", "pr-context-finder/related/search-intent.mjs": "3ae1b2d640fa4814fd65cd2e2d3450185de393cf56870f536870bb1982649a52", "pr-context-finder/related/service-adapters.mjs": "dd12d4d5e375ae71aa2628c70672eeecde638c4c772f39e44b5a60e3af8fdb52", "pr-context-finder/related/source-screen.mjs": "8d50a1cc74fa9b4dadbf48bf2ee0bb9d37e6214b6e3d9af49f7240c9975e1f61", "pr-context-finder/related/unicode-word-13.0.0.json": "c8c94049ba4e5670afb8f6fb4966cdd1b544c97905f3c7c2e3806f5749eaa148", "pr-context-finder/related/unicode-word-15.0.0.json": "70f9d51c5067a1d96b51e5a6fc3041fd5d5dc17bb79b61d054b2c5a2b80e3aa8", "pr-context-finder/related/unicode-word.mjs": "01522146279c30b566c9149efee0d64dd3589814f07e3f3b8170fb90b79bc33b", "pr-context-finder/related/urlsplit.mjs": "859689b5b61f26a3e6a59c892cb547a08388a12bb174bf363c013c721aed7020", "pr-context-finder/related/source-sanitizer-api.mjs": "1e0b010918167911210a8eb5555dc93d5001aa68d23d5c3465387c665747e035", "pr-context-finder/related/source-page-api.mjs": "085b60c845a49c046b3f76458adc4ffd7df4ee30c0d604a97e6e18291255f2b8", "pr-context-finder/related/reference-api.mjs": "2ca06bcab6fe9fbf76cdc13579574c70c6b86c3af661aa2088d639ce88a0ad1a", "pr-context-finder/github-references/github_references.mjs": "2581011d203165076268f96bb753d4feb43fe7bdf81409e9b7871530f972672f", "pr-context-finder/related/source-sanitizer-api.d.mts": "7d7b9eb5fd7987b68d924da70d52c5a1e69df00b6cac790656a788569513a84d", "node_modules/@katalon-experiments/ai-client/broker-channel.mjs": "9e2365939892879e7e59fdcd654ad002a385e53decee47eed7bd9f06783e0669", "pr-context-finder/related/query-prompt.mjs": "ab907e721b1f870ae11c6aeddb5a6658cf51b4bab11b6776a94abeddf1fe54aa", "pr-context-finder/related/query-agent.mjs": "d330e729fa7998ed92167f09cd3637f5eb54846334d26522ecba4dd1ada0cafe", "node_modules/@katalon-experiments/ai-client/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "node_modules/@katalon-experiments/ai-client/agents.d.mts": "3560e04eefcaaee3854c20450714b1a9d19693bb5f2e44d9feebca1f7368ee60", "pr-context-finder/related/related-work-planner.mjs": "d292a62fe8ffcb416c0b9dd81f1f64f701aeb1ad2794397193cb1c32ecc53d5b", "node_modules/@katalon-experiments/ai-client/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4" } };
   }
 });
 
@@ -115,7 +115,7 @@ var init_define_LOKI_WORK_ITEM_RISK_INPUT_SCHEMA = __esm({
 var define_LOKI_WORK_ITEM_RISK_PINS_default;
 var init_define_LOKI_WORK_ITEM_RISK_PINS = __esm({
   "<define:LOKI_WORK_ITEM_RISK_PINS>"() {
-    define_LOKI_WORK_ITEM_RISK_PINS_default = { sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", mergedCommit: "77dd326a586562a263a0bb8f0f9175eef68afcdc", scope: "Supported createWorkItemRisk factory composed with exact delivered runtime/question-output, admitted sourceScreen, planning evidenceCatalog and shared providerConnection. Legacy code API remains separately pinned; no producer algorithm copied.", baselineSourceCommit: "8fea2fd74369e75acee6e6f9b147c030f40f024e", nativeDiagnosticOverlay: { sourceCommit: "80795a4ac9836edf62da228784ad038f2074d1ac", scope: "Independent #1929 private first-failure validation diagnostics; algorithm and request preserved." }, inputLimitCleanup: { sourceCommit: "026e5eb5f15aa589c33ae96cd8029bab37cc5ec8", scope: "Remove factory and shared runtime fixed byte caps; output/question/model/diagnostics remain." }, sourceResponseLimitCleanup: { sourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", scope: "Shared exposed risk transport captures safe exact full/prefix bytes with status, hash, completion and unknown-accounting receipts; credential echoes remain hash/length only. Semantic methods preserved." }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "../capabilities/standards-derivation.json", scope: "Current staged file identities; original source/version/overlay provenance remains historical and immutable." }, componentAudit: { issue: 2173, base: "88fe131f00a7de6bdfab70dddfa0127745d6d46f", record: "../capabilities/component-audit.json", scope: "Unselected methods/frontends extracted; selected methods and original upstream identities retained." }, sourceBoundRiskRelations: { sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", previousSourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", schema: "risk-source-relations/1", scope: "Typed risk relations over exact retained application spans. Scoped original-result and packet admission; fixed relation prose, per-object customer proof and distinct report projection digests. Original source manifest and historical pins remain provenance." }, literalRiskExcerptOverlay: { issue: 3071, schema: "risk-source-relations/1", scope: "New Work Item Risk responses copy unique complete source phrases; the host derives retained UTF-16 spans. Keep historical saved offsets, source proof, original answers and the one-call accounting contract. No replay or output-budget change." }, serviceOutputBudgetOverlay: { issue: 3231, scope: "Remove only the unrequested Work Item Risk 4000-token response ceiling. Preserve service limits, one dispatch, strict validation, original failure receipts and honest partial coverage. Explicit Change Risk template budgets remain unchanged; no new customer setting or replay." }, evidenceQuestionOverlay: { issue: 3071, scope: "Use an evidence-for relation when a source leaves a claim unverified. Keep exact source bindings, historical relation wording and existing call budgets." }, attributedContextOverlay: { issue: 3958, sourceCommit: "4020dbc22b9cf7504cd521edc91420393980aa5b", scope: "Optional raw attributed context sources for change review; preserve existing work-item packets, native literal-excerpt validation and full original records. No template, model, call allowance or JEV change." }, citationEligibilityOverlay: { issue: 3958, sourceCommit: "24edf12ec49f1116e60748a25ea9e4e489bd69cf", scope: "Offer only application citations accepted by the existing resolver; retain complete original packets and full historical proof catalogs. No prompt, model, allowance or validation relaxation." }, availableOutputOverlay: { issues: [4382, 4449], sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", scope: "Human-selected temporary nonblocking risk output: retain all available rows, unfamiliar relation wording/operands and original responses; format-only non-strict output guidance. Exact source proofs are conditional; unsupported wording does not create verified evidence. Prompt, model, transport accounting and historical records remain unchanged." }, files: { "work-item-review.mjs": "10eb6d9bb891358ac6441aed646e0d0bd9dcd02d0d2dbc5865f06940d227846c", "work-item-input.schema.json": "4c3350c2190ece3fe740e063d37eeb04ba0a933282bfedc56aa33b0d89c6408f", "work-item-output.schema.json": "f68dec67e6123da13624ea1106fc8844f43d2729c3590180878d58bcfaba5d34", "runtime.mjs": "0a65530fa1302decadb8800eca68ad0530808d89fc52517db1f216acc1b9b1f5", "method.mjs": "e52dc403aac6f85531bd5ecaa8a5c6716a1b75cb38fa250437e56f4234639426", "question-output.mjs": "88adcc84d3986fea152dab949e37b225701819dc861bad1f4aa99999b147acf9", "frozen-direct-template.json": "bed2758122264d56a6361d5c9b9831662642b1acd28781ceaf62ccfcd1a11e08", "frozen-luna-template.json": "f1a664115af09282e20f4798d7413ca06f556db9789adf8d02215cb84b9db56b", "input.schema.json": "d2313e509ba1d0e2a82e275528be62da03eab56d08df515d392e6225aea025a5", "output.schema.json": "60e8fbe6e67ca20fa892e34582494ddb61a85d750c61d0d9ab4eeb5f0a234a49", "invocation.schema.json": "30031b932d18f42d84745fcb73338736eeaa3a1805d32b42f002eecfce33afb5", "node_modules/@katalon-experiments/ai-client/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "node_modules/@katalon-experiments/ai-client/index.mjs": "f3a780378f61e8eda0560467134e5fa0d0667bdc1414c967328e92facb20bec4", "node_modules/@katalon-experiments/ai-client/index.d.mts": "d026db4bf45abb01eaa06cd2c886f8ea38d842f441c67f9170895268d0096cec", "node_modules/@katalon-experiments/ai-client/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "node_modules/@katalon-experiments/ai-client/agents.d.mts": "3560e04eefcaaee3854c20450714b1a9d19693bb5f2e44d9feebca1f7368ee60", "node_modules/@katalon-experiments/ai-client/litellm-route.mjs": "7cfa9317584f2737160f82fe12d2a4d4233c3cdf9b26aa6128f223c6113c1a48", "node_modules/@katalon-experiments/ai-client/litellm-route.d.mts": "1185e7db338618f634b45836c5dfeb063cf40d1fa3a2ec4a106b26e258796a03", "node_modules/@katalon-experiments/ai-client/README.md": "ccf0f2712a2e0f9cd61b24ae8e6ff6799378d1948dc0ff80a1ca0b01d843e4be", "node_modules/@katalon-experiments/ai-client/broker-channel.mjs": "9e2365939892879e7e59fdcd654ad002a385e53decee47eed7bd9f06783e0669", "source-relations.mjs": "2d441973badb154c433e2ba0139d9e229c31f6e7bad774b5e220cbcc0941534a", "work-item-instructions.mjs": "a30005bf5f2b5f7aa326b05cb08581c9004cf2692056445435b33593d772b032", "node_modules/@katalon-experiments/ai-client/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4" } };
+    define_LOKI_WORK_ITEM_RISK_PINS_default = { sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", mergedCommit: "77dd326a586562a263a0bb8f0f9175eef68afcdc", scope: "Supported createWorkItemRisk factory composed with exact delivered runtime/question-output, admitted sourceScreen, planning evidenceCatalog and shared providerConnection. Legacy code API remains separately pinned; no producer algorithm copied.", baselineSourceCommit: "8fea2fd74369e75acee6e6f9b147c030f40f024e", nativeDiagnosticOverlay: { sourceCommit: "80795a4ac9836edf62da228784ad038f2074d1ac", scope: "Independent #1929 private first-failure validation diagnostics; algorithm and request preserved." }, inputLimitCleanup: { sourceCommit: "026e5eb5f15aa589c33ae96cd8029bab37cc5ec8", scope: "Remove factory and shared runtime fixed byte caps; output/question/model/diagnostics remain." }, sourceResponseLimitCleanup: { sourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", scope: "Shared exposed risk transport captures safe exact full/prefix bytes with status, hash, completion and unknown-accounting receipts; credential echoes remain hash/length only. Semantic methods preserved." }, standardsDerivation: { baseline: "a765bbbe1e36dbef7ac839545b576abf62240cf0", proof: "../capabilities/standards-derivation.json", scope: "Current staged file identities; original source/version/overlay provenance remains historical and immutable." }, componentAudit: { issue: 2173, base: "88fe131f00a7de6bdfab70dddfa0127745d6d46f", record: "../capabilities/component-audit.json", scope: "Unselected methods/frontends extracted; selected methods and original upstream identities retained." }, sourceBoundRiskRelations: { sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", previousSourceCommit: "1852e6676718c6b73a108f86c42384e13db0a548", schema: "risk-source-relations/1", scope: "Typed risk relations over exact retained application spans. Scoped original-result and packet admission; fixed relation prose, per-object customer proof and distinct report projection digests. Original source manifest and historical pins remain provenance." }, literalRiskExcerptOverlay: { issue: 3071, schema: "risk-source-relations/1", scope: "New Work Item Risk responses copy unique complete source phrases; the host derives retained UTF-16 spans. Keep historical saved offsets, source proof, original answers and the one-call accounting contract. No replay or output-budget change." }, serviceOutputBudgetOverlay: { issue: 3231, scope: "Remove only the unrequested Work Item Risk 4000-token response ceiling. Preserve service limits, one dispatch, strict validation, original failure receipts and honest partial coverage. Explicit Change Risk template budgets remain unchanged; no new customer setting or replay." }, evidenceQuestionOverlay: { issue: 3071, scope: "Use an evidence-for relation when a source leaves a claim unverified. Keep exact source bindings, historical relation wording and existing call budgets." }, attributedContextOverlay: { issue: 3958, sourceCommit: "4020dbc22b9cf7504cd521edc91420393980aa5b", scope: "Optional raw attributed context sources for change review; preserve existing work-item packets, native literal-excerpt validation and full original records. No template, model, call allowance or JEV change." }, citationEligibilityOverlay: { issue: 3958, sourceCommit: "24edf12ec49f1116e60748a25ea9e4e489bd69cf", scope: "Offer only application citations accepted by the existing resolver; retain complete original packets and full historical proof catalogs. No prompt, model, allowance or validation relaxation." }, availableOutputOverlay: { issues: [4382, 4449], sourceCommit: "647725aa971b168b58a92db867b7d0b523715d29", scope: "Human-selected temporary nonblocking risk output: retain all available rows, unfamiliar relation wording/operands and original responses; format-only non-strict output guidance. Exact source proofs are conditional; unsupported wording does not create verified evidence. Prompt, model, transport accounting and historical records remain unchanged." }, files: { "work-item-review.mjs": "45b7ed7cfd95a849d3648611f1ce8e930572fab41636be85f39fd96dec541161", "work-item-input.schema.json": "4c3350c2190ece3fe740e063d37eeb04ba0a933282bfedc56aa33b0d89c6408f", "work-item-output.schema.json": "f68dec67e6123da13624ea1106fc8844f43d2729c3590180878d58bcfaba5d34", "runtime.mjs": "84e3a65a1ebc69de1e4ac283c75468fd416b38c26820dede48bb4eeec0210649", "method.mjs": "e52dc403aac6f85531bd5ecaa8a5c6716a1b75cb38fa250437e56f4234639426", "question-output.mjs": "88adcc84d3986fea152dab949e37b225701819dc861bad1f4aa99999b147acf9", "frozen-direct-template.json": "bed2758122264d56a6361d5c9b9831662642b1acd28781ceaf62ccfcd1a11e08", "frozen-luna-template.json": "f1a664115af09282e20f4798d7413ca06f556db9789adf8d02215cb84b9db56b", "input.schema.json": "d2313e509ba1d0e2a82e275528be62da03eab56d08df515d392e6225aea025a5", "output.schema.json": "60e8fbe6e67ca20fa892e34582494ddb61a85d750c61d0d9ab4eeb5f0a234a49", "invocation.schema.json": "30031b932d18f42d84745fcb73338736eeaa3a1805d32b42f002eecfce33afb5", "node_modules/@katalon-experiments/ai-client/package.json": "b34b38cd811d2b3e621d4bdb056131eec78bccbc25af2922dcadad6952461bfd", "node_modules/@katalon-experiments/ai-client/index.mjs": "f3a780378f61e8eda0560467134e5fa0d0667bdc1414c967328e92facb20bec4", "node_modules/@katalon-experiments/ai-client/index.d.mts": "d026db4bf45abb01eaa06cd2c886f8ea38d842f441c67f9170895268d0096cec", "node_modules/@katalon-experiments/ai-client/agents.mjs": "bd15bf48ae824778e4c597d07ef75557b95f66ef766fee7841e91e10e1c0afa4", "node_modules/@katalon-experiments/ai-client/agents.d.mts": "3560e04eefcaaee3854c20450714b1a9d19693bb5f2e44d9feebca1f7368ee60", "node_modules/@katalon-experiments/ai-client/litellm-route.mjs": "7cfa9317584f2737160f82fe12d2a4d4233c3cdf9b26aa6128f223c6113c1a48", "node_modules/@katalon-experiments/ai-client/litellm-route.d.mts": "1185e7db338618f634b45836c5dfeb063cf40d1fa3a2ec4a106b26e258796a03", "node_modules/@katalon-experiments/ai-client/README.md": "ccf0f2712a2e0f9cd61b24ae8e6ff6799378d1948dc0ff80a1ca0b01d843e4be", "node_modules/@katalon-experiments/ai-client/broker-channel.mjs": "9e2365939892879e7e59fdcd654ad002a385e53decee47eed7bd9f06783e0669", "source-relations.mjs": "2d441973badb154c433e2ba0139d9e229c31f6e7bad774b5e220cbcc0941534a", "work-item-instructions.mjs": "a30005bf5f2b5f7aa326b05cb08581c9004cf2692056445435b33593d772b032", "node_modules/@katalon-experiments/ai-client/retention.mjs": "2fd8e0854373cd7c2286aa679dff34b440547d5566b339d1681703c59f55baa4" } };
   }
 });
 
@@ -199,8 +199,8 @@ var require_code = __commonJS({
       emptyStr() {
         if (this._items.length > 1)
           return false;
-        const item2 = this._items[0];
-        return item2 === "" || item2 === '""';
+        const item = this._items[0];
+        return item === "" || item === '""';
       }
       get str() {
         var _a3;
@@ -1216,8 +1216,8 @@ var require_util = __commonJS({
     var code_1 = require_code();
     function toHash(arr8) {
       const hash39 = {};
-      for (const item2 of arr8)
-        hash39[item2] = true;
+      for (const item of arr8)
+        hash39[item] = true;
       return hash39;
     }
     exports.toHash = toHash;
@@ -4199,15 +4199,15 @@ var require_fast_uri = __commonJS({
       }
       return stringScheme;
     }
-    function normalize2(uri2, options2) {
-      if (typeof uri2 === "string") {
-        uri2 = /** @type {T} */
-        normalizeString(uri2, options2);
-      } else if (typeof uri2 === "object") {
-        uri2 = /** @type {T} */
-        parse12(serialize(uri2, options2), options2);
+    function normalize2(uri, options2) {
+      if (typeof uri === "string") {
+        uri = /** @type {T} */
+        normalizeString(uri, options2);
+      } else if (typeof uri === "object") {
+        uri = /** @type {T} */
+        parse12(serialize(uri, options2), options2);
       }
-      return uri2;
+      return uri;
     }
     function resolve11(baseURI, relativeURI, options2) {
       const schemelessOptions = options2 ? Object.assign({ scheme: "null" }, options2) : { scheme: "null" };
@@ -4432,7 +4432,7 @@ var require_fast_uri = __commonJS({
     function isHostOnlyURL(url2) {
       return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
-    function parseWithStatus(uri2, opts) {
+    function parseWithStatus(uri, opts) {
       const options2 = Object.assign({}, opts);
       const parsed = {
         scheme: void 0,
@@ -4452,17 +4452,17 @@ var require_fast_uri = __commonJS({
       let isIP = false;
       if (options2.reference === "suffix") {
         if (options2.scheme) {
-          uri2 = options2.scheme + ":" + uri2;
+          uri = options2.scheme + ":" + uri;
         } else {
-          uri2 = "//" + uri2;
+          uri = "//" + uri;
         }
       }
-      const authorityMatch = uri2.match(AUTHORITY_PREFIX);
+      const authorityMatch = uri.match(AUTHORITY_PREFIX);
       if (authorityMatch !== null && authorityMatch[1].indexOf("\\") !== -1) {
         parsed.error = "URI authority must not contain a literal backslash.";
         malformedAuthorityOrPort = true;
       }
-      const introducerMatch = uri2.match(AUTHORITY_INTRODUCER_REGION);
+      const introducerMatch = uri.match(AUTHORITY_INTRODUCER_REGION);
       if (introducerMatch !== null) {
         const region = introducerMatch[1];
         const normalizedRegion = region.replace(/[\t\n\r]/g, "");
@@ -4476,7 +4476,7 @@ var require_fast_uri = __commonJS({
           }
         }
       }
-      const matches = uri2.match(URI_PARSE);
+      const matches = uri.match(URI_PARSE);
       if (matches) {
         parsed.scheme = matches[1];
         parsed.userinfo = matches[3];
@@ -4538,7 +4538,7 @@ var require_fast_uri = __commonJS({
         if (!malformedIPLiteral) {
           malformedHost = canonicalizeHost(parsed, options2, schemeHandler, isIP);
         }
-        if (uri2.indexOf("%") !== -1 && parsed.host !== void 0 && !malformedIPLiteral) {
+        if (uri.indexOf("%") !== -1 && parsed.host !== void 0 && !malformedIPLiteral) {
           let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
           if (!isIP) {
             host = normalizePercentEncoding(host.toLowerCase());
@@ -4567,16 +4567,16 @@ var require_fast_uri = __commonJS({
       }
       return { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme };
     }
-    function parse12(uri2, opts) {
-      return parseWithStatus(uri2, opts).parsed;
+    function parse12(uri, opts) {
+      return parseWithStatus(uri, opts).parsed;
     }
-    function normalizeString(uri2, opts) {
-      return normalizeStringWithStatus(uri2, opts).normalized;
+    function normalizeString(uri, opts) {
+      return normalizeStringWithStatus(uri, opts).normalized;
     }
-    function normalizeStringWithStatus(uri2, opts) {
-      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri2, opts);
+    function normalizeStringWithStatus(uri, opts) {
+      const { parsed, malformedAuthorityOrPort, malformedPercentEncoding, malformedSchemeSpecific, malformedHost, malformedScheme } = parseWithStatus(uri, opts);
       return {
-        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri2 : serialize(parsed, opts),
+        normalized: malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? uri : serialize(parsed, opts),
         malformedAuthorityOrPort,
         malformedPercentEncoding,
         malformedSchemeSpecific,
@@ -4584,13 +4584,13 @@ var require_fast_uri = __commonJS({
         malformedScheme
       };
     }
-    function normalizeComparableURI(uri2, opts) {
-      if (typeof uri2 !== "string" && typeof uri2 !== "object") {
+    function normalizeComparableURI(uri, opts) {
+      if (typeof uri !== "string" && typeof uri !== "object") {
         return void 0;
       }
       let value;
       try {
-        value = typeof uri2 === "string" ? uri2 : serialize(uri2, opts);
+        value = typeof uri === "string" ? uri : serialize(uri, opts);
       } catch {
         return void 0;
       }
@@ -4626,9 +4626,9 @@ var require_uri = __commonJS({
     init_define_LOKI_WORK_ITEM_RISK_INPUT_SCHEMA();
     init_define_LOKI_WORK_ITEM_RISK_PINS();
     Object.defineProperty(exports, "__esModule", { value: true });
-    var uri2 = require_fast_uri();
-    uri2.code = 'require("ajv/dist/runtime/uri").default';
-    exports.default = uri2;
+    var uri = require_fast_uri();
+    uri.code = 'require("ajv/dist/runtime/uri").default';
+    exports.default = uri;
   }
 });
 
@@ -5871,19 +5871,19 @@ var require_uniqueItems = __commonJS({
           return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
         }
         function loopN(i2, j) {
-          const item2 = gen.name("item");
-          const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item2, it.opts.strictNumbers, dataType_1.DataType.Wrong);
+          const item = gen.name("item");
+          const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item, it.opts.strictNumbers, dataType_1.DataType.Wrong);
           const indices = gen.const("indices", (0, codegen_1._)`{}`);
           gen.for((0, codegen_1._)`;${i2}--;`, () => {
-            gen.let(item2, (0, codegen_1._)`${data2}[${i2}]`);
+            gen.let(item, (0, codegen_1._)`${data2}[${i2}]`);
             gen.if(wrongType, (0, codegen_1._)`continue`);
             if (itemTypes.length > 1)
-              gen.if((0, codegen_1._)`typeof ${item2} == "string"`, (0, codegen_1._)`${item2} += "_"`);
-            gen.if((0, codegen_1._)`typeof ${indices}[${item2}] == "number"`, () => {
-              gen.assign(j, (0, codegen_1._)`${indices}[${item2}]`);
+              gen.if((0, codegen_1._)`typeof ${item} == "string"`, (0, codegen_1._)`${item} += "_"`);
+            gen.if((0, codegen_1._)`typeof ${indices}[${item}] == "number"`, () => {
+              gen.assign(j, (0, codegen_1._)`${indices}[${item}]`);
               cxt.error();
               gen.assign(valid, false).break();
-            }).code((0, codegen_1._)`${indices}[${item2}] = ${i2}`);
+            }).code((0, codegen_1._)`${indices}[${item}] = ${i2}`);
           });
         }
         function loopN2(i2, j) {
@@ -12226,7 +12226,7 @@ var init_agents = __esm({
         if (this.#previousResponse && !body2.previous_response_id) {
           const { id: id8, outputIds } = this.#previousResponse;
           const boundary2 = body2.input.findLastIndex(
-            (item2) => outputIds.has(item2.id)
+            (item) => outputIds.has(item.id)
           );
           if (boundary2 !== -1) {
             body2.previous_response_id = id8;
@@ -12242,7 +12242,7 @@ var init_agents = __esm({
         this.#previousResponse = this.store && response.store !== false && typeof response.id === "string" ? {
           id: response.id,
           outputIds: new Set(
-            response.output.map((item2) => item2.id).filter(Boolean)
+            response.output.map((item) => item.id).filter(Boolean)
           )
         } : void 0;
         const sdkResponse = structuredClone(response);
@@ -16279,7 +16279,7 @@ var require_wrap_handler = __commonJS({
       }
     };
     function toRawHeaderValue(value) {
-      return Array.isArray(value) ? value.map((item2) => Buffer.from(item2, "latin1")) : Buffer.from(value, "latin1");
+      return Array.isArray(value) ? value.map((item) => Buffer.from(item, "latin1")) : Buffer.from(value, "latin1");
     }
   }
 });
@@ -23215,12 +23215,12 @@ var require_pool_base = __commonJS({
         const queue = this[kQueue];
         let needDrain = false;
         while (!needDrain) {
-          const item2 = queue.shift();
-          if (!item2) {
+          const item = queue.shift();
+          if (!item) {
             break;
           }
           this[kQueued]--;
-          needDrain = !client.dispatch(item2.opts, item2.handler);
+          needDrain = !client.dispatch(item.opts, item.handler);
         }
         client[kNeedDrain] = needDrain;
         if (!needDrain && this[kNeedDrain]) {
@@ -23306,11 +23306,11 @@ var require_pool_base = __commonJS({
       }
       [kDestroy](err) {
         while (true) {
-          const item2 = this[kQueue].shift();
-          if (!item2) {
+          const item = this[kQueue].shift();
+          if (!item) {
             break;
           }
-          item2.handler.onError(err);
+          item.handler.onError(err);
         }
         const destroyAll = new Array(this[kClients].length);
         for (let i2 = 0; i2 < this[kClients].length; i2++) {
@@ -35167,9 +35167,9 @@ var require_subresource_integrity = __commonJS({
         return true;
       }
       const metadata4 = getStrongestMetadata(parsedMetadata);
-      for (const item2 of metadata4) {
-        const algorithm = item2.alg;
-        const expectedValue = item2.val;
+      for (const item of metadata4) {
+        const algorithm = item.alg;
+        const expectedValue = item.val;
         const actualValue = applyAlgorithmToBytes(algorithm, bytes2);
         if (caseSensitiveMatch(actualValue, expectedValue)) {
           return true;
@@ -35180,11 +35180,11 @@ var require_subresource_integrity = __commonJS({
     function getStrongestMetadata(metadataList) {
       const result = [];
       let strongest = null;
-      for (const item2 of metadataList) {
-        assert6(isValidSRIHashAlgorithm(item2.alg), "Invalid SRI hash algorithm token");
+      for (const item of metadataList) {
+        assert6(isValidSRIHashAlgorithm(item.alg), "Invalid SRI hash algorithm token");
         if (result.length === 0) {
-          result.push(item2);
-          strongest = item2;
+          result.push(item);
+          strongest = item;
           continue;
         }
         const currentAlgorithm = (
@@ -35192,24 +35192,24 @@ var require_subresource_integrity = __commonJS({
           strongest.alg
         );
         const currentAlgorithmIndex = getSRIHashAlgorithmIndex(currentAlgorithm);
-        const newAlgorithm = item2.alg;
+        const newAlgorithm = item.alg;
         const newAlgorithmIndex = getSRIHashAlgorithmIndex(newAlgorithm);
         if (newAlgorithmIndex < currentAlgorithmIndex) {
           continue;
         } else if (newAlgorithmIndex > currentAlgorithmIndex) {
-          strongest = item2;
-          result[0] = item2;
+          strongest = item;
+          result[0] = item;
           result.length = 1;
         } else {
-          result.push(item2);
+          result.push(item);
         }
       }
       return result;
     }
     function parseMetadata(metadata4) {
       const result = [];
-      for (const item2 of metadata4.split(" ")) {
-        const expressionAndOptions = item2.split("?", 1);
+      for (const item of metadata4.split(" ")) {
+        const expressionAndOptions = item.split("?", 1);
         const algorithmExpression = expressionAndOptions[0];
         let base64Value = "";
         const algorithmAndValue = [algorithmExpression.slice(0, 6), algorithmExpression.slice(7)];
@@ -38982,30 +38982,30 @@ var require_sender2 = __commonJS({
       constructor(socket) {
         this.#socket = socket;
       }
-      add(item2, cb, hint) {
+      add(item, cb, hint) {
         if (hint !== sendHints.blob) {
           if (!this.#running) {
             if (hint === sendHints.text) {
-              const { 0: head, 1: body2 } = WebsocketFrameSend.createFastTextFrame(item2);
+              const { 0: head, 1: body2 } = WebsocketFrameSend.createFastTextFrame(item);
               this.#socket.cork();
               this.#socket.write(head);
               this.#socket.write(body2, cb);
               this.#socket.uncork();
             } else {
-              this.#socket.write(createFrame(item2, hint), cb);
+              this.#socket.write(createFrame(item, hint), cb);
             }
           } else {
             const node4 = {
               promise: null,
               callback: cb,
-              frame: createFrame(item2, hint)
+              frame: createFrame(item, hint)
             };
             this.#queue.push(node4);
           }
           return;
         }
         const node3 = {
-          promise: item2.arrayBuffer().then((ab) => {
+          promise: item.arrayBuffer().then((ab) => {
             node3.promise = null;
             node3.frame = createFrame(ab, hint);
           }),
@@ -55810,10 +55810,10 @@ var require_ariaPropsMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = properties.find(function(tuple2) {
+        var item = properties.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!ariaPropsMap.get(key5);
@@ -56173,10 +56173,10 @@ var require_domMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = dom.find(function(tuple2) {
+        var item = dom.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!domMap.get(key5);
@@ -63303,10 +63303,10 @@ var require_rolesMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = roles.find(function(tuple2) {
+        var item = roles.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!rolesMap.get(key5);
@@ -63455,10 +63455,10 @@ var require_elementRoleMap = __commonJS({
         }
       },
       get: function get2(key6) {
-        var item2 = elementRoles2.find(function(tuple2) {
+        var item = elementRoles2.find(function(tuple2) {
           return key6.name === tuple2[0].name && ariaRoleRelationConceptAttributeEquals(key6.attributes, tuple2[0].attributes);
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key6) {
         return !!elementRoleMap.get(key6);
@@ -63647,10 +63647,10 @@ var require_roleElementMap = __commonJS({
         }
       },
       get: function get2(key6) {
-        var item2 = roleElement.find(function(tuple2) {
+        var item = roleElement.find(function(tuple2) {
           return tuple2[0] === key6 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key6) {
         return !!roleElementMap.get(key6);
@@ -68005,10 +68005,10 @@ var require_AXObjectsMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = AXObjects2.find(function(tuple2) {
+        var item = AXObjects2.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!AXObjectsMap.get(key5);
@@ -68183,10 +68183,10 @@ var require_AXObjectElementMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = AXObjectElements.find(function(tuple2) {
+        var item = AXObjectElements.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!AXObjectElementMap.get(key5);
@@ -68361,10 +68361,10 @@ var require_AXObjectRoleMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = AXObjectRoleElements.find(function(tuple2) {
+        var item = AXObjectRoleElements.find(function(tuple2) {
           return tuple2[0] === key5 ? true : false;
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!AXObjectRoleMap.get(key5);
@@ -68517,8 +68517,8 @@ var require_elementAXObjectMap = __commonJS({
                 if (!Array.isArray(axObjects)) {
                   axObjects = [];
                 }
-                var loc = axObjects.findIndex(function(item2) {
-                  return item2 === name;
+                var loc = axObjects.findIndex(function(item) {
+                  return item === name;
                 });
                 if (loc === -1) {
                   axObjects.push(name);
@@ -68573,10 +68573,10 @@ var require_elementAXObjectMap = __commonJS({
         }
       },
       get: function get2(key5) {
-        var item2 = elementAXObjects3.find(function(tuple2) {
+        var item = elementAXObjects3.find(function(tuple2) {
           return key5.name === tuple2[0].name && deepAxObjectModelRelationshipConceptAttributeCheck(key5.attributes, tuple2[0].attributes);
         });
-        return item2 && item2[1];
+        return item && item[1];
       },
       has: function has(key5) {
         return !!elementAXObjectMap.get(key5);
@@ -72499,9 +72499,9 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
     const proms = [];
     const abortEarly = ctx?.abortEarly;
     for (let i2 = 0; i2 < input3.length; i2++) {
-      const item2 = input3[i2];
+      const item = input3[i2];
       const result = def.element._zod.run({
-        value: item2,
+        value: item,
         issues: []
       }, ctx);
       if (result instanceof Promise) {
@@ -73525,13 +73525,13 @@ var $ZodSet = /* @__PURE__ */ $constructor("$ZodSet", (inst, def) => {
     payload.value = memo2 ? memo2.alloc(inst, payload, /* @__PURE__ */ new Set(), ctx) : /* @__PURE__ */ new Set();
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const item2 of input3) {
+    for (const item of input3) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      const result = def.valueType._zod.run({ value: item2, issues: [] }, ctx);
+      const result = def.valueType._zod.run({ value: item, issues: [] }, ctx);
       if (result instanceof Promise) {
         proms.push(result.then((result2) => handleSetResult(result2, payload)));
       } else
@@ -85832,8 +85832,8 @@ function isTransforming(_schema, _ctx) {
     return false;
   }
   if (def.type === "tuple") {
-    for (const item2 of def.items) {
-      if (isTransforming(item2, ctx))
+    for (const item of def.items) {
+      if (isTransforming(item, ctx))
         return true;
     }
     if (def.rest && isTransforming(def.rest, ctx))
@@ -86285,8 +86285,8 @@ var tupleProcessor = (schema, ctx, _json, params) => {
   }) : null;
   let minItems = def.items.length;
   while (minItems > 0) {
-    const item2 = def.items[minItems - 1];
-    const optional4 = ctx.io === "input" ? inputOptin(item2) !== void 0 : item2._zod.optout === "optional";
+    const item = def.items[minItems - 1];
+    const optional4 = ctx.io === "input" ? inputOptin(item) !== void 0 : item._zod.optout === "optional";
     if (!optional4)
       break;
     minItems--;
@@ -87981,7 +87981,7 @@ var ZodTuple = /* @__PURE__ */ $constructor("ZodTuple", (inst, def) => {
       throw new Error(".partial() cannot be used on tuple schemas containing refinements");
     return this.clone({
       ...def,
-      items: def.items.map((item2) => new ZodOptional({ type: "optional", innerType: item2 }))
+      items: def.items.map((item) => new ZodOptional({ type: "optional", innerType: item }))
     });
   }
 });
@@ -88662,7 +88662,7 @@ function detectVersion(schema, defaultTarget) {
   return defaultTarget ?? "draft-2020-12";
 }
 function applyMinItems(items, minItems) {
-  return items.map((item2, index2) => index2 < minItems ? item2 : item2.optional());
+  return items.map((item, index2) => index2 < minItems ? item : item.optional());
 }
 function decodeJSONPointerSegment(segment) {
   return segment.replace(/~1/g, "/").replace(/~0/g, "~");
@@ -88749,8 +88749,8 @@ function canonicalKey(value, seen) {
   try {
     if (Array.isArray(value)) {
       const parts2 = [];
-      for (const item2 of value) {
-        const key5 = canonicalKey(item2, seen);
+      for (const item of value) {
+        const key5 = canonicalKey(item, seen);
         if (key5 === null)
           return null;
         parts2.push(key5);
@@ -88843,8 +88843,8 @@ function checkArrayGuards(arraySchema, guards) {
       const minContains = guards.minContains ?? 1;
       const ceiling = guards.maxContains !== void 0 ? guards.maxContains + 1 : Number.POSITIVE_INFINITY;
       let matches = 0;
-      for (const item2 of items) {
-        if (guards.containsSchema.safeParse(item2).success && ++matches >= ceiling)
+      for (const item of items) {
+        if (guards.containsSchema.safeParse(item).success && ++matches >= ceiling)
           break;
       }
       if (matches < minContains) {
@@ -89148,7 +89148,7 @@ function convertBaseSchema(schema, ctx) {
       const items = schema.items;
       if (prefixItems && Array.isArray(prefixItems)) {
         const minItems = typeof schema.minItems === "number" ? schema.minItems : 0;
-        const tupleItems = prefixItems.map((item2) => convertSchema(item2, ctx));
+        const tupleItems = prefixItems.map((item) => convertSchema(item, ctx));
         const positionalItems = applyMinItems(tupleItems, minItems);
         const rest2 = !Array.isArray(items) ? getTupleRest(items, ctx) : void 0;
         const tupleSchema = z.tuple(positionalItems);
@@ -89161,7 +89161,7 @@ function convertBaseSchema(schema, ctx) {
         }
       } else if (Array.isArray(items)) {
         const minItems = typeof schema.minItems === "number" ? schema.minItems : 0;
-        const tupleItems = items.map((item2) => convertSchema(item2, ctx));
+        const tupleItems = items.map((item) => convertSchema(item, ctx));
         const positionalItems = applyMinItems(tupleItems, minItems);
         const rest2 = getTupleRest(schema.additionalItems, ctx);
         const tupleSchema = z.tuple(positionalItems);
@@ -89379,9 +89379,9 @@ function visit(schema, fnOrHandlers) {
         const oldItems = def.items;
         let changed = false;
         const newItems = [];
-        for (const item2 of oldItems) {
-          const mapped = run(item2);
-          if (mapped !== item2)
+        for (const item of oldItems) {
+          const mapped = run(item);
+          if (mapped !== item)
             changed = true;
           newItems.push(mapped);
         }
@@ -90477,7 +90477,7 @@ var coreInferencePropertiesSchema = external_exports.strictObject({
     value.output_tokens,
     value.cached_input_tokens,
     value.reasoning_tokens
-  ].some((item2) => item2 !== null))
+  ].some((item) => item !== null))
     return false;
   if (value.cached_input_tokens !== null && value.cached_input_tokens > (value.input_tokens ?? -1))
     return false;
@@ -92852,7 +92852,7 @@ var reportVerificationSchema = external_exports.strictObject({
       code: "custom",
       message: "Test IDs must be unique per run."
     });
-  const ids2 = new Set(run.evidence.map((item2) => item2.id));
+  const ids2 = new Set(run.evidence.map((item) => item.id));
   if (ids2.size !== run.evidence.length || run.tests.some((test) => test.steps.some((step) => step.evidenceIds.some((id8) => !ids2.has(id8)))))
     ctx.addIssue({
       code: "custom",
@@ -92875,7 +92875,7 @@ var reportEvidenceSchema = external_exports.strictObject({
   for (const run of input3.executions) {
     if (run.pullRequestUrl === null)
       continue;
-    const pr = input3.pullRequests.find((item2) => item2.url === run.pullRequestUrl);
+    const pr = input3.pullRequests.find((item) => item.url === run.pullRequestUrl);
     if (!pr || pr.repository !== run.repository || !(run.sourceRevision === pr.head.sha || pr.state === "merged" && run.sourceRevision === pr.mergeCommit))
       ctx.addIssue({
         code: "custom",
@@ -94125,8 +94125,8 @@ var testRunErrorSchema = external_exports.looseObject({
 });
 var testRunOutputSchema = external_exports.union([testRunResultSchema, testRunErrorSchema]).meta({ $id: "urn:kaijan:test-run-output:1" });
 function retainedTestAssessment(report, selectedIds, stopped = false) {
-  const rows4 = report && typeof report === "object" && !Array.isArray(report) ? report.test_results : void 0;
-  const judgments = (Array.isArray(rows4) ? rows4 : []).flatMap((row2) => {
+  const rows3 = report && typeof report === "object" && !Array.isArray(report) ? report.test_results : void 0;
+  const judgments = (Array.isArray(rows3) ? rows3 : []).flatMap((row2) => {
     if (!row2 || typeof row2 !== "object" || Array.isArray(row2) || typeof row2.test_id !== "string" || !selectedIds.includes(row2.test_id))
       return [];
     const verdict2 = row2.bug_found ? "fail" : row2.scenario_finished ? "pass" : "incomplete";
@@ -94501,6 +94501,84 @@ var links = {
   timeline_cross_reference: "A source timeline records a cross-reference. This does not prove relevance or a fix."
 };
 var unavailable = "The retained source is unavailable in this view.";
+var hexDigest = /^[a-f0-9]{64}$/;
+var evidenceId = /^[CSD][1-9][0-9]*$/;
+var parentEvidenceId = /^D[1-2]$/;
+var positiveInteger = /^[1-9][0-9]*$/;
+var isHexDigest = (value) => typeof value === "string" && hexDigest.test(value);
+var isSafeRelatedUri = (value) => {
+  if (typeof value !== "string")
+    return false;
+  try {
+    const parsed = new URL(value);
+    return ["https:", "urn:"].includes(parsed.protocol) && !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+};
+function isVerifiedGitHubItem(row2) {
+  if (typeof row2.url !== "string" || typeof row2.repo !== "string" || !Number.isSafeInteger(row2.number) || row2.number < 1 || row2.url.includes("?") || row2.url.includes("#"))
+    return false;
+  let parsed;
+  try {
+    parsed = new URL(row2.url);
+  } catch {
+    return false;
+  }
+  if (parsed.origin !== "https://github.com" || parsed.username || parsed.password)
+    return false;
+  const segments = parsed.pathname.replace(/\/$/, "").split("/");
+  if (segments.length !== 5 || segments[0] !== "")
+    return false;
+  const [, owner, repoName, section2, numberText] = segments;
+  if (!owner || !repoName || section2 !== "issues" && section2 !== "pull" || !numberText || !positiveInteger.test(numberText))
+    return false;
+  const repo = `${owner}/${repoName}`;
+  return repo.toLowerCase() === row2.repo.toLowerCase() && Number(numberText) === row2.number && row2.key === `${row2.repo.toLowerCase()}#${String(row2.number)}` && (row2.kind === void 0 || row2.kind === (section2 === "pull" ? "pr" : "issue"));
+}
+function admitVerifiedRelatedSourceRows(result, sha2564) {
+  const evidence2 = rows(result.evidence);
+  const evidenceCounts = /* @__PURE__ */ new Map();
+  for (const row2 of evidence2)
+    if (typeof row2.id === "string")
+      evidenceCounts.set(row2.id, (evidenceCounts.get(row2.id) ?? 0) + 1);
+  for (const row2 of evidence2) {
+    if (typeof row2.id === "string" && evidenceId.test(row2.id) && evidenceCounts.get(row2.id) === 1 && typeof row2.text === "string" && sha2564(row2.text) === row2.sha256 && isSafeRelatedUri(row2.source_uri) && typeof row2.revision === "string" && Number.isSafeInteger(row2.omitted_characters) && row2.omitted_characters >= 0)
+      retainVerifiedRelatedSource(row2);
+  }
+  const candidates = rows(result.candidates);
+  const candidateCounts = /* @__PURE__ */ new Map();
+  for (const row2 of candidates)
+    if (typeof row2.id === "string")
+      candidateCounts.set(row2.id, (candidateCounts.get(row2.id) ?? 0) + 1);
+  for (const row2 of candidates) {
+    const source5 = evidence2.find((entry) => entry.id === row2.id);
+    if (!source5 || !hasVerifiedRelatedSource(source5) || typeof row2.id !== "string" || candidateCounts.get(row2.id) !== 1 || !isVerifiedGitHubItem(row2) || typeof row2.title !== "string" || typeof source5.text !== "string" || !(source5.text === row2.title || source5.text.startsWith(`${row2.title}
+`)) || source5.source_uri !== row2.url || sha2564(source5.text) !== source5.sha256 || source5.key !== row2.key || source5.repo !== row2.repo || source5.number !== row2.number)
+      continue;
+    retainVerifiedRelatedSource(row2);
+    for (const link of rows(row2.direct_links)) {
+      if (isSafeRelatedUri(link.source_uri) && (link.type === "literal_reference" || link.type === "timeline_cross_reference") && (link.depth === void 0 || link.depth === 1 || link.depth === 2 && typeof link.via_issue_key === "string" && typeof link.source_evidence_id === "string" && parentEvidenceId.test(link.source_evidence_id)))
+        retainVerifiedRelatedSource(link);
+    }
+  }
+  if (object2(result.seed) && typeof result.seed.title === "string" && isSafeRelatedUri(result.seed.url))
+    retainVerifiedRelatedSource(result.seed);
+  const scope = object2(result.scope) ? result.scope : {};
+  for (const row2 of rows(result.literal_references))
+    if (isVerifiedGitHubItem(row2)) {
+      retainVerifiedRelatedSource(row2);
+      for (const source5 of rows(row2.provenance))
+        if (isSafeRelatedUri(source5.source_uri) && isHexDigest(source5.source_text_sha256))
+          retainVerifiedRelatedSource(source5);
+    }
+  for (const row2 of rows(scope.unjudged))
+    if (isVerifiedGitHubItem(row2))
+      retainVerifiedRelatedSource(row2);
+  for (const row2 of rows(scope.uninspected_references))
+    if (isSafeRelatedUri(row2.source_uri))
+      retainVerifiedRelatedSource(row2);
+}
 var referenceId = (value) => typeof value === "string" && /^[CSD][1-9][0-9]*$/.test(value) ? value : "unavailable";
 var safeRelation = (value) => {
   if (typeof value !== "string" || !Object.hasOwn(reasons, value))
@@ -95040,7 +95118,7 @@ function plannedTest(view, planId, digest49, testId) {
   const source5 = view.plans.find((plan) => plan.sourceId === planId && plan.resultSha256 === digest49);
   const object42 = (value) => value !== null && typeof value === "object" && !Array.isArray(value) ? value : {};
   const tests2 = object42(object42(source5?.result).plan).tests;
-  const test = Array.isArray(tests2) ? object42(tests2.find((item2) => object42(item2).id === testId)) : {};
+  const test = Array.isArray(tests2) ? object42(tests2.find((item) => object42(item).id === testId)) : {};
   return {
     title: typeof test.title === "string" && test.title ? test.title : typeof test.name === "string" && test.name ? test.name : "",
     expected: typeof object42(test.expected).text === "string" ? String(object42(test.expected).text) : "",
@@ -95053,17 +95131,17 @@ function reportTestResult(view, planId, planDigest, testId, selectedRun) {
     if (entry.planSourceId !== planId || entry.planResultSha256 !== planDigest || selectedRun && entry.sourceId !== selectedRun || entry.notStartedTestIds?.includes(testId))
       continue;
     const planned = plannedTest(view, planId, planDigest, testId);
-    const assessments = (entry.assessments ?? []).filter((item2) => item2.testId === testId);
-    const additional = !entry.selectedTestIds.includes(testId) && assessments.length > 0 && assessments.every((item2) => item2.additionalCheck === true);
+    const assessments = (entry.assessments ?? []).filter((item) => item.testId === testId);
+    const additional = !entry.selectedTestIds.includes(testId) && assessments.length > 0 && assessments.every((item) => item.additionalCheck === true);
     if (!entry.selectedTestIds.includes(testId) && !additional)
       continue;
     const assessment = assessments[0];
-    const standaloneTitle = additional || !planId && !planDigest ? assessments.find((item2) => item2.scenarioTitle)?.scenarioTitle : void 0;
+    const standaloneTitle = additional || !planId && !planDigest ? assessments.find((item) => item.scenarioTitle)?.scenarioTitle : void 0;
     const plannedAuthority = reportExpectationAuthoritySchema.safeParse(planned.expectationAuthority).data;
-    const standaloneAuthority = (additional || !planId && !planDigest) && assessments.every((item2) => item2.expectationAuthority === assessment?.expectationAuthority) ? assessment?.expectationAuthority : void 0;
+    const standaloneAuthority = (additional || !planId && !planDigest) && assessments.every((item) => item.expectationAuthority === assessment?.expectationAuthority) ? assessment?.expectationAuthority : void 0;
     const expectationAuthority = plannedAuthority ?? standaloneAuthority;
     if (assessment) {
-      const status2 = assessments.every((item2) => item2.verdict === assessment.verdict) ? assessment.verdict : "conflicting";
+      const status2 = assessments.every((item) => item.verdict === assessment.verdict) ? assessment.verdict : "conflicting";
       matches.push({
         run: {
           runId: entry.sourceId,
@@ -95124,10 +95202,10 @@ function reportTestResult(view, planId, planDigest, testId, selectedRun) {
   }
   if (matches.length <= 1)
     return matches[0];
-  if (matches.some((item2) => !Number.isFinite(Date.parse(item2.run.recordedAt))))
+  if (matches.some((item) => !Number.isFinite(Date.parse(item.run.recordedAt))))
     return;
-  const newest = Math.max(...matches.map((item2) => Date.parse(item2.run.recordedAt)));
-  const current2 = matches.filter((item2) => Date.parse(item2.run.recordedAt) === newest);
+  const newest = Math.max(...matches.map((item) => Date.parse(item.run.recordedAt)));
+  const current2 = matches.filter((item) => Date.parse(item.run.recordedAt) === newest);
   return current2.length === 1 ? current2[0] : void 0;
 }
 function reportAdditionalTestResults(view, planId, planDigest, selectedRun) {
@@ -95402,16 +95480,16 @@ var caseEvidenceSchema = external_exports.object({
   unassignedScreenshots: external_exports.array(screenshot)
 }).superRefine((record15, ctx) => {
   const ids2 = new Set(record15.selectedTestIds);
-  const occurrences = record15.cases.map((item2) => `${item2.testId}:${item2.occurrence}`);
+  const occurrences = record15.cases.map((item) => `${item.testId}:${item.occurrence}`);
   const actions = [
     ...record15.unassignedActions,
-    ...record15.cases.flatMap((item2) => item2.actions)
-  ].map((item2) => item2.index);
+    ...record15.cases.flatMap((item) => item.actions)
+  ].map((item) => item.index);
   const screenshots = [
     ...record15.unassignedScreenshots,
-    ...record15.cases.flatMap((item2) => item2.screenshots)
-  ].map((item2) => item2.name);
-  if (ids2.size !== record15.selectedTestIds.length || record15.cases.some((item2) => !ids2.has(item2.testId)) || new Set(occurrences).size !== occurrences.length || new Set(actions).size !== actions.length || new Set(screenshots).size !== screenshots.length)
+    ...record15.cases.flatMap((item) => item.screenshots)
+  ].map((item) => item.name);
+  if (ids2.size !== record15.selectedTestIds.length || record15.cases.some((item) => !ids2.has(item.testId)) || new Set(occurrences).size !== occurrences.length || new Set(actions).size !== actions.length || new Set(screenshots).size !== screenshots.length)
     ctx.addIssue({
       code: "custom",
       message: "Case evidence identities must be unique and selected."
@@ -96929,19 +97007,19 @@ function projectCustomerPageObservations(result, sha2564) {
   const record15 = (value) => value !== null && typeof value === "object" && !Array.isArray(value) ? value : {};
   const evidence2 = record15(record15(result).assessmentFragment).evidence;
   return (Array.isArray(evidence2) ? evidence2 : []).flatMap((raw) => {
-    const item2 = record15(raw);
-    if (record15(item2.provenance).source !== "runner-terminal-browser-observation" || typeof item2.id !== "string" || typeof item2.text !== "string" || typeof item2.sha256 !== "string" || sha2564(item2.text) !== item2.sha256)
+    const item = record15(raw);
+    if (record15(item.provenance).source !== "runner-terminal-browser-observation" || typeof item.id !== "string" || typeof item.text !== "string" || typeof item.sha256 !== "string" || sha2564(item.text) !== item.sha256)
       return [];
     let text15;
     let accessibilityText;
     try {
-      const page4 = record15(JSON.parse(item2.text));
+      const page4 = record15(JSON.parse(item.text));
       if (typeof page4.text !== "string" && typeof page4.snapshot !== "string")
         return [];
       text15 = typeof page4.text === "string" ? page4.text : "";
       accessibilityText = typeof page4.snapshot === "string" ? page4.snapshot : void 0;
     } catch {
-      text15 = item2.text;
+      text15 = item.text;
     }
     const content3 = {
       text: text15,
@@ -96949,9 +97027,9 @@ function projectCustomerPageObservations(result, sha2564) {
     };
     return [
       {
-        id: item2.id,
+        id: item.id,
         ...content3,
-        sourceSha256: item2.sha256,
+        sourceSha256: item.sha256,
         contentSha256: sha2564(JSON.stringify(content3)),
         contentState: "projected-page-content"
       }
@@ -97553,7 +97631,7 @@ var configurationEdit = external_exports.strictObject({
   application,
   desktopTarget: desktopRunnerTargetSchema.optional(),
   allowedHosts: external_exports.array(external_exports.string().min(1)),
-  entries: external_exports.array(configurationEntry).refine((rows4) => new Set(rows4.map((row2) => row2.key)).size === rows4.length)
+  entries: external_exports.array(configurationEntry).refine((rows3) => new Set(rows3.map((row2) => row2.key)).size === rows3.length)
 });
 var configurationSnapshot = external_exports.strictObject({
   id: external_exports.uuid(),
@@ -97648,10 +97726,10 @@ function sourceReference(value) {
     if (!isAbsolute(text4(value.path)))
       throw new Error("Local references require an absolute path.");
   } else if (value.location === "external") {
-    const uri2 = new URL(text4(value.uri));
-    if (uri2.username || uri2.password)
+    const uri = new URL(text4(value.uri));
+    if (uri.username || uri.password)
       throw new Error("Source URI contains userinfo.");
-    if (uri2.protocol === "file:")
+    if (uri.protocol === "file:")
       throw new Error("Use a local reference for a file URI.");
   } else if (value.location === "external-record")
     externalReferenceSchema.parse(value.record);
@@ -99442,9 +99520,9 @@ var GitHubData = class _GitHubData {
       if (resources.files?.length !== expected)
         omissions.push("files:provider-or-page-limit");
       for (const file3 of resources.files ?? []) {
-        const item2 = object4.parse(file3);
-        if (typeof item2.patch !== "string")
-          omissions.push(`patch:${String(item2.filename)}:unavailable`);
+        const item = object4.parse(file3);
+        if (typeof item.patch !== "string")
+          omissions.push(`patch:${String(item.filename)}:unavailable`);
       }
     }
     let revisionBinding = "unverified";
@@ -99458,13 +99536,13 @@ var GitHubData = class _GitHubData {
       );
       responses.push(checked);
       const fingerprint = (record16) => {
-        const item2 = object4.parse(record16);
+        const item = object4.parse(record16);
         return JSON.stringify(
           pull ? {
-            base: object4.parse(item2.base).sha,
-            head: object4.parse(item2.head).sha,
-            updated: item2.updated_at
-          } : { updated: item2.updated_at }
+            base: object4.parse(item.base).sha,
+            head: object4.parse(item.head).sha,
+            updated: item.updated_at
+          } : { updated: item.updated_at }
         );
       };
       if (fingerprint(value) !== fingerprint(checked.value))
@@ -99544,7 +99622,7 @@ var GitHubData = class _GitHubData {
           })
         )
       }).parse(response2.value);
-      const entry = tree.tree.find((item2) => item2.path === segment);
+      const entry = tree.tree.find((item) => item.path === segment);
       const last = index2 === segments.length - 1;
       if (!entry || (last ? entry.type !== "blob" || !["100644", "100755"].includes(entry.mode) : entry.type !== "tree" || entry.mode !== "040000"))
         throw new GitHubDataError("github_source_not_regular_file");
@@ -100459,7 +100537,7 @@ function canonicalJson(value) {
 }
 function freeze2(value) {
   if (value && typeof value === "object") {
-    for (const item2 of Object.values(value)) freeze2(item2);
+    for (const item of Object.values(value)) freeze2(item);
     Object.freeze(value);
   }
   return value;
@@ -101119,18 +101197,18 @@ var ConfigurationStore = class _ConfigurationStore {
   project(value) {
     return {
       ...value,
-      entries: value.entries.map(({ key: key5, secret: secret2, value: item2 }) => ({
+      entries: value.entries.map(({ key: key5, secret: secret2, value: item }) => ({
         key: key5,
         secret: secret2,
-        valueType: typeof item2,
+        valueType: typeof item,
         ...secret2 ? {
-          available: item2 !== void 0,
+          available: item !== void 0,
           reference: {
             configurationId: value.id,
             revision: value.revision,
             key: key5
           }
-        } : { value: item2 }
+        } : { value: item }
       }))
     };
   }
@@ -101164,10 +101242,10 @@ var ConfigurationStore = class _ConfigurationStore {
   }
   listObservedAppModels(autId) {
     this.guard();
-    const rows4 = this.db.prepare(
+    const rows3 = this.db.prepare(
       "SELECT body FROM observed_app_models WHERE aut_id=? ORDER BY rowid"
     ).all(autId);
-    return rows4.map(({ body: body2 }) => observedAppModel.parse(this.unseal(body2)));
+    return rows3.map(({ body: body2 }) => observedAppModel.parse(this.unseal(body2)));
   }
   listTestData(autId) {
     this.guard();
@@ -102046,13 +102124,13 @@ var cachedFeedbackFormUris = Object.freeze([
   "ui://kaijan/feedback/form/v4.html",
   "ui://kaijan/feedback/form/v5.html"
 ]);
-async function readFeedbackForm(uri2 = feedbackFormUri) {
-  if (uri2 !== feedbackFormUri && !cachedFeedbackFormUris.includes(uri2))
+async function readFeedbackForm(uri = feedbackFormUri) {
+  if (uri !== feedbackFormUri && !cachedFeedbackFormUris.includes(uri))
     throw Error("Unknown feedback resource.");
   return {
     contents: [
       {
-        uri: uri2,
+        uri,
         mimeType: "text/html;profile=mcp-app",
         text: new TextDecoder("utf-8", { fatal: true }).decode(
           await boundedFile(
@@ -102285,17 +102363,17 @@ var IssueImageStore = class _IssueImageStore {
     owner = ownerSchema.parse(owner);
     draftId = external_exports.uuid().parse(draftId);
     return this.transaction(() => {
-      const rows4 = this.db.prepare(
+      const rows3 = this.db.prepare(
         "SELECT owner_user,owner_workspace,declaration,received,complete FROM images WHERE draft_id=? ORDER BY image_id"
       ).all(draftId);
-      if (rows4.some(
+      if (rows3.some(
         (row2) => row2.owner_user !== owner.userId || row2.owner_workspace !== owner.workspaceId
       ))
         throw new IssueImageError(
           "not_found",
           "This issue selection is not available."
         );
-      return rows4.map((row2) => this.projection(row2));
+      return rows3.map((row2) => this.projection(row2));
     });
   }
   bytes(draftId, image) {
@@ -102659,8 +102737,8 @@ var IssueDraftStore = class _IssueDraftStore {
           "Keep the submitted report and check its status.",
           review
         );
-      for (const item2 of this.images?.list(this.owner(actor), id8) ?? [])
-        this.images.remove(this.owner(actor), id8, item2.image.id);
+      for (const item of this.images?.list(this.owner(actor), id8) ?? [])
+        this.images.remove(this.owner(actor), id8, item.image.id);
       this.db.prepare("DELETE FROM attempts WHERE draft_id=?").run(id8);
       this.db.prepare("DELETE FROM contributions WHERE draft_id=?").run(id8);
       this.db.prepare("DELETE FROM drafts WHERE id=?").run(id8);
@@ -103206,8 +103284,8 @@ var IssueDraftStore = class _IssueDraftStore {
         ).run(id8, image.image.id, image.bytes);
     });
     this.transaction(() => {
-      for (const item2 of this.images?.list(this.owner(actor), id8) ?? [])
-        this.images.remove(this.owner(actor), id8, item2.image.id);
+      for (const item of this.images?.list(this.owner(actor), id8) ?? [])
+        this.images.remove(this.owner(actor), id8, item.image.id);
       this.db.prepare("DELETE FROM selected_images WHERE draft_id=?").run(id8);
       this.db.prepare("DELETE FROM dispatches WHERE draft_id=?").run(id8);
       this.db.prepare("DELETE FROM attempts WHERE draft_id=?").run(id8);
@@ -103431,13 +103509,13 @@ var cachedIssueFormUris = Object.freeze([
   "ui://kaijan/issue/form/v8.html",
   "ui://kaijan/issue/form/v9.html"
 ]);
-async function readIssueForm(uri2 = issueFormUri) {
-  if (uri2 !== issueFormUri && !cachedIssueFormUris.includes(uri2))
+async function readIssueForm(uri = issueFormUri) {
+  if (uri !== issueFormUri && !cachedIssueFormUris.includes(uri))
     throw Error("Unknown issue resource.");
   return {
     contents: [
       {
-        uri: uri2,
+        uri,
         mimeType: "text/html;profile=mcp-app",
         text: new TextDecoder("utf-8", { fatal: true }).decode(
           await boundedFile(
@@ -104772,7 +104850,7 @@ function validateReportEvidence(value, entries) {
   }
   for (const run of input3.executions) {
     const entry = entries.find(
-      (item2) => item2.kind === "runner" && item2.runId === run.runId
+      (item) => item.kind === "runner" && item.runId === run.runId
     );
     const original = projectStoredExecutions(entry ? [entry] : [])[0];
     if (!original || !equal(original, run))
@@ -104782,7 +104860,7 @@ function validateReportEvidence(value, entries) {
     const native2 = record6(record6(entry?.result).nativeResult);
     const correlation = record6(native2.correlation), planRef = record6(correlation.planRef);
     const plan = entries.find(
-      (item2) => item2.kind === "plan" && item2.answerId === run.planRef.answerId && item2.resultSha256 === run.planRef.resultSha256
+      (item) => item.kind === "plan" && item.answerId === run.planRef.answerId && item.resultSha256 === run.planRef.resultSha256
     );
     const tests2 = record6(plan?.result).plan;
     const testIds = new Set(
@@ -104947,14 +105025,14 @@ function verifyRiskSourceRecord(question3, catalog, resolveApplicationSpan) {
   return rendered;
 }
 function changeRiskCatalog(packet) {
-  const rows4 = [];
-  const add = (source_id, kind, text15, uri2, revision2) => {
+  const rows3 = [];
+  const add = (source_id, kind, text15, uri, revision2) => {
     if (typeof text15 !== "string" || !text15.length) return;
-    rows4.push({
-      id: `risk-source-${rows4.length + 1}`,
+    rows3.push({
+      id: `risk-source-${rows3.length + 1}`,
       source_id,
       kind,
-      uri: uri2 ?? null,
+      uri: uri ?? null,
       revision: revision2 ?? null,
       line: 1,
       quote: text15,
@@ -105005,7 +105083,7 @@ function changeRiskCatalog(packet) {
       revision2
     );
   }
-  return rows4;
+  return rows3;
 }
 
 // src/risk-customer.ts
@@ -105318,16 +105396,16 @@ function responseCreateFrame(body2) {
   return { type: "response.create", ...request4 };
 }
 function reviewComputerInput(input3) {
-  if (!input3.some((item2) => item2.type === "computer_call_output") || input3.flatMap((item2) => Array.isArray(item2.content) ? item2.content : []).filter((part) => part.type === "input_image").length < 2)
+  if (!input3.some((item) => item.type === "computer_call_output") || input3.flatMap((item) => Array.isArray(item.content) ? item.content : []).filter((part) => part.type === "input_image").length < 2)
     return input3;
-  return input3.map((item2) => {
-    if (item2.type === "computer_call")
+  return input3.map((item) => {
+    if (item.type === "computer_call")
       return {
         role: "assistant",
-        content: [{ type: "output_text", text: JSON.stringify(item2) }]
+        content: [{ type: "output_text", text: JSON.stringify(item) }]
       };
-    if (item2.type !== "computer_call_output") return item2;
-    const original = structuredClone(item2);
+    if (item.type !== "computer_call_output") return item;
+    const original = structuredClone(item);
     const image = {};
     for (const key5 of ["image_url", "file_id"])
       if (typeof original.output?.[key5] === "string") {
@@ -105467,7 +105545,7 @@ function createResponsesSession({
       ...turns.reverse().flatMap((turn) => [...turn.input, ...turn.output]),
       ...body2.input
     ]);
-    const needsComputer = input3.some((item2) => item2.type === "computer_call_output") && !request4.tools?.some((tool2) => tool2.type === "computer");
+    const needsComputer = input3.some((item) => item.type === "computer_call_output") && !request4.tools?.some((tool2) => tool2.type === "computer");
     return {
       ...request4,
       input: input3,
@@ -105774,7 +105852,6 @@ import { constants as constants4 } from "node:fs";
 import { open as open12, realpath as realpath10 } from "node:fs/promises";
 var hash8 = (value) => createHash19("sha256").update(value).digest("hex");
 var object7 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-var rows2 = (value) => Array.isArray(value) ? value.filter(object7) : [];
 var digest22 = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 async function requestDigest(path21) {
   const parent = dirname4(path21);
@@ -105821,23 +105898,6 @@ var filesFingerprint = (value) => {
   if (!keys.length || !keys.every((key5) => digest22(value[key5]))) return null;
   return hash8(JSON.stringify(keys.map((key5) => [key5, value[key5]])));
 };
-var uri = (value) => {
-  if (typeof value !== "string") return false;
-  try {
-    const parsed = new URL(value);
-    return ["https:", "urn:"].includes(parsed.protocol) && !parsed.username && !parsed.password;
-  } catch {
-    return false;
-  }
-};
-function item(row2) {
-  if (typeof row2.url !== "string" || typeof row2.repo !== "string" || !Number.isSafeInteger(row2.number) || row2.number < 1)
-    return false;
-  const match = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/(issues|pull)\/([1-9][0-9]*)\/?$/.exec(
-    row2.url
-  );
-  return !!match && match[1].toLowerCase() === row2.repo.toLowerCase() && Number(match[3]) === row2.number && row2.key === `${row2.repo.toLowerCase()}#${row2.number}` && (row2.kind === void 0 || row2.kind === (match[2] === "pull" ? "pr" : "issue"));
-}
 async function readRelatedCustomerView(data2, reference2, knownPins) {
   if (!digest22(reference2.answerId) || !digest22(reference2.resultSha256))
     throw Error("Invalid related-work selection");
@@ -105876,39 +105936,7 @@ async function readRelatedCustomerView(data2, reference2, knownPins) {
   if (pins4.packageVersion === result.version && (pins4.packageVersion === knownPins.packageVersion && sameFiles(pins4.files, knownPins.files) || knownPins.savedResultProducers?.some(
     (producer2) => pins4.packageVersion === producer2.packageVersion && digest22(producer2.filesSha256) && savedFingerprint === producer2.filesSha256
   ))) {
-    const evidence2 = rows2(result.evidence);
-    const ids2 = evidence2.map((row2) => row2.id);
-    for (const row2 of evidence2) {
-      if (typeof row2.id === "string" && /^[CSD][1-9][0-9]*$/.test(row2.id) && ids2.filter((id8) => id8 === row2.id).length === 1 && typeof row2.text === "string" && hash8(row2.text) === row2.sha256 && uri(row2.source_uri) && typeof row2.revision === "string" && Number.isSafeInteger(row2.omitted_characters) && row2.omitted_characters >= 0)
-        retainVerifiedRelatedSource(row2);
-    }
-    const candidates = rows2(result.candidates);
-    for (const row2 of candidates) {
-      const source5 = evidence2.find((source6) => source6.id === row2.id);
-      if (!source5 || !hasVerifiedRelatedSource(source5) || candidates.filter((candidate) => candidate.id === row2.id).length !== 1 || !item(row2) || typeof row2.title !== "string" || typeof source5.text !== "string" || !(source5.text === row2.title || source5.text.startsWith(row2.title + "\n")) || source5.source_uri !== row2.url || hash8(source5.text) !== source5.sha256 || source5.key !== row2.key || source5.repo !== row2.repo || source5.number !== row2.number)
-        continue;
-      retainVerifiedRelatedSource(row2);
-      for (const link of rows2(row2.direct_links)) {
-        if (uri(link.source_uri) && ["literal_reference", "timeline_cross_reference"].includes(
-          String(link.type)
-        ) && (link.depth === void 0 || link.depth === 1 || link.depth === 2 && typeof link.via_issue_key === "string" && typeof link.source_evidence_id === "string" && /^D[1-2]$/.test(link.source_evidence_id)))
-          retainVerifiedRelatedSource(link);
-      }
-    }
-    if (object7(result.seed) && typeof result.seed.title === "string" && uri(result.seed.url))
-      retainVerifiedRelatedSource(result.seed);
-    const scope = object7(result.scope) ? result.scope : {};
-    for (const row2 of rows2(result.literal_references))
-      if (item(row2)) {
-        retainVerifiedRelatedSource(row2);
-        for (const source5 of rows2(row2.provenance))
-          if (uri(source5.source_uri) && digest22(source5.source_text_sha256))
-            retainVerifiedRelatedSource(source5);
-      }
-    for (const row2 of rows2(scope.unjudged))
-      if (item(row2)) retainVerifiedRelatedSource(row2);
-    for (const row2 of rows2(scope.uninspected_references))
-      if (uri(row2.source_uri)) retainVerifiedRelatedSource(row2);
+    admitVerifiedRelatedSourceRows(result, hash8);
   }
   return { ...reference2, result: projectCustomerRelatedResult(result) };
 }
@@ -106402,17 +106430,17 @@ function relatedOverview(value) {
   }).parse(value);
   return {
     seed: parsed.seed,
-    candidates: parsed.candidates?.map((item2) => ({
-      ...item2,
-      title: item2.title.slice(
+    candidates: parsed.candidates?.map((item) => ({
+      ...item,
+      title: item.title.slice(
         0,
-        jsonTextChunkEnd(item2.title, 0, Math.min(200, item2.title.length))
+        jsonTextChunkEnd(item.title, 0, Math.min(200, item.title.length))
       ),
-      reason: item2.reason ? item2.reason.slice(
+      reason: item.reason ? item.reason.slice(
         0,
-        jsonTextChunkEnd(item2.reason, 0, Math.min(600, item2.reason.length))
-      ) : item2.reason,
-      direct_links: item2.direct_links.slice(0, 4)
+        jsonTextChunkEnd(item.reason, 0, Math.min(600, item.reason.length))
+      ) : item.reason,
+      direct_links: item.direct_links.slice(0, 4)
     })),
     scope: parsed.scope,
     ranking: parsed.ranking,
@@ -106961,9 +106989,9 @@ async function readPlannerConversation(directory3, receipt4, providerIdentity) {
     responseId: response.id
   });
   const input3 = typeof request4.input === "string" ? [{ role: "user", content: request4.input }] : Array.isArray(request4.input) ? request4.input : null;
-  const output2 = response.output?.filter((item2) => {
-    if (!item2 || typeof item2 !== "object" || Array.isArray(item2)) return false;
-    return item2.type !== "reasoning" || typeof item2.encrypted_content === "string";
+  const output2 = response.output?.filter((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    return item.type !== "reasoning" || typeof item.encrypted_content === "string";
   });
   return { binding: binding2, history: input3 && output2 ? [...input3, ...output2] : null };
 }
@@ -107129,20 +107157,20 @@ ${seed.text}`;
         return entry;
       const id8 = external_exports.string().min(1).parse(row2.id);
       const text16 = external_exports.string().parse(row2.text);
-      const uri2 = external_exports.string().min(1).parse(row2.source_uri);
+      const uri = external_exports.string().min(1).parse(row2.source_uri);
       if (evidenceIds.has(id8) || row2.sha256 !== hash10(text16))
         throw Error("Invalid related-work source evidence.");
       evidenceIds.add(id8);
       const revision3 = external_exports.string().nullable().parse(row2.revision ?? null);
       const existing = existingSources.find(
-        (source6) => source6.kind === "context" && source6.text === text16 && source6.uri === uri2 && source6.revision === revision3 && typeof source6.id === "string"
+        (source6) => source6.kind === "context" && source6.text === text16 && source6.uri === uri && source6.revision === revision3 && typeof source6.id === "string"
       );
       const sourceId = existing ? external_exports.string().parse(existing.id) : `discovered-source:${external_exports.string().parse(answer.answerId)}:${id8}`;
       if (!existing)
         discoveredSources.push({
           id: sourceId,
           kind: "context",
-          uri: uri2,
+          uri,
           revision: revision3,
           text: text16,
           attribution: "Original authored source excerpt captured by related-work discovery.",
@@ -107211,7 +107239,7 @@ var planningProcedures = external_exports.array(
 ).min(1).refine(
   (items) => new Set(
     items.map(
-      (item2) => "runId" in item2 ? item2.runId : JSON.stringify(item2)
+      (item) => "runId" in item ? item.runId : JSON.stringify(item)
     )
   ).size === items.length,
   "Supply each historical procedure once."
@@ -107223,16 +107251,16 @@ var authority = "Historical authored procedure supplied as background. Adapt it 
 async function readPlanningProcedures(selection4, read5, signal) {
   if (selection4 === void 0) return [];
   const sources = [];
-  for (const item2 of planningProcedures.parse(selection4)) {
+  for (const item of planningProcedures.parse(selection4)) {
     signal?.throwIfAborted();
-    if (!("runId" in item2)) {
-      const text16 = JSON.stringify({ title: item2.title, steps: item2.steps });
-      const identity2 = hash11(JSON.stringify(item2));
+    if (!("runId" in item)) {
+      const text16 = JSON.stringify({ title: item.title, steps: item.steps });
+      const identity2 = hash11(JSON.stringify(item));
       sources.push({
         id: `historical-procedure:${identity2}`,
         kind: "context",
-        uri: item2.uri ?? `urn:kaijan:caller-procedure:${identity2}`,
-        revision: item2.revision ?? hash11(text16),
+        uri: item.uri ?? `urn:kaijan:caller-procedure:${identity2}`,
+        revision: item.revision ?? hash11(text16),
         text: text16,
         attribution: "Historical steps supplied by the caller; not independently verified.",
         authority_limit: authority
@@ -107241,18 +107269,18 @@ async function readPlanningProcedures(selection4, read5, signal) {
     }
     let saved;
     try {
-      saved = await read5?.(item2.runId);
+      saved = await read5?.(item.runId);
     } catch {
       signal?.throwIfAborted();
     }
     signal?.throwIfAborted();
-    if (saved?.state !== "ready" || saved.runId !== item2.runId || !digest26.safeParse(saved.resultSha256).success || !digest26.safeParse(saved.requestSha256).success || item2.resultSha256 !== void 0 && item2.resultSha256 !== saved.resultSha256) {
+    if (saved?.state !== "ready" || saved.runId !== item.runId || !digest26.safeParse(saved.resultSha256).success || !digest26.safeParse(saved.requestSha256).success || item.resultSha256 !== void 0 && item.resultSha256 !== saved.resultSha256) {
       const text16 = "The caller-selected saved procedure could not be read or verified. Its steps are unavailable. Continue planning from the available current task and sources; do not infer the missing steps. Preserve any resulting coverage gap.";
       sources.push({
-        id: `saved-procedure:${item2.runId}`,
+        id: `saved-procedure:${item.runId}`,
         kind: "context",
-        uri: `kaijan-run://${item2.runId}`,
-        revision: item2.resultSha256 ?? hash11(text16),
+        uri: `kaijan-run://${item.runId}`,
+        revision: item.resultSha256 ?? hash11(text16),
         text: text16,
         attribution: "Kaijan source-read gap; no historical procedure was acquired.",
         authority_limit: "This is a missing-source notice, not application evidence or a requirement.",
@@ -107262,9 +107290,9 @@ async function readPlanningProcedures(selection4, read5, signal) {
     }
     const text15 = typeof saved.scenario === "string" ? saved.scenario : JSON.stringify(saved.scenario);
     sources.push({
-      id: `saved-procedure:${item2.runId}`,
+      id: `saved-procedure:${item.runId}`,
       kind: "context",
-      uri: `kaijan-run://${item2.runId}`,
+      uri: `kaijan-run://${item.runId}`,
       revision: saved.requestSha256,
       text: text15,
       attribution: "Protected original authored scenario from the caller-selected saved Run; not an action log.",
@@ -110053,9 +110081,9 @@ function initializeDocument(effects) {
   return start;
   function start(code) {
     if (continued < stack.length) {
-      const item2 = stack[continued];
-      self.containerState = item2[1];
-      return effects.attempt(item2[0].continuation, documentContinue, checkNewContainers)(code);
+      const item = stack[continued];
+      self.containerState = item[1];
+      return effects.attempt(item[0].continuation, documentContinue, checkNewContainers)(code);
     }
     return checkNewContainers(code);
   }
@@ -111280,9 +111308,9 @@ var SpliceBuffer = class {
    * @returns {undefined}
    *   Nothing.
    */
-  push(item2) {
+  push(item) {
     this.setCursor(Number.POSITIVE_INFINITY);
-    this.left.push(item2);
+    this.left.push(item);
   }
   /**
    * Inserts many items to the high-numbered side of the array.
@@ -111306,9 +111334,9 @@ var SpliceBuffer = class {
    * @returns {undefined}
    *   Nothing.
    */
-  unshift(item2) {
+  unshift(item) {
     this.setCursor(0);
-    this.right.push(item2);
+    this.right.push(item);
   }
   /**
    * Inserts many items to the low-numbered side of the array;
@@ -113563,8 +113591,8 @@ function initializeFactory(field) {
       let index2 = -1;
       if (list16) {
         while (++index2 < list16.length) {
-          const item2 = list16[index2];
-          if (!item2.previous || item2.previous.call(self, self.previous)) {
+          const item = list16[index2];
+          if (!item.previous || item.previous.call(self, self.previous)) {
             return true;
           }
         }
@@ -114552,17 +114580,17 @@ function compiler(options2) {
           });
         }
         if (event2[1].type === "listItemPrefix") {
-          const item2 = {
+          const item = {
             type: "listItem",
             _spread: false,
             start: Object.assign({}, event2[1].start),
             // @ts-expect-error: we’ll add `end` in a second.
             end: void 0
           };
-          listItem2 = item2;
+          listItem2 = item;
           insertions.push({
             at: index2,
-            event: ["enter", item2, event2[2]]
+            event: ["enter", item, event2[2]]
           });
           firstBlankLineIndex = void 0;
           atMarker = true;
@@ -115664,10 +115692,10 @@ function createPlanningPreparation(dependencies) {
             captured_at: packet.captured_at,
             work_item: packet.work_item,
             sources: withContext.sources.map((source5) => {
-              const item2 = object10(source5);
+              const item = object10(source5);
               return {
-                ...item2,
-                kind: item2.kind === "intent" ? "intent" : "context"
+                ...item,
+                kind: item.kind === "intent" ? "intent" : "context"
               };
             }),
             coverage: {
@@ -115920,13 +115948,13 @@ function unprotectedPlanningContext(value, environment) {
   const protection = redactor(
     Object.entries(environment).filter(([key5, text15]) => privateKey2.test(key5) && Boolean(text15)).map(([, text15]) => text15)
   );
-  const inspect = (item2) => {
-    if (typeof item2 === "string") {
-      if (protection.text(item2) !== item2 || /(?:sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9_]{12,}|github_pat_[A-Za-z0-9_]+|Bearer\s+\S+|["']?(?:api[_-]?key|access[_-]?token|password|secret|authorization)["']?\s*[=:])/i.test(
-        item2
+  const inspect = (item) => {
+    if (typeof item === "string") {
+      if (protection.text(item) !== item || /(?:sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9_]{12,}|github_pat_[A-Za-z0-9_]+|Bearer\s+\S+|["']?(?:api[_-]?key|access[_-]?token|password|secret|authorization)["']?\s*[=:])/i.test(
+        item
       ))
         return false;
-      for (const [url2] of item2.matchAll(
+      for (const [url2] of item.matchAll(
         /\b[a-z][a-z0-9+.-]{0,24}:\/\/[^\s"<>]+/gi
       )) {
         try {
@@ -115943,12 +115971,12 @@ function unprotectedPlanningContext(value, environment) {
       }
       return true;
     }
-    if (Array.isArray(item2)) return item2.every(inspect);
-    if (item2 && typeof item2 === "object")
-      return Object.entries(item2).every(
+    if (Array.isArray(item)) return item.every(inspect);
+    if (item && typeof item === "object")
+      return Object.entries(item).every(
         ([key5, child]) => !privateKey2.test(key5) && inspect(key5) && inspect(child)
       );
-    return !protection.hasSecret(item2);
+    return !protection.hasSecret(item);
   };
   return inspect(value);
 }
@@ -116953,15 +116981,15 @@ var TestPlanning = class {
         authority: "caller-supplied-original-intent"
       };
       const packet = "version" in input3 && input3.version === "pr-context-plan/3";
-      const item2 = packet ? object11(input3.work_item) : object11(input3);
-      if (typeof item2.title !== "string" || item2.body !== void 0 && typeof item2.body !== "string")
+      const item = packet ? object11(input3.work_item) : object11(input3);
+      if (typeof item.title !== "string" || item.body !== void 0 && typeof item.body !== "string")
         return {
           state: "unavailable",
           reason: "original-work-item-unavailable"
         };
       const work_item = {
-        title: item2.title,
-        body: typeof item2.body === "string" ? item2.body : "",
+        title: item.title,
+        body: typeof item.body === "string" ? item.body : "",
         provenance: {
           ...attribution,
           pointer: packet ? "/input/work_item" : "/input"
@@ -116984,8 +117012,8 @@ var TestPlanning = class {
       ) : [
         {
           id: "planning-input:work-item",
-          text: item2.title + "\n" + work_item.body,
-          provenance: { ...attribution, pointer: "/input", uri: item2.url }
+          text: item.title + "\n" + work_item.body,
+          provenance: { ...attribution, pointer: "/input", uri: item.url }
         }
       ];
       const context = {
@@ -117472,7 +117500,7 @@ function parseJson(input3, { duplicates = "last", constants: constants7 = true }
   };
   const value = () => {
     space2();
-    let item2;
+    let item;
     if (source5[offset2] === '"') return [string10()];
     if (source5[offset2] === "{") {
       offset2++;
@@ -117548,9 +117576,9 @@ function parseJson(input3, { duplicates = "last", constants: constants7 = true }
     offset2 += token.length;
     if (/^-?\d+$/.test(token)) {
       const n = BigInt(token);
-      item2 = n > 9007199254740991n || n < -9007199254740991n ? n : Number(n);
-    } else item2 = Number(token);
-    return [item2, token];
+      item = n > 9007199254740991n || n < -9007199254740991n ? n : Number(n);
+    } else item = Number(token);
+    return [item, token];
   };
   if (source5[0] === "\uFEFF")
     fail3("Unexpected UTF-8 BOM (decode using utf-8-sig)", 0);
@@ -117615,25 +117643,25 @@ function encodedJson(value, {
       return "\\u" + code.toString(16).padStart(4, "0");
     }
   ) + '"';
-  const visit2 = (item2, depth, token) => {
-    if (item2 === null) return "null";
-    if (typeof item2 === "string") return quote2(item2);
-    if (typeof item2 === "bigint") return String(item2);
-    if (typeof item2 === "number") {
-      if (!allowNan && !Number.isFinite(item2)) throw Error("non_finite_json");
-      if (token !== void 0 && !/^-?\d+$/.test(token) || token === void 0 && !Number.isInteger(item2))
-        return floatRepr(item2);
-      if (!Number.isFinite(item2)) return floatRepr(item2);
-      return String(Object.is(item2, -0) ? 0 : item2);
+  const visit2 = (item, depth, token) => {
+    if (item === null) return "null";
+    if (typeof item === "string") return quote2(item);
+    if (typeof item === "bigint") return String(item);
+    if (typeof item === "number") {
+      if (!allowNan && !Number.isFinite(item)) throw Error("non_finite_json");
+      if (token !== void 0 && !/^-?\d+$/.test(token) || token === void 0 && !Number.isInteger(item))
+        return floatRepr(item);
+      if (!Number.isFinite(item)) return floatRepr(item);
+      return String(Object.is(item, -0) ? 0 : item);
     }
-    if (typeof item2 === "boolean") return String(item2);
-    if (!item2 || typeof item2 !== "object")
+    if (typeof item === "boolean") return String(item);
+    if (!item || typeof item !== "object")
       throw Error("unsupported_json_value");
-    const array5 = Array.isArray(item2);
-    const entries = array5 ? item2.map((v, i2) => [String(i2), v]) : Object.entries(item2);
+    const array5 = Array.isArray(item);
+    const entries = array5 ? item.map((v, i2) => [String(i2), v]) : Object.entries(item);
     if (sortKeys && !array5) entries.sort(([a], [b]) => codepointCompare(a, b));
     if (!entries.length) return array5 ? "[]" : "{}";
-    const left = array5 ? "[" : "{", right = array5 ? "]" : "}", types3 = metadata2.get(item2);
+    const left = array5 ? "[" : "{", right = array5 ? "]" : "}", types3 = metadata2.get(item);
     const values = entries.map(
       ([key5, v]) => (array5 ? "" : quote2(key5) + (compact ? ":" : ": ")) + visit2(v, depth + 1, types3?.get(key5))
     );
@@ -118255,7 +118283,7 @@ async function generateWithAgent(name, prepared, request4, root5, validate4, opt
         `retained_${phase}_response_changed`
       );
       const response = JSON.parse(original.toString("utf8"));
-      const text15 = response.output.filter((item2) => item2.type === "message").flatMap((item2) => item2.content ?? []).filter((item2) => item2.type === "output_text").map((item2) => item2.text).join("");
+      const text15 = response.output.filter((item) => item.type === "message").flatMap((item) => item.content ?? []).filter((item) => item.type === "output_text").map((item) => item.text).join("");
       return {
         ...response,
         // The native reader has already rejected a populated error.
@@ -118271,10 +118299,10 @@ async function generateWithAgent(name, prepared, request4, root5, validate4, opt
       };
     }
   });
-  const input3 = Array.isArray(request4.input) ? request4.input.map((item2) => ({
+  const input3 = Array.isArray(request4.input) ? request4.input.map((item) => ({
     type: "unknown",
-    providerData: item2,
-    ...item2.id ? { id: item2.id } : {}
+    providerData: item,
+    ...item.id ? { id: item.id } : {}
   })) : request4.input;
   await runner.run(agent, input3, {
     maxTurns: 1,
@@ -118453,7 +118481,7 @@ var verification = {
   unresolved: "Verification purpose needs confirmation"
 };
 function mapSupplementText(value, transform2) {
-  const many = (values, role, refs6) => values.map((item2) => transform2(item2, role, refs6));
+  const many = (values, role, refs6) => values.map((item) => transform2(item, role, refs6));
   return {
     ...value,
     additional_tests: value.additional_tests.map((test) => ({
@@ -118772,8 +118800,8 @@ function validateSchemaAt(value, schema, at2) {
       validateSchemaAt(value[key5], child, pointer(at2, key5));
   }
   if (kind === "array")
-    for (const [index2, item2] of value.entries())
-      validateSchemaAt(item2, schema.items, pointer(at2, index2));
+    for (const [index2, item] of value.entries())
+      validateSchemaAt(item, schema.items, pointer(at2, index2));
 }
 function evidenceCatalog2(packet) {
   const result = [];
@@ -118819,12 +118847,12 @@ function validatePlan(plan, packet) {
       path: at2,
       rule: "nonempty_evidence"
     }));
-    for (const [index2, item2] of items.entries()) {
-      const row2 = catalog.get(item2.evidence_id);
+    for (const [index2, item] of items.entries()) {
+      const row2 = catalog.get(item.evidence_id);
       need4(row2 && sources.has(row2.source_id), "Unknown evidence ID", () => ({
         path: pointer(pointer(at2, index2), "evidence_id"),
         rule: "known_evidence_id",
-        offending_ids: [item2.evidence_id]
+        offending_ids: [item.evidence_id]
       }));
       if (intent)
         need4(
@@ -118833,7 +118861,7 @@ function validatePlan(plan, packet) {
           () => ({
             path: pointer(pointer(at2, index2), "evidence_id"),
             rule: "intent_authority",
-            offending_ids: [item2.evidence_id],
+            offending_ids: [item.evidence_id],
             source_id: row2.source_id
           })
         );
@@ -118906,7 +118934,7 @@ function validatePlan(plan, packet) {
       equal2(inventory2, literalRequirements(packet)),
       "Requirement ledger differs from original evidence"
     );
-  const rows4 = plan.requirement_coverage, ids2 = rows4.map((r) => r.requirement_id);
+  const rows3 = plan.requirement_coverage, ids2 = rows3.map((r) => r.requirement_id);
   need4(
     new Set(ids2).size === ids2.length && ids2.every((i2) => inventory2.some((r) => r.id === i2)),
     "Unknown or duplicate requirement coverage ledger",
@@ -118916,7 +118944,7 @@ function validatePlan(plan, packet) {
       inventory2.map((row2) => row2.id)
     )
   );
-  for (const [index2, row2] of rows4.entries()) {
+  for (const [index2, row2] of rows3.entries()) {
     need4(
       row2.test_ids.every((i2) => tests2.includes(i2)) && new Set(row2.test_ids).size === row2.test_ids.length,
       "Unknown or duplicate coverage scenario",
@@ -118937,7 +118965,7 @@ function validatePlan(plan, packet) {
       })
     );
   }
-  const byId = new Map(rows4.map((row2) => [row2.requirement_id, row2])), missingRequirements = inventory2.filter((row2) => !byId.has(row2.id)).map((row2) => row2.id), missingHandoff = tests2.filter((id8) => !handoff2.includes(id8));
+  const byId = new Map(rows3.map((row2) => [row2.requirement_id, row2])), missingRequirements = inventory2.filter((row2) => !byId.has(row2.id)).map((row2) => row2.id), missingHandoff = tests2.filter((id8) => !handoff2.includes(id8));
   const coverage3 = {
     method: "planning-membership-coverage/1",
     origin: "host_derived_from_validated_input_and_model_membership",
@@ -118983,7 +119011,7 @@ function suppliedInput(value) {
     (value.map ?? null) === null,
     "Use an explicit versioned packet for map input"
   );
-  const item2 = copy(value), source5 = {
+  const item = copy(value), source5 = {
     id: "work-item",
     kind: "intent",
     uri: value.url,
@@ -119007,7 +119035,7 @@ function suppliedInput(value) {
   const packet = {
     version: VERSION,
     captured_at: Object.hasOwn(value, "captured_at") ? value.captured_at : (/* @__PURE__ */ new Date()).toISOString(),
-    work_item: item2,
+    work_item: item,
     sources: [source5],
     map: null,
     input_projection: {
@@ -120299,20 +120327,20 @@ var WorkspaceResults = class {
     const input3 = workspacePublishSchema.parse(raw);
     const selected2 = [];
     let total = 0;
-    for (const item2 of input3.files) {
+    for (const item of input3.files) {
       signal?.throwIfAborted();
-      if (!isAbsolute11(item2.path) || await realpath13(item2.path) !== resolve8(item2.path))
+      if (!isAbsolute11(item.path) || await realpath13(item.path) !== resolve8(item.path))
         throw Error("Select a canonical absolute regular-file path.");
-      const bytes2 = await selectedBytes(item2.path, maximumFileBytes);
+      const bytes2 = await selectedBytes(item.path, maximumFileBytes);
       total += bytes2.length;
       if (total > maximumPackageBytes)
         throw Error("Selected files exceed the package limit.");
       selected2.push({
-        path: item2.path,
+        path: item.path,
         descriptor: {
-          key: item2.key,
-          name: item2.name,
-          role: item2.role,
+          key: item.key,
+          name: item.name,
+          role: item.role,
           bytes: bytes2.length,
           sha256: hash16(bytes2)
         }
@@ -120323,21 +120351,21 @@ var WorkspaceResults = class {
         "Supply publication metadata separately from explicit local files."
       );
     const metadata4 = resultPublicationInputSchema.parse(
-      { ...input3.selection, files: selected2.map((item2) => item2.descriptor) }
+      { ...input3.selection, files: selected2.map((item) => item.descriptor) }
     );
     const root5 = this.root(metadata4.kind, true);
     const reserved = receipt3.parse(await this.json(root5, signal, metadata4));
     const files = external_exports.array(file2).parse(reserved.files);
     if (files.length !== selected2.length || files.some(
-      (item2) => !selected2.some(
-        (local) => item2.key === local.descriptor.key && item2.bytes === local.descriptor.bytes && item2.sha256 === local.descriptor.sha256
+      (item) => !selected2.some(
+        (local) => item.key === local.descriptor.key && item.bytes === local.descriptor.bytes && item.sha256 === local.descriptor.sha256
       )
     ))
       throw Error("Core returned a different selected-file mapping.");
     if (reserved.state !== "pending") return reserved;
-    for (const item2 of selected2) {
+    for (const item of selected2) {
       signal?.throwIfAborted();
-      const stored2 = files.find((entry) => entry.key === item2.descriptor.key);
+      const stored2 = files.find((entry) => entry.key === item.descriptor.key);
       const result = await this.json(
         `${root5}/${reserved.publicationId}/files/${stored2.fileId}/upload-grant`,
         signal,
@@ -120345,8 +120373,8 @@ var WorkspaceResults = class {
       );
       if (external_exports.object({ verified: external_exports.literal(true) }).safeParse(result).success)
         continue;
-      const bytes2 = await selectedBytes(item2.path, maximumFileBytes);
-      if (bytes2.length !== item2.descriptor.bytes || hash16(bytes2) !== item2.descriptor.sha256)
+      const bytes2 = await selectedBytes(item.path, maximumFileBytes);
+      if (bytes2.length !== item.descriptor.bytes || hash16(bytes2) !== item.descriptor.sha256)
         throw Error(
           "Selected file changed. Preserve the original publication intent and reconcile its status."
         );
@@ -120420,7 +120448,7 @@ var WorkspaceResults = class {
         sourceSha256: metadata4.sourceManifestSha256
       },
       ...selected2.fileIds.map((id8) => {
-        const file3 = metadata4.files.find((item2) => item2.fileId === id8);
+        const file3 = metadata4.files.find((item) => item.fileId === id8);
         if (file3.state !== "available")
           throw Error("Customer file unavailable.");
         return {
@@ -120434,15 +120462,15 @@ var WorkspaceResults = class {
       })
     ];
     try {
-      for (const item2 of selections) {
+      for (const item of selections) {
         const response = customerResponse(
           customerWorkspaceDownloadSchema,
-          await this.json(item2.endpoint, signal, void 0, 6 * 1024 * 1024)
+          await this.json(item.endpoint, signal, void 0, 6 * 1024 * 1024)
         );
         const bytes2 = Buffer.from(response.data, "base64");
-        if (response.publicationId !== selected2.publicationId || response.fileId !== item2.fileId || response.sourceSha256 !== item2.sourceSha256 || response.sha256 !== item2.sha256 || "bytes" in item2 && response.bytes !== item2.bytes || bytes2.toString("base64") !== response.data || bytes2.byteLength !== response.bytes || hash16(bytes2) !== response.sha256)
+        if (response.publicationId !== selected2.publicationId || response.fileId !== item.fileId || response.sourceSha256 !== item.sourceSha256 || response.sha256 !== item.sha256 || "bytes" in item && response.bytes !== item.bytes || bytes2.toString("base64") !== response.data || bytes2.byteLength !== response.bytes || hash16(bytes2) !== response.sha256)
           throw Error("Customer download failed integrity verification.");
-        const path21 = join21(directory3, item2.name);
+        const path21 = join21(directory3, item.name);
         const output2 = await open13(
           path21,
           constants5.O_WRONLY | constants5.O_CREAT | constants5.O_EXCL | constants5.O_NOFOLLOW,
@@ -120454,7 +120482,7 @@ var WorkspaceResults = class {
           await output2.close();
         }
         stored2.push({
-          ...item2.fileId ? { fileId: item2.fileId } : {},
+          ...item.fileId ? { fileId: item.fileId } : {},
           path: path21,
           bytes: response.bytes,
           sha256: response.sha256,
@@ -120505,19 +120533,19 @@ var WorkspaceResults = class {
         ...selected2.fileIds.map((fileId) => ({
           endpoint: `${root5}/files/${fileId}/read-grant`,
           name: `${fileId}.bin`,
-          expected: files.find((item2) => item2.fileId === fileId)
+          expected: files.find((item) => item.fileId === fileId)
         }))
       ];
-      for (const item2 of requests) {
+      for (const item of requests) {
         signal?.throwIfAborted();
-        const value = await this.json(item2.endpoint, signal);
+        const value = await this.json(item.endpoint, signal);
         const descriptor = external_exports.object({
           sha256: external_exports.string().regex(/^[a-f0-9]{64}$/),
           bytes: external_exports.number().int().nonnegative().max(maximumFileBytes)
         }).parse(value);
-        if (item2.expected && (descriptor.sha256 !== item2.expected.sha256 || descriptor.bytes !== item2.expected.bytes))
+        if (item.expected && (descriptor.sha256 !== item.expected.sha256 || descriptor.bytes !== item.expected.bytes))
           throw Error("Core returned a different file identity.");
-        if (!item2.expected && descriptor.sha256 !== metadata4.manifestSha256)
+        if (!item.expected && descriptor.sha256 !== metadata4.manifestSha256)
           throw Error("Core returned a different sharing manifest identity.");
         const response = await this.transfer(value, "GET", signal);
         if (!response.ok || !response.body) {
@@ -120526,7 +120554,7 @@ var WorkspaceResults = class {
             "Workspace download was not available; obtain a fresh grant."
           );
         }
-        const path21 = join21(directory3, item2.name);
+        const path21 = join21(directory3, item.name);
         const output2 = await open13(
           path21,
           constants5.O_WRONLY | constants5.O_CREAT | constants5.O_EXCL | constants5.O_NOFOLLOW,
@@ -120559,7 +120587,7 @@ var WorkspaceResults = class {
         if (size !== descriptor.bytes || digest49.digest("hex") !== descriptor.sha256)
           throw Error("Workspace download failed integrity verification.");
         stored2.push({
-          ...item2.expected ? { fileId: item2.expected.fileId } : {},
+          ...item.expected ? { fileId: item.expected.fileId } : {},
           path: path21,
           ...descriptor
         });
@@ -120628,7 +120656,7 @@ function workspaceResultTools(service) {
       }
     })),
     async invoke(name, input3, signal) {
-      const entry = definitions.find((item2) => item2[0] === name);
+      const entry = definitions.find((item) => item[0] === name);
       if (!entry) throw Error("Unknown Workspace operation.");
       return entry[3](entry[2].parse(input3), signal);
     }
@@ -120667,7 +120695,7 @@ var SourceModelClient = class {
   async context(value, signal) {
     const selected2 = sourceModelSelectionSchema.parse(value);
     const discovered = selected2.repository ? (await this.available(signal)).items.filter(
-      (item2) => item2.fullName.toLowerCase() === selected2.repository.toLowerCase()
+      (item) => item.fullName.toLowerCase() === selected2.repository.toLowerCase()
     ) : void 0;
     if (discovered && discovered.length !== 1)
       throw Error(
@@ -121020,12 +121048,12 @@ async function readPageCaptureBinding(directory3, files, name, value) {
       return void 0;
     if (capture3.afterAction !== null) {
       const original = await member3("actions.json", 16 * 1024 * 1024);
-      const rows4 = external_exports.array(external_exports.unknown()).max(1e4).parse(
+      const rows3 = external_exports.array(external_exports.unknown()).max(1e4).parse(
         JSON.parse(
           new TextDecoder("utf-8", { fatal: true }).decode(original.bytes)
         )
       );
-      const matches = rows4.filter(
+      const matches = rows3.filter(
         (row2) => row2 !== null && typeof row2 === "object" && !Array.isArray(row2) && "index" in row2 && row2.index === capture3.afterAction
       );
       if (matches.length !== 1) return void 0;
@@ -121125,9 +121153,9 @@ function readResult(raw) {
   return row2;
 }
 function projectApplicationTabObservations(value) {
-  const rows4 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
+  const rows3 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
   let previousInventory;
-  return rows4.flatMap((raw, index2) => {
+  return rows3.flatMap((raw, index2) => {
     const row2 = readResult(raw);
     if (!row2) {
       const read5 = pageRead.safeParse(raw);
@@ -121267,14 +121295,14 @@ function pageFromObservation(text15, kind) {
   };
 }
 function projectIntermediatePageObservations(value) {
-  const rows4 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
-  const tabClosures = projectApplicationTabObservations(rows4);
+  const rows3 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
+  const tabClosures = projectApplicationTabObservations(rows3);
   const observations = [];
   let omittedObservations = 0;
   let knownCaptures = 0;
   let snapshots = 0;
   let searches = 0;
-  for (const raw of rows4) {
+  for (const raw of rows3) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw) || !("name" in raw) || raw.name !== "browser_snapshot" && raw.name !== "browser_find")
       continue;
     knownCaptures++;
@@ -121329,10 +121357,10 @@ var navigation = external_exports.object({
   }).optional()
 });
 function projectApplicationNavigation(value) {
-  const rows4 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
+  const rows3 = external_exports.array(external_exports.unknown()).max(1e4).parse(value);
   const actions = [];
   let omittedActions = 0;
-  for (const raw of rows4) {
+  for (const raw of rows3) {
     if (!raw || typeof raw !== "object" || !("name" in raw) || !["browser_navigate", "browser_navigate_back"].includes(String(raw.name)))
       continue;
     try {
@@ -121498,7 +121526,7 @@ function readAssessmentRecap(entry) {
   );
   const prefix = `runner-${hash18(requestId)}`;
   const summary2 = evidence2.map(object19).find(
-    (item2) => item2.id === `${prefix}-summary` && object19(item2.provenance).source === "native-runner-return" && typeof item2.text === "string" && hash18(item2.text) === jsonHash2(native2)
+    (item) => item.id === `${prefix}-summary` && object19(item.provenance).source === "native-runner-return" && typeof item.text === "string" && hash18(item.text) === jsonHash2(native2)
   );
   if (!summary2) return void 0;
   return {
@@ -121775,7 +121803,7 @@ async function bindPlannerRecapRuns(snapshot2, read5) {
       );
       if (!request4) continue;
       const run = snapshot2.entries.find(
-        (item2) => item2.kind === "runner" && item2.runId === request4.runId
+        (item) => item.kind === "runner" && item.runId === request4.runId
       );
       if (!run) continue;
       if (request4.recapSha256) {
@@ -121850,7 +121878,7 @@ import { dirname as dirname8, join as join23, basename, resolve as resolve9 } fr
 var nonempty6 = external_exports.string().refine((s) => Boolean(s.trim()));
 var hashId2 = external_exports.string().regex(/^[a-f0-9]{64}$/);
 var supportingStrings = external_exports.preprocess(
-  (value) => Array.isArray(value) ? value.filter((item2) => typeof item2 === "string") : [],
+  (value) => Array.isArray(value) ? value.filter((item) => typeof item === "string") : [],
   external_exports.array(external_exports.string())
 );
 var question = external_exports.object({
@@ -122465,7 +122493,7 @@ function projectArtifactJson(input3, protection) {
   if (typeof input3 === "number" || typeof input3 === "boolean")
     return protection.hasSecret(input3) ? "[REDACTED]" : input3;
   if (Array.isArray(input3))
-    return input3.map((item2) => projectArtifactJson(item2, protection));
+    return input3.map((item) => projectArtifactJson(item, protection));
   if (input3 && typeof input3 === "object") {
     const record15 = input3;
     const pairs = Object.entries(input3).map(
@@ -122515,9 +122543,9 @@ function projectAssessmentTask(request4, protection) {
     if (Array.isArray(value)) return value.map(project);
     if (value && typeof value === "object") {
       const pairs = Object.entries(value).map(
-        ([key5, item2]) => [
+        ([key5, item]) => [
           text15(key5),
-          privateKey.test(key5) ? "[REDACTED]" : project(item2)
+          privateKey.test(key5) ? "[REDACTED]" : project(item)
         ]
       );
       if (new Set(pairs.map(([key5]) => key5)).size !== pairs.length)
@@ -122651,17 +122679,17 @@ var quotes = (bindings2) => list6(bindings2).flatMap((raw) => {
     }
   ] : [];
 });
-function matchesStandaloneExpectation(item2, run, native2, scenarioId) {
-  if (item2.expected === native2.task) return true;
-  const original = record9(item2.original_test), provenance3 = record9(original.provenance), fragment2 = record9(record9(run.result).assessmentFragment), requestSha256 = record9(fragment2.provenance).requestSha256;
-  if (original.id !== scenarioId || original.text !== item2.expected || provenance3.source !== "caller-supplied-runner-scenario" || provenance3.runId !== run.runId || provenance3.resultSha256 !== run.resultSha256 || typeof requestSha256 !== "string" || !/^[a-f0-9]{64}$/.test(requestSha256) || provenance3.requestSha256 !== requestSha256 || typeof native2.task !== "string")
+function matchesStandaloneExpectation(item, run, native2, scenarioId) {
+  if (item.expected === native2.task) return true;
+  const original = record9(item.original_test), provenance3 = record9(original.provenance), fragment2 = record9(record9(run.result).assessmentFragment), requestSha256 = record9(fragment2.provenance).requestSha256;
+  if (original.id !== scenarioId || original.text !== item.expected || provenance3.source !== "caller-supplied-runner-scenario" || provenance3.runId !== run.runId || provenance3.resultSha256 !== run.resultSha256 || typeof requestSha256 !== "string" || !/^[a-f0-9]{64}$/.test(requestSha256) || provenance3.requestSha256 !== requestSha256 || typeof native2.task !== "string")
     return false;
   const projectScenario = (scenario) => projectAssessmentTask(
     { scenario, scenarioId, params: {}, target: {}, planRef: null },
     redactor5([])
   ).scenario;
   const projected = projectScenario(native2.task);
-  if (item2.expected === projected) return true;
+  if (item.expected === projected) return true;
   if (!digest34(run.runId) || !digest34(run.resultSha256)) return false;
   const legacy = text9(projected).replace(/\bhttps?:\/\/[^\s"<>]+/gi, (url2) => {
     const parsed = new URL(url2);
@@ -122669,9 +122697,9 @@ function matchesStandaloneExpectation(item2, run, native2, scenarioId) {
     parsed.hash = "";
     return parsed.toString();
   });
-  if (item2.expected === legacy) return true;
+  if (item.expected === legacy) return true;
   const structured = JSON.parse(native2.task);
-  return structured !== null && typeof structured === "object" && JSON.stringify(structured) === native2.task && item2.expected === JSON.stringify(projectScenario(structured));
+  return structured !== null && typeof structured === "object" && JSON.stringify(structured) === native2.task && item.expected === JSON.stringify(projectScenario(structured));
 }
 function assessedRunIds(assessment, entries) {
   const reported = list6(
@@ -122685,7 +122713,7 @@ function assessedRunIds(assessment, entries) {
     const outcomes = list6(
       record9(record9(run.result).assessmentFragment).outcomes
     );
-    return isPlannerRecapForRun(assessment, run) || outcomes.some((item2) => ids2.has(text9(record9(item2).id))) ? [run.runId] : [];
+    return isPlannerRecapForRun(assessment, run) || outcomes.some((item) => ids2.has(text9(record9(item).id))) ? [run.runId] : [];
   });
 }
 function projectTestAssessments(entries, run, runnerContext) {
@@ -122708,15 +122736,15 @@ function projectTestAssessments(entries, run, runnerContext) {
     const reported = list6(assessment.reported_outcomes).map(record9);
     const sameRecapRun = isPlannerRecapForRun(entry, run);
     return list6(assessment.test_results).flatMap((raw) => {
-      const item2 = record9(raw), original = tests2.find((test) => test.id === item2.test_id);
-      if (item2.additional_check === true) {
-        if (!plan || !sameRecapRun || original || selected2.includes(item2.test_id) || !equal3(item2.outcome_ids, [run.runId]))
+      const item = record9(raw), original = tests2.find((test) => test.id === item.test_id);
+      if (item.additional_check === true) {
+        if (!plan || !sameRecapRun || original || selected2.includes(item.test_id) || !equal3(item.outcome_ids, [run.runId]))
           return [];
         const projected2 = reportTestAssessmentSchema.safeParse({
           answerId: entry.answerId,
           resultSha256: entry.resultSha256,
           model: text9(record9(result.native_receipt).model_returned),
-          testId: item2.test_id,
+          testId: item.test_id,
           additionalCheck: true,
           scenarioTitle: "Test",
           verdict: "inconclusive",
@@ -122728,9 +122756,9 @@ function projectTestAssessments(entries, run, runnerContext) {
         });
         return projected2.success ? [projected2.data] : [];
       }
-      if (!original || !selected2.includes(item2.test_id) || !list6(item2.outcome_ids).length)
+      if (!original || !selected2.includes(item.test_id) || !list6(item.outcome_ids).length)
         return [];
-      if (!(sameRecapRun && equal3(item2.outcome_ids, [run.runId])) && !list6(item2.outcome_ids).every((id8) => {
+      if (!(sameRecapRun && equal3(item.outcome_ids, [run.runId])) && !list6(item.outcome_ids).every((id8) => {
         const outcome = outcomes.find((value) => value.id === id8);
         return outcome && (!standalone || outcome.test_id === correlation.scenarioId) && matchesReportedOutcome(
           outcome,
@@ -122742,11 +122770,11 @@ function projectTestAssessments(entries, run, runnerContext) {
         return [];
       try {
         if (standalone ? !matchesStandaloneExpectation(
-          item2,
+          item,
           run,
           native2,
           text9(correlation.scenarioId)
-        ) : !equal3(JSON.parse(text9(item2.expected)), original))
+        ) : !equal3(JSON.parse(text9(item.expected)), original))
           return [];
       } catch {
         return [];
@@ -122755,7 +122783,7 @@ function projectTestAssessments(entries, run, runnerContext) {
         runnerContext,
         run,
         text9(correlation.scenarioId),
-        item2.expected
+        item.expected
       ) : void 0;
       const originalScenario = record9(originalContext?.scenario);
       const scenarioTitle = text9(originalScenario.title).trim();
@@ -122764,29 +122792,29 @@ function projectTestAssessments(entries, run, runnerContext) {
       const customerQuotes = (bindings2) => projectCustomerBoundQuotes(bindings2).flatMap(
         (quote2) => quote2.state === "literal-source" && typeof quote2.text === "string" ? [{ sourceId: quote2.sourceId, text: quote2.text }] : []
       );
-      const safeEvidence = customerQuotes(item2.literal_bindings);
-      const safeSteps = list6(item2.observed_steps).map((step) => ({
+      const safeEvidence = customerQuotes(item.literal_bindings);
+      const safeSteps = list6(item.observed_steps).map((step) => ({
         description: text9(record9(step).description),
         evidence: customerQuotes(record9(step).literal_bindings)
       }));
       const projected = reportTestAssessmentSchema.safeParse({
         customerEvidence: safeEvidence,
         customerObservedSteps: safeSteps,
-        customerEvidenceIncomplete: safeEvidence.length !== list6(item2.literal_bindings).length || safeSteps.some(
-          (step, index2) => step.evidence.length !== list6(record9(list6(item2.observed_steps)[index2]).literal_bindings).length
+        customerEvidenceIncomplete: safeEvidence.length !== list6(item.literal_bindings).length || safeSteps.some(
+          (step, index2) => step.evidence.length !== list6(record9(list6(item.observed_steps)[index2]).literal_bindings).length
         ),
         answerId: entry.answerId,
         resultSha256: entry.resultSha256,
         model: text9(record9(result.native_receipt).model_returned),
-        testId: item2.test_id,
+        testId: item.test_id,
         ...scenarioTitle ? { scenarioTitle } : {},
         ...expectationAuthority ? { expectationAuthority } : {},
-        verdict: item2.verdict,
+        verdict: item.verdict,
         expected: expectedText || text9(record9(original.expected).text),
-        actual: typeof item2.actual === "string" ? item2.actual : null,
-        reason: text9(item2.reason),
-        evidence: quotes(item2.literal_bindings),
-        observedSteps: list6(item2.observed_steps).map((step) => ({
+        actual: typeof item.actual === "string" ? item.actual : null,
+        reason: text9(item.reason),
+        evidence: quotes(item.literal_bindings),
+        observedSteps: list6(item.observed_steps).map((step) => ({
           description: text9(record9(step).description),
           evidence: quotes(record9(step).literal_bindings)
         }))
@@ -122824,8 +122852,8 @@ async function bindReportRiskEvidence(view, read5) {
   for (const plan of view.plans) {
     const result = plan.result;
     if (!result || !Array.isArray(result.evidence)) continue;
-    for (const item2 of result.evidence) {
-      const parsed = evidence.safeParse(item2);
+    for (const item of result.evidence) {
+      const parsed = evidence.safeParse(item);
       if (!parsed.success) continue;
       const source5 = parsed.data;
       const selected2 = /^saved-risk:(changeRisk|riskFinder):([a-f0-9]{64})$/.exec(
@@ -122840,7 +122868,7 @@ async function bindReportRiskEvidence(view, read5) {
         );
         if (response.answerId !== selected2[2] || response.resultSha256 !== source5.revision || response.result.family !== selected2[1])
           continue;
-        retainCustomerRiskEvidence(item2, response.result);
+        retainCustomerRiskEvidence(item, response.result);
       } catch {
       }
     }
@@ -123087,8 +123115,8 @@ async function hasInitialNavigationBlock(data2, runId2, result) {
   const native2 = result.nativeResult;
   if (native2.executionState !== "incomplete" || native2.terminal.actor !== "harness" || native2.terminal.effects === "uncertain" || native2.calls !== 0 || native2.attemptedRequests !== 0 || native2.returnedBrowserInputs !== 0 || native2.mcpToolRequests !== 0 || native2.executionReport !== null)
     return false;
-  if (result.assessmentFragment.evidence.some((item2) => {
-    const source5 = external_exports.object({ provenance: external_exports.object({ source: external_exports.string() }) }).safeParse(item2);
+  if (result.assessmentFragment.evidence.some((item) => {
+    const source5 = external_exports.object({ provenance: external_exports.object({ source: external_exports.string() }) }).safeParse(item);
     return !source5.success || !["native-runner-return", "native-runner-reference"].includes(
       source5.data.provenance.source
     );
@@ -123688,7 +123716,7 @@ async function readCaseTraceTitle(data2, reportId, entry, target3) {
     );
     if (list16.state !== "listed") throw Error("Case evidence is unavailable.");
     artifactId = list16.artifacts.find(
-      (item2) => item2.name === "case-evidence.json"
+      (item) => item.name === "case-evidence.json"
     )?.artifactId;
     offset2 = list16.nextOffset;
   }
@@ -123737,7 +123765,7 @@ async function readCaseTraceTitle(data2, reportId, entry, target3) {
     throw Error("Case evidence belongs to another Plan.", { cause });
   }
   const selected2 = evidence2.cases.find(
-    (item2) => item2.testId === testId && item2.occurrence === target3.occurrence
+    (item) => item.testId === testId && item.occurrence === target3.occurrence
   );
   if (!selected2) throw Error("This case occurrence was not recorded.");
   const caseTitle = `Test case ${selected2.testId} \xB7 occurrence ${selected2.occurrence}`;
@@ -124274,9 +124302,9 @@ async function projectReportTrace(original) {
     if (!Array.isArray(snapshot2.html) || !Array.isArray(snapshot2.resourceOverrides))
       throw Error("Unsupported application snapshot");
     view.resourceOverrides = snapshot2.resourceOverrides.map((raw) => {
-      const item2 = object22(raw);
-      references(item2, "file", "sha1");
-      return pick2(item2, "url file sha1 ref");
+      const item = object22(raw);
+      references(item, "file", "sha1");
+      return pick2(item, "url file sha1 ref");
     });
     return { type: "frame-snapshot", snapshot: view };
   };
@@ -124401,14 +124429,14 @@ async function projectReportTrace(original) {
       return object22(JSON.parse(line));
     });
   };
-  const encode4 = (rows4) => Buffer.from(rows4.map((row2) => JSON.stringify(row2)).join("\n") + "\n");
+  const encode4 = (rows3) => Buffer.from(rows3.map((row2) => JSON.stringify(row2)).join("\n") + "\n");
   const traces = [...files.keys()].filter(
     (name) => /^[A-Za-z0-9_-]+\.trace$/.test(name)
   );
   if (!traces.length) throw Error("No supported trace stream");
   for (const name of traces) {
-    const rows4 = parse12(files.get(name));
-    const context = rows4.shift();
+    const rows3 = parse12(files.get(name));
+    const context = rows3.shift();
     if (!context || context.type !== "context-options" || typeof context.version !== "number" || ![8, 9, 10].includes(context.version))
       throw Error("Unsupported trace version");
     const options2 = context.options ? object22(context.options) : {};
@@ -124421,7 +124449,7 @@ async function projectReportTrace(original) {
       ...pick2(context, "wallTime monotonicTime")
     };
     const projected = [header2];
-    for (const row2 of rows4) {
+    for (const row2 of rows3) {
       const value = event2(row2);
       if (value) projected.push(value);
     }
@@ -124940,8 +124968,8 @@ function requestTestIndexes(result) {
   const plan = record10(native2.plan);
   const changeEvidence = new Set(
     list7(native2.evidence).map(record10).filter(
-      (item2) => item2.kind === "implementation" || text10(item2.uri).startsWith("kaijan-answer://changeRisk/")
-    ).map((item2) => text10(item2.id)).filter(Boolean)
+      (item) => item.kind === "implementation" || text10(item.uri).startsWith("kaijan-answer://changeRisk/")
+    ).map((item) => text10(item.id)).filter(Boolean)
   );
   const citesChange = (refs6) => list7(refs6).some((ref5) => changeEvidence.has(text10(record10(ref5).evidence_id)));
   const changeObjectives = new Set(
@@ -125199,7 +125227,7 @@ function summarizeTestPlans(view, includeCardDetails = false) {
   }
   const contextPr = view.pullRequests?.length === 1 ? view.pullRequests[0] : void 0;
   const pr = (view.pullRequests ?? []).find(
-    (item2) => item2.url === view.selectedPullRequestUrl
+    (item) => item.url === view.selectedPullRequestUrl
   ) ?? (contextPr && view.runs.some(
     (entry) => entry.assertions?.pullRequestUrl === null && entry.assertions.repository === contextPr.repository && entry.assertions.planRef.answerId === entry.planSourceId && entry.assertions.planRef.resultSha256 === entry.planResultSha256 && view.plans.some(
       (plan) => plan.sourceId === entry.planSourceId && Boolean(plan.resultSha256) && plan.resultSha256 === entry.planResultSha256
@@ -125463,8 +125491,8 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
         array3(plan.tests).map((test) => text11(object24(test).id))
       );
       const validCoverage = Boolean(
-        coverage3.length && new Set(coverage3.map((item2) => text11(item2.requirement_id))).size === coverage3.length && coverage3.every(
-          (item2) => text11(item2.requirement_id) && (item2.status === "proposed" || item2.status === "gap") && Array.isArray(item2.test_ids) && item2.test_ids.every(
+        coverage3.length && new Set(coverage3.map((item) => text11(item.requirement_id))).size === coverage3.length && coverage3.every(
+          (item) => text11(item.requirement_id) && (item.status === "proposed" || item.status === "gap") && Array.isArray(item.test_ids) && item.test_ids.every(
             (id8) => typeof id8 === "string" && testIds.has(id8)
           )
         )
@@ -125473,7 +125501,7 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
         base.facts.push({
           key: "proposed-requirement-links",
           label: "Requirements linked to tests",
-          value: `${coverage3.filter((item2) => item2.status === "proposed" && array3(item2.test_ids).length > 0).length}/${coverage3.length}`
+          value: `${coverage3.filter((item) => item.status === "proposed" && array3(item.test_ids).length > 0).length}/${coverage3.length}`
         });
       base.items = array3(plan.tests).map((raw) => {
         const t = object24(raw);
@@ -125565,11 +125593,11 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
           });
         }
       for (const key5 of ["ambiguities", "limitations", "disagreements"])
-        for (const item2 of array3(plan[key5]))
+        for (const item of array3(plan[key5]))
           base.items.push({
             id: key5,
             title: key5 === "disagreements" ? "Expectations to review" : key5,
-            lines: [typeof item2 === "string" ? item2 : JSON.stringify(item2)]
+            lines: [typeof item === "string" ? item : JSON.stringify(item)]
           });
       for (const source5 of projectCustomerPlanEvidence(data2.evidence, hash21)) {
         base.items.push({
@@ -125793,7 +125821,7 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
   let remainingItems = 1e3;
   const visible = options2.presentation === "export" ? sections : sections.map((section2) => {
     const items = [];
-    for (const item2 of section2.items) {
+    for (const item of section2.items) {
       if (remaining <= 0 || remainingItems <= 0) {
         limited = true;
         items.push({
@@ -125806,8 +125834,8 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
         break;
       }
       remainingItems--;
-      const id8 = bounded(item2.id), title = bounded(item2.title), lines = [];
-      for (const line of item2.lines.slice(0, 1e3)) {
+      const id8 = bounded(item.id), title = bounded(item.title), lines = [];
+      for (const line of item.lines.slice(0, 1e3)) {
         if (remaining <= 0) {
           limited = true;
           lines.push(
@@ -125817,9 +125845,9 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
         }
         lines.push(bounded(line));
       }
-      if (item2.lines.length > 1e3) limited = true;
+      if (item.lines.length > 1e3) limited = true;
       const citations2 = [];
-      for (const citation2 of item2.citations ?? []) {
+      for (const citation2 of item.citations ?? []) {
         if (remaining <= 0 || remainingItems <= 0) {
           limited = true;
           break;
@@ -125839,22 +125867,22 @@ function projectReport(snapshot2, associationEntries = snapshot2.entries, option
         id: id8,
         title,
         lines,
-        ...item2.role ? { role: item2.role } : {},
-        ...item2.expected ? {
+        ...item.role ? { role: item.role } : {},
+        ...item.expected ? {
           expected: {
-            text: item2.expected.text === null ? null : bounded(item2.expected.text),
-            authority: item2.expected.authority === null ? null : bounded(item2.expected.authority)
+            text: item.expected.text === null ? null : bounded(item.expected.text),
+            authority: item.expected.authority === null ? null : bounded(item.expected.authority)
           }
         } : {},
-        ...item2.detail ? { detail: true } : {},
-        ...item2.groups ? {
-          groups: item2.groups.filter((group) => group.start < lines.length).map((group) => ({
+        ...item.detail ? { detail: true } : {},
+        ...item.groups ? {
+          groups: item.groups.filter((group) => group.start < lines.length).map((group) => ({
             ...group,
             end: Math.min(group.end, lines.length)
           }))
         } : {},
-        ...item2.stepCount !== void 0 ? { stepCount: item2.stepCount } : {},
-        ...item2.citations ? { citations: citations2 } : {}
+        ...item.stepCount !== void 0 ? { stepCount: item.stepCount } : {},
+        ...item.citations ? { citations: citations2 } : {}
       });
     }
     return {
@@ -126414,7 +126442,7 @@ var Reports = class {
     reportTrace.parse(input3);
     const snapshot2 = await this.get(input3.reportId);
     const entry = snapshot2.entries.find(
-      (item2) => item2.kind === "runner" && item2.runId === input3.runId
+      (item) => item.kind === "runner" && item.runId === input3.runId
     );
     if (!entry)
       throw new Error("Runner operation is not selected in this report.");
@@ -126443,7 +126471,7 @@ var Reports = class {
     try {
       const snapshot2 = await this.get(input3.reportId);
       const entry = snapshot2.entries.find(
-        (item2) => item2.kind === "runner" && item2.runId === input3.runId
+        (item) => item.kind === "runner" && item.runId === input3.runId
       );
       if (!entry)
         throw new ReportReadFailure(void 0, "artifact_run_not_selected");
@@ -126463,7 +126491,7 @@ var Reports = class {
     try {
       const snapshot2 = await this.get(input3.reportId);
       const entry = snapshot2.entries.find(
-        (item2) => item2.kind === "runner" && item2.runId === input3.runId
+        (item) => item.kind === "runner" && item.runId === input3.runId
       );
       if (!entry)
         throw new ReportReadFailure(void 0, "artifact_run_not_selected");
@@ -126819,7 +126847,7 @@ Observed: ${tab.observedAt}` : [
       "actions.json",
       projectArtifactJson(JSON.parse(bytes2.toString("utf8")), protection)
     );
-    const rows4 = external_exports.object({
+    const rows3 = external_exports.object({
       actions: external_exports.array(
         external_exports.object({
           index: external_exports.number().int().positive(),
@@ -126830,9 +126858,9 @@ Observed: ${tab.observedAt}` : [
         })
       )
     }).parse(projected).actions;
-    if (new Set(rows4.map((row2) => row2.index)).size !== rows4.length)
+    if (new Set(rows3.map((row2) => row2.index)).size !== rows3.length)
       throw Error("Duplicate action index");
-    const typed = rows4.map((row2) => {
+    const typed = rows3.map((row2) => {
       const action3 = external_exports.object({
         path: external_exports.array(
           external_exports.union([
@@ -127117,7 +127145,7 @@ async function readAssessmentClarifications(data2, runId2, native2, protection, 
       runId2,
       native2
     );
-    const rows4 = [];
+    const rows3 = [];
     const secrets = [];
     const unavailableArtifacts = [];
     for (const file3 of manifest.files) {
@@ -127140,12 +127168,12 @@ async function readAssessmentClarifications(data2, runId2, native2, protection, 
         const originalQuestions = source5.request.questions;
         if (Array.isArray(originalQuestions) && originalQuestions.length !== row2.request.questions.length)
           unavailableArtifacts.push(file3.path);
-        rows4.push({ row: row2, file: file3 });
+        rows3.push({ row: row2, file: file3 });
       } catch {
         unavailableArtifacts.push(file3.path);
       }
     }
-    if (!rows4.length && unavailableArtifacts.length)
+    if (!rows3.length && unavailableArtifacts.length)
       return {
         state: "unavailable",
         reason: "clarification-evidence-unavailable"
@@ -127178,7 +127206,7 @@ async function readAssessmentClarifications(data2, runId2, native2, protection, 
       protection.addSecrets(inferredParameterSecrets(original.params));
     }
     const records = [];
-    for (const { row: row2, file: file3 } of rows4) {
+    for (const { row: row2, file: file3 } of rows3) {
       let projectionUnavailable = false;
       const project = (value) => {
         try {
@@ -127397,8 +127425,8 @@ import { randomUUID as randomUUID13 } from "node:crypto";
 function replies(signal) {
   const pending = /* @__PURE__ */ new Map();
   const close2 = () => {
-    for (const item2 of pending.values())
-      item2.reject(new Error("Runner review connection closed"));
+    for (const item of pending.values())
+      item.reject(new Error("Runner review connection closed"));
     pending.clear();
   };
   signal.addEventListener("abort", close2, { once: true });
@@ -127422,11 +127450,11 @@ function replies(signal) {
     },
     receive(frame) {
       if (typeof frame.id !== "string") return false;
-      const item2 = pending.get(frame.id);
-      if (!item2) return false;
+      const item = pending.get(frame.id);
+      if (!item) return false;
       pending.delete(frame.id);
-      if (typeof frame.error === "string") item2.reject(new Error(frame.error));
-      else item2.resolve(frame.result ?? null);
+      if (typeof frame.error === "string") item.reject(new Error(frame.error));
+      else item.resolve(frame.result ?? null);
       return true;
     },
     close() {
@@ -128140,8 +128168,8 @@ async function runnerPartialHandoff(directory3) {
           join36(directory3, file3),
           8 * 1024 * 1024
         );
-        const rows4 = JSON.parse(bytes2.toString("utf8"));
-        if (!Array.isArray(rows4)) throw Error("Invalid ledger");
+        const rows3 = JSON.parse(bytes2.toString("utf8"));
+        if (!Array.isArray(rows3)) throw Error("Invalid ledger");
         const counts = {
           returned: 0,
           completed: 0,
@@ -128151,7 +128179,7 @@ async function runnerPartialHandoff(directory3) {
           unresolved: 0,
           other: 0
         };
-        for (const row2 of rows4) {
+        for (const row2 of rows3) {
           const status2 = row2 && typeof row2 === "object" && "status" in row2 ? row2.status : null;
           if (typeof status2 === "string" && Object.hasOwn(counts, status2))
             counts[status2]++;
@@ -128278,8 +128306,8 @@ async function readRunnerConversation(directory3) {
         ...list8(response.output)
       ]),
       ...list8(finalRequest.input),
-      ...list8(finalResponse.output).filter((item2) => {
-        const type = object26(item2).type;
+      ...list8(finalResponse.output).filter((item) => {
+        const type = object26(item).type;
         return typeof type !== "string" || !["computer_call", "function_call"].includes(type);
       })
     ]
@@ -128464,12 +128492,12 @@ var workerSchema = external_exports.strictObject({
 });
 function parseRunnerValidationBinding(value) {
   const binding2 = bindingSchema2.parse(value);
-  if (new Set(binding2.operations.map((item2) => item2.requestKey)).size !== binding2.operations.length)
+  if (new Set(binding2.operations.map((item) => item.requestKey)).size !== binding2.operations.length)
     throw Error("Duplicate validation operation binding");
-  for (const item2 of binding2.operations) {
-    if (new Set(item2.faults.map((entry) => entry.id)).size !== item2.faults.length)
+  for (const item of binding2.operations) {
+    if (new Set(item.faults.map((entry) => entry.id)).size !== item.faults.length)
       throw Error("Duplicate validation fault binding");
-    if (binding2.route === "controlled" ? !item2.faults.length || item2.faults.some((entry) => entry.kind !== "controlled-response") : item2.faults.some((entry) => entry.kind === "controlled-response"))
+    if (binding2.route === "controlled" ? !item.faults.length || item.faults.some((entry) => entry.kind !== "controlled-response") : item.faults.some((entry) => entry.kind === "controlled-response"))
       throw Error(
         "Controlled responses require a sealed controlled-provider route"
       );
@@ -128487,7 +128515,7 @@ function selectRunnerValidation(binding2, scopeId, request4) {
   if (requestedHeadless !== void 0 && requestedHeadless !== (binding2.headless ?? false))
     throw Error("Validation headless mode mismatch; no dispatch");
   const selected2 = binding2.operations.find(
-    (item2) => item2.requestKey === request4.requestKey
+    (item) => item.requestKey === request4.requestKey
   );
   if (!selected2 || selected2.requestSha256 !== digest39(canonicalJson(request4)))
     throw Error("Validation operation mismatch; no dispatch");
@@ -129076,7 +129104,7 @@ var ComputerRunner = class {
                     terminal2,
                     nativeResult.executionReport
                   ),
-                  evidence_ids: evidence2.map((item2) => object27(item2).id),
+                  evidence_ids: evidence2.map((item) => object27(item).id),
                   provenance: {
                     ...provenance3,
                     source: typeof terminal2.answer === "string" || nativeResult.executionReport !== void 0 && nativeResult.executionReport !== null ? "native-runner-model-claim" : "native-runner-termination-record",
@@ -129701,8 +129729,8 @@ function mapShape(map2) {
     throw Error(
       "Unsupported retained map; expected source_inferred_visible_ui_map/2.0.0"
     );
-  for (const rows4 of [map2.pages, map2.elements, map2.click_navigation])
-    if (new Set(rows4.map((r) => r.id)).size !== rows4.length)
+  for (const rows3 of [map2.pages, map2.elements, map2.click_navigation])
+    if (new Set(rows3.map((r) => r.id)).size !== rows3.length)
       throw Error("Duplicate retained identity");
   const pages = new Set(map2.pages.map((p) => p.id)), elements = new Set(map2.elements.map((e2) => e2.id));
   if (map2.elements.some(
@@ -129751,9 +129779,9 @@ function createRetainedMapBundle(mapJson, corpus, { repository: repository2, all
     ranges.get(r.file_id).push(r);
   }
   const files = [];
-  for (const [id8, rows4] of ranges) {
+  for (const [id8, rows3] of ranges) {
     const file3 = byId.get(id8), merged = [];
-    for (const row2 of rows4.sort((a, b) => a.start - b.start || a.end - b.end)) {
+    for (const row2 of rows3.sort((a, b) => a.start - b.start || a.end - b.end)) {
       const last = merged.at(-1);
       if (last && row2.start <= last.end) last.end = Math.max(last.end, row2.end);
       else merged.push({ start: row2.start, end: row2.end });
@@ -130075,7 +130103,7 @@ var mapResponseBytes = 12 * 1024;
 var hash27 = (bytes2) => createHash61("sha256").update(bytes2).digest("hex");
 function immutable(value) {
   if (value && typeof value === "object") {
-    for (const item2 of Object.values(value)) immutable(item2);
+    for (const item of Object.values(value)) immutable(item);
     Object.freeze(value);
   }
   return value;
@@ -130085,9 +130113,9 @@ function parseMap(input3) {
   const selection4 = map2.sourceScope?.page_selection?.selected_page_ids;
   if (selection4 && (!selection4.length || new Set(selection4).size !== selection4.length || selection4.some((id8) => !map2.pages.some((page4) => page4.id === id8))))
     throw new Error("Focused page scope differs from map identities.");
-  for (const rows4 of [map2.pages, map2.controls, map2.navigation]) {
+  for (const rows3 of [map2.pages, map2.controls, map2.navigation]) {
     const ids2 = /* @__PURE__ */ new Set();
-    for (const row2 of rows4) {
+    for (const row2 of rows3) {
       if (ids2.has(row2.id)) throw new Error("Map identifiers are ambiguous.");
       ids2.add(row2.id);
     }
@@ -130395,9 +130423,9 @@ var ApplicationMapContext = class {
       return result;
     }
     const section2 = page4 ? params.section ?? "controls" : params.section ?? "pages";
-    let rows4;
+    let rows3;
     if (section2 === "scope")
-      rows4 = map2.sourceScope ? [
+      rows3 = map2.sourceScope ? [
         { kind: "work-item", text: map2.sourceScope.work_item },
         ...map2.sourceScope.included_paths.map((path21) => ({
           kind: "included-source",
@@ -130405,9 +130433,9 @@ var ApplicationMapContext = class {
         }))
       ] : [];
     else if (section2 === "source-connections")
-      rows4 = map2.sourceScope?.connections ?? [];
+      rows3 = map2.sourceScope?.connections ?? [];
     else if (section2 === "unexplored")
-      rows4 = map2.sourceScope ? [
+      rows3 = map2.sourceScope ? [
         ...map2.sourceScope.unknown_connections.map((text15) => ({
           kind: "unknown-connection",
           text: text15
@@ -130418,13 +130446,13 @@ var ApplicationMapContext = class {
         }))
       ] : [];
     else if (section2 === "graph")
-      rows4 = map2.navigation.filter((edge) => !selectedIds || selectedIds.has(edge.fromPageId)).map(({ id: id8, fromPageId, toPageId }) => ({
+      rows3 = map2.navigation.filter((edge) => !selectedIds || selectedIds.has(edge.fromPageId)).map(({ id: id8, fromPageId, toPageId }) => ({
         id: id8,
         fromPageId,
         toPageId
       }));
     else if (!page4)
-      rows4 = fragmentPages.map((p) => ({
+      rows3 = fragmentPages.map((p) => ({
         id: p.id,
         label: p.label,
         status: p.status,
@@ -130433,7 +130461,7 @@ var ApplicationMapContext = class {
         ...p.area ? { area: p.area } : {}
       }));
     else if (section2 === "navigation")
-      rows4 = navigation3.map((n) => ({
+      rows3 = navigation3.map((n) => ({
         id: n.id,
         elementId: n.elementId,
         fromPageId: n.fromPageId,
@@ -130441,9 +130469,9 @@ var ApplicationMapContext = class {
         route: n.route,
         condition: n.condition
       }));
-    else if (section2 === "issues") rows4 = page4.issues;
+    else if (section2 === "issues") rows3 = page4.issues;
     else
-      rows4 = controls.map((e2) => ({
+      rows3 = controls.map((e2) => ({
         id: e2.id,
         label: e2.label,
         kind: e2.kind,
@@ -130462,12 +130490,12 @@ var ApplicationMapContext = class {
       const cursor = cursorSchema.parse(
         JSON.parse(Buffer.from(params.cursor, "base64url").toString("utf8"))
       );
-      if (cursor.scope !== scope || cursor.offset > rows4.length)
+      if (cursor.scope !== scope || cursor.offset > rows3.length)
         throw new Error("Cursor differs from query.");
       offset2 = cursor.offset;
     }
     const limit = params.limit ?? (page4 ? 20 : 40);
-    const items = rows4.slice(offset2, offset2 + limit);
+    const items = rows3.slice(offset2, offset2 + limit);
     const envelope = () => ({
       ...base,
       section: section2,
@@ -130490,8 +130518,8 @@ var ApplicationMapContext = class {
         } : {}
       },
       items,
-      total: rows4.length,
-      nextCursor: offset2 + items.length < rows4.length ? Buffer.from(
+      total: rows3.length,
+      nextCursor: offset2 + items.length < rows3.length ? Buffer.from(
         JSON.stringify({ scope, offset: offset2 + items.length })
       ).toString("base64url") : null,
       expand: !page4 ? section2 === "pages" ? { pageId: "<items[].id>" } : null : section2 === "controls" ? { pageId: page4.id, elementId: "<items[].id>" } : null,
@@ -130579,9 +130607,9 @@ function readRetainedMap(bundle, {
       issue_count: (map2.issues ?? []).filter((i2) => i2.page_id === page4.id).length
     };
   };
-  let rows4;
+  let rows3;
   if (view === "pages")
-    rows4 = map2.pages.filter((p) => page_id === null || p.id === page_id).map((p) => ({
+    rows3 = map2.pages.filter((p) => page_id === null || p.id === page_id).map((p) => ({
       assertion: p,
       ...state2(p),
       original_citations: citations2(p.source_refs),
@@ -130592,12 +130620,12 @@ function readRetainedMap(bundle, {
       retained_element_count: map2.elements.filter((e2) => e2.page_id === p.id).length
     }));
   if (view === "elements")
-    rows4 = map2.elements.filter(selectedPage).map((e2) => ({
+    rows3 = map2.elements.filter(selectedPage).map((e2) => ({
       assertion: e2,
       original_citations: citations2(e2.source_refs)
     }));
   if (view === "relations")
-    rows4 = [
+    rows3 = [
       ...map2.elements.filter(selectedPage).map((e2) => ({
         kind: "contains",
         from: e2.parent_element_id === null ? { kind: "page", id: e2.page_id } : { kind: "element", id: e2.parent_element_id },
@@ -130613,7 +130641,7 @@ function readRetainedMap(bundle, {
       }))
     ];
   if (view === "issues")
-    rows4 = (map2.issues ?? []).flatMap((issue4, issue_index) => {
+    rows3 = (map2.issues ?? []).flatMap((issue4, issue_index) => {
       if (page_id !== null && issue4.page_id !== page_id || issue_kind !== null && issue4.kind !== issue_kind)
         return [];
       const { detail, ...metadata4 } = issue4;
@@ -130628,9 +130656,9 @@ function readRetainedMap(bundle, {
         origin: "lossless pagination of original issue details; no new diagnostic assertion"
       }));
     });
-  if (offset2 > rows4.length)
+  if (offset2 > rows3.length)
     throw Error("Map-read cursor exceeds retained population");
-  const items = rows4.slice(offset2, offset2 + limit), next2 = offset2 + items.length;
+  const items = rows3.slice(offset2, offset2 + limit), next2 = offset2 + items.length;
   return {
     schema_version: retainedMapReadVersion,
     repository: bundle.repository,
@@ -130644,9 +130672,9 @@ function readRetainedMap(bundle, {
     page_id,
     issue_kind,
     include_source,
-    total_items: rows4.length,
+    total_items: rows3.length,
     items,
-    next_cursor: next2 < rows4.length ? Buffer3.from(JSON.stringify({ scope, offset: next2 })).toString(
+    next_cursor: next2 < rows3.length ? Buffer3.from(JSON.stringify({ scope, offset: next2 })).toString(
       "base64url"
     ) : null,
     totals: {
@@ -131808,7 +131836,7 @@ function schemaErrors(value, schema, path21 = "$", errors = []) {
       errors.push({ path: path21, reason: "array_minimum" });
     else
       value.forEach(
-        (item2, index2) => schemaErrors(item2, schema.items, `${path21}[${index2}]`, errors)
+        (item, index2) => schemaErrors(item, schema.items, `${path21}[${index2}]`, errors)
       );
   } else if (schema.type === "null") {
     if (value !== null) errors.push({ path: path21, reason: "null_required" });
@@ -132146,10 +132174,10 @@ function constrainStepActionSources(schema, actions) {
       record13(refs6.items?.properties) && record13(refs6.items.properties.source_id) && record13(refs6.items.properties.action_index)
     );
     const choices = [...bySource].map(([sourceId, indexes]) => {
-      const item2 = structuredClone(refs6.items);
-      item2.properties.source_id = { type: "string", enum: [sourceId] };
-      item2.properties.action_index = indexSchema(indexes);
-      return item2;
+      const item = structuredClone(refs6.items);
+      item.properties.source_id = { type: "string", enum: [sourceId] };
+      item.properties.action_index = indexSchema(indexes);
+      return item;
     });
     refs6.items = choices.length === 1 ? choices[0] : { anyOf: choices };
     return true;
@@ -132163,7 +132191,7 @@ var hash32 = (value) => createHash66("sha256").update(value).digest("hex");
 var clone4 = (value) => JSON.parse(JSON.stringify(value));
 var object30 = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 var canonical3 = (value) => Array.isArray(value) ? value.map(canonical3) : object30(value) ? Object.fromEntries(
-  Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key5, item2]) => [key5, canonical3(item2)])
+  Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key5, item]) => [key5, canonical3(item)])
 ) : value;
 var nonempty8 = (value) => typeof value === "string" && value.trim().length > 0;
 var exact4 = (value, keys) => object30(value) && Object.keys(value).every((key5) => keys.includes(key5));
@@ -132471,14 +132499,14 @@ function sourceActions(prepared) {
     }
     if (!Array.isArray(value.actions)) return [];
     const indexes = /* @__PURE__ */ new Set();
-    const rows4 = [];
+    const rows3 = [];
     for (const row2 of value.actions) {
       if (!object30(row2)) return [];
       const action3 = selectedAction(row2.action);
       if (!Number.isSafeInteger(row2.index) || row2.index < 1 || indexes.has(row2.index) || !action3 || !actionStates.has(row2.status) || !validDate(row2.startedAt) || row2.endedAt !== void 0 && (!validDate(row2.endedAt) || Date.parse(row2.endedAt) < Date.parse(row2.startedAt)))
         return [];
       indexes.add(row2.index);
-      rows4.push({
+      rows3.push({
         source_id: source5.id,
         source_sha256: source5.sha256,
         evidence_id: source5.provenance.original_id,
@@ -132489,7 +132517,7 @@ function sourceActions(prepared) {
         ...row2.endedAt === void 0 ? {} : { ended_at: row2.endedAt }
       });
     }
-    return rows4.sort((a, b) => a.action_index - b.action_index);
+    return rows3.sort((a, b) => a.action_index - b.action_index);
   });
 }
 function exactResultGroup(prepared, testId, outcomeIds) {
@@ -133786,7 +133814,7 @@ function projectPlannerRecap(prepared, candidate) {
   };
   const results = ids2.map(
     (id8) => projectResult(
-      candidate.test_results.find((item2) => item2.test_id === id8),
+      candidate.test_results.find((item) => item.test_id === id8),
       id8,
       JSON.stringify(tests2.find((test) => test.id === id8))
     )
@@ -133966,7 +133994,7 @@ function projectAvailablePlannerRecap(prepared, candidate) {
       (row3, index3) => object42(row3) && row3.test_id === id8 ? [{ row: row3, index: index3 }] : []
     );
     const distinct = matches.filter(
-      (item2, index3) => !matches.slice(0, index3).some((previous2) => isDeepStrictEqual18(previous2.row, item2.row))
+      (item, index3) => !matches.slice(0, index3).some((previous2) => isDeepStrictEqual18(previous2.row, item.row))
     );
     if (distinct.length !== 1) {
       unresolved.push(id8);
@@ -134593,11 +134621,11 @@ function selectedRunSummary(selected2, snapshot2, runId2, resultSha256, nativeJu
     verdict: verdict2
   })) : projectTestAssessments(snapshot2.entries, runs[0]);
   const byTest = /* @__PURE__ */ new Map();
-  for (const item2 of assessments) {
-    if (!selected2.ids.includes(item2.testId)) continue;
-    const verdicts = byTest.get(item2.testId) ?? /* @__PURE__ */ new Set();
-    verdicts.add(item2.verdict);
-    byTest.set(item2.testId, verdicts);
+  for (const item of assessments) {
+    if (!selected2.ids.includes(item.testId)) continue;
+    const verdicts = byTest.get(item.testId) ?? /* @__PURE__ */ new Set();
+    verdicts.add(item.verdict);
+    byTest.set(item.testId, verdicts);
   }
   if (!byTest.size) return base;
   base.provenance = "saved-report-assessments/1";
@@ -134659,7 +134687,7 @@ var fields3 = (value, names) => {
     names.filter((name) => name in value).map((name) => [name, value[name]])
   );
 };
-var rows3 = (value) => Array.isArray(value) ? value : [];
+var rows2 = (value) => Array.isArray(value) ? value : [];
 var member = (value, key5) => value && typeof value === "object" && !Array.isArray(value) ? value[key5] : void 0;
 function executionSummary(value) {
   const native2 = member(value, "nativeResult");
@@ -134766,7 +134794,7 @@ function assessmentView2(value) {
             "execution_authenticated",
             "acceptance_decision"
           ]),
-          test_results: rows3(member(assessment, "test_results")).map(
+          test_results: rows2(member(assessment, "test_results")).map(
             (test) => ({
               ...fields3(test, [
                 "test_id",
@@ -134786,7 +134814,7 @@ function assessmentView2(value) {
                 "validation_errors"
               ]),
               ...member(test, "findings") ? {
-                findings: rows3(member(test, "findings")).map(
+                findings: rows2(member(test, "findings")).map(
                   (finding3) => fields3(finding3, [
                     "observation",
                     "reason",
@@ -134797,12 +134825,12 @@ function assessmentView2(value) {
                   ])
                 )
               } : {},
-              observed_steps: rows3(member(test, "observed_steps")).map(
+              observed_steps: rows2(member(test, "observed_steps")).map(
                 (step) => fields3(step, ["description", "citations"])
               )
             })
           ),
-          findings: rows3(member(assessment, "findings")).map((finding3) => ({
+          findings: rows2(member(assessment, "findings")).map((finding3) => ({
             ...fields3(finding3, [
               "id",
               "status",
@@ -141137,8 +141165,8 @@ pp$5.parseParenAndDistinguishExpression = function(canBeArrow, forInit) {
     return val;
   }
 };
-pp$5.parseParenItem = function(item2) {
-  return item2;
+pp$5.parseParenItem = function(item) {
+  return item;
 };
 pp$5.parseParenArrowList = function(startPos, startLoc, exprList, forInit) {
   return this.parseArrowExpression(this.startNodeAt(startPos, startLoc), exprList, false, forInit);
@@ -158848,7 +158876,7 @@ function capturedFrameworkImports(corpus, { angularResources = false, literalDyn
   }
   function family(name) {
     if (families2.has(name)) return families2.get(name);
-    const rows4 = [], errors = [], visited = /* @__PURE__ */ new Set();
+    const rows3 = [], errors = [], visited = /* @__PURE__ */ new Set();
     function visit3(current2, ancestors = /* @__PURE__ */ new Set()) {
       if (ancestors.has(current2)) {
         errors.push(diagnostic2("Captured project-reference cycle", current2));
@@ -158863,7 +158891,7 @@ function capturedFrameworkImports(corpus, { angularResources = false, literalDyn
         return;
       }
       const row2 = config2(current2);
-      rows4.push(row2);
+      rows3.push(row2);
       errors.push(...row2.errors);
       for (const reference2 of row2.references)
         visit3(
@@ -158872,7 +158900,7 @@ function capturedFrameworkImports(corpus, { angularResources = false, literalDyn
         );
     }
     visit3(name);
-    const result = { rows: rows4, errors };
+    const result = { rows: rows3, errors };
     families2.set(name, result);
     return result;
   }
@@ -158960,9 +158988,9 @@ function capturedFrameworkImports(corpus, { angularResources = false, literalDyn
           if (bindings2 && ts2.isNamespaceImport(bindings2))
             namespaces.add(bindings2.name.text);
           else if (bindings2) {
-            for (const item2 of bindings2.elements)
-              if (!item2.isTypeOnly && (item2.propertyName?.text ?? item2.name.text) === "Component")
-                components.add(item2.name.text);
+            for (const item of bindings2.elements)
+              if (!item.isTypeOnly && (item.propertyName?.text ?? item.name.text) === "Component")
+                components.add(item.name.text);
           }
         }
       for (const statement of ast.statements)
@@ -159068,14 +159096,14 @@ function chunks(sources, size = 16e3, overlap = 800) {
 function batches(items, maxChars = 4e4, maxItems = 40) {
   const out = [];
   let batch = [], chars2 = 0;
-  for (const item2 of items) {
-    const n = JSON.stringify(item2).length;
+  for (const item of items) {
+    const n = JSON.stringify(item).length;
     if (batch.length && (chars2 + n > maxChars || batch.length >= maxItems)) {
       out.push(batch);
       batch = [];
       chars2 = 0;
     }
-    batch.push(item2);
+    batch.push(item);
     chars2 += n;
   }
   if (batch.length) out.push(batch);
@@ -159114,11 +159142,11 @@ function imports2(sources, {
     ).map((r) => [r.file_id, r])
   ) : svelte || templateCandidates ? /* @__PURE__ */ new Map() : null;
   if (svelte) {
-    const rows4 = capturedSvelteImports(sources, {
+    const rows3 = capturedSvelteImports(sources, {
       layouts: svelteKit,
       packageExports: sveltePackageExports
     });
-    for (const row2 of rows4) {
+    for (const row2 of rows3) {
       if (framework)
         framework.set(
           row2.file_id,
@@ -160047,11 +160075,11 @@ async function* gitEntries(repo, revision2, { deadline = null, signal, env, prep
     ...options2
   });
   const listing = new TextDecoder2("utf-8", { fatal: true, ignoreBOM: true });
-  const rows4 = listing.decode(git(["ls-tree", "-rz", revision2])).split("\0").filter(Boolean).map((row2) => {
+  const rows3 = listing.decode(git(["ls-tree", "-rz", revision2])).split("\0").filter(Boolean).map((row2) => {
     const tab = row2.indexOf("	"), [mode, kind, oid] = row2.slice(0, tab).split(" ");
     return { mode, kind, oid, name: row2.slice(tab + 1) };
   });
-  if (prepare2) await prepare2(rows4, git);
+  if (prepare2) await prepare2(rows3, git);
   const child = runtime2.spawn("git", ["-C", repo, "cat-file", "--batch"], {
     stdio: ["pipe", "pipe", "ignore"],
     env
@@ -160088,7 +160116,7 @@ async function* gitEntries(repo, revision2, { deadline = null, signal, env, prep
   };
   let exitCode;
   try {
-    for (const { mode, kind, oid, name } of rows4) {
+    for (const { mode, kind, oid, name } of rows3) {
       runtime2.check();
       if (kind !== "blob") {
         yield [
@@ -160860,12 +160888,12 @@ function expressionFormat(input3) {
   expressionInstructions(input3);
   const f = structuredClone(bindingContextFormat(input3));
   f.name = "page_binding_source_expressions_v3";
-  const item2 = f.schema.properties.bindings.items;
+  const item = f.schema.properties.bindings.items;
   for (const key5 of ["identity", "parent_context", "display_condition"]) {
-    delete item2.properties[key5];
-    item2.required = item2.required.filter((k) => k !== key5);
+    delete item.properties[key5];
+    item.required = item.required.filter((k) => k !== key5);
   }
-  item2.properties.binding_source = {
+  item.properties.binding_source = {
     type: "array",
     minItems: 1,
     items: {
@@ -160888,14 +160916,14 @@ function expressionFormat(input3) {
       additionalProperties: false
     }
   };
-  item2.required.push("binding_source");
+  item.required.push("binding_source");
   if (input3.task_contract === sourceRoleContract) {
     f.name = "page_binding_source_roles_v4";
-    item2.properties.source_line_ids.minItems = 0;
-    const fragment2 = item2.properties.binding_source.items;
+    item.properties.source_line_ids.minItems = 0;
+    const fragment2 = item.properties.binding_source.items;
     delete fragment2.properties.quote;
     fragment2.required = fragment2.required.filter((k) => k !== "quote");
-    const established = structuredClone(item2), unresolved = structuredClone(item2);
+    const established = structuredClone(item), unresolved = structuredClone(item);
     established.properties.status.enum = ["established"];
     established.properties.implementation_paths.minItems = 1;
     established.properties.missing_context.maxItems = 0;
@@ -161031,7 +161059,7 @@ async function screenFolderSource({
         questionPolicy: declarativePageSeedPolicy
       });
       await a.save(base + "/request", request4);
-      let rows4;
+      let rows3;
       try {
         const r = await jev({
           ...request4,
@@ -161041,7 +161069,7 @@ async function screenFolderSource({
         await a.save(base + "/response", r);
         await a.save(base + "/receipt", jevReceipt(r));
         assertJevRouting(r);
-        rows4 = items.map((c) => {
+        rows3 = items.map((c) => {
           const p = r.answers[c.id]?.probability;
           if (!Number.isFinite(p) || p < 0 || p > 1)
             throw Error("Invalid seed probability");
@@ -161054,7 +161082,7 @@ async function screenFolderSource({
         });
         if (jevReceipt(r).cost_usd !== null) {
           for (const owner of owners) {
-            const row2 = rows4.find((row3) => row3.chunk_id === owner.chunk.id);
+            const row2 = rows3.find((row3) => row3.chunk_id === owner.chunk.id);
             await analysisCache2?.put(owner.key, {
               probability: row2.probability,
               origin: row2.origin,
@@ -161077,14 +161105,14 @@ async function screenFolderSource({
           for (const owner of owners) await owner.release?.();
         if (!await a.exists(base + "/receipt"))
           await a.save(base + "/receipt", jevReceipt(null));
-        rows4 = items.map((c) => ({
+        rows3 = items.map((c) => ({
           chunk_id: c.id,
           retained: true,
           origin: "unknown_or_unavailable"
         }));
       }
-      await a.save(base + "/decisions", [...reused, ...rows4]);
-      decisions.push(...rows4);
+      await a.save(base + "/decisions", [...reused, ...rows3]);
+      decisions.push(...rows3);
     },
     8
   );
@@ -161345,9 +161373,9 @@ init_define_LOKI_PR_CONTEXT_PINS();
 init_define_LOKI_TEST_PLANNING_PINS();
 init_define_LOKI_WORK_ITEM_RISK_INPUT_SCHEMA();
 init_define_LOKI_WORK_ITEM_RISK_PINS();
-function mergeSourceRanges(rows4) {
+function mergeSourceRanges(rows3) {
   const files = /* @__PURE__ */ new Map();
-  for (const { file_id, start, end } of rows4) {
+  for (const { file_id, start, end } of rows3) {
     if (typeof file_id !== "string" || !Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start)
       throw Error("Invalid source range");
     if (!files.has(file_id)) files.set(file_id, []);
@@ -161368,7 +161396,7 @@ function mergeSourceRanges(rows4) {
   }
   return result;
 }
-var rangeChars = (rows4) => rows4.reduce((n, r) => n + r.end - r.start, 0);
+var rangeChars = (rows3) => rows3.reduce((n, r) => n + r.end - r.start, 0);
 
 // ../ui-modeler/scripts/ui_binding_retrieval.mjs
 var bindingReadLimits = Object.freeze({
@@ -161722,9 +161750,9 @@ function appendSource(input3, identities, corpus, ranges) {
     if (!byPath.has(i2.path)) byPath.set(i2.path, []);
     byPath.get(i2.path).push(i2);
   }
-  const sources = [...byPath].map(([path21, rows4]) => ({
+  const sources = [...byPath].map(([path21, rows3]) => ({
     path: path21,
-    lines: rows4.sort((a, b) => parse11(a.ref).start - parse11(b.ref).start).map(({ id: id8, text: text15 }) => ({ id: id8, text: text15 }))
+    lines: rows3.sort((a, b) => parse11(a.ref).start - parse11(b.ref).start).map(({ id: id8, text: text15 }) => ({ id: id8, text: text15 }))
   }));
   return {
     input: { ...input3, sources },
@@ -162078,7 +162106,7 @@ function declaredIdentityCollisions(definitions) {
     if (!groups.has(key5)) groups.set(key5, []);
     groups.get(key5).push(index2);
   }
-  return [...groups.values()].filter((rows4) => rows4.length > 1).map((definition_indices) => ({
+  return [...groups.values()].filter((rows3) => rows3.length > 1).map((definition_indices) => ({
     definition_indices,
     observed: "Identical declared implementation-file ID sets and identity-role/source-line-ID records. Labels and general evidence may differ. No semantic equivalence verdict."
   }));
@@ -162824,8 +162852,8 @@ function suppliedSourceIdSchema(ids2) {
       children.get(ch).push(value);
     }
     const suffixes = /* @__PURE__ */ new Map();
-    for (const [ch, rows4] of children) {
-      const suffix = branch(rows4, offset2 + 1);
+    for (const [ch, rows3] of children) {
+      const suffix = branch(rows3, offset2 + 1);
       if (!suffixes.has(suffix)) suffixes.set(suffix, []);
       suffixes.get(suffix).push(ch);
     }
@@ -162900,13 +162928,13 @@ function idsForRefs(refs6, identities) {
   return [
     ...new Set(
       refs6.flatMap((ref5) => {
-        const r = parseBindingRef(ref5), rows4 = identities.filter((i2) => {
+        const r = parseBindingRef(ref5), rows3 = identities.filter((i2) => {
           const x = parseBindingRef(i2.ref);
           return x.file_id === r.file_id && x.start >= r.start && x.end <= r.end;
-        }), union2 = mergeSourceRanges(rows4.map((i2) => parseBindingRef(i2.ref)));
+        }), union2 = mergeSourceRanges(rows3.map((i2) => parseBindingRef(i2.ref)));
         if (union2.length !== 1 || union2[0].file_id !== r.file_id || union2[0].start !== r.start || union2[0].end !== r.end)
           throw Error("Citation cannot be represented by exact supplied IDs");
-        return rows4.map((i2) => i2.id);
+        return rows3.map((i2) => i2.id);
       })
     )
   ];
@@ -162922,12 +162950,12 @@ function bindingRefLookup(identities) {
     ...new Set(
       refs6.flatMap((ref5) => {
         if (cache.has(ref5)) return cache.get(ref5);
-        const r = parseBindingRef(ref5), rows4 = (files.get(r.file_id) ?? []).filter(
+        const r = parseBindingRef(ref5), rows3 = (files.get(r.file_id) ?? []).filter(
           ({ range: x }) => x.start >= r.start && x.end <= r.end
-        ), union2 = mergeSourceRanges(rows4.map(({ range }) => range));
+        ), union2 = mergeSourceRanges(rows3.map(({ range }) => range));
         if (union2.length !== 1 || union2[0].file_id !== r.file_id || union2[0].start !== r.start || union2[0].end !== r.end)
           throw Error("Citation cannot be represented by exact supplied IDs");
-        const ids2 = rows4.map(({ id: id8 }) => id8);
+        const ids2 = rows3.map(({ id: id8 }) => id8);
         cache.set(ref5, ids2);
         return ids2;
       })
@@ -163358,11 +163386,11 @@ function inlineAssignmentFormat(context, pages) {
 }
 function assignmentFormat(context, pages) {
   const result = inlineAssignmentFormat(context, pages);
-  const rows4 = result.schema.properties.candidate_dispositions.properties;
-  const first2 = Object.values(rows4)[0];
+  const rows3 = result.schema.properties.candidate_dispositions.properties;
+  const first2 = Object.values(rows3)[0];
   if (!first2) throw Error("Assignments require candidates");
-  for (const id8 of Object.keys(rows4))
-    rows4[id8] = { $ref: "#/$defs/candidate_disposition" };
+  for (const id8 of Object.keys(rows3))
+    rows3[id8] = { $ref: "#/$defs/candidate_disposition" };
   result.schema.$defs = { candidate_disposition: first2 };
   return result;
 }
@@ -163670,7 +163698,7 @@ async function screenVisibleRound({
         )
       };
       await a.save(b + "/request", request4);
-      let rows4;
+      let rows3;
       try {
         const response = await runEvaluate({
           ...request4,
@@ -163681,7 +163709,7 @@ async function screenVisibleRound({
         const receipt4 = jevReceipt(response);
         await a.save(b + "/receipt", receipt4);
         filterReceipts.push({ receipt: receipt4, response });
-        rows4 = contextDecisions(response, items);
+        rows3 = contextDecisions(response, items);
       } catch (error62) {
         if (error62.code === "FOLDER_RUN_LIMIT") throw error62;
         await a.save(b + "/error", { error: error62.message });
@@ -163690,15 +163718,15 @@ async function screenVisibleRound({
           await a.save(b + "/receipt", receipt4);
           filterReceipts.push({ receipt: receipt4 });
         }
-        rows4 = items.map((c) => ({
+        rows3 = items.map((c) => ({
           id: c.id,
           retained: true,
           origin: "unknown_or_unavailable",
           probability: null
         }));
       }
-      await a.save(b + "/decisions", rows4);
-      decisions.push(...rows4);
+      await a.save(b + "/decisions", rows3);
+      decisions.push(...rows3);
     },
     2
   );
@@ -164283,7 +164311,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
   await a.save("corpus", corpus);
   await a.save("registry-result", registry2);
   await a.save("import-index", context.index);
-  const rows4 = [], filterReceipts = [], modelReceipts = [], additionalContexts = [], filePaths = visibleFileCatalog(corpus, catalogFormat);
+  const rows3 = [], filterReceipts = [], modelReceipts = [], additionalContexts = [], filePaths = visibleFileCatalog(corpus, catalogFormat);
   await pool(
     selected2.map((i2) => ({ page: registry2.pages[i2], i: i2 })),
     async ({ page: page4, i: i2 }) => {
@@ -164395,7 +164423,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
           previous2 = judgment;
         }
         await a.save(base + "/result", result);
-        rows4.push({
+        rows3.push({
           index: i2,
           validation: result.validation,
           elements: result.judgment.elements.length,
@@ -164415,7 +164443,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
         if (error62.code === "FOLDER_RUN_LIMIT" || error62.code === "MODEL_SCHEMA_REJECTED")
           throw error62;
         await a.save(base + "/failure", { page: page4, error: error62.message });
-        rows4.push({ index: i2, validation: "failed", error: error62.message });
+        rows3.push({ index: i2, validation: "failed", error: error62.message });
         log(JSON.stringify({ page: i2, error: error62.message }));
       }
     },
@@ -164439,9 +164467,9 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
     } : {},
     ...pageIds.length ? {
       selected_pages: selected2.length,
-      copied_pages: rows4.filter((r) => r.copied).length
+      copied_pages: rows3.filter((r) => r.copied).length
     } : {},
-    rows: rows4,
+    rows: rows3,
     ...summarizeJevReceipts(filterReceipts),
     model_requests: modelReceipts.length,
     model_usd: summarizeModelReceipts(modelReceipts).known_new_usd,
@@ -164800,21 +164828,21 @@ function finding2(stage, kind, claimId, claim2, targets) {
 function summarize(review) {
   review.coverage = Object.fromEntries(
     ["page_identity", "visible_elements"].map((stage) => {
-      const rows4 = review.findings.filter((r) => r.stage === stage);
+      const rows3 = review.findings.filter((r) => r.stage === stage);
       return [
         stage,
         {
-          recorded_claims: rows4.length,
+          recorded_claims: rows3.length,
           ...Object.fromEntries(
             coverageStates.map((s) => [
               s,
-              rows4.filter((r) => r.coverage === s).length
+              rows3.filter((r) => r.coverage === s).length
             ])
           ),
           verdicts: Object.fromEntries(
             statuses.map((s) => [
               s,
-              rows4.filter((r) => r.coverage === "reviewed" && r.verdict === s).length
+              rows3.filter((r) => r.coverage === "reviewed" && r.verdict === s).length
             ])
           )
         }
@@ -164916,7 +164944,7 @@ function pageRows(binding2, registry2, corpus) {
     "batch offset"
   );
   const pageIds = new Set(registry2.pages.map((p) => p.id));
-  const rows4 = binding2.claims.map((c) => {
+  const rows3 = binding2.claims.map((c) => {
     let ids2;
     if (c.kind === "definition") {
       equal5(
@@ -164963,7 +164991,7 @@ function pageRows(binding2, registry2, corpus) {
     Object.keys(registry2.page_claim_dispositions).sort(),
     "equivalence population"
   );
-  return { rows: rows4, lines };
+  return { rows: rows3, lines };
 }
 async function loadMapReviews(run, protocol, corpus, registry2, results, map2) {
   const identity2 = {
@@ -165027,13 +165055,13 @@ async function loadMapReviews(run, protocol, corpus, registry2, results, map2) {
       binding2.source_protocol_hash,
       "page generation protocol"
     );
-    const { rows: rows4, lines } = pageRows(binding2, registry2, corpus);
+    const { rows: rows3, lines } = pageRows(binding2, registry2, corpus);
     review.findings = [
-      ...rows4,
+      ...rows3,
       ...review.findings.filter((r) => r.stage !== "page_identity")
     ];
     review.page_claim_population = "recorded";
-    const byId = new Map(rows4.map((r) => [r.claim_id, r]));
+    const byId = new Map(rows3.map((r) => [r.claim_id, r]));
     await load(pageRun, "page-review/coverage", "page_identity/coverage");
     for (const batch of binding2.batches) {
       if (!Number.isSafeInteger(batch.offset) || batch.offset < 0)
@@ -165536,8 +165564,8 @@ function pageContextPlan(state2, corpus, {
   const groups = [];
   let group = [];
   for (const c of chunks2) {
-    const bytes2 = (rows4) => Buffer11.byteLength(
-      JSON.stringify(pageContextRequest(state2.input.page, rows4))
+    const bytes2 = (rows3) => Buffer11.byteLength(
+      JSON.stringify(pageContextRequest(state2.input.page, rows3))
     );
     if (bytes2([c]) > maxRequestBytes)
       throw Error(
@@ -165663,7 +165691,7 @@ async function expandJevPageContext({
     async ({ items, index: index2 }) => {
       const b = base + "/" + index2, request4 = pageContextRequest(state2.input.page, items);
       await store2.save(b + "/request", request4);
-      let rows4;
+      let rows3;
       try {
         const response = await evaluate2({
           ...request4,
@@ -165674,7 +165702,7 @@ async function expandJevPageContext({
         const receipt4 = jevReceipt(response);
         await store2.save(b + "/receipt", receipt4);
         receipts.push(receipt4);
-        rows4 = contextDecisions(response, items, plan.threshold);
+        rows3 = contextDecisions(response, items, plan.threshold);
       } catch (error62) {
         if (error62.code === "FOLDER_RUN_LIMIT") throw error62;
         await store2.save(b + "/error", { error: error62.message });
@@ -165683,15 +165711,15 @@ async function expandJevPageContext({
           await store2.save(b + "/receipt", receipt4);
           receipts.push(receipt4);
         }
-        rows4 = items.map((c) => ({
+        rows3 = items.map((c) => ({
           id: c.id,
           probability: null,
           retained: true,
           origin: "unknown_or_unavailable"
         }));
       }
-      await store2.save(b + "/decisions", rows4);
-      decisions.push(...rows4);
+      await store2.save(b + "/decisions", rows3);
+      decisions.push(...rows3);
     },
     2
   );
@@ -165790,10 +165818,10 @@ var globalLimits = {
   source_characters: 16e5,
   request_characters: 4e6
 };
-var projectDisposition = (rows4, identities, prefix = "") => {
+var projectDisposition = (rows3, identities, prefix = "") => {
   const refs6 = new Map(identities.map((r) => [r.id, r.ref]));
   return Object.fromEntries(
-    Object.entries(rows4).map(([id8, { source_line_ids, page_ids, ...d }]) => [
+    Object.entries(rows3).map(([id8, { source_line_ids, page_ids, ...d }]) => [
       id8,
       {
         ...d,
@@ -167363,11 +167391,11 @@ function pathScreenRequest(items, workItem, hints) {
       paths: items
     },
     questions: Object.fromEntries(
-      items.map((item2) => [
-        item2.id,
+      items.map((item) => [
+        item.id,
         {
           type: "boolean",
-          instructions: `Could path ${item2.id} be relevant to this work item or its material dependencies?`
+          instructions: `Could path ${item.id} be relevant to this work item or its material dependencies?`
         }
       ])
     )
@@ -167392,20 +167420,20 @@ async function screenFocusedPaths({
   }));
   const groups = [];
   let current2 = [];
-  const bytes2 = (rows5) => Buffer12.byteLength(JSON.stringify(pathScreenRequest(rows5, workItem, hints)));
-  for (const item2 of items) {
-    if (current2.length && (current2.length === 400 || bytes2([...current2, item2]) > maxRequestBytes)) {
+  const bytes2 = (rows4) => Buffer12.byteLength(JSON.stringify(pathScreenRequest(rows4, workItem, hints)));
+  for (const item of items) {
+    if (current2.length && (current2.length === 400 || bytes2([...current2, item]) > maxRequestBytes)) {
       groups.push(current2);
       current2 = [];
     }
-    if (bytes2([item2]) > maxRequestBytes)
+    if (bytes2([item]) > maxRequestBytes)
       throw Error(
         "Complete path-screening request exceeds the native JEV byte envelope; no clipping"
       );
-    current2.push(item2);
+    current2.push(item);
   }
   if (current2.length) groups.push(current2);
-  const rows4 = [], receipts = [];
+  const rows3 = [], receipts = [];
   await pool(
     groups.map((items2, index2) => ({ items: items2, index: index2 })),
     async ({ items: items2, index: index2 }) => {
@@ -167422,7 +167450,7 @@ async function screenFocusedPaths({
           new_provider_requests: 0,
           new_known_usd: 0
         });
-        rows4.push(...previous2.rows);
+        rows3.push(...previous2.rows);
         receipts.push({
           batch: index2,
           candidates: items2.length,
@@ -167454,7 +167482,7 @@ async function screenFocusedPaths({
           signal: decisions[index3].origin === "unknown_or_unavailable" ? "uncertain; remains eligible" : "weak path-only relevance; not an exclusion",
           ...decisions[index3].reason ? { reason: decisions[index3].reason } : {}
         }));
-        rows4.push(...selected2);
+        rows3.push(...selected2);
         receipts.push({
           batch: index2,
           candidates: items2.length,
@@ -167484,7 +167512,7 @@ async function screenFocusedPaths({
           not_dispatched: Boolean(error62.notDispatched),
           receipt: jevReceipt(response)
         });
-        rows4.push(
+        rows3.push(
           ...items2.map(({ path: path21 }) => ({
             path: path21,
             probability: null,
@@ -167509,7 +167537,7 @@ async function screenFocusedPaths({
     batch_sizes: groups.map((group) => group.length),
     max_request_bytes: maxRequestBytes,
     receipts,
-    ranked_paths: rows4.sort(
+    ranked_paths: rows3.sort(
       (a, b) => (b.probability ?? 0.5) - (a.probability ?? 0.5) || a.path.localeCompare(b.path, "en")
     ),
     excluded_paths: [],
@@ -169366,19 +169394,19 @@ function createCapabilityCatalog(services, options2 = {}) {
         mimeType: mapUiMime
       }
     ] : [],
-    async readResource(uri2) {
-      if (testPlanUi && uri2 === testPlanCardUri)
+    async readResource(uri) {
+      if (testPlanUi && uri === testPlanCardUri)
         return readTestPlanCard(panelUi);
       if (!componentUi)
         throw new CapabilityCatalogError(
           testPlanUi ? "This resource is unavailable in Test plan presentation mode." : "Custom UI is disabled; present tool results in chat."
         );
-      if (!mapsEnabled || uri2 !== mapUiUri)
+      if (!mapsEnabled || uri !== mapUiUri)
         throw new CapabilityCatalogError("Unknown Loki resource.");
       return readMapUi();
     },
     async invoke(name, args = {}, invocation = {}) {
-      const tool2 = tools.find((item2) => item2.name === name);
+      const tool2 = tools.find((item) => item.name === name);
       if (!tool2) throw new CapabilityCatalogError("Unsupported Loki tool.");
       const input3 = tool2.input.safeParse(args);
       if (!input3.success)
@@ -169418,7 +169446,7 @@ function createCapabilityCatalog(services, options2 = {}) {
       return result;
     },
     validateOutput(name, result) {
-      const tool2 = tools.find((item2) => item2.name === name);
+      const tool2 = tools.find((item) => item.name === name);
       if (tool2 && "output" in tool2 && tool2.output) tool2.output.parse(result);
     },
     failureOutput(name, error62) {
