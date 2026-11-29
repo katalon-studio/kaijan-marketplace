@@ -17,7 +17,9 @@ Environment using `kaijan_aut_list` and `kaijan_environment_list`. Call
 when the task concerns a PR, `pullRequest: { repository, number }`. Use the
 repository slug and PR number. Core reads the connected GitHub source.
 Read the returned `planId` with `kaijan_plan_get`. Give the person the
-saved tests or the progress message. A Run requires a separate request.
+saved tests or the progress message. If Core returns `plan.reportId`, use it
+with `kaijan_report_show` to show the saved Plan. A Run requires a separate
+request.
 
 The remaining planning input instructions apply to servers advertising
 the earlier Plan schema. When such a Core advertises `kaijan_session_get`,

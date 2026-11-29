@@ -71,6 +71,7 @@ export const SCHEMA = obj({
       objective_ids: arr(S),
       priority: S,
       reason: S,
+      risks: { ...arr(S), minItems: 1 },
       prerequisites: arr(S),
       steps: arr(S),
       expected: obj({
@@ -222,19 +223,23 @@ export function evidenceCatalog(packet) {
     });
   return result;
 }
+function retainedTestSchema(schema, tests) {
+  // New requests require risks and titles. Retained Plans may predate either field.
+  const testSchema = schema.properties.tests.items;
+  for (const field of ["title", "risks"]) {
+    if (
+      Array.isArray(tests) &&
+      tests.every((test) => object(test) && !Object.hasOwn(test, field))
+    ) {
+      delete testSchema.properties[field];
+      testSchema.required = testSchema.required.filter((key) => key !== field);
+    }
+  }
+  return schema;
+}
 export function validatePlan(plan, packet) {
   validateInput(packet);
-  // Saved plans from before action titles remain valid supplement inputs.
-  // New model requests require title through SCHEMA; never rewrite old bytes.
-  const schema = structuredClone(SCHEMA);
-  if (
-    Array.isArray(plan?.tests) &&
-    plan.tests.every((test) => object(test) && !Object.hasOwn(test, "title"))
-  ) {
-    delete schema.properties.tests.items.properties.title;
-    schema.properties.tests.items.required =
-      schema.properties.tests.items.required.filter((key) => key !== "title");
-  }
+  const schema = retainedTestSchema(structuredClone(SCHEMA), plan?.tests);
   validateSchema(plan, schema);
   const sources = new Map(packet.sources.map((s) => [s.id, s])),
     computed = evidenceCatalog(packet);
@@ -572,7 +577,10 @@ export function generationSchemaFor(packet) {
   return schema;
 }
 export function projectGeneratedPlan(value, packet) {
-  validateSchema(value, generationShape(SCHEMA));
+  validateSchema(
+    value,
+    retainedTestSchema(generationShape(SCHEMA), value?.tests),
+  );
   const outlined = value.test_outline.map((test) => test.id);
   const defined = value.tests.map((test) => test.id);
   need(

@@ -14,6 +14,11 @@ use `kaijan_ui_show_report` with the same `runId`. To inspect evidence, use
 `kaijan_run_read_artifact` with the Run ID, then select an `artifactId`
 from its listing.
 
+For a cloud Plan, read its public `planId` with `kaijan_plan_get` in the
+original chat. If Core returns `plan.reportId`, use it with
+`kaijan_report_show` for the panel or `kaijan_report_get` for data in chat.
+Otherwise, use the saved tests returned by Plan Get.
+
 For an earlier Core reply with a `sessionId`, read it with
 `kaijan_session_get` to find the saved `reportId`. Pass just that
 `reportId` to Core's `kaijan_report_show` for the panel or
