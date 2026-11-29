@@ -139,7 +139,7 @@ try {
 } catch {
   // File, parser, and store errors can contain input values.
   process.stderr.write(
-    "Configuration was not confirmed. Check the local file, field names, and current Configuration revision. Use save --from-file PATH --secret FIELD=VARIABLE with --name NAME --application URL, or with --id ID --revision REVISION. Include --aut-id AUT_ID when creating a Test Environment. Read the Configuration before retrying.\n",
+    "Configuration was not confirmed. Check the local file, field names, and current Configuration revision. For the first save, follow the command for your Test Environment in references/private-parameters.md. For an update, read the saved Configuration and use its ID and revision.\n",
   );
   process.exitCode = 1;
 }

@@ -62551,6 +62551,39 @@ function invalidParams(message, data) {
 function supportsPersonalChrome(selected) {
   return selected.services?.computerRunner?.supportsChromeRun?.() === true;
 }
+var workInput = external_exports.union([
+  external_exports.strictObject({ planId: external_exports.uuid(), attemptId: external_exports.uuid() }),
+  external_exports.strictObject({ runId: external_exports.uuid() })
+]);
+var desktopTools = [
+  {
+    name: "kaijan_connect",
+    description: "Sign in to Kaijan during setup.",
+    inputSchema: external_exports.toJSONSchema(external_exports.strictObject({}))
+  },
+  {
+    name: "kaijan_client_work",
+    description: "Start or reuse the Client on this computer for the Plan attempt or selected Run returned by Core.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        planId: { type: "string", format: "uuid" },
+        attemptId: { type: "string", format: "uuid" },
+        runId: { type: "string", format: "uuid" }
+      },
+      oneOf: [
+        { required: ["planId", "attemptId"], not: { required: ["runId"] } },
+        {
+          required: ["runId"],
+          not: {
+            anyOf: [{ required: ["planId"] }, { required: ["attemptId"] }]
+          }
+        }
+      ],
+      additionalProperties: false
+    }
+  }
+];
 function capabilityMcpRegistration(session, setup) {
   const controls = session.customerReportPresentation !== "chat" && typeof session.catalog.reportRenderControl === "function" ? [
     {
@@ -62598,7 +62631,7 @@ function capabilityMcpRegistration(session, setup) {
       if (host === "claude_code") return claudeToolDefinition(definition);
       if (host === "codex") return codexToolDefinition(definition);
       return definition;
-    }),
+    }).concat(session.desktopBroker ? desktopTools : []),
     // Draft activity stays local. Core's existing completed-feedback event is
     // the feedback record; do not upload autosave/progress metrics from forms.
     observabilityControls: [
@@ -62687,6 +62720,46 @@ ${customerInstructions}` : customerInstructions
       ...request3.params,
       name: operationToolName(request3.params.name)
     };
+    if (session.desktopBroker && params.name === "kaijan_connect") {
+      if (!external_exports.strictObject({}).safeParse(params.arguments ?? {}).success)
+        throw invalidParams("This tool takes no arguments.");
+      const { state: state2 } = await session.desktopBroker.connect();
+      return {
+        content: [{ type: "text", text: state2 }],
+        structuredContent: { state: state2 }
+      };
+    }
+    if (session.desktopBroker && params.name === "kaijan_client_work") {
+      const work = workInput.safeParse(params.arguments);
+      const threadId = params._meta?.threadId;
+      if (!work.success || typeof threadId !== "string" || !threadId.trim())
+        throw invalidParams(
+          "Use the returned Plan and attempt IDs or Run ID in the originating chat."
+        );
+      const response2 = await session.desktopBroker.send("/client/work", {
+        method: "POST",
+        signal: extra.signal,
+        body: JSON.stringify({ threadId, work: work.data })
+      });
+      if (!response2.ok) {
+        const failure6 = await response2.json().catch(() => null);
+        const workUnavailable = response2.status === 404 && failure6?.error === "work_unavailable";
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text: workUnavailable ? "This Plan attempt or Run is unavailable here. Open the chat where you started it and use the original Kaijan connection and IDs." : "The Client could not confirm this handoff. Read the saved work in the originating chat before retrying with its original IDs."
+            }
+          ]
+        };
+      }
+      const result2 = await response2.json();
+      return {
+        content: [{ type: "text", text: JSON.stringify(result2) }],
+        structuredContent: result2
+      };
+    }
     let diagnosticOwner;
     try {
       diagnosticOwner = telemetry?.bind();
@@ -63184,6 +63257,7 @@ async function installedLocalMcp(createSetupPorts, { runnerValidation, applicati
       }
     );
     session.cloudDispatch = build.cloudTesting && process7.env.KAIJAN_CLIENT_WORKER !== "1";
+    if (session.cloudDispatch && broker) session.desktopBroker = broker;
     bindHostSession(session, build, process7.env);
     startupStage = "init_services";
     const setupByScope = /* @__PURE__ */ new Map();

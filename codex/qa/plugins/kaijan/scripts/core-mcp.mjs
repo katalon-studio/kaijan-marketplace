@@ -33599,6 +33599,59 @@ function createCoreMcpServer(broker, version2) {
   return server;
 }
 
+// apps/codex-plugin/src/cloud-core-mcp.mjs
+function createCloudCoreMcpServer(broker, version2) {
+  const server = new Server(
+    { name: "kaijan-core", version: version2 },
+    { capabilities: { tools: {}, resources: {} } }
+  );
+  for (const [requestSchema, resultSchema] of [
+    [ListToolsRequestSchema, ListToolsResultSchema],
+    [CallToolRequestSchema, CallToolResultSchema],
+    [ListResourcesRequestSchema, ListResourcesResultSchema],
+    [ReadResourceRequestSchema, ReadResourceResultSchema],
+    [ListResourceTemplatesRequestSchema, ListResourceTemplatesResultSchema]
+  ]) {
+    server.setRequestHandler(requestSchema, async (request2, extra) => {
+      if (broker instanceof BrokerRestartRequiredError)
+        throw new McpError(ErrorCode.InternalError, broker.message);
+      const path = request2.method === "tools/list" ? "/mcp/tools/list" : "/mcp";
+      const response = await broker.send(path, {
+        method: "POST",
+        signal: extra.signal,
+        headers: { "mcp-protocol-version": "2025-03-26" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: extra.requestId,
+          method: request2.method,
+          params: request2.params
+        })
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        if (request2.method === "tools/list" && response.status >= 500)
+          throw new McpError(
+            ErrorCode.InternalError,
+            `Kaijan could not load tools from Core (HTTP ${response.status}). Reload the Kaijan MCP tools when Core is available again.`
+          );
+        throw new McpError(
+          ErrorCode.InternalError,
+          response.status === 401 ? "Sign in during Kaijan Setup, then retry this call in the same chat." : `Core returned HTTP ${response.status}. Check the saved state before repeating an operation.`
+        );
+      }
+      const envelope = JSONRPCResponseSchema.safeParse(await response.json());
+      if (!envelope.success || envelope.data.id !== extra.requestId)
+        throw new McpError(ErrorCode.InternalError, "Invalid Core response.");
+      if ("error" in envelope.data) {
+        const { code, message, data } = envelope.data.error;
+        throw new McpError(code, message, data);
+      }
+      return resultSchema.parse(envelope.data.result);
+    });
+  }
+  return server;
+}
+
 // apps/codex-plugin/src/auth/client.mjs
 import { spawn } from "node:child_process";
 import {
@@ -33954,7 +34007,7 @@ async function main() {
     if (error62 instanceof BrokerRestartRequiredError) return error62;
     throw error62;
   });
-  const server = createCoreMcpServer(broker, build.pluginVersion);
+  const server = build.cloudTesting ? createCloudCoreMcpServer(broker, build.pluginVersion) : createCoreMcpServer(broker, build.pluginVersion);
   await server.connect(new StdioServerTransport());
 }
 main().catch((error62) => {

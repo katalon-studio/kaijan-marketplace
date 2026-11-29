@@ -114,6 +114,7 @@ export async function runWithMethod(
     env = process.env,
     signal,
     fetcher = fetch,
+    requestResponses,
     managedResponsesSession,
     beforeDispatch,
     mode,
@@ -184,7 +185,7 @@ export async function runWithMethod(
       result.coverage_details.source_context = "supplied_snapshot_contents";
     }
     diagnosticStage = "provider_configuration";
-    if (!env.LOKI_AUTH_BROKER_SOCKET && !key)
+    if (!requestResponses && !env.LOKI_AUTH_BROKER_SOCKET && !key)
       throw new RiskError("provider_not_configured");
     diagnosticStage = "input_archive";
     await save("packet.json", packet);
@@ -251,7 +252,11 @@ export async function runWithMethod(
         nativeOperation: {
           try {
             diagnosticStage = "provider_dispatch";
-            const target = providerConnection(nativeUrl, key, env);
+            if (requestResponses && route !== "responses")
+              throw new RiskError("unsupported_analysis_route");
+            const target = requestResponses
+              ? { url: nativeUrl, headers: {} }
+              : providerConnection(nativeUrl, key, env);
             requestDeadline = AbortSignal.timeout(120000);
             const requestOptions = {
               method: "POST",
@@ -275,7 +280,11 @@ export async function runWithMethod(
               throw error;
             }
             let webSocketRequest, webSocketResponse;
-            if (selected.mode === "work-item" && route === "responses")
+            if (
+              !requestResponses &&
+              selected.mode === "work-item" &&
+              route === "responses"
+            )
               session = managedResponsesSession?.({
                 connection: target,
                 storeResponses: request.store,
@@ -307,9 +316,11 @@ export async function runWithMethod(
                   }
                 },
               });
-            const response = session
-              ? await session.send(request, requestOptions.signal)
-              : await sendFetch(target, requestOptions, fetcher);
+            const response = requestResponses
+              ? await requestResponses(request, requestOptions.signal)
+              : session
+                ? await session.send(request, requestOptions.signal)
+                : await sendFetch(target, requestOptions, fetcher);
             row.http_status = response.status;
             diagnosticStage = "response_capture";
             const captured = await captureResponse(response);

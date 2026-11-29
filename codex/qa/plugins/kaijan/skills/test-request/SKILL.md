@@ -39,8 +39,8 @@ ends at the plan. A full test
 request with sufficient inputs can proceed through execution and report under
 the same authority.
 
-Reuse the saved application under test, Test Environment and Test
-Data when they fit the current request. Look for existing records before
+Reuse the selected Test Environment and any saved Test Data that fit the
+current request. Look for existing records before
 creating another or asking the person for a value that is already available.
 Follow the person's explicit selection. If a missing input or a choice among
 matching records matters, ask for that decision.
@@ -64,7 +64,7 @@ matching records matters, ask for that decision.
   Preserve the selected Plan, Run and Assessment identities. Report the
   specific missing source or input if it blocks a requested outcome.
 
-Check `kaijan_capabilities_list` for action availability and connection guidance.
+When the server offers `kaijan_capabilities_list`, use it for action availability and connection guidance.
 Verify the responding build, inference and application access separately when
 needed. Pass authorized related-work discovery scope to `plan-tests`.
 

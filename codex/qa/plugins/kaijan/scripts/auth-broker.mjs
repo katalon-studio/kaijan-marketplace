@@ -2278,7 +2278,7 @@ var require_websocket = __commonJS({
     var http = __require("http");
     var net = __require("net");
     var tls = __require("tls");
-    var { randomBytes: randomBytes4, createHash: createHash3 } = __require("crypto");
+    var { randomBytes: randomBytes4, createHash: createHash4 } = __require("crypto");
     var { Duplex, Readable: Readable2 } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -2959,8 +2959,8 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest4 = createHash3("sha1").update(key + GUID).digest("base64");
-        if (res.headers["sec-websocket-accept"] !== digest4) {
+        const digest7 = createHash4("sha1").update(key + GUID).digest("base64");
+        if (res.headers["sec-websocket-accept"] !== digest7) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
         }
@@ -3328,7 +3328,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash: createHash3 } = __require("crypto");
+    var { createHash: createHash4 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -3635,12 +3635,12 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest4 = createHash3("sha1").update(key + GUID).digest("base64");
+        const digest7 = createHash4("sha1").update(key + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
           "Connection: Upgrade",
-          `Sec-WebSocket-Accept: ${digest4}`
+          `Sec-WebSocket-Accept: ${digest7}`
         ];
         const ws = new this.options.WebSocket(null, void 0, this.options);
         if (protocols.size) {
@@ -3735,7 +3735,7 @@ function anonymousOnboardingEnabled(environment = process.env) {
 // apps/codex-plugin/src/auth/broker-entry.mjs
 import { readFile as readFile2 } from "node:fs/promises";
 import { randomUUID as randomUUID6 } from "node:crypto";
-import { join as join4, resolve } from "node:path";
+import { join as join5, resolve } from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
@@ -5231,14 +5231,14 @@ function codePointLength(str) {
   const units = str.length;
   if (!highSurrogate.test(str))
     return units;
-  let count2 = units;
+  let count4 = units;
   for (let i = 0; i < units - 1; i++) {
     if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
-      count2--;
+      count4--;
       i++;
     }
   }
-  return count2;
+  return count4;
 }
 function getLengthableOrigin(input3) {
   if (Array.isArray(input3))
@@ -9621,8 +9621,8 @@ function az_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
-function getBelarusianPlural(count2, one, few, many) {
-  const absCount = Math.abs(count2);
+function getBelarusianPlural(count4, one, few, many) {
+  const absCount = Math.abs(count4);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -12269,8 +12269,8 @@ function hu_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
-function getArmenianPlural(count2, one, many) {
-  return Math.abs(count2) === 1 ? one : many;
+function getArmenianPlural(count4, one, many) {
+  return Math.abs(count4) === 1 ? one : many;
 }
 function withDefiniteArticle(word) {
   if (!word)
@@ -15008,8 +15008,8 @@ function ro_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
-function getRussianPlural(count2, one, few, many) {
-  const absCount = Math.abs(count2);
+function getRussianPlural(count4, one, few, many) {
+  const absCount = Math.abs(count4);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -20657,8 +20657,8 @@ function rewriteKeyNames(ctx) {
       bySchema.set(entry.schema, entry);
   }
   const rewrites = /* @__PURE__ */ new Map();
-  for (const record3 of pendingRecords.get(ctx) ?? []) {
-    const seen = ctx.seen.get(record3);
+  for (const record5 of pendingRecords.get(ctx) ?? []) {
+    const seen = ctx.seen.get(record5);
     const names = (seen?.def ?? seen?.schema)?.propertyNames;
     if (!names || names === true || rewrites.has(names))
       continue;
@@ -26201,10 +26201,10 @@ var BrokerAuthorization = class {
   } = {}) {
     observeProgress?.(this.loadProgress);
     await this.ready;
-    const progress = { stage: "read_credentials" };
-    observeProgress?.(progress);
+    const progress2 = { stage: "read_credentials" };
+    observeProgress?.(progress2);
     await this.requireCredentials(interactive);
-    progress.stage = "check_saved_grant";
+    progress2.stage = "check_saved_grant";
     if (this.loggingOut) throw new ConnectionRequiredError();
     if (this.pending) {
       observeProgress?.(
@@ -26213,28 +26213,28 @@ var BrokerAuthorization = class {
       return this.pending;
     }
     if (!interactive && (this.blocked || !this.saved)) {
-      progress.stage = this.blocked ? "blocked_grant" : "missing_grant";
+      progress2.stage = this.blocked ? "blocked_grant" : "missing_grant";
       if (this.reconnectReason === "refresh_failed")
-        progress.refreshRejected = true;
+        progress2.refreshRejected = true;
       throw new ConnectionRequiredError();
     }
     if (this.saved && !this.scope.split(" ").every(
       (value) => this.saved.tokens.scope?.split(" ").includes(value)
     ) && !interactive) {
-      progress.stage = "insufficient_grant_scope";
+      progress2.stage = "insufficient_grant_scope";
       throw new ConnectionRequiredError();
     }
     if (!this.blocked && !(interactive && this.githubReconnectRequired) && this.saved?.expiresAt > Date.now() + refreshBeforeMs && this.scope.split(" ").every((value) => this.saved.tokens.scope?.split(" ").includes(value)))
       return;
-    this.pendingProgress = progress;
+    this.pendingProgress = progress2;
     this.pending = Promise.resolve().then(async () => {
       if (interactive) {
-        progress.stage = "write_connection_state";
+        progress2.stage = "write_connection_state";
         this.blocked = true;
         await this.state.write(true);
       }
-      progress.stage = "start_oauth";
-      await this.authorize(interactive, progress);
+      progress2.stage = "start_oauth";
+      await this.authorize(interactive, progress2);
     }).catch(async (error62) => {
       this.blocked = true;
       await this.state.write(true);
@@ -26245,7 +26245,7 @@ var BrokerAuthorization = class {
     });
     return this.pending;
   }
-  async authorize(interactive = false, progress = {}) {
+  async authorize(interactive = false, progress2 = {}) {
     let redirected = false;
     const scope = this.scope;
     let verifier, onboardingTicket, reconnectContext;
@@ -26311,7 +26311,7 @@ var BrokerAuthorization = class {
       }),
       tokens: () => this.githubReconnectRequired ? void 0 : this.saved?.tokens,
       saveTokens: (tokens) => {
-        progress.stage = "save_credentials";
+        progress2.stage = "save_credentials";
         return this.saveTokens(tokens, {
           interactive,
           newIdentity: redirected
@@ -26324,13 +26324,13 @@ var BrokerAuthorization = class {
       codeVerifier: () => verifier,
       redirectToAuthorization: async (url2) => {
         if (!interactive) {
-          progress.stage = "browser_sign_in_required";
+          progress2.stage = "browser_sign_in_required";
           throw new ConnectionRequiredError();
         }
         if (url2.origin !== this.origin || url2.pathname !== "/oauth/mcp/authorize")
           throw Error("invalid_authorization_server");
         redirected = true;
-        progress.stage = "open_browser_sign_in";
+        progress2.stage = "open_browser_sign_in";
         {
           let knownPrevious = Boolean(this.saved || this.authenticatedBefore);
           try {
@@ -26363,7 +26363,7 @@ var BrokerAuthorization = class {
           }
         }
         await this.openBrowser(url2.href);
-        if (!callbackAccepted) progress.stage = "wait_for_browser_sign_in";
+        if (!callbackAccepted) progress2.stage = "wait_for_browser_sign_in";
       },
       validateResourceURL: async (serverUrl, resource) => {
         if (new URL(serverUrl).origin !== this.origin || resource !== this.resource)
@@ -26375,9 +26375,9 @@ var BrokerAuthorization = class {
           if (kind === "tokens" && this.saved && !callbackAccepted) {
             this.authenticatedBefore = true;
             this.reconnectReason = "refresh_failed";
-            progress.refreshRejected = true;
+            progress2.refreshRejected = true;
           }
-          progress.stage = "delete_rejected_credentials";
+          progress2.stage = "delete_rejected_credentials";
           await this.store.delete({ interactive });
           this.saved = null;
         }
@@ -26394,7 +26394,7 @@ var BrokerAuthorization = class {
           throw Error("invalid_authorization_server");
         const url2 = new URL(input3 instanceof Request ? input3.url : input3);
         const tokenRequest = url2.pathname === "/oauth/token";
-        progress.stage = tokenRequest ? redirected ? "exchange_code" : "refresh_token" : "discover_oauth";
+        progress2.stage = tokenRequest ? redirected ? "exchange_code" : "refresh_token" : "discover_oauth";
         let body = init?.body;
         if ((onboardingTicket || supportsReconnectContext && reconnectContext) && tokenRequest && (body instanceof URLSearchParams || typeof body === "string")) {
           const params = new URLSearchParams(body);
@@ -26422,11 +26422,11 @@ var BrokerAuthorization = class {
           });
         } catch (error62) {
           if (tokenRequest)
-            progress.tokenRequestFailure = error62?.name === "TimeoutError" ? "timeout" : "transport_error";
+            progress2.tokenRequestFailure = error62?.name === "TimeoutError" ? "timeout" : "transport_error";
           throw error62;
         }
         if (!response.ok && tokenRequest)
-          progress.tokenHttpStatus = response.status;
+          progress2.tokenHttpStatus = response.status;
         if (url2.pathname === "/.well-known/oauth-authorization-server" && response.ok) {
           try {
             supportsReconnectContext = (await response.clone().json()).kaijan_oauth_telemetry_context_supported === true;
@@ -26530,15 +26530,15 @@ var BrokerAuthorization = class {
     );
   }
   async testingWebSocket(signal) {
-    const binding = await this.connectionBinding(signal);
+    const binding2 = await this.connectionBinding(signal);
     const path = "/api/v1/testing/client/socket";
     return {
-      ...await this.#boundWebSocket(path, binding, signal),
+      ...await this.#boundWebSocket(path, binding2, signal),
       renew: async (signal2) => {
         signal2.throwIfAborted();
-        this.assertAIConnection(binding);
+        this.assertAIConnection(binding2);
         await this.ensure({ refreshBeforeMs: 6e4 });
-        return this.#boundWebSocket(path, binding, signal2);
+        return this.#boundWebSocket(path, binding2, signal2);
       }
     };
   }
@@ -26644,6 +26644,1984 @@ var BrokerAuthorization = class {
     this.loggingOut = false;
   }
 };
+
+// packages/contracts/dist/advisory.js
+var jsonObject = external_exports.record(external_exports.string(), external_exports.json());
+var digest = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var nonempty = external_exports.string().min(1).refine((value) => value.trim().length > 0);
+var strings = external_exports.array(external_exports.string());
+var count = external_exports.number().int().nonnegative();
+var refs = external_exports.array(external_exports.strictObject({ evidence_id: external_exports.string() }));
+var planningInputSchema = external_exports.union([
+  external_exports.looseObject({
+    title: external_exports.string(),
+    body: external_exports.string(),
+    url: nonempty,
+    map: external_exports.null().optional(),
+    version: external_exports.never().optional(),
+    sources: external_exports.never().optional()
+  }),
+  external_exports.looseObject({
+    version: external_exports.literal("pr-context-plan/3"),
+    captured_at: external_exports.string().describe("Capture time with a timezone, such as 2026-11-04T05:16:48Z or 2026-11-04T12:16:48+07:00. Use ISO 8601, not a named timezone such as UTC."),
+    work_item: external_exports.looseObject({ title: nonempty }),
+    sources: external_exports.array(external_exports.looseObject({
+      id: nonempty,
+      kind: external_exports.enum(["intent", "implementation", "context"]),
+      uri: nonempty,
+      revision: nonempty,
+      text: nonempty
+    })).min(1),
+    map: jsonObject.nullable().optional()
+  })
+]);
+var supplementInputSchema = external_exports.looseObject({
+  version: external_exports.literal("test-plan-supplement-input/1"),
+  context: planningInputSchema,
+  baseline: external_exports.looseObject({
+    text: nonempty,
+    uri: nonempty,
+    revision: nonempty,
+    plan_path: external_exports.array(nonempty).optional()
+  }),
+  risks: external_exports.array(external_exports.looseObject({
+    id: nonempty,
+    text: nonempty,
+    uri: nonempty,
+    revision: nonempty,
+    attribution: nonempty
+  }))
+});
+var record2 = external_exports.looseObject({
+  id: nonempty,
+  text: external_exports.string(),
+  provenance: jsonObject.nullable()
+});
+var assessmentImageReferenceSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.assessment-image-ref/1"),
+  reportId: digest,
+  runId: digest,
+  resultSha256: digest,
+  manifestSha256: digest,
+  artifactId: digest,
+  sha256: digest,
+  bytes: external_exports.number().int().positive()
+});
+var suppliedEvidenceInputSchema = external_exports.strictObject({
+  schema: external_exports.literal("work-verifier/supplied-test-evidence/1"),
+  work_item: external_exports.looseObject({
+    title: external_exports.string(),
+    body: external_exports.string(),
+    provenance: jsonObject.nullable()
+  }),
+  requirements: external_exports.array(record2).nullable(),
+  proposed_tests: external_exports.array(record2).nullable(),
+  outcomes: external_exports.array(record2.extend({
+    test_id: nonempty.nullable(),
+    status: nonempty,
+    evidence_ids: external_exports.array(nonempty)
+  })),
+  evidence: external_exports.array(external_exports.looseObject({
+    id: nonempty,
+    text: external_exports.string().nullable(),
+    bytes_base64: external_exports.string().nullable(),
+    media_type: external_exports.literal("image/png").optional(),
+    reference: jsonObject.nullable(),
+    provenance: jsonObject.nullable(),
+    sha256: digest.optional(),
+    artifact_ref: assessmentImageReferenceSchema.optional()
+  })),
+  target: jsonObject.nullable(),
+  provenance: jsonObject.nullable()
+});
+var planningRefs = external_exports.array(external_exports.looseObject({ evidence_id: external_exports.string() }));
+var proposedPlanSchema = external_exports.looseObject({
+  status: external_exports.enum(["proposed_plan", "needs_clarification"]),
+  objectives: external_exports.array(external_exports.looseObject({ id: external_exports.string(), text: external_exports.string(), refs: planningRefs })),
+  requirement_coverage: external_exports.array(external_exports.looseObject({
+    requirement_id: external_exports.string(),
+    status: external_exports.enum(["proposed", "gap"]),
+    test_ids: strings,
+    reason: external_exports.string()
+  })),
+  ambiguities: strings,
+  relevant_surfaces: external_exports.array(external_exports.looseObject({
+    description: external_exports.string(),
+    basis: external_exports.string(),
+    refs: planningRefs
+  })),
+  tests: external_exports.array(external_exports.looseObject({
+    title: external_exports.string().optional(),
+    // Absent only in historical saved plans.
+    method: external_exports.string(),
+    id: external_exports.string(),
+    objective_ids: strings,
+    priority: external_exports.string(),
+    reason: external_exports.string(),
+    risks: strings.optional(),
+    prerequisites: strings,
+    steps: strings,
+    expected: external_exports.looseObject({
+      text: external_exports.string(),
+      authority: external_exports.string(),
+      refs: planningRefs
+    }),
+    execution_gaps: strings
+  })),
+  disagreements: strings,
+  runner_handoff: external_exports.looseObject({
+    status: external_exports.literal("proposed_only"),
+    scenario_ids: strings,
+    required_inputs: strings
+  }),
+  limitations: strings
+});
+var nativePlanningReceiptSchema = external_exports.looseObject({
+  status: external_exports.string(),
+  unknown_charge: external_exports.boolean(),
+  unknown_usage: external_exports.boolean()
+});
+var planningFailure = (schema) => external_exports.looseObject({
+  schema: external_exports.literal(schema),
+  reason: external_exports.string(),
+  receipt_directory: external_exports.string(),
+  receipt: nativePlanningReceiptSchema
+});
+var evidenceCatalog = external_exports.array(external_exports.looseObject({
+  id: external_exports.string(),
+  source_id: external_exports.string(),
+  kind: external_exports.enum(["intent", "implementation", "context"]),
+  uri: external_exports.string(),
+  revision: external_exports.string(),
+  line: count,
+  quote: external_exports.string(),
+  quote_sha256: digest
+}));
+var nativePlanningResultSchema = external_exports.union([
+  external_exports.looseObject({
+    plan: proposedPlanSchema,
+    checks: external_exports.looseObject({
+      version: external_exports.literal("pr-context-plan-result/5"),
+      status: external_exports.enum(["structurally_valid", "structurally_valid_partial"]),
+      executed: external_exports.literal(false),
+      semantic_support: external_exports.literal("requires_review"),
+      coverage: external_exports.looseObject({ status: external_exports.enum(["complete", "partial"]) }),
+      tests: count,
+      objectives: count
+    }),
+    input_hash: digest,
+    receipt_directory: external_exports.string(),
+    receipt: nativePlanningReceiptSchema,
+    evidence: evidenceCatalog
+  }),
+  planningFailure("loki.planning-failure/1")
+]);
+var nativeSupplementResultSchema = external_exports.union([
+  external_exports.looseObject({
+    schema: external_exports.literal("test-plan-supplement-result/1"),
+    method: external_exports.literal("baseline-preserving-risk-supplement/1"),
+    supplement: external_exports.strictObject({
+      status: external_exports.enum([
+        "proposed_supplement",
+        "no_additional_tests",
+        "needs_clarification"
+      ]),
+      additional_tests: external_exports.array(external_exports.strictObject({
+        id: external_exports.string(),
+        verification_kind: external_exports.string(),
+        method: external_exports.string(),
+        reason: external_exports.string(),
+        conditions: strings,
+        prerequisites: strings,
+        steps: strings,
+        expected: external_exports.strictObject({
+          text: external_exports.string(),
+          authority: external_exports.enum(["requirement", "hypothesis", "unresolved"]),
+          refs
+        }),
+        risk_ids: strings,
+        source_refs: refs,
+        baseline_relation: external_exports.strictObject({
+          test_ids: strings,
+          explanation: external_exports.string()
+        }),
+        execution_gaps: strings
+      })),
+      baseline_concerns: external_exports.array(external_exports.strictObject({
+        test_ids: strings,
+        concern: external_exports.string(),
+        question: external_exports.string(),
+        risk_ids: strings,
+        refs
+      })),
+      unanswered_questions: external_exports.array(external_exports.strictObject({
+        question: external_exports.string(),
+        risk_ids: strings,
+        baseline_test_ids: strings,
+        refs
+      })),
+      limitations: strings
+    }),
+    baseline: external_exports.looseObject({
+      text: external_exports.string(),
+      uri: external_exports.string(),
+      revision: external_exports.string(),
+      sha256: digest,
+      bytes: count,
+      test_ids: strings
+    }),
+    checks: external_exports.looseObject({
+      version: external_exports.literal("test-plan-supplement-result/1"),
+      status: external_exports.literal("structurally_valid_supplement"),
+      executed: external_exports.literal(false),
+      semantic_support: external_exports.literal("requires_separate_review"),
+      original_baseline_sha256: digest,
+      original_baseline_test_ids: strings
+    }),
+    input_hash: digest,
+    receipt_directory: external_exports.string(),
+    receipt: nativePlanningReceiptSchema,
+    evidence: evidenceCatalog,
+    interpretation: external_exports.string()
+  }),
+  planningFailure("loki.supplement-failure/1")
+]);
+var nativeAssessmentResultSchema = external_exports.looseObject({
+  schema: external_exports.literal("work-verifier/supplied-test-assessment/1"),
+  status: external_exports.enum(["returned_assessment", "first_response_failure"]),
+  input_sha256: digest,
+  request_sha256: digest,
+  assessment: external_exports.looseObject({
+    schema: external_exports.literal("work-verifier/supplied-test-assessment/1"),
+    original_candidate: jsonObject,
+    findings: external_exports.array(external_exports.looseObject({
+      id: external_exports.string(),
+      original_finding: jsonObject,
+      literal_bindings: external_exports.array(jsonObject),
+      validation_errors: strings,
+      status: external_exports.enum(["needs_review", "bound_model_assessment"]),
+      semantic_support: external_exports.null()
+    })),
+    reported_outcomes: external_exports.array(jsonObject),
+    optional_proposal_supplied: external_exports.boolean(),
+    evidence_status: external_exports.array(jsonObject),
+    coverage: external_exports.looseObject({
+      status: external_exports.enum(["complete", "partial"]),
+      unassessed_requirement_ids: strings,
+      semantic_completeness: external_exports.null(),
+      interpretation: external_exports.string()
+    }),
+    validation_status: external_exports.enum(["partial", "complete_record_membership"]),
+    execution_authenticated: external_exports.literal(false),
+    acceptance_decision: external_exports.null()
+  }).nullable(),
+  native_receipt: nativePlanningReceiptSchema.nullable(),
+  failure: external_exports.looseObject({ reason: external_exports.string() }).nullable(),
+  native_artifact_directory: external_exports.string(),
+  complete_call_elapsed_seconds: external_exports.number().nonnegative(),
+  provider_calls_started: count,
+  native_artifacts: external_exports.array(external_exports.strictObject({ path: external_exports.string(), bytes: count, sha256: digest })),
+  result_persisted: external_exports.boolean(),
+  continuation_allowed: external_exports.boolean(),
+  limitations: external_exports.string(),
+  persistence_failure: external_exports.literal(true).optional()
+});
+var advisoryIncompleteSchema = external_exports.strictObject({
+  state: external_exports.enum(["unknown", "refused", "cancelled"]),
+  answerId: digest.optional(),
+  retainedNativeFile: external_exports.strictObject({
+    path: external_exports.string(),
+    bytes: count,
+    sha256: digest,
+    semanticAssessment: external_exports.literal("not-performed")
+  }).nullable().optional(),
+  reason: external_exports.string(),
+  replayAllowed: external_exports.literal(false),
+  accounting: external_exports.union([
+    external_exports.strictObject({
+      providerEffect: external_exports.literal("unknown"),
+      knownCostUsd: external_exports.null()
+    }),
+    external_exports.strictObject({
+      providerCallsStarted: external_exports.literal(0),
+      knownCostUsd: external_exports.literal(0)
+    })
+  ])
+});
+var advisoryContextUnavailableSchema = external_exports.strictObject({
+  state: external_exports.literal("unsupported-consumption"),
+  contextId: digest,
+  capability: external_exports.string(),
+  detail: jsonObject,
+  contextRetained: external_exports.literal(true),
+  providerCallsStarted: external_exports.literal(0)
+});
+var advisoryExecutionFailureSchema = external_exports.strictObject({
+  error: external_exports.looseObject({
+    code: nonempty,
+    message: external_exports.string(),
+    requestDispatched: external_exports.literal(false).optional(),
+    recovery: external_exports.looseObject({
+      action: external_exports.string(),
+      instruction: external_exports.string(),
+      requestKey: external_exports.string().optional()
+    }).optional()
+  })
+});
+
+// packages/contracts/dist/map-review.js
+var text = external_exports.string().max(32768);
+var record3 = external_exports.record(external_exports.string(), external_exports.json());
+var coverage = external_exports.enum([
+  "reviewed",
+  "unreviewed",
+  "missing",
+  "failed",
+  "invalid"
+]);
+var ids = external_exports.array(text).max(1e5);
+var mapReviewSchema = external_exports.strictObject({
+  schema_version: external_exports.literal("ui-modeler-map-reviews/1.0.0"),
+  processing_status: external_exports.enum(["unreviewed", "partial", "complete"]),
+  identity: record3,
+  coverage: record3,
+  page_claim_population: external_exports.enum(["recorded", "not_recorded"]).optional(),
+  page_coverage: external_exports.array(external_exports.strictObject({
+    page_id: text,
+    coverage,
+    reason: text
+  })).max(1e4),
+  problems: external_exports.array(record3).max(1e5),
+  evidence: record3,
+  limitations: external_exports.array(text).max(1e4),
+  findings: external_exports.array(external_exports.strictObject({
+    id: text,
+    stage: external_exports.enum(["page_identity", "visible_elements"]),
+    kind: text,
+    claim_id: text,
+    targets: external_exports.object({ page_ids: ids, element_ids: ids, navigation_ids: ids }).catchall(external_exports.json()),
+    coverage,
+    claim: record3,
+    judgment: record3.nullable(),
+    verdict: external_exports.enum(["supported", "contradicted", "unverifiable"]).nullable(),
+    source_evidence: external_exports.array(external_exports.object({
+      line_id: text,
+      ref: text,
+      path: text,
+      text
+    }).catchall(external_exports.json())).max(1e5),
+    identity: record3,
+    evidence_documents: ids,
+    error: text.nullable()
+  })).max(1e5)
+});
+
+// packages/contracts/dist/source.js
+var sourceIdSchema = external_exports.uuid().transform((value) => value.toLowerCase());
+var sourceLimits = {
+  // Single-request S3 upload ceiling for the staged source archive.
+  maxStreamedBundleBytes: 5e9,
+  maxGitBytes: 201326592,
+  // Compatibility envelope for older claims and Ready snapshots without a receipt.
+  maxManifestBytes: 8 * 1024 * 1024
+};
+var inlineSourceManifestLimits = {
+  maxBlobBytes: 8 * 1024 * 1024,
+  maxEntries: 1e4,
+  maxBytes: 3 * 1024 * 1024,
+  maxSourceBytes: 128 * 1024 * 1024,
+  maxBundleBytes: 160 * 1024 * 1024
+};
+var sourceProtocol = "github-source-v1";
+var maxSourceLinkTargetLength = 4096;
+var sourcePolicy = "git-tree-v1";
+var gitShaSchema = external_exports.string().regex(/^[0-9a-f]{40}$/);
+var digestSchema = external_exports.string().regex(/^[0-9a-f]{64}$/);
+var githubIdSchema = external_exports.string().regex(/^[1-9][0-9]{0,19}$/);
+var repositoryNameSchema = external_exports.string().regex(/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/).refine((name) => !name.split("/").some((part) => part === "." || part === ".."));
+var sourceBranchNameSchema = external_exports.string().min(1).max(255).refine((value) => value !== "@" && value !== "HEAD" && !value.startsWith("-") && !value.endsWith(".") && !value.includes("..") && !value.includes("@{") && ![...value].some((character) => character.charCodeAt(0) <= 32 || character.charCodeAt(0) === 127 || "~^:?*[\\".includes(character)) && value.split("/").every((part) => Boolean(part) && !part.startsWith(".") && !part.endsWith(".lock")));
+var sourceReferenceSchema = external_exports.discriminatedUnion("kind", [
+  external_exports.strictObject({ kind: external_exports.literal("commit"), sha: gitShaSchema }),
+  external_exports.strictObject({
+    kind: external_exports.literal("branch"),
+    name: sourceBranchNameSchema
+  }),
+  external_exports.strictObject({
+    kind: external_exports.literal("pull_request"),
+    number: external_exports.number().int().positive().max(2147483647),
+    revision: external_exports.strictObject({ base: gitShaSchema, head: gitShaSchema }).optional()
+  })
+]);
+var sourceRunRequestSchema = external_exports.discriminatedUnion("input", [
+  external_exports.strictObject({
+    protocol: external_exports.literal(sourceProtocol),
+    capability: external_exports.literal("github-source"),
+    version: external_exports.literal("1"),
+    requestId: sourceIdSchema,
+    input: external_exports.literal("github"),
+    repositoryId: sourceIdSchema,
+    reference: sourceReferenceSchema
+  }),
+  external_exports.strictObject({
+    protocol: external_exports.literal(sourceProtocol),
+    capability: external_exports.literal("github-source"),
+    version: external_exports.literal("1"),
+    requestId: sourceIdSchema,
+    input: external_exports.literal("snapshot"),
+    snapshotId: sourceIdSchema
+  })
+]);
+var repositoryConnectSchema = external_exports.strictObject({
+  installationId: githubIdSchema,
+  repositoryId: githubIdSchema,
+  shareWithWorkspace: external_exports.literal(true),
+  trackPullRequests: external_exports.boolean().optional()
+});
+var repositoryBindingSchema = external_exports.strictObject({
+  id: sourceIdSchema,
+  host: external_exports.literal("github.com"),
+  githubId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  installationId: githubIdSchema,
+  defaultBranch: sourceBranchNameSchema.optional(),
+  trackPullRequests: external_exports.boolean().optional()
+});
+var sourceEntrySchema = external_exports.strictObject({
+  path: external_exports.string().min(1).max(1024),
+  mode: external_exports.enum(["100644", "100755", "120000", "160000"]),
+  kind: external_exports.enum(["file", "symlink", "submodule", "lfs_pointer"]),
+  objectId: gitShaSchema,
+  size: external_exports.number().int().nonnegative(),
+  sha256: digestSchema.nullable(),
+  target: external_exports.string().max(maxSourceLinkTargetLength).nullable()
+});
+var sourceManifestSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  policy: external_exports.literal(sourcePolicy),
+  collectorVersion: external_exports.literal("1"),
+  workspaceId: sourceIdSchema,
+  snapshotId: sourceIdSchema,
+  attemptId: sourceIdSchema,
+  repositoryId: githubIdSchema,
+  host: external_exports.literal("github.com"),
+  commit: gitShaSchema,
+  tree: gitShaSchema,
+  commitObject: external_exports.string().max(87384),
+  entries: external_exports.array(sourceEntrySchema),
+  totalBytes: external_exports.number().int().nonnegative(),
+  coverage: external_exports.literal("git-tree-with-recorded-pointers"),
+  bundle: external_exports.strictObject({
+    format: external_exports.literal("tar.gz"),
+    sha256: digestSchema,
+    size: external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes)
+  })
+});
+var sourceRunSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  id: sourceIdSchema,
+  request: sourceRunRequestSchema,
+  repositoryName: repositoryNameSchema.nullable(),
+  phase: external_exports.enum([
+    "accepted",
+    "resolving",
+    "preparing_source",
+    "complete",
+    "failed",
+    "cancelled"
+  ]),
+  repositoryId: sourceIdSchema.nullable(),
+  snapshotId: sourceIdSchema.nullable(),
+  commit: gitShaSchema.nullable(),
+  attemptId: sourceIdSchema.nullable(),
+  waitReason: external_exports.string().max(100).nullable(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  failure: external_exports.string().max(100).nullable(),
+  statusUrl: external_exports.string(),
+  createdAt: external_exports.iso.datetime()
+});
+var sourceSnapshotSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  id: sourceIdSchema,
+  status: external_exports.enum(["preparing", "ready", "failed"]),
+  repositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  commit: gitShaSchema,
+  policy: external_exports.literal(sourcePolicy),
+  attemptId: sourceIdSchema.nullable(),
+  manifestDigest: digestSchema.nullable(),
+  manifest: sourceManifestSchema.nullable()
+});
+var sourceJobInputSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  attemptId: sourceIdSchema,
+  snapshotId: sourceIdSchema,
+  workspaceId: sourceIdSchema,
+  repositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  commit: gitShaSchema,
+  gitUrl: external_exports.url(),
+  userToken: external_exports.string().min(1).max(2048),
+  leaseSeconds: external_exports.number().int().positive()
+});
+var sourceJobClaimSchema = external_exports.strictObject({
+  instance: sourceIdSchema
+});
+var sourceJobCompleteSchema = external_exports.strictObject({
+  instance: sourceIdSchema,
+  manifest: sourceManifestSchema
+});
+var sourceManifestSizeSchema = external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes);
+var sourceManifestReferenceSchema = external_exports.strictObject({
+  sha256: digestSchema,
+  size: sourceManifestSizeSchema
+});
+var sourceJobManifestUploadSchema = external_exports.strictObject({
+  instance: sourceIdSchema,
+  manifestRef: sourceManifestReferenceSchema
+});
+var sourceJobDeclarationSchema = external_exports.union([
+  sourceJobCompleteSchema,
+  sourceJobManifestUploadSchema
+]);
+
+// packages/contracts/dist/application-source.js
+var applicationSourceSelectionSchema = external_exports.strictObject({
+  expectedRevision: external_exports.uuid().transform((value) => value.toLowerCase()).nullable(),
+  repositoryIds: external_exports.array(external_exports.uuid().transform((value) => value.toLowerCase())).refine((ids2) => new Set(ids2).size === ids2.length, "Select each repository once."),
+  repositoryBranches: external_exports.record(external_exports.uuid(), sourceBranchNameSchema).optional()
+}).refine(({ repositoryIds, repositoryBranches }) => Object.keys(repositoryBranches ?? {}).every((id2) => repositoryIds.includes(id2)), "Set branches only for selected repositories.");
+var applicationSourceConfigurationSchema = external_exports.strictObject({
+  schema: external_exports.literal("kaijan.application-source-configuration/1"),
+  configurationId: external_exports.uuid().nullable(),
+  revision: external_exports.uuid().nullable(),
+  repositories: external_exports.array(external_exports.strictObject({
+    repositoryId: external_exports.uuid(),
+    fullName: repositoryNameSchema,
+    branch: sourceBranchNameSchema.default("main")
+  }))
+});
+var applicationSourceSnapshotSchema = external_exports.strictObject({
+  repositoryId: external_exports.uuid(),
+  githubRepositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  snapshotId: external_exports.uuid(),
+  commit: gitShaSchema,
+  manifestDigest: digestSchema,
+  bundleDigest: digestSchema
+});
+var applicationSourceSetSchema = external_exports.strictObject({
+  schema: external_exports.literal("kaijan.application-source-set/1"),
+  configurationId: external_exports.uuid(),
+  configurationRevision: external_exports.uuid(),
+  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the application model.")
+});
+var applicationModelReferenceSchema = external_exports.strictObject({
+  modelRef: external_exports.uuid(),
+  configurationId: external_exports.uuid(),
+  configurationRevision: external_exports.uuid(),
+  sources: external_exports.array(applicationSourceSnapshotSchema.pick({
+    repositoryId: true,
+    githubRepositoryId: true,
+    fullName: true,
+    commit: true
+  })).min(1),
+  createdAt: external_exports.iso.datetime()
+});
+
+// packages/contracts/dist/analysis.js
+var uiModelerPin = {
+  capability: "ui-modeler/2026.10.18-8",
+  release: "ui-modeler/v2026.10.18-8",
+  version: "2026.10.18-8",
+  sha256: "4f6aa67e437143d33ee54e9a1b072f5493db27f8744d7a8836fff5fcb378d741",
+  adapter: "loki-ui-modeler-v1",
+  models: ["typesafe-ai/jev", "gpt-6-luna/medium"],
+  sourceBudget: 64e4
+};
+var repositoryModelerPin = {
+  capability: "ui-modeler/repository-main-v1",
+  version: "2026.10.29-2108.4",
+  pipeline: "folder-definitions-global-visible/26",
+  adapter: "loki-repository-model-v1"
+};
+var analysisCapabilitySchema = external_exports.enum([
+  uiModelerPin.capability,
+  repositoryModelerPin.capability
+]);
+var analysisLimits = {
+  maxBundleBytes: 64 * 1024 * 1024,
+  // S3 PutObject single-request limit. The job's scratch volume also bounds output.
+  maxStreamedBundleBytes: 5e9,
+  // Eleven octal size digits in the POSIX tar header.
+  maxTarEntryBytes: 8589934591,
+  maxOutputBytes: 64 * 1024 * 1024,
+  maxFileBytes: 32 * 1024 * 1024,
+  maxMapBytes: 8 * 1024 * 1024,
+  maxReportBytes: 4 * 1024 * 1024,
+  maxFiles: 1e4,
+  maxDurationSeconds: 3600
+};
+var requestFields = {
+  protocol: external_exports.literal("ui-modeler-v1"),
+  capability: analysisCapabilitySchema,
+  requestId: external_exports.uuid()
+};
+var analysisRequestSchema = external_exports.discriminatedUnion("input", [
+  external_exports.strictObject({
+    ...requestFields,
+    input: external_exports.literal("github"),
+    repositoryId: external_exports.uuid(),
+    reference: sourceReferenceSchema
+  }),
+  external_exports.strictObject({
+    ...requestFields,
+    input: external_exports.literal("snapshot"),
+    snapshotId: external_exports.uuid()
+  }),
+  external_exports.strictObject({
+    ...requestFields,
+    capability: external_exports.literal(repositoryModelerPin.capability),
+    input: external_exports.literal("application"),
+    configurationId: external_exports.uuid(),
+    configurationRevision: external_exports.uuid(),
+    repositoryIds: external_exports.array(external_exports.uuid()).min(1).refine((ids2) => new Set(ids2).size === ids2.length)
+  })
+]);
+var analysisPhaseSchema = external_exports.enum([
+  "accepted",
+  "resolving",
+  "preparing_source",
+  "queued_analysis",
+  "running",
+  "complete",
+  "partial",
+  "failed",
+  "cancelled"
+]);
+var analysisSourceSchema = external_exports.strictObject({
+  snapshotId: external_exports.uuid(),
+  repositoryId: external_exports.string().regex(/^[1-9][0-9]*$/),
+  fullName: external_exports.string().max(201),
+  commit: gitShaSchema,
+  manifestDigest: digestSchema,
+  bundleDigest: digestSchema
+});
+var analysisSourceBindingSchema = external_exports.union([
+  analysisSourceSchema,
+  applicationSourceSetSchema
+]);
+var analysisRunSchema = external_exports.strictObject({
+  protocol: external_exports.literal("ui-modeler-v1"),
+  id: external_exports.uuid(),
+  request: analysisRequestSchema,
+  phase: analysisPhaseSchema,
+  sourceRunId: external_exports.uuid().nullable(),
+  source: analysisSourceBindingSchema.nullable(),
+  sourceProgress: sourceRunSchema.nullable(),
+  attemptId: external_exports.uuid().nullable(),
+  fingerprint: digestSchema.nullable(),
+  waitReason: external_exports.string().max(100).nullable(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  failure: external_exports.string().max(100).nullable(),
+  createdAt: external_exports.iso.datetime(),
+  statusUrl: external_exports.string().max(200),
+  resultUrl: external_exports.string().max(200).nullable(),
+  mapAvailable: external_exports.boolean(),
+  cancelRequested: external_exports.boolean()
+});
+var text2 = external_exports.string().max(32768);
+var id = external_exports.string().min(1).max(2048);
+var refs2 = external_exports.array(text2).max(1e4);
+var pageSchema = external_exports.object({
+  id,
+  label: text2,
+  extraction_status: external_exports.enum([
+    "processed",
+    "incomplete",
+    "unsupported",
+    "failed",
+    "missing"
+  ])
+}).passthrough();
+var uiModelerMapSchema = external_exports.strictObject({
+  schema_version: external_exports.literal("2.0.0"),
+  kind: external_exports.literal("source_inferred_visible_ui_map"),
+  source: external_exports.record(external_exports.string(), external_exports.unknown()),
+  provenance: external_exports.record(external_exports.string(), external_exports.unknown()),
+  status: external_exports.enum(["processed", "incomplete"]),
+  pages: external_exports.array(pageSchema).max(1e4),
+  elements: external_exports.array(external_exports.strictObject({
+    id,
+    model_id: text2,
+    page_id: id,
+    parent_element_id: id.nullable(),
+    label: text2,
+    kind: text2,
+    display_condition: text2,
+    clickable: external_exports.boolean(),
+    navigation_status: external_exports.enum([
+      "not_applicable",
+      "no_page_navigation",
+      "unknown",
+      "known"
+    ]),
+    source_refs: refs2
+  })).max(1e5),
+  click_navigation: external_exports.array(external_exports.strictObject({
+    id,
+    element_id: id,
+    from_page_id: id,
+    to_page_id: id.nullable(),
+    route_or_url: text2.nullable(),
+    condition: text2,
+    source_refs: refs2
+  })).max(1e5),
+  issues: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())).max(1e5),
+  limitations: external_exports.array(text2).max(1e4),
+  summary: external_exports.record(external_exports.string(), external_exports.number().int().nonnegative()),
+  review: mapReviewSchema.optional()
+});
+var streamedAnalysisArchive = "tar.gz-v1";
+var analysisFileSchema = external_exports.strictObject({
+  path: external_exports.string().min(1).max(1024),
+  sha256: digestSchema,
+  size: external_exports.number().int().nonnegative().max(analysisLimits.maxTarEntryBytes)
+});
+var analysisReportFields = {
+  protocol: external_exports.literal("ui-modeler-output-v1"),
+  workspaceId: external_exports.uuid(),
+  runId: external_exports.uuid(),
+  attemptId: external_exports.uuid(),
+  runtime: external_exports.string().min(1).max(300),
+  fingerprint: digestSchema,
+  source: analysisSourceSchema,
+  status: external_exports.enum(["complete", "partial", "failed"]),
+  exitCode: external_exports.union([external_exports.literal(0), external_exports.literal(1), external_exports.literal(2), external_exports.null()]),
+  failure: external_exports.enum([
+    "cli_failed",
+    "execution_interrupted",
+    "output_limit_exceeded",
+    "invalid_cli_output",
+    "provider_outcome_unknown"
+  ]).nullable(),
+  mapPath: external_exports.literal("map.json").nullable(),
+  usage: external_exports.literal("unknown"),
+  accounting: external_exports.array(external_exports.strictObject({
+    path: external_exports.string().max(1024),
+    kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
+    action: external_exports.enum(["materialized", "not_hydrated"])
+  })),
+  files: external_exports.array(analysisFileSchema),
+  bundle: external_exports.union([
+    external_exports.strictObject({
+      size: external_exports.number().int().positive().max(analysisLimits.maxBundleBytes),
+      sha256: digestSchema
+    }),
+    external_exports.strictObject({
+      format: external_exports.literal(streamedAnalysisArchive),
+      size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes),
+      sha256: digestSchema
+    })
+  ])
+};
+var analysisReportSchema = external_exports.discriminatedUnion("capability", [
+  external_exports.strictObject({
+    ...analysisReportFields,
+    capability: external_exports.literal(uiModelerPin.capability),
+    cliDigest: external_exports.literal(uiModelerPin.sha256),
+    adapter: external_exports.literal(uiModelerPin.adapter),
+    execution: external_exports.enum(["released-cli", "controlled-output-fixture"])
+  }),
+  external_exports.strictObject({
+    ...analysisReportFields,
+    capability: external_exports.literal(repositoryModelerPin.capability),
+    source: analysisSourceBindingSchema,
+    producerVersion: external_exports.literal(repositoryModelerPin.version),
+    pipeline: external_exports.literal(repositoryModelerPin.pipeline),
+    adapter: external_exports.literal(repositoryModelerPin.adapter),
+    execution: external_exports.enum(["native-module", "controlled-native-fixture"])
+  })
+]).refine((report) => "format" in report.bundle || report.files.every((file2) => file2.size <= analysisLimits.maxFileBytes), {
+  message: "Legacy analysis output file exceeds its limit.",
+  path: ["files"]
+}).refine((report) => "format" in report.bundle || report.files.length <= analysisLimits.maxFiles && report.accounting.length <= analysisLimits.maxFiles, {
+  message: "Legacy analysis output has too many entries.",
+  path: ["files"]
+});
+var analysisClaimSchema = external_exports.strictObject({ instance: external_exports.uuid() });
+var analysisCompletionSchema = external_exports.strictObject({
+  instance: external_exports.uuid(),
+  report: analysisReportSchema
+});
+var analysisReportDeclarationSchema = external_exports.strictObject({
+  instance: external_exports.uuid(),
+  reportRef: external_exports.strictObject({
+    sha256: digestSchema,
+    size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes)
+  })
+});
+var analysisSourceIndexSchema = external_exports.array(external_exports.strictObject({
+  id: external_exports.string().regex(/^f[0-9]{1,5}$/),
+  path: external_exports.string().max(1024),
+  sha256: digestSchema,
+  utf16Length: external_exports.number().int().nonnegative()
+}));
+var analysisResultSchema = external_exports.strictObject({
+  run: analysisRunSchema,
+  report: analysisReportSchema,
+  map: uiModelerMapSchema.nullable(),
+  sourceIndex: analysisSourceIndexSchema
+});
+var analysisJobInputSchema = external_exports.strictObject({
+  protocol: external_exports.literal("ui-modeler-job-v1"),
+  workspaceId: external_exports.uuid(),
+  runId: external_exports.uuid(),
+  attemptId: external_exports.uuid(),
+  capability: analysisCapabilitySchema.optional(),
+  source: analysisSourceBindingSchema,
+  fingerprint: digestSchema,
+  runtime: external_exports.string().min(1).max(300),
+  leaseSeconds: external_exports.literal(90)
+});
+
+// packages/contracts/dist/analysis-customer.js
+var customerAnalysisSourceSchema = analysisSourceSchema.pick({ snapshotId: true, repositoryId: true, fullName: true, commit: true }).extend({ fullName: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/) });
+var customerReferenceSchema = external_exports.discriminatedUnion("kind", [
+  sourceReferenceSchema.options[0].pick({ kind: true, sha: true }).strip(),
+  sourceReferenceSchema.options[1].pick({ kind: true, name: true }).strip(),
+  sourceReferenceSchema.options[2].pick({ kind: true, number: true }).strip()
+]);
+var customerAnalysisRequestSchema = external_exports.discriminatedUnion("input", [
+  analysisRequestSchema.options[0].pick({ input: true, requestId: true, repositoryId: true, reference: true }).extend({ reference: customerReferenceSchema }).strip(),
+  analysisRequestSchema.options[1].pick({ input: true, requestId: true, snapshotId: true }).strip(),
+  analysisRequestSchema.options[2].pick({
+    input: true,
+    requestId: true,
+    configurationId: true,
+    configurationRevision: true,
+    repositoryIds: true
+  }).strip()
+]);
+var customerAnalysisRunSchema = external_exports.object({
+  id: external_exports.uuid(),
+  request: customerAnalysisRequestSchema,
+  phase: analysisPhaseSchema,
+  source: customerAnalysisSourceSchema.nullable(),
+  sources: external_exports.array(customerAnalysisSourceSchema).optional(),
+  sourceProgress: external_exports.object({ commit: analysisSourceSchema.shape.commit.nullable() }).nullable(),
+  message: external_exports.string(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  createdAt: external_exports.iso.datetime(),
+  statusUrl: external_exports.string(),
+  resultUrl: external_exports.string().nullable(),
+  mapAvailable: external_exports.boolean(),
+  cancelRequested: external_exports.boolean()
+});
+var pageSchema2 = uiModelerMapSchema.shape.pages.element.pick({
+  id: true,
+  label: true,
+  extraction_status: true
+}).strip();
+var elementSchema = uiModelerMapSchema.shape.elements.element.pick({
+  id: true,
+  page_id: true,
+  parent_element_id: true,
+  label: true,
+  kind: true,
+  display_condition: true,
+  clickable: true,
+  navigation_status: true,
+  source_refs: true
+}).strip();
+var navigationSchema = uiModelerMapSchema.shape.click_navigation.element.pick({
+  id: true,
+  element_id: true,
+  from_page_id: true,
+  to_page_id: true,
+  route_or_url: true,
+  condition: true,
+  source_refs: true
+}).strip();
+var issueSchema = external_exports.object({
+  pageId: external_exports.string().nullable(),
+  message: external_exports.string()
+});
+var customerMapSchema = external_exports.object({
+  status: uiModelerMapSchema.shape.status,
+  pages: external_exports.array(pageSchema2),
+  elements: external_exports.array(elementSchema),
+  click_navigation: external_exports.array(navigationSchema),
+  issues: external_exports.array(issueSchema),
+  limitations: external_exports.array(external_exports.string())
+});
+var customerAnalysisResultSchema = external_exports.object({
+  run: customerAnalysisRunSchema,
+  report: external_exports.object({
+    status: external_exports.enum(["complete", "partial", "failed"]),
+    fixture: external_exports.boolean(),
+    accounting: external_exports.array(external_exports.object({
+      path: external_exports.string(),
+      kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
+      action: external_exports.enum(["materialized", "not_hydrated"])
+    }))
+  }),
+  map: customerMapSchema.nullable(),
+  sourceIndex: external_exports.array(analysisSourceIndexSchema.element.pick({
+    id: true,
+    path: true,
+    sha256: true,
+    utf16Length: true
+  }).strip())
+});
+
+// packages/contracts/dist/source-model.js
+var sourceModelSelectionSchema = external_exports.strictObject({
+  application: external_exports.literal(true).optional(),
+  repositoryId: external_exports.uuid().optional(),
+  repository: repositoryNameSchema.optional(),
+  modelRef: external_exports.uuid().optional(),
+  pageIds: external_exports.array(external_exports.string().min(1)).optional()
+}).refine((value) => [value.application, value.repositoryId, value.repository].filter(Boolean).length === 1, "Choose the configured application, or one legacy repository ID or full name.");
+var sourceModelReferenceSchema = external_exports.strictObject({
+  modelRef: external_exports.uuid(),
+  repositoryId: external_exports.uuid(),
+  commit: external_exports.string().regex(/^[a-f0-9]{40}$/),
+  createdAt: external_exports.iso.datetime()
+});
+var sourceModelContextRequestSchema = external_exports.strictObject({
+  pageIds: external_exports.array(external_exports.string().min(1)).optional()
+});
+var sourceModelDiscoverySchema = external_exports.strictObject({
+  items: external_exports.array(external_exports.strictObject({
+    fullName: repositoryNameSchema,
+    reference: sourceModelReferenceSchema
+  }))
+});
+var sourceModelStatusSchema = external_exports.strictObject({
+  repositoryId: external_exports.uuid(),
+  enabled: external_exports.boolean(),
+  latestAttempt: external_exports.uuid().nullable(),
+  latestModelRef: external_exports.uuid().nullable(),
+  phase: analysisPhaseSchema.nullable(),
+  latestMainCommit: external_exports.string().regex(/^[a-f0-9]{40}$/).nullable(),
+  checkedAt: external_exports.iso.datetime().nullable(),
+  checkingMain: external_exports.boolean(),
+  refreshUnavailable: external_exports.boolean()
+});
+var applicationModelStatusSchema = external_exports.strictObject({
+  configuration: applicationSourceConfigurationSchema,
+  latestAttempt: external_exports.uuid().nullable(),
+  latestModelRef: external_exports.uuid().nullable(),
+  phase: analysisPhaseSchema.nullable(),
+  checkedAt: external_exports.iso.datetime().nullable(),
+  matchesSelection: external_exports.boolean(),
+  modelStatus: external_exports.enum(["processed", "incomplete"]).nullable(),
+  incompletePages: external_exports.strictObject({
+    failed: external_exports.array(external_exports.string()),
+    browsable: external_exports.array(external_exports.string())
+  }).optional()
+});
+var contextFields = {
+  basis: external_exports.literal("source-inferred; runtime behavior unverified"),
+  model: customerAnalysisResultSchema.shape.map.unwrap(),
+  sourceIndex: customerAnalysisResultSchema.shape.sourceIndex,
+  selection: external_exports.strictObject({
+    pageIds: external_exports.array(external_exports.string()),
+    wholeModel: external_exports.boolean()
+  })
+};
+var sourceModelContextSchema = external_exports.discriminatedUnion("schema", [
+  external_exports.strictObject({
+    ...contextFields,
+    schema: external_exports.literal("kaijan.source-model-context/1"),
+    reference: sourceModelReferenceSchema
+  }),
+  external_exports.strictObject({
+    ...contextFields,
+    schema: external_exports.literal("kaijan.source-model-context/2"),
+    reference: applicationModelReferenceSchema
+  })
+]);
+
+// packages/contracts/dist/chrome-run.js
+var chromeRunSession = external_exports.enum(["chrome-new-tab", "chrome-shared-tab"]);
+var coordinates = {
+  x: external_exports.number().nonnegative(),
+  y: external_exports.number().nonnegative()
+};
+var chromeRunAction = external_exports.discriminatedUnion("type", [
+  external_exports.strictObject({
+    type: external_exports.literal("click"),
+    ...coordinates,
+    button: external_exports.enum(["left", "middle", "right"]).default("left")
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("type"),
+    text: external_exports.string().max(32768)
+  }),
+  external_exports.strictObject({ type: external_exports.literal("move"), ...coordinates }),
+  external_exports.strictObject({ type: external_exports.literal("double_click"), ...coordinates }),
+  external_exports.strictObject({
+    type: external_exports.literal("drag"),
+    path: external_exports.array(external_exports.strictObject(coordinates)).min(2)
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("scroll"),
+    ...coordinates,
+    scroll_x: external_exports.number(),
+    scroll_y: external_exports.number()
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("keypress"),
+    key: external_exports.enum([
+      "Tab",
+      "Enter",
+      "Escape",
+      "Backspace",
+      "Delete",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "PageUp",
+      "PageDown",
+      "Space"
+    ]),
+    shift: external_exports.boolean().default(false)
+  }),
+  external_exports.strictObject({ type: external_exports.literal("screenshot") })
+]);
+var chromeRunCommand = external_exports.strictObject({
+  type: external_exports.literal("action"),
+  id: external_exports.uuid(),
+  action: chromeRunAction
+});
+var chromeRunActionResult = external_exports.strictObject({
+  type: external_exports.literal("action-result"),
+  id: external_exports.uuid(),
+  png: external_exports.string().max(16 * 1024 * 1024).optional()
+});
+
+// packages/contracts/dist/clarification-presentation.js
+var binding = external_exports.object({
+  sourceId: external_exports.string(),
+  quote: external_exports.string().min(1)
+});
+var ordinaryPresentation = external_exports.object({
+  kind: external_exports.enum(["missing-value", "app-choice", "permission", "task-scope"]),
+  subject: binding,
+  choices: external_exports.array(binding)
+});
+var clarificationPresentationSchema = external_exports.union([
+  ordinaryPresentation,
+  external_exports.object({
+    kind: external_exports.literal("read-only-path"),
+    subject: binding,
+    control: binding,
+    choices: external_exports.array(binding).max(0)
+  })
+]);
+
+// packages/contracts/dist/report-evidence.js
+var digest2 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var revision = external_exports.string().regex(/^[a-f0-9]{40}$/);
+var repository = external_exports.string().regex(/^[\w.-]+\/[\w.-]+$/);
+var nonempty2 = external_exports.string().refine((value) => Boolean(value.trim()), "Nonempty text required.");
+var reportedTestStatusSchema = external_exports.enum([
+  "pass",
+  "fail",
+  "blocked",
+  "skipped",
+  "not-run"
+]);
+var observedStepSchema = external_exports.strictObject({
+  id: nonempty2,
+  title: nonempty2,
+  status: reportedTestStatusSchema,
+  expected: nonempty2,
+  actual: nonempty2,
+  evidenceIds: external_exports.array(nonempty2).min(1)
+});
+var reportedTestSchema = external_exports.strictObject({
+  testId: nonempty2,
+  title: nonempty2,
+  status: reportedTestStatusSchema,
+  expected: nonempty2,
+  actual: nonempty2,
+  deliberateFailure: external_exports.boolean(),
+  steps: external_exports.array(observedStepSchema).min(1),
+  code: external_exports.strictObject({
+    path: nonempty2,
+    revision: nonempty2,
+    language: nonempty2,
+    text: nonempty2,
+    sha256: digest2
+  }).nullable()
+}).superRefine((test, ctx) => {
+  if (new Set(test.steps.map((step) => step.id)).size !== test.steps.length)
+    ctx.addIssue({ code: "custom", message: "Step IDs must be unique." });
+  if (test.status === "pass" && test.steps.some((step) => step.status !== "pass"))
+    ctx.addIssue({
+      code: "custom",
+      message: "A passed test requires passed steps."
+    });
+  if (test.status === "fail" && !test.steps.some((step) => step.status === "fail"))
+    ctx.addIssue({
+      code: "custom",
+      message: "A failed test requires a failed step."
+    });
+});
+var reportPullRequestSchema = external_exports.strictObject({
+  repository,
+  number: external_exports.number().int().positive(),
+  url: external_exports.url(),
+  title: nonempty2,
+  state: external_exports.enum(["open", "closed", "merged"]),
+  author: nonempty2,
+  base: external_exports.strictObject({ ref: nonempty2, sha: revision }),
+  head: external_exports.strictObject({ ref: nonempty2, sha: revision }),
+  mergeCommit: revision.nullable(),
+  openedAt: external_exports.iso.datetime({ offset: true }).nullable().optional(),
+  capturedAt: external_exports.iso.datetime({ offset: true }),
+  files: external_exports.array(external_exports.strictObject({
+    path: nonempty2,
+    status: nonempty2,
+    additions: external_exports.number().int().nonnegative(),
+    deletions: external_exports.number().int().nonnegative(),
+    patch: external_exports.string().nullable()
+  })),
+  source: external_exports.strictObject({
+    kind: external_exports.literal("supplied-github-read"),
+    record: external_exports.json(),
+    sha256: digest2
+  })
+}).superRefine((pr, ctx) => {
+  if (pr.url !== `https://github.com/${pr.repository}/pull/${pr.number}`)
+    ctx.addIssue({
+      code: "custom",
+      message: "Pull request URL and identity differ."
+    });
+  if (new Set(pr.files.map((file2) => file2.path)).size !== pr.files.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "Changed-file paths must be unique."
+    });
+});
+var reportVerificationSchema = external_exports.strictObject({
+  planRef: external_exports.strictObject({ answerId: digest2, resultSha256: digest2 }),
+  repository,
+  sourceRevision: revision,
+  pullRequestUrl: external_exports.url().nullable(),
+  recordedAt: external_exports.iso.datetime({ offset: true }),
+  provenance: external_exports.literal("product-terminal-checks/1"),
+  oracle: nonempty2,
+  evidence: external_exports.array(external_exports.strictObject({ id: nonempty2, text: nonempty2, sha256: digest2 })).min(1),
+  tests: external_exports.array(reportedTestSchema).min(1)
+}).superRefine((run, ctx) => {
+  if (new Set(run.tests.map((test) => test.testId)).size !== run.tests.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "Test IDs must be unique per run."
+    });
+  const ids2 = new Set(run.evidence.map((item) => item.id));
+  if (ids2.size !== run.evidence.length || run.tests.some((test) => test.steps.some((step) => step.evidenceIds.some((id2) => !ids2.has(id2)))))
+    ctx.addIssue({
+      code: "custom",
+      message: "Each step must reference supplied evidence."
+    });
+});
+var reportExecutionSchema = reportVerificationSchema.safeExtend({
+  runId: digest2
+});
+var reportEvidenceSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.report-evidence/1"),
+  pullRequests: external_exports.array(reportPullRequestSchema),
+  executions: external_exports.array(reportExecutionSchema)
+}).superRefine((input3, ctx) => {
+  if (new Set(input3.pullRequests.map((pr) => pr.url)).size !== input3.pullRequests.length || new Set(input3.executions.map((run) => run.runId)).size !== input3.executions.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "PR and run identities must be unique."
+    });
+  for (const run of input3.executions) {
+    if (run.pullRequestUrl === null)
+      continue;
+    const pr = input3.pullRequests.find((item) => item.url === run.pullRequestUrl);
+    if (!pr || pr.repository !== run.repository || !(run.sourceRevision === pr.head.sha || pr.state === "merged" && run.sourceRevision === pr.mergeCommit))
+      ctx.addIssue({
+        code: "custom",
+        message: "Run source must match the selected PR head or merge."
+      });
+  }
+});
+var reportSourcesSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.report-sources/1"),
+  pullRequests: external_exports.array(external_exports.strictObject({
+    capturedAt: external_exports.iso.datetime({ offset: true }),
+    record: external_exports.strictObject({
+      pullRequest: external_exports.json(),
+      files: external_exports.array(external_exports.json())
+    })
+  }))
+});
+
+// packages/contracts/dist/runner.js
+var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var jsonObject2 = external_exports.record(external_exports.string(), external_exports.json());
+var count2 = external_exports.number().int().nonnegative();
+var defaultExplorerTimeLimitMs = 3e5;
+var maxExecutionTimerMs = 2 ** 31 - 1;
+var desktopRunnerTargetSchema = external_exports.strictObject({
+  app: external_exports.string().max(200).refine((value) => {
+    const parts = value.split(".");
+    return parts.length > 1 && parts.every((part) => /^[A-Za-z0-9-]+$/.test(part));
+  }, "An application bundle ID is required.").describe("The installed macOS application's bundle identifier (CFBundleIdentifier)."),
+  launch: external_exports.boolean().optional()
+});
+var questions = external_exports.array(external_exports.strictObject({
+  id: external_exports.string(),
+  question: external_exports.string(),
+  kind: external_exports.string(),
+  presentation: clarificationPresentationSchema.optional()
+}));
+var progress = {
+  reason: external_exports.string(),
+  completedSteps: external_exports.array(external_exports.string()),
+  remainingSteps: external_exports.array(external_exports.string()),
+  evidence: external_exports.array(external_exports.string()),
+  questions
+};
+var legacyRunnerExecutionReportSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner.execution-report/1"),
+  status: external_exports.enum(["needs_input", "stuck", "blocked", "complete"]),
+  ...progress,
+  effects: external_exports.enum(["known", "uncertain"]).optional(),
+  basis: external_exports.literal("model-authored-unverified"),
+  responseId: external_exports.string(),
+  callId: external_exports.string()
+});
+var runnerFindingSchema = external_exports.strictObject({
+  observation: external_exports.string(),
+  affects_test_objective: external_exports.boolean().optional(),
+  relevance_reason: external_exports.string().optional(),
+  basis: external_exports.enum(["stated_requirement", "common_sense"]).optional(),
+  why_unconfirmed: external_exports.string().nullable().optional(),
+  reason: external_exports.string(),
+  what_to_check: external_exports.string(),
+  evidence: external_exports.array(external_exports.string())
+});
+var runnerTestResultsSchema = external_exports.array(external_exports.object({
+  test_id: external_exports.string(),
+  scenario_finished: external_exports.boolean(),
+  bug_found: external_exports.boolean(),
+  bug_count: external_exports.int().nonnegative().optional(),
+  bug_found_against_expected: external_exports.enum(["yes", "no", "no_expected_behavior"]).optional(),
+  bug_found_by_common_sense: external_exports.boolean().optional(),
+  expectation_result: external_exports.enum(["met", "not_met", "not_specified", "unverified"]).optional(),
+  findings: external_exports.array(runnerFindingSchema).optional(),
+  actual: external_exports.string(),
+  execution_details: external_exports.string(),
+  warning: external_exports.string().nullable()
+}));
+var runnerExecutionReportSchema = external_exports.preprocess((value) => {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    return value;
+  const view = { ...value };
+  if (view.effects !== "known" && view.effects !== "uncertain")
+    delete view.effects;
+  return view;
+}, external_exports.union([
+  legacyRunnerExecutionReportSchema,
+  legacyRunnerExecutionReportSchema.omit({ completedSteps: true }).extend({
+    schema: external_exports.literal("loki.runner.execution-report/2"),
+    test_results: runnerTestResultsSchema.optional()
+  })
+]));
+var runnerRecoverySchema = external_exports.strictObject({
+  enabled: external_exports.boolean().optional(),
+  used: external_exports.boolean(),
+  initialEffort: external_exports.enum(["none", "low", "medium", "high", "xhigh", "max"]),
+  currentEffort: external_exports.enum(["none", "low", "medium", "high", "xhigh", "max"]),
+  transitions: external_exports.array(external_exports.strictObject({
+    responseId: external_exports.string(),
+    callId: external_exports.string(),
+    from: external_exports.enum(["low", "medium"]),
+    to: external_exports.literal("medium"),
+    reason: external_exports.string()
+  })).max(1)
+});
+var runnerClarificationSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner.clarification/1"),
+  clarificationId: external_exports.string(),
+  ...progress,
+  deadlineAt: external_exports.string().nullable(),
+  state: external_exports.enum(["live", "unknown"]),
+  redaction: external_exports.strictObject({
+    schema: external_exports.literal("loki.runner.safe-projection/1"),
+    revision: count2
+  }).optional()
+});
+var originalReference = external_exports.strictObject({
+  path: external_exports.string(),
+  sha256: digest3,
+  bytes: count2
+});
+var checkpointReference = originalReference.extend({
+  checkpointPath: external_exports.string()
+});
+var executionReportProvenance = external_exports.strictObject({
+  responseReference: originalReference.nullable(),
+  evidenceReferences: external_exports.array(checkpointReference),
+  providerCall: count2
+});
+var runnerNativeResultSchema = external_exports.looseObject({
+  correlation: external_exports.looseObject({
+    requestId: external_exports.string().min(1),
+    scenarioId: external_exports.string().min(1),
+    planRef: external_exports.json().optional()
+  }),
+  executionState: external_exports.enum([
+    "completed",
+    "incomplete",
+    "cancelled",
+    "blocked",
+    "unknown"
+  ]),
+  testVerdict: external_exports.string().min(1),
+  terminal: external_exports.looseObject({
+    executionReportProvenance: executionReportProvenance.nullable().optional()
+  }),
+  executionReport: runnerExecutionReportSchema.nullable().optional(),
+  recovery: runnerRecoverySchema.optional(),
+  effortAccounting: external_exports.strictObject({
+    low: count2,
+    medium: count2,
+    none: count2.optional(),
+    high: count2.optional(),
+    xhigh: count2.optional(),
+    max: count2.optional()
+  }).optional()
+});
+var runnerResultSchema = external_exports.discriminatedUnion("status", [
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("reuse-not-executed"),
+    reason: external_exports.string().min(1),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    reuse: jsonObject2,
+    nativeDispatched: external_exports.literal(false)
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("not-executed"),
+    reason: external_exports.string().min(1),
+    scenarioId: external_exports.string().min(1),
+    unresolvedInputs: external_exports.array(external_exports.string()),
+    executionMethod: external_exports.string(),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    providerCallsStarted: external_exports.literal(0)
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("native-exception"),
+    reuse: jsonObject2.optional(),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    effects: external_exports.literal("unknown-do-not-replay"),
+    partialHandoff: jsonObject2,
+    privateFailure: external_exports.string(),
+    workerReceipt: external_exports.string()
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("returned"),
+    reuse: jsonObject2.optional(),
+    executionHost: external_exports.json(),
+    nativeResult: runnerNativeResultSchema,
+    executionConfig: jsonObject2,
+    assessmentFragment: external_exports.looseObject({
+      outcomes: external_exports.array(jsonObject2),
+      evidence: external_exports.array(jsonObject2),
+      target: jsonObject2,
+      provenance: jsonObject2
+    }),
+    verification: reportVerificationSchema.optional(),
+    sourceContextId: digest3.nullable().optional()
+  })
+]);
+var runnerNextActionSchema = external_exports.strictObject({
+  kind: external_exports.literal("input-required"),
+  tool: external_exports.literal("loki_runner_answer"),
+  runId: digest3,
+  clarificationId: external_exports.string().min(1),
+  deadlineAt: external_exports.string().nullable(),
+  questions,
+  instruction: external_exports.string()
+});
+var operationBase = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner-operation/1"),
+  runId: digest3,
+  state: external_exports.enum([
+    "accepted",
+    "running",
+    "finished",
+    "unknown",
+    "not-started",
+    "stopped-before-start"
+  ]),
+  replayAllowed: external_exports.literal(false),
+  pendingClarification: runnerClarificationSchema.nullable().optional(),
+  nextAction: runnerNextActionSchema.optional(),
+  identity: jsonObject2.optional(),
+  execution: external_exports.literal("programmatic/1").optional(),
+  createdAt: external_exports.string().optional(),
+  reason: external_exports.string().optional(),
+  lastRecordedState: external_exports.enum(["accepted", "running"]).optional(),
+  stopRequested: external_exports.boolean().optional(),
+  receiptDirectory: external_exports.string().optional(),
+  providerCallsStarted: external_exports.literal(0).optional(),
+  resultValidated: external_exports.boolean().optional(),
+  resultSha256: digest3.optional(),
+  resultBytes: count2.optional(),
+  resultRecordSha256: digest3.optional(),
+  resultRecord: external_exports.json().optional(),
+  retainedNativeFile: external_exports.strictObject({
+    path: external_exports.string(),
+    bytes: count2,
+    sha256: digest3,
+    semanticAssessment: external_exports.literal("not-performed")
+  }).nullable().optional()
+});
+var resultRead = external_exports.strictObject({
+  nextOffset: external_exports.literal(0),
+  totalCharacters: external_exports.number().int().positive(),
+  instruction: external_exports.string()
+});
+var resultChunk = external_exports.strictObject({
+  encoding: external_exports.literal("JSON text, UTF-16 offsets"),
+  offset: count2,
+  text: external_exports.string().min(1),
+  nextOffset: external_exports.number().int().positive().nullable(),
+  totalCharacters: external_exports.number().int().positive()
+});
+var finished = operationBase.extend({
+  state: external_exports.literal("finished"),
+  resultValidated: external_exports.literal(true),
+  resultSha256: digest3,
+  resultBytes: external_exports.number().int().positive()
+});
+var runnerOperationSchema = external_exports.union([
+  operationBase.extend({
+    state: external_exports.enum([
+      "accepted",
+      "running",
+      "unknown",
+      "not-started",
+      "stopped-before-start"
+    ]),
+    resultValidated: external_exports.literal(false).optional()
+  }),
+  finished.extend({ result: runnerResultSchema }),
+  finished.extend({ resultRead }),
+  finished.extend({ resultChunk })
+]);
+var runnerErrorSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner-error/1"),
+  method: external_exports.enum(["execute", "get", "stop"]),
+  runId: digest3.optional(),
+  error: external_exports.strictObject({
+    code: external_exports.enum([
+      "invalid_arguments",
+      "request_key_conflict",
+      "operation_not_found_in_scope",
+      "operation_unavailable",
+      "private_parameter_invalid",
+      "private_parameter_unavailable",
+      "private_parameter_scope_mismatch",
+      "private_parameter_target_mismatch",
+      "private_parameter_collision",
+      "private_parameter_revoked"
+    ]),
+    message: external_exports.string(),
+    // null means dispatch may have happened; failure never permits replay.
+    requestDispatched: external_exports.boolean().nullable(),
+    recovery: external_exports.strictObject({
+      action: external_exports.string(),
+      instruction: external_exports.string(),
+      requestKey: external_exports.string().optional(),
+      existingRunId: digest3.optional(),
+      existingRunScope: external_exports.string().optional()
+    })
+  })
+});
+var runnerOutputSchema = external_exports.union([runnerOperationSchema, runnerErrorSchema]).meta({ $id: "urn:kaijan:runner-output:1" });
+
+// packages/contracts/dist/testing-input.js
+var environmentTarget = external_exports.union([
+  external_exports.strictObject({
+    initialURL: external_exports.url({ protocol: /^https?$/ }).refine((value) => {
+      const url2 = URL.parse(value);
+      return url2 !== null && !url2.username && !url2.password;
+    }, "Use the application address. Keep login details on the Client.")
+  }),
+  desktopRunnerTargetSchema
+]);
+var assignedEnvironment = external_exports.strictObject({
+  target: environmentTarget,
+  revision: external_exports.int().positive()
+});
+var requestKey = external_exports.string().min(1);
+var answerDigest = /^[a-f0-9]{64}$/;
+var planId = external_exports.string().regex(/^[a-f0-9]{64}\.[a-f0-9]{64}$/);
+var sourceOptions = {
+  repositories: external_exports.array(external_exports.string()).optional(),
+  change: external_exports.record(external_exports.string(), external_exports.json()).optional(),
+  procedures: external_exports.array(external_exports.json()).optional(),
+  riskAnswers: external_exports.array(external_exports.json()).optional(),
+  agentInstructions: external_exports.string().optional(),
+  taskInstructions: external_exports.string().optional()
+};
+var planInput = external_exports.strictObject({
+  requestKey,
+  testObjective: external_exports.string().refine((text4) => Boolean(text4.trim())).optional(),
+  input: planningInputSchema.optional(),
+  contextId: external_exports.string().regex(answerDigest).optional(),
+  ...sourceOptions,
+  testEnvironmentId: external_exports.uuid().describe("The saved Test Environment ID."),
+  testDataId: external_exports.uuid().optional().describe("The saved Test Data ID, when needed."),
+  sourceModel: sourceModelSelectionSchema.optional().describe("Use { application: true } to read the current shared App Model."),
+  explorerTimeLimitMs: external_exports.int().min(defaultExplorerTimeLimitMs).max(maxExecutionTimerMs).optional().describe("Optional longer exploration time limit in milliseconds. Omit for the five-minute default.")
+}).refine(({ testObjective, input: input3, contextId }) => [testObjective, input3, contextId].filter((value) => value !== void 0).length === 1);
+var runInput = external_exports.strictObject({
+  requestKey,
+  planId,
+  testIds: external_exports.array(external_exports.string().min(1)).min(1),
+  runInstructions: external_exports.string().min(1).optional().describe("The person's current instructions and limits for this Run.")
+});
+var codexRunInput = runInput.extend({
+  browserSession: external_exports.enum(["isolated", ...chromeRunSession.options]).optional().describe("For this browser Run only. Default to isolated. Use chrome-new-tab when the person wants their own Chrome session at the saved target URL. Use chrome-shared-tab when the task depends on the current state of a tab they already have open. A test account or a Chrome target alone does not select a personal session.")
+});
+var sessionLookup = external_exports.strictObject({ sessionId: external_exports.uuid() });
+var sessionState = external_exports.enum([
+  "queued",
+  "running",
+  "completed",
+  "failed"
+]);
+var sessionReceipt = external_exports.strictObject({
+  sessionId: external_exports.uuid(),
+  threadId: external_exports.uuid(),
+  reportId: external_exports.string().regex(answerDigest).optional(),
+  kind: external_exports.enum(["plan", "run"]),
+  state: sessionState,
+  outcome: external_exports.json().optional()
+});
+
+// apps/codex-plugin/src/testing-connection.mjs
+import { once } from "node:events";
+import { fork } from "node:child_process";
+import { join as join3 } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/wrapper.mjs
+var import_stream = __toESM(require_stream(), 1);
+var import_extension = __toESM(require_extension(), 1);
+var import_permessage_deflate = __toESM(require_permessage_deflate(), 1);
+var import_receiver = __toESM(require_receiver(), 1);
+var import_sender = __toESM(require_sender(), 1);
+var import_subprotocol = __toESM(require_subprotocol(), 1);
+var import_websocket = __toESM(require_websocket(), 1);
+var import_websocket_server = __toESM(require_websocket_server(), 1);
+var wrapper_default = import_websocket.default;
+
+// apps/codex-plugin/src/testing-images.mjs
+import { createHash as createHash2 } from "node:crypto";
+
+// packages/contracts/dist/testing-images.js
+function* browserImageSlots(result) {
+  if (!record4(result))
+    return;
+  const capture = result.state === "observed" ? result : result.frame;
+  if (record4(capture) && "png" in capture)
+    yield { owner: capture, field: "png" };
+  if (result.state !== "returned" || !Array.isArray(result.value))
+    return;
+  for (const item of result.value) {
+    if (!record4(item))
+      continue;
+    for (const parts of [item.content, item.output]) {
+      if (!Array.isArray(parts))
+        continue;
+      for (const part of parts)
+        if (record4(part) && part.type === "input_image" && (record4(part.image_url) || typeof part.image_url === "string" && part.image_url.startsWith("data:image/")))
+          yield { owner: part, field: "image_url" };
+    }
+  }
+}
+function record4(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// apps/codex-plugin/src/testing-images.mjs
+async function uploadBrowserImages(result, command, authorization, signal, uploaded) {
+  for (const { owner: owner2, field } of browserImageSlots(result)) {
+    const data = owner2[field];
+    const comma = field === "image_url" ? data.indexOf(",") : -1;
+    const mediaType = field === "png" ? "image/png" : /^data:(image\/[\w.+-]+);base64$/.exec(data.slice(0, comma))?.[1];
+    if (!mediaType) throw Error("Unexpected native browser image format");
+    const bytes = Buffer.from(data.slice(comma + 1), "base64");
+    const sha256 = createHash2("sha256").update(bytes).digest("hex");
+    const image = { sha256, bytes: bytes.length, mediaType };
+    if (!uploaded.has(sha256)) {
+      const grant2 = await authorization.request(
+        "/api/v1/testing/client/image-upload",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            sessionId: command.sessionId,
+            commandId: command.commandId,
+            image
+          }),
+          signal
+        }
+      );
+      if (!grant2.ok) {
+        await grant2.body?.cancel();
+        throw Error("Core could not authorize the screenshot upload");
+      }
+      const { url: url2, headers } = await grant2.json();
+      await putImage(url2, headers, bytes, signal);
+      uploaded.add(sha256);
+    }
+    owner2[field] = image;
+  }
+}
+async function putImage(url2, headers, bytes, signal) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url2, {
+        method: "PUT",
+        headers,
+        body: bytes,
+        signal,
+        redirect: "error"
+      });
+    } catch (error62) {
+      if (attempt || signal.aborted || !(error62 instanceof TypeError))
+        throw error62;
+      continue;
+    }
+    await response.body?.cancel();
+    if (response.ok || response.status === 412) return;
+    if (attempt || response.status !== 409 && response.status < 500)
+      throw Error("Screenshot upload failed");
+  }
+}
+
+// apps/codex-plugin/src/testing-connection.mjs
+var reconnectDelayMs = 2e3;
+var transportErrors = /* @__PURE__ */ new Set([
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "EPIPE",
+  "ETIMEDOUT"
+]);
+function startTestingConnection(root, build, authorization, binding2) {
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const child = fork(join3(root, "scripts/testing-client.mjs"), [], {
+    cwd: root,
+    execArgv: [],
+    stdio: ["ignore", "ignore", "ignore", "ipc"],
+    serialization: "advanced"
+  });
+  const pending = /* @__PURE__ */ new Map();
+  let sequence2 = 0;
+  const stop = () => {
+    controller.abort();
+    for (const { reject } of pending.values()) reject(Error("Client stopped."));
+    pending.clear();
+    if (child.connected) child.disconnect();
+  };
+  child.once("error", stop);
+  child.once("exit", stop);
+  child.once("disconnect", stop);
+  child.on("message", ({ id: id2, value, error: error62 }) => {
+    const waiting = pending.get(id2);
+    if (!waiting) return;
+    pending.delete(id2);
+    if (error62) waiting.reject(Error("Client operation failed."));
+    else waiting.resolve(value);
+  });
+  const client = (operation, args = {}) => {
+    signal.throwIfAborted();
+    return new Promise((resolve2, reject) => {
+      const id2 = ++sequence2;
+      pending.set(id2, { resolve: resolve2, reject });
+      child.send({ id: id2, operation, ...args }, (error62) => {
+        if (error62) stop();
+      });
+    });
+  };
+  const done = (async () => {
+    const tools = await client("catalog");
+    let reconnecting = false;
+    while (!signal.aborted) {
+      if (reconnecting) await delay(reconnectDelayMs, void 0, { signal });
+      authorization.assertAIConnection(binding2);
+      reconnecting = await serveAssignments(
+        authorization,
+        build,
+        tools,
+        signal,
+        client,
+        reconnecting,
+        binding2
+      );
+      if (!reconnecting) break;
+    }
+  })().finally(stop);
+  return {
+    binding: binding2,
+    done,
+    stop,
+    prepare: (browser) => client("prepare", { browser })
+  };
+}
+async function serveAssignments(authorization, build, tools, signal, client, reconnecting, binding2) {
+  const connection = await authorization.testingWebSocket(signal);
+  authorization.assertAIConnection(binding2);
+  let grant2 = connection;
+  const socket = new wrapper_default(grant2.url, {
+    headers: { authorization: grant2.authorization },
+    followRedirects: false,
+    allowSynchronousEvents: false,
+    perMessageDeflate: false
+  });
+  const openingDeadline = AbortSignal.timeout(1e4);
+  const disconnected = new AbortController();
+  const lifetime = AbortSignal.any([signal, disconnected.signal]);
+  let commandId;
+  let sessionId;
+  socket.once("close", () => disconnected.abort());
+  const command = external_exports.strictObject({
+    type: external_exports.literal("client.command"),
+    sessionId: external_exports.uuid(),
+    commandId: external_exports.uuid(),
+    command: external_exports.union([
+      external_exports.strictObject({
+        type: external_exports.literal("application.start"),
+        agent: external_exports.literal("runner").optional(),
+        testEnvironmentId: external_exports.uuid(),
+        environment: assignedEnvironment.optional(),
+        environmentRevision: external_exports.int().positive().optional(),
+        planEnvironmentCommandId: external_exports.uuid().optional(),
+        testDataId: external_exports.uuid().optional(),
+        browserSession: external_exports.enum(["isolated", "chrome-new-tab", "chrome-shared-tab"]).optional()
+      }),
+      external_exports.strictObject({
+        type: external_exports.literal("application.finish"),
+        call_id: external_exports.string()
+      }),
+      external_exports.object({
+        type: external_exports.literal("function_call"),
+        responseId: external_exports.string().optional(),
+        call_id: external_exports.string(),
+        name: external_exports.string(),
+        arguments: external_exports.string()
+      }),
+      external_exports.looseObject({ type: external_exports.literal("computer_call"), call_id: external_exports.string() })
+    ])
+  });
+  const completed = /* @__PURE__ */ new Set();
+  const uploadedImages = /* @__PURE__ */ new Set();
+  const abort = () => socket.terminate();
+  signal.addEventListener("abort", abort, { once: true });
+  socket.on("error", () => {
+  });
+  try {
+    let unavailable = false;
+    if (reconnecting)
+      socket.once("unexpected-response", (_request, response) => {
+        unavailable = [502, 503, 504].includes(response.statusCode);
+        socket.terminate();
+      });
+    try {
+      await once(socket, "open", {
+        signal: AbortSignal.any([signal, openingDeadline])
+      });
+    } catch (error62) {
+      if (reconnecting && !signal.aborted && (unavailable || openingDeadline.aborted || transportErrors.has(error62.code)))
+        return true;
+      throw error62;
+    }
+    if (!grant2.canSend()) throw Error("The Client sign-in expired.");
+    const admitted = once(socket, "message", {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(1e4)])
+    });
+    const closed = once(socket, "close", { signal });
+    socket.send(
+      JSON.stringify({
+        type: "client.tools",
+        version: 6,
+        nativeRunner: true,
+        sessionReuse: true,
+        savedTestData: true,
+        retainedEnvironment: true,
+        assignedEnvironment: true,
+        imageUpload: true,
+        grantRenewal: true,
+        platform: process.platform,
+        runtimeVersion: build.capabilityDigest,
+        tools
+      })
+    );
+    const [raw] = await Promise.race([admitted, closed]);
+    if (raw === 1006) return true;
+    if (typeof raw === "number")
+      throw Error("Core closed before accepting the Client tools.");
+    const receipt2 = JSON.parse(raw.toString());
+    if (receipt2.type !== "client.ready" || receipt2.version !== 6)
+      throw Error("Core did not accept the Client tools.");
+    console.error(
+      `Kaijan Client connected. Core registered ${tools.explorer.length} Explorer and ${tools.runner.length} Runner tool definitions.`
+    );
+    let active;
+    let renewal;
+    let awaitingRenewal = false;
+    const renew = () => {
+      renewal ??= (async () => {
+        const next = await connection.renew(lifetime);
+        if (next.authorization === grant2.authorization) return;
+        lifetime.throwIfAborted();
+        awaitingRenewal = true;
+        const confirmed = once(socket, "grant-renewed", { signal: lifetime });
+        try {
+          socket.send(
+            JSON.stringify({
+              type: "client.renew",
+              accessToken: next.authorization.slice("Bearer ".length)
+            })
+          );
+          await confirmed;
+          grant2 = next;
+        } finally {
+          awaitingRenewal = false;
+        }
+      })().finally(() => {
+        renewal = void 0;
+      });
+      return renewal;
+    };
+    const canSend = async () => {
+      if (renewal) await renewal;
+      if (!grant2.canSend() && receipt2.grantRenewal === true) await renew();
+      return !lifetime.aborted && grant2.canSend();
+    };
+    const handle = async (frame) => {
+      if (frame.type === "command.saved" && commandId && frame.sessionId === sessionId && frame.commandId === commandId) {
+        console.error(
+          "Core saved the result of the local application command."
+        );
+        return;
+      }
+      if (!await canSend()) throw Error("The Client sign-in expired.");
+      if (frame.type === "session.release") {
+        if (!sessionId || frame.sessionId !== sessionId)
+          throw Error("Unexpected session release.");
+        await client("release");
+        uploadedImages.clear();
+        commandId = void 0;
+        sessionId = void 0;
+        if (await canSend())
+          socket.send(
+            JSON.stringify({
+              type: "client.available",
+              sessionId: frame.sessionId
+            })
+          );
+        return;
+      }
+      const next = command.parse(frame);
+      if (completed.has(next.commandId) || sessionId && next.sessionId !== sessionId)
+        throw Error("Unexpected session command.");
+      commandId = next.commandId;
+      sessionId = next.sessionId;
+      const result = await client("command", {
+        next,
+        modelSettings: receipt2.modelSettings === true
+      });
+      if (receipt2.imageUpload)
+        await uploadBrowserImages(
+          result,
+          next,
+          {
+            request: (path, options) => authorization.requestBound(path, options, binding2)
+          },
+          lifetime,
+          uploadedImages
+        );
+      completed.add(commandId);
+      if (await canSend())
+        socket.send(
+          JSON.stringify({
+            type: receipt2.imageUpload ? "command.image-result" : "command.result",
+            sessionId,
+            commandId,
+            result
+          })
+        );
+    };
+    socket.on("message", (raw2, binary) => {
+      if (binary) return socket.close(1002, "Unexpected frame");
+      let frame;
+      try {
+        frame = JSON.parse(raw2.toString());
+      } catch {
+        return socket.close(1002, "Unexpected frame");
+      }
+      if (receipt2.grantRenewal === true && frame?.type === "client.renewed") {
+        if (!awaitingRenewal) return socket.close(1002, "Unexpected renewal");
+        awaitingRenewal = false;
+        socket.emit("grant-renewed");
+        return;
+      }
+      if (receipt2.grantRenewal === true && frame?.type === "client.renewal-required") {
+        void renew().catch(() => socket.close(4001, "Client renewal failed"));
+        return;
+      }
+      if (active) return socket.close(1002, "Unexpected frame");
+      active = Promise.resolve().then(() => handle(frame)).catch(() => socket.close(1002, "Unexpected command")).finally(() => {
+        active = void 0;
+      });
+    });
+    try {
+      const [code] = await closed;
+      if (code === 4001 || signal.aborted) return false;
+      if (code === 1006) return true;
+      throw Error("The connection to Core closed.");
+    } catch (error62) {
+      if (!signal.aborted && transportErrors.has(error62.code)) return true;
+      throw error62;
+    } finally {
+      disconnected.abort();
+      await Promise.allSettled([active, renewal]);
+      await client("release");
+    }
+  } finally {
+    signal.removeEventListener("abort", abort);
+    socket.terminate();
+  }
+}
 
 // apps/codex-plugin/src/auth/server.mjs
 import { createServer as createServer2 } from "node:http";
@@ -27173,7 +29151,7 @@ var runFinishedPropertiesSchema = external_exports.strictObject({
     value.cases_unverified,
     value.cases_not_run
   ];
-  return counts.every((count2) => count2 !== null) && counts.reduce((sum, count2) => sum + (count2 ?? 0), 0) === value.cases_total;
+  return counts.every((count4) => count4 !== null) && counts.reduce((sum, count4) => sum + (count4 ?? 0), 0) === value.cases_total;
 });
 var assessmentFinishedPropertiesSchema = external_exports.discriminatedUnion("outcome", [
   external_exports.strictObject({
@@ -27699,611 +29677,6 @@ var workItemDetailSchema = external_exports.object({
   references: external_exports.array(externalReferenceSchema)
 });
 
-// packages/contracts/dist/source.js
-var sourceIdSchema = external_exports.uuid().transform((value) => value.toLowerCase());
-var sourceLimits = {
-  // Single-request S3 upload ceiling for the staged source archive.
-  maxStreamedBundleBytes: 5e9,
-  maxGitBytes: 201326592,
-  // Compatibility envelope for older claims and Ready snapshots without a receipt.
-  maxManifestBytes: 8 * 1024 * 1024
-};
-var inlineSourceManifestLimits = {
-  maxBlobBytes: 8 * 1024 * 1024,
-  maxEntries: 1e4,
-  maxBytes: 3 * 1024 * 1024,
-  maxSourceBytes: 128 * 1024 * 1024,
-  maxBundleBytes: 160 * 1024 * 1024
-};
-var sourceProtocol = "github-source-v1";
-var maxSourceLinkTargetLength = 4096;
-var sourcePolicy = "git-tree-v1";
-var gitShaSchema = external_exports.string().regex(/^[0-9a-f]{40}$/);
-var digestSchema = external_exports.string().regex(/^[0-9a-f]{64}$/);
-var githubIdSchema = external_exports.string().regex(/^[1-9][0-9]{0,19}$/);
-var repositoryNameSchema = external_exports.string().regex(/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/).refine((name) => !name.split("/").some((part) => part === "." || part === ".."));
-var sourceBranchNameSchema = external_exports.string().min(1).max(255).refine((value) => value !== "@" && value !== "HEAD" && !value.startsWith("-") && !value.endsWith(".") && !value.includes("..") && !value.includes("@{") && ![...value].some((character) => character.charCodeAt(0) <= 32 || character.charCodeAt(0) === 127 || "~^:?*[\\".includes(character)) && value.split("/").every((part) => Boolean(part) && !part.startsWith(".") && !part.endsWith(".lock")));
-var sourceReferenceSchema = external_exports.discriminatedUnion("kind", [
-  external_exports.strictObject({ kind: external_exports.literal("commit"), sha: gitShaSchema }),
-  external_exports.strictObject({
-    kind: external_exports.literal("branch"),
-    name: sourceBranchNameSchema
-  }),
-  external_exports.strictObject({
-    kind: external_exports.literal("pull_request"),
-    number: external_exports.number().int().positive().max(2147483647),
-    revision: external_exports.strictObject({ base: gitShaSchema, head: gitShaSchema }).optional()
-  })
-]);
-var sourceRunRequestSchema = external_exports.discriminatedUnion("input", [
-  external_exports.strictObject({
-    protocol: external_exports.literal(sourceProtocol),
-    capability: external_exports.literal("github-source"),
-    version: external_exports.literal("1"),
-    requestId: sourceIdSchema,
-    input: external_exports.literal("github"),
-    repositoryId: sourceIdSchema,
-    reference: sourceReferenceSchema
-  }),
-  external_exports.strictObject({
-    protocol: external_exports.literal(sourceProtocol),
-    capability: external_exports.literal("github-source"),
-    version: external_exports.literal("1"),
-    requestId: sourceIdSchema,
-    input: external_exports.literal("snapshot"),
-    snapshotId: sourceIdSchema
-  })
-]);
-var repositoryConnectSchema = external_exports.strictObject({
-  installationId: githubIdSchema,
-  repositoryId: githubIdSchema,
-  shareWithWorkspace: external_exports.literal(true),
-  trackPullRequests: external_exports.boolean().optional()
-});
-var repositoryBindingSchema = external_exports.strictObject({
-  id: sourceIdSchema,
-  host: external_exports.literal("github.com"),
-  githubId: githubIdSchema,
-  fullName: repositoryNameSchema,
-  installationId: githubIdSchema,
-  defaultBranch: sourceBranchNameSchema.optional(),
-  trackPullRequests: external_exports.boolean().optional()
-});
-var sourceEntrySchema = external_exports.strictObject({
-  path: external_exports.string().min(1).max(1024),
-  mode: external_exports.enum(["100644", "100755", "120000", "160000"]),
-  kind: external_exports.enum(["file", "symlink", "submodule", "lfs_pointer"]),
-  objectId: gitShaSchema,
-  size: external_exports.number().int().nonnegative(),
-  sha256: digestSchema.nullable(),
-  target: external_exports.string().max(maxSourceLinkTargetLength).nullable()
-});
-var sourceManifestSchema = external_exports.strictObject({
-  protocol: external_exports.literal(sourceProtocol),
-  policy: external_exports.literal(sourcePolicy),
-  collectorVersion: external_exports.literal("1"),
-  workspaceId: sourceIdSchema,
-  snapshotId: sourceIdSchema,
-  attemptId: sourceIdSchema,
-  repositoryId: githubIdSchema,
-  host: external_exports.literal("github.com"),
-  commit: gitShaSchema,
-  tree: gitShaSchema,
-  commitObject: external_exports.string().max(87384),
-  entries: external_exports.array(sourceEntrySchema),
-  totalBytes: external_exports.number().int().nonnegative(),
-  coverage: external_exports.literal("git-tree-with-recorded-pointers"),
-  bundle: external_exports.strictObject({
-    format: external_exports.literal("tar.gz"),
-    sha256: digestSchema,
-    size: external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes)
-  })
-});
-var sourceRunSchema = external_exports.strictObject({
-  protocol: external_exports.literal(sourceProtocol),
-  id: sourceIdSchema,
-  request: sourceRunRequestSchema,
-  repositoryName: repositoryNameSchema.nullable(),
-  phase: external_exports.enum([
-    "accepted",
-    "resolving",
-    "preparing_source",
-    "complete",
-    "failed",
-    "cancelled"
-  ]),
-  repositoryId: sourceIdSchema.nullable(),
-  snapshotId: sourceIdSchema.nullable(),
-  commit: gitShaSchema.nullable(),
-  attemptId: sourceIdSchema.nullable(),
-  waitReason: external_exports.string().max(100).nullable(),
-  retryAt: external_exports.iso.datetime().nullable(),
-  failure: external_exports.string().max(100).nullable(),
-  statusUrl: external_exports.string(),
-  createdAt: external_exports.iso.datetime()
-});
-var sourceSnapshotSchema = external_exports.strictObject({
-  protocol: external_exports.literal(sourceProtocol),
-  id: sourceIdSchema,
-  status: external_exports.enum(["preparing", "ready", "failed"]),
-  repositoryId: githubIdSchema,
-  fullName: repositoryNameSchema,
-  commit: gitShaSchema,
-  policy: external_exports.literal(sourcePolicy),
-  attemptId: sourceIdSchema.nullable(),
-  manifestDigest: digestSchema.nullable(),
-  manifest: sourceManifestSchema.nullable()
-});
-var sourceJobInputSchema = external_exports.strictObject({
-  protocol: external_exports.literal(sourceProtocol),
-  attemptId: sourceIdSchema,
-  snapshotId: sourceIdSchema,
-  workspaceId: sourceIdSchema,
-  repositoryId: githubIdSchema,
-  fullName: repositoryNameSchema,
-  commit: gitShaSchema,
-  gitUrl: external_exports.url(),
-  userToken: external_exports.string().min(1).max(2048),
-  leaseSeconds: external_exports.number().int().positive()
-});
-var sourceJobClaimSchema = external_exports.strictObject({
-  instance: sourceIdSchema
-});
-var sourceJobCompleteSchema = external_exports.strictObject({
-  instance: sourceIdSchema,
-  manifest: sourceManifestSchema
-});
-var sourceManifestSizeSchema = external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes);
-var sourceManifestReferenceSchema = external_exports.strictObject({
-  sha256: digestSchema,
-  size: sourceManifestSizeSchema
-});
-var sourceJobManifestUploadSchema = external_exports.strictObject({
-  instance: sourceIdSchema,
-  manifestRef: sourceManifestReferenceSchema
-});
-var sourceJobDeclarationSchema = external_exports.union([
-  sourceJobCompleteSchema,
-  sourceJobManifestUploadSchema
-]);
-
-// packages/contracts/dist/map-review.js
-var text = external_exports.string().max(32768);
-var record2 = external_exports.record(external_exports.string(), external_exports.json());
-var coverage = external_exports.enum([
-  "reviewed",
-  "unreviewed",
-  "missing",
-  "failed",
-  "invalid"
-]);
-var ids = external_exports.array(text).max(1e5);
-var mapReviewSchema = external_exports.strictObject({
-  schema_version: external_exports.literal("ui-modeler-map-reviews/1.0.0"),
-  processing_status: external_exports.enum(["unreviewed", "partial", "complete"]),
-  identity: record2,
-  coverage: record2,
-  page_claim_population: external_exports.enum(["recorded", "not_recorded"]).optional(),
-  page_coverage: external_exports.array(external_exports.strictObject({
-    page_id: text,
-    coverage,
-    reason: text
-  })).max(1e4),
-  problems: external_exports.array(record2).max(1e5),
-  evidence: record2,
-  limitations: external_exports.array(text).max(1e4),
-  findings: external_exports.array(external_exports.strictObject({
-    id: text,
-    stage: external_exports.enum(["page_identity", "visible_elements"]),
-    kind: text,
-    claim_id: text,
-    targets: external_exports.object({ page_ids: ids, element_ids: ids, navigation_ids: ids }).catchall(external_exports.json()),
-    coverage,
-    claim: record2,
-    judgment: record2.nullable(),
-    verdict: external_exports.enum(["supported", "contradicted", "unverifiable"]).nullable(),
-    source_evidence: external_exports.array(external_exports.object({
-      line_id: text,
-      ref: text,
-      path: text,
-      text
-    }).catchall(external_exports.json())).max(1e5),
-    identity: record2,
-    evidence_documents: ids,
-    error: text.nullable()
-  })).max(1e5)
-});
-
-// packages/contracts/dist/application-source.js
-var applicationSourceSelectionSchema = external_exports.strictObject({
-  expectedRevision: external_exports.uuid().transform((value) => value.toLowerCase()).nullable(),
-  repositoryIds: external_exports.array(external_exports.uuid().transform((value) => value.toLowerCase())).refine((ids2) => new Set(ids2).size === ids2.length, "Select each repository once."),
-  repositoryBranches: external_exports.record(external_exports.uuid(), sourceBranchNameSchema).optional()
-}).refine(({ repositoryIds, repositoryBranches }) => Object.keys(repositoryBranches ?? {}).every((id2) => repositoryIds.includes(id2)), "Set branches only for selected repositories.");
-var applicationSourceConfigurationSchema = external_exports.strictObject({
-  schema: external_exports.literal("kaijan.application-source-configuration/1"),
-  configurationId: external_exports.uuid().nullable(),
-  revision: external_exports.uuid().nullable(),
-  repositories: external_exports.array(external_exports.strictObject({
-    repositoryId: external_exports.uuid(),
-    fullName: repositoryNameSchema,
-    branch: sourceBranchNameSchema.default("main")
-  }))
-});
-var applicationSourceSnapshotSchema = external_exports.strictObject({
-  repositoryId: external_exports.uuid(),
-  githubRepositoryId: githubIdSchema,
-  fullName: repositoryNameSchema,
-  snapshotId: external_exports.uuid(),
-  commit: gitShaSchema,
-  manifestDigest: digestSchema,
-  bundleDigest: digestSchema
-});
-var applicationSourceSetSchema = external_exports.strictObject({
-  schema: external_exports.literal("kaijan.application-source-set/1"),
-  configurationId: external_exports.uuid(),
-  configurationRevision: external_exports.uuid(),
-  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the application model.")
-});
-var applicationModelReferenceSchema = external_exports.strictObject({
-  modelRef: external_exports.uuid(),
-  configurationId: external_exports.uuid(),
-  configurationRevision: external_exports.uuid(),
-  sources: external_exports.array(applicationSourceSnapshotSchema.pick({
-    repositoryId: true,
-    githubRepositoryId: true,
-    fullName: true,
-    commit: true
-  })).min(1),
-  createdAt: external_exports.iso.datetime()
-});
-
-// packages/contracts/dist/analysis.js
-var uiModelerPin = {
-  capability: "ui-modeler/2026.10.18-8",
-  release: "ui-modeler/v2026.10.18-8",
-  version: "2026.10.18-8",
-  sha256: "4f6aa67e437143d33ee54e9a1b072f5493db27f8744d7a8836fff5fcb378d741",
-  adapter: "loki-ui-modeler-v1",
-  models: ["typesafe-ai/jev", "gpt-6-luna/medium"],
-  sourceBudget: 64e4
-};
-var repositoryModelerPin = {
-  capability: "ui-modeler/repository-main-v1",
-  version: "2026.10.29-2108.4",
-  pipeline: "folder-definitions-global-visible/26",
-  adapter: "loki-repository-model-v1"
-};
-var analysisCapabilitySchema = external_exports.enum([
-  uiModelerPin.capability,
-  repositoryModelerPin.capability
-]);
-var analysisLimits = {
-  maxBundleBytes: 64 * 1024 * 1024,
-  // S3 PutObject single-request limit. The job's scratch volume also bounds output.
-  maxStreamedBundleBytes: 5e9,
-  // Eleven octal size digits in the POSIX tar header.
-  maxTarEntryBytes: 8589934591,
-  maxOutputBytes: 64 * 1024 * 1024,
-  maxFileBytes: 32 * 1024 * 1024,
-  maxMapBytes: 8 * 1024 * 1024,
-  maxReportBytes: 4 * 1024 * 1024,
-  maxFiles: 1e4,
-  maxDurationSeconds: 3600
-};
-var requestFields = {
-  protocol: external_exports.literal("ui-modeler-v1"),
-  capability: analysisCapabilitySchema,
-  requestId: external_exports.uuid()
-};
-var analysisRequestSchema = external_exports.discriminatedUnion("input", [
-  external_exports.strictObject({
-    ...requestFields,
-    input: external_exports.literal("github"),
-    repositoryId: external_exports.uuid(),
-    reference: sourceReferenceSchema
-  }),
-  external_exports.strictObject({
-    ...requestFields,
-    input: external_exports.literal("snapshot"),
-    snapshotId: external_exports.uuid()
-  }),
-  external_exports.strictObject({
-    ...requestFields,
-    capability: external_exports.literal(repositoryModelerPin.capability),
-    input: external_exports.literal("application"),
-    configurationId: external_exports.uuid(),
-    configurationRevision: external_exports.uuid(),
-    repositoryIds: external_exports.array(external_exports.uuid()).min(1).refine((ids2) => new Set(ids2).size === ids2.length)
-  })
-]);
-var analysisPhaseSchema = external_exports.enum([
-  "accepted",
-  "resolving",
-  "preparing_source",
-  "queued_analysis",
-  "running",
-  "complete",
-  "partial",
-  "failed",
-  "cancelled"
-]);
-var analysisSourceSchema = external_exports.strictObject({
-  snapshotId: external_exports.uuid(),
-  repositoryId: external_exports.string().regex(/^[1-9][0-9]*$/),
-  fullName: external_exports.string().max(201),
-  commit: gitShaSchema,
-  manifestDigest: digestSchema,
-  bundleDigest: digestSchema
-});
-var analysisSourceBindingSchema = external_exports.union([
-  analysisSourceSchema,
-  applicationSourceSetSchema
-]);
-var analysisRunSchema = external_exports.strictObject({
-  protocol: external_exports.literal("ui-modeler-v1"),
-  id: external_exports.uuid(),
-  request: analysisRequestSchema,
-  phase: analysisPhaseSchema,
-  sourceRunId: external_exports.uuid().nullable(),
-  source: analysisSourceBindingSchema.nullable(),
-  sourceProgress: sourceRunSchema.nullable(),
-  attemptId: external_exports.uuid().nullable(),
-  fingerprint: digestSchema.nullable(),
-  waitReason: external_exports.string().max(100).nullable(),
-  retryAt: external_exports.iso.datetime().nullable(),
-  failure: external_exports.string().max(100).nullable(),
-  createdAt: external_exports.iso.datetime(),
-  statusUrl: external_exports.string().max(200),
-  resultUrl: external_exports.string().max(200).nullable(),
-  mapAvailable: external_exports.boolean(),
-  cancelRequested: external_exports.boolean()
-});
-var text2 = external_exports.string().max(32768);
-var id = external_exports.string().min(1).max(2048);
-var refs = external_exports.array(text2).max(1e4);
-var pageSchema = external_exports.object({
-  id,
-  label: text2,
-  extraction_status: external_exports.enum([
-    "processed",
-    "incomplete",
-    "unsupported",
-    "failed",
-    "missing"
-  ])
-}).passthrough();
-var uiModelerMapSchema = external_exports.strictObject({
-  schema_version: external_exports.literal("2.0.0"),
-  kind: external_exports.literal("source_inferred_visible_ui_map"),
-  source: external_exports.record(external_exports.string(), external_exports.unknown()),
-  provenance: external_exports.record(external_exports.string(), external_exports.unknown()),
-  status: external_exports.enum(["processed", "incomplete"]),
-  pages: external_exports.array(pageSchema).max(1e4),
-  elements: external_exports.array(external_exports.strictObject({
-    id,
-    model_id: text2,
-    page_id: id,
-    parent_element_id: id.nullable(),
-    label: text2,
-    kind: text2,
-    display_condition: text2,
-    clickable: external_exports.boolean(),
-    navigation_status: external_exports.enum([
-      "not_applicable",
-      "no_page_navigation",
-      "unknown",
-      "known"
-    ]),
-    source_refs: refs
-  })).max(1e5),
-  click_navigation: external_exports.array(external_exports.strictObject({
-    id,
-    element_id: id,
-    from_page_id: id,
-    to_page_id: id.nullable(),
-    route_or_url: text2.nullable(),
-    condition: text2,
-    source_refs: refs
-  })).max(1e5),
-  issues: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())).max(1e5),
-  limitations: external_exports.array(text2).max(1e4),
-  summary: external_exports.record(external_exports.string(), external_exports.number().int().nonnegative()),
-  review: mapReviewSchema.optional()
-});
-var streamedAnalysisArchive = "tar.gz-v1";
-var analysisFileSchema = external_exports.strictObject({
-  path: external_exports.string().min(1).max(1024),
-  sha256: digestSchema,
-  size: external_exports.number().int().nonnegative().max(analysisLimits.maxTarEntryBytes)
-});
-var analysisReportFields = {
-  protocol: external_exports.literal("ui-modeler-output-v1"),
-  workspaceId: external_exports.uuid(),
-  runId: external_exports.uuid(),
-  attemptId: external_exports.uuid(),
-  runtime: external_exports.string().min(1).max(300),
-  fingerprint: digestSchema,
-  source: analysisSourceSchema,
-  status: external_exports.enum(["complete", "partial", "failed"]),
-  exitCode: external_exports.union([external_exports.literal(0), external_exports.literal(1), external_exports.literal(2), external_exports.null()]),
-  failure: external_exports.enum([
-    "cli_failed",
-    "execution_interrupted",
-    "output_limit_exceeded",
-    "invalid_cli_output",
-    "provider_outcome_unknown"
-  ]).nullable(),
-  mapPath: external_exports.literal("map.json").nullable(),
-  usage: external_exports.literal("unknown"),
-  accounting: external_exports.array(external_exports.strictObject({
-    path: external_exports.string().max(1024),
-    kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
-    action: external_exports.enum(["materialized", "not_hydrated"])
-  })),
-  files: external_exports.array(analysisFileSchema),
-  bundle: external_exports.union([
-    external_exports.strictObject({
-      size: external_exports.number().int().positive().max(analysisLimits.maxBundleBytes),
-      sha256: digestSchema
-    }),
-    external_exports.strictObject({
-      format: external_exports.literal(streamedAnalysisArchive),
-      size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes),
-      sha256: digestSchema
-    })
-  ])
-};
-var analysisReportSchema = external_exports.discriminatedUnion("capability", [
-  external_exports.strictObject({
-    ...analysisReportFields,
-    capability: external_exports.literal(uiModelerPin.capability),
-    cliDigest: external_exports.literal(uiModelerPin.sha256),
-    adapter: external_exports.literal(uiModelerPin.adapter),
-    execution: external_exports.enum(["released-cli", "controlled-output-fixture"])
-  }),
-  external_exports.strictObject({
-    ...analysisReportFields,
-    capability: external_exports.literal(repositoryModelerPin.capability),
-    source: analysisSourceBindingSchema,
-    producerVersion: external_exports.literal(repositoryModelerPin.version),
-    pipeline: external_exports.literal(repositoryModelerPin.pipeline),
-    adapter: external_exports.literal(repositoryModelerPin.adapter),
-    execution: external_exports.enum(["native-module", "controlled-native-fixture"])
-  })
-]).refine((report) => "format" in report.bundle || report.files.every((file2) => file2.size <= analysisLimits.maxFileBytes), {
-  message: "Legacy analysis output file exceeds its limit.",
-  path: ["files"]
-}).refine((report) => "format" in report.bundle || report.files.length <= analysisLimits.maxFiles && report.accounting.length <= analysisLimits.maxFiles, {
-  message: "Legacy analysis output has too many entries.",
-  path: ["files"]
-});
-var analysisClaimSchema = external_exports.strictObject({ instance: external_exports.uuid() });
-var analysisCompletionSchema = external_exports.strictObject({
-  instance: external_exports.uuid(),
-  report: analysisReportSchema
-});
-var analysisReportDeclarationSchema = external_exports.strictObject({
-  instance: external_exports.uuid(),
-  reportRef: external_exports.strictObject({
-    sha256: digestSchema,
-    size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes)
-  })
-});
-var analysisSourceIndexSchema = external_exports.array(external_exports.strictObject({
-  id: external_exports.string().regex(/^f[0-9]{1,5}$/),
-  path: external_exports.string().max(1024),
-  sha256: digestSchema,
-  utf16Length: external_exports.number().int().nonnegative()
-}));
-var analysisResultSchema = external_exports.strictObject({
-  run: analysisRunSchema,
-  report: analysisReportSchema,
-  map: uiModelerMapSchema.nullable(),
-  sourceIndex: analysisSourceIndexSchema
-});
-var analysisJobInputSchema = external_exports.strictObject({
-  protocol: external_exports.literal("ui-modeler-job-v1"),
-  workspaceId: external_exports.uuid(),
-  runId: external_exports.uuid(),
-  attemptId: external_exports.uuid(),
-  capability: analysisCapabilitySchema.optional(),
-  source: analysisSourceBindingSchema,
-  fingerprint: digestSchema,
-  runtime: external_exports.string().min(1).max(300),
-  leaseSeconds: external_exports.literal(90)
-});
-
-// packages/contracts/dist/analysis-customer.js
-var customerAnalysisSourceSchema = analysisSourceSchema.pick({ snapshotId: true, repositoryId: true, fullName: true, commit: true }).extend({ fullName: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/) });
-var customerReferenceSchema = external_exports.discriminatedUnion("kind", [
-  sourceReferenceSchema.options[0].pick({ kind: true, sha: true }).strip(),
-  sourceReferenceSchema.options[1].pick({ kind: true, name: true }).strip(),
-  sourceReferenceSchema.options[2].pick({ kind: true, number: true }).strip()
-]);
-var customerAnalysisRequestSchema = external_exports.discriminatedUnion("input", [
-  analysisRequestSchema.options[0].pick({ input: true, requestId: true, repositoryId: true, reference: true }).extend({ reference: customerReferenceSchema }).strip(),
-  analysisRequestSchema.options[1].pick({ input: true, requestId: true, snapshotId: true }).strip(),
-  analysisRequestSchema.options[2].pick({
-    input: true,
-    requestId: true,
-    configurationId: true,
-    configurationRevision: true,
-    repositoryIds: true
-  }).strip()
-]);
-var customerAnalysisRunSchema = external_exports.object({
-  id: external_exports.uuid(),
-  request: customerAnalysisRequestSchema,
-  phase: analysisPhaseSchema,
-  source: customerAnalysisSourceSchema.nullable(),
-  sources: external_exports.array(customerAnalysisSourceSchema).optional(),
-  sourceProgress: external_exports.object({ commit: analysisSourceSchema.shape.commit.nullable() }).nullable(),
-  message: external_exports.string(),
-  retryAt: external_exports.iso.datetime().nullable(),
-  createdAt: external_exports.iso.datetime(),
-  statusUrl: external_exports.string(),
-  resultUrl: external_exports.string().nullable(),
-  mapAvailable: external_exports.boolean(),
-  cancelRequested: external_exports.boolean()
-});
-var pageSchema2 = uiModelerMapSchema.shape.pages.element.pick({
-  id: true,
-  label: true,
-  extraction_status: true
-}).strip();
-var elementSchema = uiModelerMapSchema.shape.elements.element.pick({
-  id: true,
-  page_id: true,
-  parent_element_id: true,
-  label: true,
-  kind: true,
-  display_condition: true,
-  clickable: true,
-  navigation_status: true,
-  source_refs: true
-}).strip();
-var navigationSchema = uiModelerMapSchema.shape.click_navigation.element.pick({
-  id: true,
-  element_id: true,
-  from_page_id: true,
-  to_page_id: true,
-  route_or_url: true,
-  condition: true,
-  source_refs: true
-}).strip();
-var issueSchema = external_exports.object({
-  pageId: external_exports.string().nullable(),
-  message: external_exports.string()
-});
-var customerMapSchema = external_exports.object({
-  status: uiModelerMapSchema.shape.status,
-  pages: external_exports.array(pageSchema2),
-  elements: external_exports.array(elementSchema),
-  click_navigation: external_exports.array(navigationSchema),
-  issues: external_exports.array(issueSchema),
-  limitations: external_exports.array(external_exports.string())
-});
-var customerAnalysisResultSchema = external_exports.object({
-  run: customerAnalysisRunSchema,
-  report: external_exports.object({
-    status: external_exports.enum(["complete", "partial", "failed"]),
-    fixture: external_exports.boolean(),
-    accounting: external_exports.array(external_exports.object({
-      path: external_exports.string(),
-      kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
-      action: external_exports.enum(["materialized", "not_hydrated"])
-    }))
-  }),
-  map: customerMapSchema.nullable(),
-  sourceIndex: external_exports.array(analysisSourceIndexSchema.element.pick({
-    id: true,
-    path: true,
-    sha256: true,
-    utf16Length: true
-  }).strip())
-});
-
 // packages/contracts/dist/workspace-results.js
 var resultLimits = {
   manifestBytes: 1024 * 1024,
@@ -28313,7 +29686,7 @@ var resultLimits = {
   pageSize: 100
 };
 var text3 = (max) => external_exports.string().max(max).refine((value) => Boolean(value.trim()), "Nonempty text required.");
-var digest = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var digest4 = external_exports.string().regex(/^[a-f0-9]{64}$/);
 var label = text3(200).refine((value) => !Array.from(value).some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127));
 var namespace2 = external_exports.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
 var stableUrl = external_exports.url().max(2048).refine((value) => {
@@ -28337,7 +29710,7 @@ var selectedResultFileSchema = external_exports.strictObject({
   name: label.refine((value) => !/[\\/]/.test(value) && value !== "." && value !== "..", "Supply a display filename, not a path."),
   role: text3(80),
   bytes: external_exports.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
-  sha256: digest
+  sha256: digest4
 });
 var lineage = external_exports.strictObject({
   relation: text3(80),
@@ -28345,7 +29718,7 @@ var lineage = external_exports.strictObject({
     external_exports.strictObject({
       kind: external_exports.literal("result"),
       publicationId: external_exports.uuid(),
-      sha256: digest.optional()
+      sha256: digest4.optional()
     }),
     external_exports.strictObject({ kind: external_exports.literal("file"), fileKey: text3(128) }),
     external_exports.strictObject({
@@ -28361,7 +29734,7 @@ var input2 = external_exports.strictObject({
     name: text3(200),
     release: text3(300).nullable(),
     nativeContract: text3(300),
-    implementationSha256: digest.optional()
+    implementationSha256: digest4.optional()
   }),
   title: label,
   nativeResultId: text3(512).optional(),
@@ -28369,7 +29742,7 @@ var input2 = external_exports.strictObject({
   provenance: external_exports.strictObject({
     description: text3(16e3),
     capturedAt: external_exports.iso.datetime().optional(),
-    inputSha256: digest.optional()
+    inputSha256: digest4.optional()
   }),
   files: external_exports.array(selectedResultFileSchema).min(1).max(resultLimits.files),
   contextRefs: external_exports.array(resultContextRefSchema).max(resultLimits.contextRefs).default([]),
@@ -28621,9 +29994,9 @@ var replayPayloadLimits = {
   chunk: 1048576 + 4096,
   manifest: 2097152 + 4096
 };
-var digest2 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var digest5 = external_exports.string().regex(/^[a-f0-9]{64}$/);
 var storedChunkSourceSchema = external_exports.strictObject({
-  sha256: digest2,
+  sha256: digest5,
   byteLength: external_exports.number().int().min(1).max(1048576)
 });
 var selection = {
@@ -28744,13 +30117,13 @@ var customerStreamReplaySchema = external_exports.strictObject({
 var projection = (maximum) => external_exports.strictObject({
   // SHA-256 and UTF-8 length of JSON.stringify(payload) as received, before
   // schema normalization. These do not authenticate the original recording.
-  sha256: digest2,
+  sha256: digest5,
   byteLength: external_exports.number().int().min(1).max(maximum)
 });
 var customerReplayManifestSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.replay-manifest/1"),
   source: external_exports.strictObject({
-    sha256: digest2,
+    sha256: digest5,
     byteLength: external_exports.number().int().min(1).max(2097152)
   }),
   projection: projection(replayPayloadLimits.manifest),
@@ -28761,7 +30134,7 @@ var customerReplayManifestSchema = external_exports.strictObject({
 });
 var customerReplayChunkSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.replay-chunk/1"),
-  manifestSourceSha256: digest2,
+  manifestSourceSha256: digest5,
   source: storedChunkSourceSchema,
   projection: projection(replayPayloadLimits.chunk),
   payload: external_exports.discriminatedUnion("layout", [
@@ -29149,9 +30522,9 @@ var workspaceCustomerLimits = {
   fileBytes: 4 * 1024 * 1024,
   publicationBytes: 16 * 1024 * 1024
 };
-var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
-var count = external_exports.number().int().nonnegative();
-var source = external_exports.strictObject({ bytes: count, sha256: digest3 });
+var digest6 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var count3 = external_exports.number().int().nonnegative();
+var source = external_exports.strictObject({ bytes: count3, sha256: digest6 });
 var identity = { fileId: external_exports.uuid(), source };
 var customerWorkspaceFileSchema = external_exports.discriminatedUnion("state", [
   external_exports.strictObject({
@@ -29165,8 +30538,8 @@ var customerWorkspaceFileSchema = external_exports.discriminatedUnion("state", [
     ]),
     content: external_exports.strictObject({
       mediaType: external_exports.literal("application/json"),
-      bytes: count.max(workspaceCustomerLimits.fileBytes),
-      sha256: digest3
+      bytes: count3.max(workspaceCustomerLimits.fileBytes),
+      sha256: digest6
     })
   }),
   external_exports.strictObject({
@@ -29187,9 +30560,9 @@ var customerWorkspaceManifestSchema = external_exports.strictObject({
   state: external_exports.literal("published"),
   title: external_exports.string(),
   publishedAt: external_exports.iso.datetime(),
-  sourceManifestSha256: digest3,
+  sourceManifestSha256: digest6,
   contextRefs: external_exports.array(resultContextRefSchema),
-  relatedResults: external_exports.array(external_exports.strictObject({ publicationId: external_exports.uuid(), sha256: digest3.optional() })),
+  relatedResults: external_exports.array(external_exports.strictObject({ publicationId: external_exports.uuid(), sha256: digest6.optional() })),
   relatedSources: external_exports.array(external_exports.strictObject({
     reference: resultContextRefSchema,
     availability: external_exports.enum(["supplied", "unselected", "unavailable"])
@@ -29198,106 +30571,37 @@ var customerWorkspaceManifestSchema = external_exports.strictObject({
   meaning: external_exports.literal("Shared application results. Publication and file integrity do not establish a test pass or complete coverage.")
 });
 var customerWorkspaceResultSchema = customerWorkspaceManifestSchema.extend({
-  manifestSha256: digest3
+  manifestSha256: digest6
 });
 var customerWorkspaceDownloadSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.workspace-customer-download/1"),
   publicationId: external_exports.uuid(),
   fileId: external_exports.uuid().nullable(),
-  sourceSha256: digest3,
+  sourceSha256: digest6,
   mediaType: external_exports.literal("application/json"),
   encoding: external_exports.literal("base64"),
-  bytes: count.max(workspaceCustomerLimits.fileBytes),
-  sha256: digest3,
+  bytes: count3.max(workspaceCustomerLimits.fileBytes),
+  sha256: digest6,
   data: external_exports.string().max(Math.ceil(workspaceCustomerLimits.fileBytes / 3) * 4)
 });
 var customerWorkspaceListSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.workspace-customer-list/1"),
   workspace: external_exports.strictObject({ id: external_exports.uuid(), name: external_exports.string() }),
   observedAt: external_exports.iso.datetime(),
-  watermark: count,
-  nextAfter: count.nullable(),
+  watermark: count3,
+  nextAfter: count3.nullable(),
   results: external_exports.array(external_exports.strictObject({
     publicationId: external_exports.uuid(),
     kind: external_exports.literal("native-result"),
     state: external_exports.literal("published"),
     publishedAt: external_exports.iso.datetime(),
-    sequence: count,
+    sequence: count3,
     title: external_exports.string(),
-    fileCount: count,
-    contextRefCount: count,
-    bytes: count
+    fileCount: count3,
+    contextRefCount: count3,
+    bytes: count3
   }))
 });
-
-// packages/contracts/dist/source-model.js
-var sourceModelSelectionSchema = external_exports.strictObject({
-  application: external_exports.literal(true).optional(),
-  repositoryId: external_exports.uuid().optional(),
-  repository: repositoryNameSchema.optional(),
-  modelRef: external_exports.uuid().optional(),
-  pageIds: external_exports.array(external_exports.string().min(1)).optional()
-}).refine((value) => [value.application, value.repositoryId, value.repository].filter(Boolean).length === 1, "Choose the configured application, or one legacy repository ID or full name.");
-var sourceModelReferenceSchema = external_exports.strictObject({
-  modelRef: external_exports.uuid(),
-  repositoryId: external_exports.uuid(),
-  commit: external_exports.string().regex(/^[a-f0-9]{40}$/),
-  createdAt: external_exports.iso.datetime()
-});
-var sourceModelContextRequestSchema = external_exports.strictObject({
-  pageIds: external_exports.array(external_exports.string().min(1)).optional()
-});
-var sourceModelDiscoverySchema = external_exports.strictObject({
-  items: external_exports.array(external_exports.strictObject({
-    fullName: repositoryNameSchema,
-    reference: sourceModelReferenceSchema
-  }))
-});
-var sourceModelStatusSchema = external_exports.strictObject({
-  repositoryId: external_exports.uuid(),
-  enabled: external_exports.boolean(),
-  latestAttempt: external_exports.uuid().nullable(),
-  latestModelRef: external_exports.uuid().nullable(),
-  phase: analysisPhaseSchema.nullable(),
-  latestMainCommit: external_exports.string().regex(/^[a-f0-9]{40}$/).nullable(),
-  checkedAt: external_exports.iso.datetime().nullable(),
-  checkingMain: external_exports.boolean(),
-  refreshUnavailable: external_exports.boolean()
-});
-var applicationModelStatusSchema = external_exports.strictObject({
-  configuration: applicationSourceConfigurationSchema,
-  latestAttempt: external_exports.uuid().nullable(),
-  latestModelRef: external_exports.uuid().nullable(),
-  phase: analysisPhaseSchema.nullable(),
-  checkedAt: external_exports.iso.datetime().nullable(),
-  matchesSelection: external_exports.boolean(),
-  modelStatus: external_exports.enum(["processed", "incomplete"]).nullable(),
-  incompletePages: external_exports.strictObject({
-    failed: external_exports.array(external_exports.string()),
-    browsable: external_exports.array(external_exports.string())
-  }).optional()
-});
-var contextFields = {
-  basis: external_exports.literal("source-inferred; runtime behavior unverified"),
-  model: customerAnalysisResultSchema.shape.map.unwrap(),
-  sourceIndex: customerAnalysisResultSchema.shape.sourceIndex,
-  selection: external_exports.strictObject({
-    pageIds: external_exports.array(external_exports.string()),
-    wholeModel: external_exports.boolean()
-  })
-};
-var sourceModelContextSchema = external_exports.discriminatedUnion("schema", [
-  external_exports.strictObject({
-    ...contextFields,
-    schema: external_exports.literal("kaijan.source-model-context/1"),
-    reference: sourceModelReferenceSchema
-  }),
-  external_exports.strictObject({
-    ...contextFields,
-    schema: external_exports.literal("kaijan.source-model-context/2"),
-    reference: applicationModelReferenceSchema
-  })
-]);
 
 // packages/contracts/dist/index.js
 var apiVersion = "1";
@@ -29916,18 +31220,7 @@ async function forwardBoundReport(authorization, value, signal, request = fetch)
 }
 
 // apps/codex-plugin/src/auth/responses-websocket.mjs
-import { once } from "node:events";
-
-// node_modules/.pnpm/ws@8.22.0/node_modules/ws/wrapper.mjs
-var import_stream = __toESM(require_stream(), 1);
-var import_extension = __toESM(require_extension(), 1);
-var import_permessage_deflate = __toESM(require_permessage_deflate(), 1);
-var import_receiver = __toESM(require_receiver(), 1);
-var import_sender = __toESM(require_sender(), 1);
-var import_subprotocol = __toESM(require_subprotocol(), 1);
-var import_websocket = __toESM(require_websocket(), 1);
-var import_websocket_server = __toESM(require_websocket_server(), 1);
-var wrapper_default = import_websocket.default;
+import { once as once2 } from "node:events";
 
 // apps/codex-plugin/src/auth/ai-binding.mjs
 var aiConnectionHeader = "x-kaijan-ai-connection";
@@ -29939,7 +31232,7 @@ var failure5 = () => Response.json(
 async function captureAIConnection(authorization, signal) {
   if (typeof authorization.connectionBinding !== "function" || typeof authorization.requestBound !== "function")
     return failure5();
-  const binding = aiConnectionId.parse(
+  const binding2 = aiConnectionId.parse(
     await authorization.connectionBinding(signal)
   );
   const response = await authorization.requestBound(
@@ -29959,7 +31252,7 @@ async function captureAIConnection(authorization, signal) {
         params: { name: "loki_connection_status", arguments: {} }
       })
     },
-    binding
+    binding2
   );
   if (!response.ok) {
     await response.body?.cancel();
@@ -29987,7 +31280,7 @@ async function captureAIConnection(authorization, signal) {
     signal?.throwIfAborted();
     return Response.json({
       schema: "kaijan.ai-connection/1",
-      binding,
+      binding: binding2,
       connection
     });
   } catch {
@@ -30077,7 +31370,7 @@ function registerResponsesWebSocket(server, { authorization, active, isClosing, 
         allowSynchronousEvents: false
       });
       upstream.on("error", () => downstream && close());
-      await once(upstream, "open", { signal });
+      await once2(upstream, "open", { signal });
       if (!grant2.canSend())
         throw new Error("WebSocket grant expired at upgrade");
       signal.throwIfAborted();
@@ -30187,6 +31480,8 @@ async function startBroker({
   onboarding,
   build,
   recordConnectionFailure,
+  startClient,
+  stopClient,
   onClose
 }) {
   const identity2 = build ? brokerIdentity(build) : {};
@@ -30287,29 +31582,29 @@ async function startBroker({
       if (req.method === "POST" && (req.url === "/initialize" || req.url === "/connect")) {
         const interactive = req.url === "/connect";
         const started = performance.now();
-        let progress = { stage: "start_connection_check" };
-        const record3 = (outcome) => recordConnectionFailure?.({
+        let progress2 = { stage: "start_connection_check" };
+        const record5 = (outcome) => recordConnectionFailure?.({
           operation: interactive ? "connect" : "initialize",
           outcome,
-          stage: progress.stage,
+          stage: progress2.stage,
           elapsed_ms: Math.round(performance.now() - started),
-          ...progress.refreshRejected ? { refresh_rejected: true } : {},
-          ...progress.tokenHttpStatus ? { token_http_status: progress.tokenHttpStatus } : {},
-          ...progress.tokenRequestFailure ? { token_request_failure: progress.tokenRequestFailure } : {}
+          ...progress2.refreshRejected ? { refresh_rejected: true } : {},
+          ...progress2.tokenHttpStatus ? { token_http_status: progress2.tokenHttpStatus } : {},
+          ...progress2.tokenRequestFailure ? { token_request_failure: progress2.tokenRequestFailure } : {}
         });
-        const onAbandon = () => record3("client_disconnected");
+        const onAbandon = () => record5("client_disconnected");
         res.once("close", onAbandon);
         try {
           await authorization.ensure({
             interactive,
             observeProgress: (value) => {
-              progress = value;
+              progress2 = value;
             }
           });
         } catch (error62) {
           if (!res.destroyed) {
             const outcome = error62 instanceof ConnectionRequiredError ? "sign_in_required" : error62 instanceof KeychainUnavailableError ? "credential_storage_unavailable" : error62?.name === "TimeoutError" ? "timeout" : "connection_error";
-            record3(outcome);
+            record5(outcome);
           }
           throw error62;
         } finally {
@@ -30317,9 +31612,70 @@ async function startBroker({
         }
         return json2(200, { state: "connected", installationId });
       }
+      if (startClient && ["/client/work", "/client/prepare"].includes(req.url) && req.method === "POST") {
+        const binding2 = await authorization.connectionBinding(
+          controller.signal
+        );
+        const chunks2 = [];
+        let size2 = 0;
+        for await (const chunk of req) {
+          size2 += chunk.length;
+          if (size2 > 65536) return json2(413, { error: "request_too_large" });
+          chunks2.push(chunk);
+        }
+        let state = "ready";
+        let browser;
+        if (req.url === "/client/work") {
+          const result = await authorization.requestBound(
+            "/api/v1/testing/client/work",
+            {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: Buffer.concat(chunks2),
+              signal: controller.signal
+            },
+            binding2
+          );
+          if (!result.ok) {
+            await result.body?.cancel();
+            return json2(result.status, { error: "work_unavailable" });
+          }
+          ({ state } = await result.json());
+        } else {
+          const parsed = external_exports.strictObject({
+            environmentId: external_exports.uuid().optional(),
+            signIn: external_exports.boolean()
+          }).safeParse(JSON.parse(Buffer.concat(chunks2).toString()));
+          if (!parsed.success || parsed.data.signIn && !parsed.data.environmentId)
+            return json2(400, { error: "invalid_environment" });
+          browser = parsed.data;
+        }
+        if (browser || state === "queued" || state === "running") {
+          const registered = await authorization.requestBound(
+            "/api/v1/testing/client/register",
+            {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: "{}",
+              signal: controller.signal
+            },
+            binding2
+          );
+          await registered.body?.cancel();
+          if (!registered.ok)
+            return json2(registered.status, {
+              error: "client_registration_failed"
+            });
+          const client = startClient(binding2);
+          if (browser?.environmentId)
+            await client.prepare({ ...browser, binding: binding2 });
+        }
+        return json2(200, { state });
+      }
       if (req.url === "/logout" && req.method === "POST") {
         telemetry?.rotate();
         for (const other of active) if (other !== controller) other.abort();
+        stopClient?.();
         await authorization.logout();
         return json2(200, { state: "signed_out" });
       }
@@ -30435,7 +31791,8 @@ async function startBroker({
         else res.end();
         return;
       }
-      const mcp = req.url === "/mcp" && req.method === "POST";
+      const catalog = build?.cloudTesting && req.url === "/mcp/tools/list" && req.method === "POST";
+      const mcp = catalog || req.url === "/mcp" && req.method === "POST";
       const workspace = workspaceOperation(req.url, req.method);
       const boundAIRequest = req.url?.startsWith("/ai-bound/");
       const boundSourceModel = workspace && req.url.startsWith("/source-models") && req.headers[aiConnectionHeader] !== void 0;
@@ -30481,19 +31838,20 @@ async function startBroker({
       if (!mcp && !workspace && req.method === "POST")
         Object.assign(headers, inferenceMetadata(req.headers));
       const request = bound ? authorization.requestBound.bind(authorization) : authorization.request.bind(authorization);
-      const response = await request(
-        mcp ? "/api/v1/runtime/mcp" : `/api/v1${aiPath}`,
-        {
-          method: req.method,
-          headers,
-          ...req.method === "POST" ? { body: Buffer.concat(chunks) } : {},
-          signal: AbortSignal.any([
-            controller.signal,
-            AbortSignal.timeout(62e4)
-          ])
-        },
-        expectedConnection
-      );
+      const path = mcp ? "/api/v1/runtime/mcp" : `/api/v1${aiPath}`;
+      const options = {
+        method: req.method,
+        headers,
+        ...req.method === "POST" ? { body: Buffer.concat(chunks) } : {},
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(62e4)
+        ])
+      };
+      const response = catalog ? await fetch(new URL(path, build.coreOrigin), {
+        ...options,
+        redirect: "error"
+      }) : await request(path, options, expectedConnection);
       const responseHeaders = {
         "content-type": response.headers.get("content-type") ?? "application/json",
         "cache-control": "no-store"
@@ -30551,6 +31909,7 @@ async function startBroker({
   let closePromise;
   const close = () => closePromise ??= (async () => {
     closing = true;
+    stopClient?.();
     authorization.cancelLogin?.();
     for (const controller of active) controller.abort();
     server.closeAllConnections();
@@ -30561,7 +31920,7 @@ async function startBroker({
 }
 
 // apps/codex-plugin/src/telemetry/onboarding.mjs
-import { createHash as createHash2, randomUUID as randomUUID4 } from "node:crypto";
+import { createHash as createHash3, randomUUID as randomUUID4 } from "node:crypto";
 var onboardingRequestTimeoutMs = 2500;
 function createAnonymousOnboarding(origin, outbox) {
   let pending = 0;
@@ -30595,7 +31954,7 @@ function createAnonymousOnboarding(origin, outbox) {
       const value = await send(
         {
           kind: "ticket",
-          challenge: createHash2("sha256").update(verifier).digest("base64url"),
+          challenge: createHash3("sha256").update(verifier).digest("base64url"),
           state
         },
         reconnect
@@ -30631,9 +31990,9 @@ function createAnonymousOnboarding(origin, outbox) {
 import { DatabaseSync } from "node:sqlite";
 import { constants as constants2, openSync, fstatSync, closeSync } from "node:fs";
 import { randomBytes as randomBytes3, randomUUID as randomUUID5 } from "node:crypto";
-import { join as join3 } from "node:path";
+import { join as join4 } from "node:path";
 function openTelemetryOutbox({ directory, installationId }) {
-  const path = join3(directory, "telemetry.sqlite");
+  const path = join4(directory, "telemetry.sqlite");
   const fd = openSync(
     path,
     constants2.O_CREAT | constants2.O_RDWR | constants2.O_NOFOLLOW | constants2.O_NONBLOCK,
@@ -30657,7 +32016,7 @@ function openTelemetryOutbox({ directory, installationId }) {
   if (!read("epoch")) write("epoch", randomUUID5());
   let disabled = false, sending = false, stopped = false, attempt = 0, nextAt = 0;
   let controller;
-  const drop = (count2) => write("dropped", Number(read("dropped")) + count2);
+  const drop = (count4) => write("dropped", Number(read("dropped")) + count4);
   const transaction = (run) => {
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -30926,7 +32285,7 @@ async function main() {
   if (process.argv.length !== 2) throw Error();
   const root = resolve(import.meta.dirname, "..");
   const build = resolveRuntimeBuild(
-    JSON.parse(await readFile2(join4(root, "loki-build.json"), "utf8"))
+    JSON.parse(await readFile2(join5(root, "loki-build.json"), "utf8"))
   );
   const profile = await brokerProfile(build);
   let telemetry;
@@ -30961,7 +32320,30 @@ async function main() {
   void authorization.ready.catch(() => {
   });
   const stopTelemetry = telemetry?.start(authorization);
+  let client;
+  const stopClient = () => {
+    client?.stop();
+    client = void 0;
+  };
   const broker = await startBroker({
+    startClient: build.cloudTesting ? (binding2) => {
+      authorization.assertAIConnection(binding2);
+      if (client?.binding === binding2) return client;
+      stopClient();
+      const started = startTestingConnection(
+        root,
+        build,
+        authorization,
+        binding2
+      );
+      client = started;
+      void started.done.catch(() => {
+      }).finally(() => {
+        if (client === started) client = void 0;
+      });
+      return started;
+    } : void 0,
+    stopClient,
     ...profile,
     authorization,
     telemetry,

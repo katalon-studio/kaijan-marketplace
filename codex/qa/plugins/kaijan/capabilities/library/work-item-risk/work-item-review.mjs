@@ -420,6 +420,7 @@ export function createWorkItemRisk(dependencies) {
       env = process.env,
       signal,
       fetcher = globalThis.fetch,
+      requestResponses,
       shouldStop = () => false,
       writeNative,
     } = {},
@@ -438,11 +439,11 @@ export function createWorkItemRisk(dependencies) {
     const transport = path.join(archive, "transport");
     fs.mkdirSync(transport, { mode: 0o700 });
     let calls = 0;
-    const expectedRoute = dependencies.providerConnection(
-      "https://api.openai.com/v1/responses",
-      env.OPENAI_API_KEY,
-      env,
-    ).url;
+    const nativeRoute = "https://api.openai.com/v1/responses";
+    const expectedRoute = requestResponses
+      ? nativeRoute
+      : dependencies.providerConnection(nativeRoute, env.OPENAI_API_KEY, env)
+          .url;
     const beforeDispatch = async (url, options) => {
       check(
         calls === 0 &&
@@ -581,6 +582,7 @@ export function createWorkItemRisk(dependencies) {
         env,
         signal,
         fetcher,
+        requestResponses,
         beforeDispatch,
         mode: "work-item",
         template: {

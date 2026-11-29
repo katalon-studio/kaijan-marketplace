@@ -9,7 +9,8 @@ import { Buffer } from "node:buffer";
 import { performance } from "node:perf_hooks";
 import { check, hash, RelatedError } from "./records.mjs";
 
-export function providerConfig(env) {
+export function providerConfig(env, requestResponses) {
+  if (requestResponses) return { requestResponses };
   check(
     Boolean(env.LOKI_AUTH_BROKER_SOCKET || env.OPENAI_API_KEY),
     "provider_unavailable",
@@ -47,82 +48,116 @@ export async function evaluate(
   let length = 0;
   let storageError = false;
   let result;
+  const lengthMatches = (declared, measured) =>
+    declared === undefined ||
+    declared === null ||
+    (/^\d+$/.test(String(declared)) &&
+      (measured === undefined || Number(declared) === measured));
+  const capture = (chunk) => {
+    chunks.push(chunk);
+    length += chunk.length;
+    responseHash.update(chunk);
+    try {
+      fs.writeFileSync(fd, chunk);
+    } catch {
+      storageError = true;
+    }
+  };
   try {
     // Persist intent first. A process loss after this marker requires reconciliation, not retry.
     store.write("dispatch.json", { ...receipt, dispatch_intent: true });
     receipt.calls = 1;
     receipt.unknown_cost_calls = 1;
     receipt.unknown_usage_calls = 1;
-    result = await new Promise((resolve, reject) => {
-      let response;
-      let settled = false;
-      const fail = (code) => {
-        if (settled) return;
-        settled = true;
-        reject(new RelatedError(code));
-      };
-      const req = requestHttp(
-        {
-          url: receipt.route,
-          ...(config.socketPath ? { socketPath: config.socketPath } : {}),
-          headers: config.headers ?? { Authorization: `Bearer ${config.key}` },
-        },
-        {
-          method: "POST",
-          signal,
-          headers: {
-            ...(config.headers ?? { Authorization: `Bearer ${config.key}` }),
-            "Content-Type": "application/json",
-            "Content-Length": body.length,
-            "Accept-Encoding": "identity",
-          },
-        },
-        (res) => {
-          response = res;
-          receipt.http_status = res.statusCode;
-          res.on("data", (chunk) => {
-            if (settled) return;
-            chunks.push(chunk);
-            length += chunk.length;
-            responseHash.update(chunk);
-            try {
-              fs.writeFileSync(fd, chunk);
-            } catch {
-              storageError = true;
-            }
-          });
-          res.on("aborted", () => fail("response_incomplete"));
-          res.on("error", () => fail("response_incomplete"));
-          res.on("end", () => {
-            if (settled) return;
-            if (!res.complete) {
-              fail("response_incomplete");
-              return;
-            }
-            const claimed = res.headers["content-length"];
-            if (
-              claimed !== undefined &&
-              (!/^\d+$/.test(String(claimed)) || Number(claimed) !== length)
-            ) {
-              fail("response_length_mismatch");
-              return;
-            }
-            settled = true;
-            receipt.body_complete = true;
-            resolve({
-              bytes: Buffer.concat(chunks),
-              encoding: res.headers["content-encoding"],
-            });
-          });
-        },
-        transport,
+    if (config.requestResponses) {
+      const response = await config.requestResponses(request, signal);
+      receipt.http_status = response.status;
+      check(response.body, "response_incomplete");
+      try {
+        for await (const chunk of response.body) {
+          signal.throwIfAborted();
+          capture(chunk);
+        }
+      } catch {
+        signal.throwIfAborted();
+        throw new RelatedError("response_incomplete");
+      }
+      signal.throwIfAborted();
+      const encoding = response.headers.get("content-encoding")?.toLowerCase();
+      // Core's Fetch stream is decoded. Its Content-Length can describe the
+      // encoded transfer, whose framing Fetch checks before the stream ends.
+      check(
+        lengthMatches(
+          response.headers.get("content-length"),
+          !encoding || encoding === "identity" ? length : undefined,
+        ),
+        "response_length_mismatch",
       );
-      req.on("error", () => {
-        response?.destroy();
-        fail(signal.aborted ? "stopped" : "provider_transport_error");
+      receipt.body_complete = true;
+      result = { bytes: Buffer.concat(chunks) };
+    } else
+      result = await new Promise((resolve, reject) => {
+        let response;
+        let settled = false;
+        const fail = (code) => {
+          if (settled) return;
+          settled = true;
+          reject(new RelatedError(code));
+        };
+        const req = requestHttp(
+          {
+            url: receipt.route,
+            ...(config.socketPath ? { socketPath: config.socketPath } : {}),
+            headers: config.headers ?? {
+              Authorization: `Bearer ${config.key}`,
+            },
+          },
+          {
+            method: "POST",
+            signal,
+            headers: {
+              ...(config.headers ?? { Authorization: `Bearer ${config.key}` }),
+              "Content-Type": "application/json",
+              "Content-Length": body.length,
+              "Accept-Encoding": "identity",
+            },
+          },
+          (res) => {
+            response = res;
+            receipt.http_status = res.statusCode;
+            res.on("data", (chunk) => {
+              if (settled) return;
+              capture(chunk);
+            });
+            res.on("aborted", () => fail("response_incomplete"));
+            res.on("error", () => fail("response_incomplete"));
+            res.on("end", () => {
+              if (settled) return;
+              if (!res.complete) {
+                fail("response_incomplete");
+                return;
+              }
+              const claimed = res.headers["content-length"];
+              if (!lengthMatches(claimed, length)) {
+                fail("response_length_mismatch");
+                return;
+              }
+              settled = true;
+              receipt.body_complete = true;
+              resolve({
+                bytes: Buffer.concat(chunks),
+                encoding: res.headers["content-encoding"],
+              });
+            });
+          },
+          transport,
+        );
+        req.on("error", () => {
+          response?.destroy();
+          fail(signal.aborted ? "stopped" : "provider_transport_error");
+        });
+        req.end(body);
       });
-      req.end(body);
-    });
     receipt.response_bytes = length;
     receipt.response_sha256 = hash(result.bytes);
     check(

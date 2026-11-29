@@ -182,6 +182,7 @@ export interface NativeRelatedResult {
 }
 export interface RelatedContext {
   signal: AbortSignal;
+  requestResponses?: (request: Json, signal: AbortSignal) => Promise<Response>;
   /** New absolute leaf directory, whose parent exists. Never reused or overwritten. */
   artifactDirectory: string;
   /** Defaults to an empty snapshot, not the host's environment. */
