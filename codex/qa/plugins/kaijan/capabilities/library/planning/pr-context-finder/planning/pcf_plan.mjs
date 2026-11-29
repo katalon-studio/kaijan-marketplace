@@ -93,6 +93,7 @@ export const SCHEMA = obj({
       objective_ids: arr(S),
       priority: S,
       reason: S,
+      risks: { ...arr(S), minItems: 1 },
       prerequisites: arr(S),
       steps: arr(S),
       expected: obj({
@@ -272,19 +273,23 @@ export function evidenceCatalog(packet) {
     });
   return result;
 }
+function retainedTestSchema(schema, tests) {
+  // New requests require risks and titles. Retained Plans may predate either field.
+  const testSchema = schema.properties.tests.items;
+  for (const field of ["title", "risks"]) {
+    if (
+      Array.isArray(tests) &&
+      tests.every((test) => object(test) && !Object.hasOwn(test, field))
+    ) {
+      delete testSchema.properties[field];
+      testSchema.required = testSchema.required.filter((key) => key !== field);
+    }
+  }
+  return schema;
+}
 export function validatePlan(plan, packet) {
   validateInput(packet);
-  // Saved plans from before action titles remain valid supplement inputs.
-  // New model requests require title through SCHEMA; never rewrite old bytes.
-  const schema = structuredClone(SCHEMA);
-  if (
-    Array.isArray(plan?.tests) &&
-    plan.tests.every((test) => object(test) && !Object.hasOwn(test, "title"))
-  ) {
-    delete schema.properties.tests.items.properties.title;
-    schema.properties.tests.items.required =
-      schema.properties.tests.items.required.filter((key) => key !== "title");
-  }
+  const schema = retainedTestSchema(structuredClone(SCHEMA), plan?.tests);
   validateSchema(plan, schema);
   const computed = evidenceCatalog(packet);
   if (Object.hasOwn(packet, "evidence_catalog"))
@@ -488,15 +493,30 @@ export function customerPlanFromRetained(result, input) {
     "Saved planning checks do not match the original input",
   );
   if (result.source_projection?.schema === GENERATED_PLAN_VERSION)
-    return verifyGeneratedProposalRecord(result, (candidate) =>
-      projectGeneratedSourcePlan(candidate, packet, GENERATED_PLAN_VERSION),
-    );
+    return verifyGeneratedProposalRecord(result, (candidate) => {
+      // The proof covers the original reply. Newer replies omit the fixed status.
+      const proposal = object(candidate?.runner_handoff)
+        ? {
+            ...candidate,
+            runner_handoff: {
+              status: "proposed_only",
+              ...candidate.runner_handoff,
+            },
+          }
+        : candidate;
+      const schema = generationSchemaFor(packet, GENERATED_PLAN_VERSION);
+      validateSchema(proposal, retainedTestSchema(schema, proposal?.tests));
+      return projectGeneratedPlan(proposal);
+    });
   return result.source_projection
     ? verifyPlanningSourceRecord(result, projectGeneratedPlan)
     : projectLegacyPlanning(result.plan, result.evidence);
 }
 export function projectGeneratedPlan(value) {
-  validateSchema(value, generationShape(SCHEMA));
+  validateSchema(
+    value,
+    retainedTestSchema(generationShape(SCHEMA), value?.tests),
+  );
   // copy handles the lossless JSON parser's values. Never mutate provider data.
   const projected = copy(value);
   delete projected.test_outline;

@@ -51824,6 +51824,7 @@ var proposedPlanSchema = external_exports.looseObject({
     objective_ids: strings,
     priority: external_exports.string(),
     reason: external_exports.string(),
+    risks: strings.optional(),
     prerequisites: strings,
     steps: strings,
     expected: external_exports.looseObject({
@@ -52092,6 +52093,8 @@ var legacyRunnerExecutionReportSchema = external_exports.strictObject({
 var runnerFindingSchema = external_exports.strictObject({
   observation: external_exports.string(),
   affects_test_objective: external_exports.boolean().optional(),
+  relevance_reason: external_exports.string().optional(),
+  basis: external_exports.enum(["stated_requirement", "common_sense"]).optional(),
   why_unconfirmed: external_exports.string().nullable().optional(),
   reason: external_exports.string(),
   what_to_check: external_exports.string(),
@@ -52101,6 +52104,7 @@ var runnerTestResultsSchema = external_exports.array(external_exports.object({
   test_id: external_exports.string(),
   scenario_finished: external_exports.boolean(),
   bug_found: external_exports.boolean(),
+  bug_count: external_exports.int().nonnegative().optional(),
   bug_found_against_expected: external_exports.enum(["yes", "no", "no_expected_behavior"]).optional(),
   bug_found_by_common_sense: external_exports.boolean().optional(),
   expectation_result: external_exports.enum(["met", "not_met", "not_specified", "unverified"]).optional(),
@@ -54247,6 +54251,7 @@ var customerPlanSchema = external_exports.object({
     objective_ids: strings4.optional(),
     priority: external_exports.string().optional(),
     reason: external_exports.string().optional(),
+    risks: strings4.optional(),
     prerequisites: strings4.optional(),
     steps: strings4,
     expected: external_exports.object({
@@ -54439,6 +54444,7 @@ function projectCustomerPlan(input3, _evidence, sha256, _nativeCatalog, original
       title: text4(row.title, "title"),
       method: text4(row.method, "method"),
       reason: text4(row.reason, "reason"),
+      risks: list3(row.risks, "risk"),
       prerequisites: list3(row.prerequisites, "prerequisite"),
       steps: list3(row.steps, "step"),
       execution_gaps: list3(row.execution_gaps, "gap"),

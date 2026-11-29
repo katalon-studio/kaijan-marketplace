@@ -21,7 +21,7 @@ Derive realistic user scenarios from the caller’s task and the available appli
 
 Plan the outcome users depend on. For lasting changes, include a check from where the user can later retrieve or use the result. When testing whether a property changes or stays the same, plan how to establish the starting state and check the same property before and after the action. Treat missing examples or routes in the app model as preparation or discovery gaps. Keep those tests in the plan.
 
-Separate the prerequisites, core actions and expected result. Specify the data that makes each check meaningful. Leave concrete values and UI procedures to Runner. ${dataPreparationInstruction}
+For each test, name the plausible user-visible failures it is designed to catch. Describe these risks as possibilities. Separate the prerequisites, core actions and expected result. Specify the data that makes each check meaningful. Leave concrete values and UI procedures to Runner. ${dataPreparationInstruction}
 
 Use supplied requirements when available. Otherwise state the normal user expectation as the outcome to check and identify material assumptions. Follow the user journey through its effects on both the original state and the resulting state. Preserve the original intent, source attribution and restrictions. Report gaps in what can be checked. Plan only and return the required JSON.`;
 

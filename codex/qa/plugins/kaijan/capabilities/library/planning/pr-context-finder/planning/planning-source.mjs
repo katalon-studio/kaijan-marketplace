@@ -61,6 +61,7 @@ export function mapPlanningText(plan, transform) {
         : { title: transform(row.title, "title") }),
       method: transform(row.method, "method"),
       reason: transform(row.reason, "reason"),
+      ...(row.risks && { risks: list(row.risks, "risk") }),
       prerequisites: list(row.prerequisites, "prerequisite"),
       steps: list(row.steps, "step"),
       expected: {
@@ -124,7 +125,7 @@ export function sourceGenerationSchema(
   p.objectives.items.properties.id = clone(objectiveId);
   if (p.test_outline) p.test_outline.items.properties.id = clone(testId);
   for (const key of ["title", "method", "reason"]) set(test, key);
-  for (const key of ["prerequisites", "steps", "execution_gaps"])
+  for (const key of ["risks", "prerequisites", "steps", "execution_gaps"])
     test.properties[key].items = clone(text);
   const expected = test.properties.expected;
   for (const variant of expected.anyOf ?? [expected]) set(variant, "text");

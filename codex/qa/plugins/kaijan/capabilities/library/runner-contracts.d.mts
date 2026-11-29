@@ -10,6 +10,7 @@ export declare const runnerTestResultsSchema: z.ZodArray<z.ZodObject<{
     test_id: z.ZodString;
     scenario_finished: z.ZodBoolean;
     bug_found: z.ZodBoolean;
+    bug_count: z.ZodOptional<z.ZodInt>;
     bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
         yes: "yes";
         no: "no";
@@ -25,6 +26,11 @@ export declare const runnerTestResultsSchema: z.ZodArray<z.ZodObject<{
     findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
         observation: z.ZodString;
         affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+        relevance_reason: z.ZodOptional<z.ZodString>;
+        basis: z.ZodOptional<z.ZodEnum<{
+            stated_requirement: "stated_requirement";
+            common_sense: "common_sense";
+        }>>;
         why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         reason: z.ZodString;
         what_to_check: z.ZodString;
@@ -145,6 +151,7 @@ export declare const runnerExecutionReportSchema: z.ZodPreprocess<z.ZodUnion<rea
         test_id: z.ZodString;
         scenario_finished: z.ZodBoolean;
         bug_found: z.ZodBoolean;
+        bug_count: z.ZodOptional<z.ZodInt>;
         bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
             yes: "yes";
             no: "no";
@@ -160,6 +167,11 @@ export declare const runnerExecutionReportSchema: z.ZodPreprocess<z.ZodUnion<rea
         findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
             observation: z.ZodString;
             affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+            relevance_reason: z.ZodOptional<z.ZodString>;
+            basis: z.ZodOptional<z.ZodEnum<{
+                stated_requirement: "stated_requirement";
+                common_sense: "common_sense";
+            }>>;
             why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             reason: z.ZodString;
             what_to_check: z.ZodString;
@@ -395,6 +407,7 @@ export declare const runnerNativeResultSchema: z.ZodObject<{
             test_id: z.ZodString;
             scenario_finished: z.ZodBoolean;
             bug_found: z.ZodBoolean;
+            bug_count: z.ZodOptional<z.ZodInt>;
             bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
                 yes: "yes";
                 no: "no";
@@ -410,6 +423,11 @@ export declare const runnerNativeResultSchema: z.ZodObject<{
             findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 observation: z.ZodString;
                 affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+                relevance_reason: z.ZodOptional<z.ZodString>;
+                basis: z.ZodOptional<z.ZodEnum<{
+                    stated_requirement: "stated_requirement";
+                    common_sense: "common_sense";
+                }>>;
                 why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 reason: z.ZodString;
                 what_to_check: z.ZodString;
@@ -634,6 +652,7 @@ export declare const runnerResultSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 test_id: z.ZodString;
                 scenario_finished: z.ZodBoolean;
                 bug_found: z.ZodBoolean;
+                bug_count: z.ZodOptional<z.ZodInt>;
                 bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
                     yes: "yes";
                     no: "no";
@@ -649,6 +668,11 @@ export declare const runnerResultSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     observation: z.ZodString;
                     affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+                    relevance_reason: z.ZodOptional<z.ZodString>;
+                    basis: z.ZodOptional<z.ZodEnum<{
+                        stated_requirement: "stated_requirement";
+                        common_sense: "common_sense";
+                    }>>;
                     why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                     reason: z.ZodString;
                     what_to_check: z.ZodString;
@@ -1228,6 +1252,7 @@ export declare const runnerOperationSchema: z.ZodUnion<readonly [z.ZodObject<{
                     test_id: z.ZodString;
                     scenario_finished: z.ZodBoolean;
                     bug_found: z.ZodBoolean;
+                    bug_count: z.ZodOptional<z.ZodInt>;
                     bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
                         yes: "yes";
                         no: "no";
@@ -1243,6 +1268,11 @@ export declare const runnerOperationSchema: z.ZodUnion<readonly [z.ZodObject<{
                     findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         observation: z.ZodString;
                         affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+                        relevance_reason: z.ZodOptional<z.ZodString>;
+                        basis: z.ZodOptional<z.ZodEnum<{
+                            stated_requirement: "stated_requirement";
+                            common_sense: "common_sense";
+                        }>>;
                         why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                         reason: z.ZodString;
                         what_to_check: z.ZodString;
@@ -2068,6 +2098,7 @@ export declare const runnerOutputSchema: z.ZodUnion<readonly [z.ZodUnion<readonl
                     test_id: z.ZodString;
                     scenario_finished: z.ZodBoolean;
                     bug_found: z.ZodBoolean;
+                    bug_count: z.ZodOptional<z.ZodInt>;
                     bug_found_against_expected: z.ZodOptional<z.ZodEnum<{
                         yes: "yes";
                         no: "no";
@@ -2083,6 +2114,11 @@ export declare const runnerOutputSchema: z.ZodUnion<readonly [z.ZodUnion<readonl
                     findings: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         observation: z.ZodString;
                         affects_test_objective: z.ZodOptional<z.ZodBoolean>;
+                        relevance_reason: z.ZodOptional<z.ZodString>;
+                        basis: z.ZodOptional<z.ZodEnum<{
+                            stated_requirement: "stated_requirement";
+                            common_sense: "common_sense";
+                        }>>;
                         why_unconfirmed: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                         reason: z.ZodString;
                         what_to_check: z.ZodString;
