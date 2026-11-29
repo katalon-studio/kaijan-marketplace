@@ -19,7 +19,10 @@ After Core admits the selected Run, pass its returned Run ID to the installed `k
 For a Plan saved by Core, start the selected Run on the same server. When
 Core advertises the Run start fields `planId`, `testIds`, and `environmentId`,
 pass the saved Plan ID, the authorized tests from that Plan, and the selected
-Test Environment. Read the returned `runId` with `kaijan_run_get`.
+Test Environment. Put the person's current Run instructions and limits in
+`runInstructions` when the tool advertises that field. If the tool cannot
+carry directions required for the Run, explain the limitation and leave the
+Run unstarted. Read the returned `runId` with `kaijan_run_get`.
 Use `kaijan_ui_show_report` with that Run ID to open the result. Each Start
 creates a new Run. If the reply is interrupted, use the original Run ID
 from the tool history when available. If the ID is missing and Core advertises
