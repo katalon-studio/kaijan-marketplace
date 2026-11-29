@@ -21,11 +21,11 @@ broker reuses a valid sign-in for Core tools and the Client. After Setup,
 continue the user’s request in the same chat using the installed Plan and Run
 tools.
 
-When Core offers `kaijan_environment_create` with `repositories`, use
-[Configurations](../configurations/SKILL.md) for the target and its repository
-links. For a setup summary, read the saved Environment. For a Plan request,
-continue with [Plan tests](../plan-tests/SKILL.md) using its ID and the
-person's original objective.
+When Core offers `kaijan_environment_create` with `repositories`, follow the
+installed `configurations` skill for the target and its repository links. For a
+setup summary, read the saved Environment. For a Plan request, continue with the
+installed `plan-tests` skill using the saved Environment ID and the person's
+original objective.
 
 ## Setup with Local tools
 
