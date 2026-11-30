@@ -26366,7 +26366,13 @@ var reportExecutionRejectionNoticeSchema = external_exports.enum([
   "The run stopped because the test service rejected a request. Ask Kaijan to read this saved result in chat."
 ]);
 var reportResponseLimitNotice = "The run stopped because the test service reached its response limit.";
+var clientDisconnectNoticeSchema = external_exports.enum({
+  applicationStart: "The Client disconnected before Core could confirm whether the application opened.",
+  applicationCommand: "The Client disconnected before Core could confirm the outcome of this application command.",
+  session: "The Client disconnected and Core could not finish this session."
+});
 var reportOutcomeNoticeSchema = external_exports.enum([
+  ...clientDisconnectNoticeSchema.options,
   "The test stopped when the app tried to open a website that was not allowed for this test.",
   "The test stopped because it could not confirm whether the page was allowed for this test.",
   "The test stopped because it could not reach an allowed website.",

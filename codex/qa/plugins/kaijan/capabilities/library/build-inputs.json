@@ -52,7 +52,7 @@
     "packages/contracts/dist/customer-assessment-presentation.js": "478a9dc09b86b644990f6cd3a26f0e4ac0a466eda0326ffb6b6e35bdf93e4028",
     "packages/contracts/dist/customer-related.js": "ec04f95ec5e9990df9d574219584735eafeaf41a4580ef8144e6797b5f0f83bb",
     "packages/contracts/dist/customer-execution-presentation.js": "63d793067ffb3893740f68d814b32ed5689d86fbe517005483493c3fe03659e5",
-    "packages/contracts/dist/report-presentation.js": "52a217ec5f9e7bab931a91d600fc60165f88df28ba22dce73507e53f21374e64",
+    "packages/contracts/dist/report-presentation.js": "02febc8b09025565c755587e7e650957888323919fc812027bfd862d7bdc76de",
     "packages/contracts/dist/plan-test-types.js": "324d4bf185ad02ef1cd7fe90580b3ae3db6c2e47409c9fe22b62e48f646baabe",
     "packages/contracts/dist/report-results.js": "0de91c178d590dc7ad9e46e3a7212c793d10916944495b8488d5d5fa01c0d805",
     "packages/contracts/dist/report-artifact.js": "c7b0868aeefe9a37a44dba959e12167b8dceed71c16724cb0f480f08171bab55",
