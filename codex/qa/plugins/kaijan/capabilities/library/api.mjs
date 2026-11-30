@@ -130769,7 +130769,7 @@ async function createMapPreview(options2) {
   }
   function hostHtml(initial2, nonce, viewPrefix = prefix) {
     const data2 = JSON.stringify(initial2).replaceAll("<", "\\u003c");
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>:root{color-scheme:light dark}body{margin:0;background:Canvas}iframe{display:block;border:0;width:100%;min-height:200px;${title === "Kaijan report" ? "height:100dvh" : ""}}</style></head><body><iframe title="${title}" src="${viewPrefix}ui" sandbox="allow-scripts allow-same-origin"${options2.clipboardWrite ? ' allow="clipboard-write"' : ""}></iframe><script nonce="${nonce}">
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>:root{color-scheme:light dark}body{margin:0;background:Canvas}iframe{display:block;border:0;width:100%;min-height:200px;${title === "Kaijan report" ? "height:100dvh" : ""}}</style></head><body><iframe title="${title}" sandbox="allow-scripts allow-same-origin"${options2.clipboardWrite ? ' allow="clipboard-write"' : ""}></iframe><script nonce="${nonce}">
   const frame=document.querySelector('iframe');
   let displayMode=${JSON.stringify(title === "Kaijan report" ? "fullscreen" : "inline")};
   const displayModes=${JSON.stringify(options2.allowDisplayModeChanges ? ["inline", "fullscreen"] : title === "Kaijan report" ? ["fullscreen"] : ["inline"])};
@@ -130805,7 +130805,8 @@ async function createMapPreview(options2) {
         reply(result);
       }catch{frame.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,error:{code:-32603,message:'Could not load content.'}},location.origin);}
     }
-  });</script></body></html>`;
+  });
+  frame.src=${JSON.stringify(viewPrefix + "ui")};</script></body></html>`;
   }
   const callSchema = external_exports.strictObject({
     name: external_exports.literal("loki_ui_modeler_get_map"),

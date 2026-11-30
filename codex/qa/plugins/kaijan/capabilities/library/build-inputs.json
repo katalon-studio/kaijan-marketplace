@@ -192,7 +192,7 @@
     "packages/capabilities/research/project-map.mjs": "d500d7f5c3c46549dd8e04543dc94a7facacf9d11b99e9cd79e892f5f3309eb4",
     "packages/capabilities/src/context.ts": "9f79ff73682f5c6401df7c5b04212d54d45c56d339f6ec97d3d5d55a76ae9da8",
     "packages/capabilities/research/retained-map-read.mjs": "fb9ad6c9970898fba630022b97cbebdbe9c70d2d4e547420e8580ce5188eb76d",
-    "packages/capabilities/src/map-preview.ts": "1a94edfb2de6831ce191a3ce28e06eac7457103c222f775fc502a551612b2240",
+    "packages/capabilities/src/map-preview.ts": "4ad389aff3814618865e7b20d6b09899d35d1a86b41a514d49f1515a6273cae7",
     "packages/capabilities/src/map-ui.ts": "4803dda201ec3d5946e0aa383e429058de05d819d1e42d4575b51fa2b9cedbc2",
     "packages/capabilities/src/change-risk.ts": "2077f64fa234273ed4ccf59f06924b64e3d3c823c1dc0a4677114fb4e208df69",
     "packages/capabilities/src/assessment-source-display.ts": "e862b4df0cc3f9ae0a83560e52925ae3c30d1a819c1e59135080ed5f316904dd",
