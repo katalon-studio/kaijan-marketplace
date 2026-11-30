@@ -36,3 +36,16 @@ workspace or application access.
 
 Package releases include checksums and a standalone install guide. See the root
 README for version releases, preview limits and future platform adapters.
+
+## Start Codex with QA
+
+The shared Codex package installed from `codex/qa` defaults to Production
+when `KAIJAN_PROFILE` is unset.
+
+- In the CLI, start a QA session with `KAIJAN_PROFILE=qa codex`.
+- On macOS Desktop, save your work and fully quit Codex. In Terminal, run
+  `launchctl setenv KAIJAN_PROFILE qa`, then reopen Codex. This setting applies
+  to new processes in your macOS login session.
+
+Open Kaijan Setup and sign in if prompted. Once connected, confirm that the
+service URL is `https://loki-app.qa.katalon.com` before planning or running a test.

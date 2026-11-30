@@ -24,7 +24,8 @@ Workspace admin: Import marketplace from https://github.com/katalon-studio/kaija
 Path `codex/qa` for QA or `codex/production` for Production, ref `main`.
 Each path lists only its own environment. Set workspace access policies after import.
 Each member connects their own Kaijan account. Public installation does not grant
-service access. QA is a preview environment.
+service access. QA is a preview environment. Follow [Start Codex with QA](codex/README.md#start-codex-with-qa)
+when using the shared package there.
 
 ## Releases and updates
 
