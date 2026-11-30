@@ -433,7 +433,7 @@ export function schemaFor() {
 }
 // Generation stores each membership beside the complete test. Public plans keep
 // their existing shape; old plans still use the independent validator above.
-function generationShape(schema) {
+function generationShape(schema, includesHandoffStatus) {
   const value = copy(schema);
   // Retain the generator's outline separately from the full test definitions.
   const properties = {};
@@ -455,12 +455,17 @@ function generationShape(schema) {
   delete row.properties.status;
   delete row.properties.test_ids;
   row.required = ["requirement_id", "reason"];
-  delete value.properties.runner_handoff.properties.scenario_ids;
-  value.properties.runner_handoff.required = ["status", "required_inputs"];
+  const handoff = value.properties.runner_handoff;
+  delete handoff.properties.scenario_ids;
+  if (!includesHandoffStatus) delete handoff.properties.status;
+  handoff.required = Object.keys(handoff.properties);
   return value;
 }
 export function generationSchemaFor(packet, version = GENERATED_PLAN_VERSION) {
-  const schema = generationShape(schemaFor(packet));
+  const schema = generationShape(
+    schemaFor(packet),
+    version !== GENERATED_PLAN_VERSION,
+  );
   return sourceGenerationSchema(schema, packet.evidence_catalog, version);
 }
 export function projectGeneratedSourcePlan(
@@ -513,9 +518,15 @@ export function customerPlanFromRetained(result, input) {
     : projectLegacyPlanning(result.plan, result.evidence);
 }
 export function projectGeneratedPlan(value) {
+  const handoff = value?.runner_handoff;
+  const includesHandoffStatus =
+    object(handoff) && Object.hasOwn(handoff, "status");
   validateSchema(
     value,
-    retainedTestSchema(generationShape(SCHEMA), value?.tests),
+    retainedTestSchema(
+      generationShape(SCHEMA, includesHandoffStatus),
+      value?.tests,
+    ),
   );
   // copy handles the lossless JSON parser's values. Never mutate provider data.
   const projected = copy(value);
@@ -534,6 +545,7 @@ export function projectGeneratedPlan(value) {
       test_ids: ids,
     };
   });
+  projected.runner_handoff.status = "proposed_only";
   projected.runner_handoff.scenario_ids = value.tests
     .filter((test) => test.runner_selection === "selected")
     .map((test) => test.id);
