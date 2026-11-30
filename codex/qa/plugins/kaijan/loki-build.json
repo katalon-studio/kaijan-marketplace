@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "buildId": "c1fe9dde-dc83-483c-9219-d2fe364268a2",
-  "builtAt": "2026-11-30T14:35:17.128Z",
-  "sourceRevision": "c872182b1d699b89e3bd5aa2e7fd01a0f424884f",
+  "buildId": "6947bdcc-71b6-421f-8c55-d71dcf076141",
+  "builtAt": "2026-11-30T14:49:04.096Z",
+  "sourceRevision": "49ce972ec0d42f72cba97dcdc79d677327388656",
   "sourceDirty": false,
   "profile": "production",
   "cloudTesting": true,
@@ -21,9 +21,9 @@
   ],
   "runtimeClientId": "kaijan-cloud-desktop",
   "pluginName": "kaijan",
-  "pluginVersion": "2026.1130.142735",
+  "pluginVersion": "2026.1130.143931",
   "marketplaceName": "kaijan",
-  "capabilityDigest": "ed96f1af95cff396451d5e86596cd43c41a9e2c9ccee0a49eaa27b31749b1a00",
+  "capabilityDigest": "ff0da400ded9b800c1ae38674299b75a20a80731a7382ebcdcfdb7254c1ae611",
   "browserViewer": true,
   "chromeRunExtensions": {
     "qa": "ncpbpaldhmidgpcaoanagkjdhdlpcmlg"
