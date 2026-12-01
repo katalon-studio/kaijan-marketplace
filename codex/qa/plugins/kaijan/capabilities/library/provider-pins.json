@@ -934,9 +934,9 @@
     },
     "files": {
       "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275",
-      "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451",
+      "packages/computer-runner/src/runner.mjs": "2d1d08ffb3f7433463a45788ecc9a48ea3b3ca28ee4fcb10898581d0fbfffbae",
       "packages/computer-runner/src/private.mjs": "37939d39c1374b6f91dbcb485be9da3d7ee108ab4f9cfa58fac6c487b26a8d68",
-      "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a",
+      "packages/computer-runner/README.md": "c93f565c1c52fead3f002d3f5316e28c599248a5f6e1ba6fa1709ff7425d095d",
       "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59",
       "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5",
       "packages/computer-runner/src/browser.mjs": "d83be7e69cbf71a26992c23c5a361fc7c1daac72747b6ac0fd639f41cfb3cf55",
@@ -948,7 +948,7 @@
       "packages/computer-runner/src/redaction.mjs": "8deb05107d62271818d9da530b12dce1e2376ea3b0026a247b2344586a7f67ec",
       "packages/computer-runner/src/redaction.d.mts": "4aadda6216ccd788401b33f721dd748011c308296e1a974a1f195e9a72bd57af",
       "packages/computer-runner/src/navigation-policy.mjs": "db8303e95474207e243efdf20df3162cc2cd53dcac32a9813a2e427dfab8f992",
-      "packages/computer-runner/src/case-evidence.mjs": "8cbba0c6605f8ee1e6f13a71793b150b825607826684d365fef5bdcc228fce98",
+      "packages/computer-runner/src/case-evidence.mjs": "079127f8370a06ac60c2ca1607ea17903b86eeffde25e1adb203155a9c16f208",
       "packages/computer-runner/src/model-settings.mjs": "51909dee37f8996c6b983c711bbf15dff7b4cbcb99cfeae67fc3489fc115e425",
       "packages/computer-runner/src/browser-target.mjs": "d3f022796c845fc4dad75ff810df697c75186b114ac6c40dbffaa28d79cd09a5",
       "packages/computer-runner/src/browser-tool-catalog.mjs": "3522fbde2b9960fc13216b763aa8fb79376205320dbb992db477982cfb0fa74e",
@@ -958,7 +958,7 @@
       "packages/computer-runner/src/browser-hosts.mjs": "83c6798d744ed14cdb61dca7ab3cc3016154e3eab0979dc1a4c56de5bcd337b8",
       "packages/computer-runner/src/browser-hosts.d.mts": "8309a19c129347e105b5cec99da369dc28d38ac15f2ef42abfbd11602bfee34a",
       "packages/computer-runner/src/request-instructions.mjs": "c35e6646f411c7771b96903f8401f62539c6567ab575cdc97b88716d95ed8819",
-      "packages/computer-runner/src/browser-agent.mjs": "7fccfc336aef685c92bd99c2e9c118f19badf8ccbbc66933f6b6f889d0103300",
+      "packages/computer-runner/src/browser-agent.mjs": "6ce47cce7703c0b2385244fbdfa972c849462f47031300f0d3a8921366a3f1de",
       "packages/computer-runner/src/browser-recap.mjs": "aaee04bf2da11a89f4daabf888d52637c9a4381acb40c866005dabceb1881884",
       "packages/provider-transport/responses-session.mjs": "530b4efc9cdb33176bfbacc5e829d6b34631dd1b8eecdf20c940af32f99796d9",
       "packages/provider-transport/responses-session.d.mts": "645480e0b0845e8e436df2634723d8319a3d1c3ebad83eb29208881ba494e319",
@@ -978,7 +978,7 @@
       "packages/computer-runner/src/browser-companion.d.mts": "1a496b49970bd5cb9c4942096f35e7392bb19a8e37fe0bcca19a5ed53076afe9",
       "packages/computer-runner/src/viewer-release.json": "f1ddeeea291a748ca0cb57c9a2a38cde30350122774569c5b1e1a71b528c331d",
       "packages/computer-runner/src/browser-explorer-driver.mjs": "ad062f628760e802028758430c0f1a823ef6deeb6285d2ecbc759147b22b2d61",
-      "packages/computer-runner/src/agent-loop.mjs": "f2abfd8064b298e3822b83a99f6b8b1994018d5372be94c1000a982e563de6d9"
+      "packages/computer-runner/src/agent-loop.mjs": "097b459ea54d135d51bfd94ede43ad20d9e29ccc17e5631c4efdff93bdca5e2b"
     },
     "providerRetryPolicy": {
       "maxAttempts": 3,
