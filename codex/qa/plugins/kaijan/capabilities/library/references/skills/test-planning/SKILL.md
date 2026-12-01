@@ -6,7 +6,7 @@ description: Propose baseline acceptance and risk-focused tests for a supplied i
 # Propose tests from current work
 
 1. Use the caller-authorized original work item. An issue is enough: no PR, diff,
-   application map or fabricated file/revision is required. Normal planning reads
+   app model or fabricated file/revision is required. Normal planning reads
    missing explicit GitHub links within the supplied source repositories and
    analyzes work-item risks internally. Do not arrange separate context and risk
    calls first. Supply relevant context already known to you; Kaijan reuses it.
@@ -22,7 +22,7 @@ description: Propose baseline acceptance and risk-focused tests for a supplied i
    `pr-context-plan/3` packet for optional implementation, context or findings:
    retain each original source identity/text and its intent/implementation/context
    role. A finding is context, not intent authority. Use that producer contract
-   without rewriting its algorithms or adding a map requirement.
+   without rewriting its algorithms or adding an app model requirement.
    Put the caller's instructions for carrying out testing in `taskInstructions`,
    separate from application behavior in `input`. Kaijan retains these
    instructions with the Plan and carries them into a selected-test Run.

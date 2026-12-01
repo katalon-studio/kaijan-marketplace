@@ -340,7 +340,7 @@
       },
       "generatedProposalOverlay": {
         "issue": 3110,
-        "schema": "planning-generated-proposal/1",
+        "schema": "planning-generated-proposal/3",
         "scope": "New plans retain complete generated QA prose as proposed interpretation. Scoped saved reads revalidate the original input, exact evidence and requirement references, candidate and catalog hashes, full test definitions and derived coverage/Runner membership. Keep historical source-relation/1 and /2 readers, earlier plan bytes and original pin provenance unchanged. No automatic source correction call, execution or readiness claim."
       },
       "agentsSdk": {

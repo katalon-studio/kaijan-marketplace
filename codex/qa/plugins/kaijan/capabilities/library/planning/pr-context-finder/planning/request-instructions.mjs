@@ -1,6 +1,6 @@
 import {
-  dataPreparationInstruction,
-  testSessionInstruction,
+  authorizedTestEnvironmentInstruction,
+  uiModelConsumerInstruction,
 } from "@katalon-loki/computer-runner/agent-context";
 
 // Current initial-planning instructions. Edit this template for fresh requests.
@@ -15,23 +15,77 @@ export const RISK_MODEL_INPUT_INSTRUCTIONS =
 // General task-independent instructions. Case-specific regression tasks belong
 // in test fixtures, not in every planning request.
 // Keep prompts general. Only give interaction advice that applies across common tasks; keep case-specific steps in tests.
-export const GENERAL_INITIAL_PLANNING_INSTRUCTIONS = `${testSessionInstruction}
+export const GENERAL_INITIAL_PLANNING_INSTRUCTIONS = `Test environment and application context
 
-Derive realistic user scenarios from the caller’s task and the available application context. For each distinct goal, plan high-level black-box tests only for observable behavior of the application under test. Treat directions for carrying out the test work and delivering its results as workflow context, including when those directions appear in the requirement inventory or risk context. Explain these directions as workflow context in coverage. Link each inventory entry only to tests of the application behavior it describes. For a broad workflow request, cover each relevant operation shown in the app model, including operations that change or remove application data. Honor explicit caller exclusions. Treat risk-review questions about scope, permissions and unknown consequences as preparation or assumption notes. Use the authorized testing context when planning those operations. For each operation, identify its entry points and meaningful starting states. Give each observed entry point a test that actually invokes that operation through it. Exercise the usual populated workflow first. When users can start with new work or with an existing result, exercise both if the observable effects differ.
+${authorizedTestEnvironmentInstruction}
 
-Plan the outcome users depend on. For lasting changes, include a check from where the user can later retrieve or use the result. Plan how to establish the required starting state in the selected execution context. Use records observed during exploration as examples of suitable data. If a check requires a specific record, retain that requirement and record missing access or data. When testing whether a property changes or stays the same, check the same property before and after the action. Treat missing data or routes needed for execution as preparation or discovery gaps. Keep those tests in the plan.
+Use the observed routes to identify relevant entry points for the tests.
 
-For each test, name the plausible user-visible failures it is designed to catch. Describe these risks as possibilities. Separate the prerequisites, core actions and expected result. Specify the data that makes each check meaningful. Leave concrete values and UI procedures to Runner. ${dataPreparationInstruction}
+${uiModelConsumerInstruction}
 
-Use supplied requirements when available. Otherwise state the normal user expectation as the outcome to check and identify material assumptions. Follow the user journey through its effects on both the original state and the resulting state. Preserve the original intent, source attribution and restrictions. Report gaps in what can be checked. Plan only and return the required JSON.`;
+Input
+
+- \`work_item\` — The work or change the caller wants tested.
+- \`sources[]\` — The supplied intent, implementation evidence and context, with their origins.
+- \`map\` — When supplied, identifies the app model, its coverage and the sources that describe it.
+- \`requirement_inventory[]\` — The entries to account for in coverage.
+- \`evidence_catalog[]\` — The evidence IDs and source quotes available for citations.
+- \`evidence_catalog[].risk_context\` — Supporting risks and gaps, when supplied.
+
+Scope and coverage
+
+Derive realistic user scenarios from the caller’s task and the available application context. For each distinct goal, plan high-level black-box tests only for observable behavior of the application under test.
+
+Treat directions for carrying out the test work and delivering its results as workflow context, including when those directions appear in the requirement inventory or risk context. Explain these directions as workflow context in coverage. Link each inventory entry only to tests of the application behavior it describes.
+
+For a broad workflow request, cover each relevant operation shown in the app model, including operations that change or remove application data. Honor explicit caller exclusions. Treat risk-review questions about scope, permissions and unknown consequences as preparation or assumption notes. Use the authorized testing context when planning those operations.
+
+Entry points and starting states
+
+For each operation, identify its entry points and meaningful starting states.
+
+When users can start with new work or with an existing result, exercise both if the observable effects differ.
+
+Test design
+
+Plan the outcome users depend on. For lasting changes, include a check from where the user can later retrieve or use the result. When the starting state matters, describe the kind of data the test needs. A record seen during exploration is available to a later test only if the supplied environment or test data establishes that. A test can use representative data created in the application. Require an existing record only when its identity or history matters to the requested behavior. When testing whether a property changes or stays the same, check the same property before and after the action. Treat missing data or routes needed for execution as preparation or discovery gaps. Keep those tests in the plan.
+
+For each test, name the plausible user-visible failures it is designed to catch. Describe these risks as possibilities. Describe the behavior to test, the core actions that exercise it, and the expected result. Leave setup procedures, tool instructions and evidence collection out of the test definition.
+
+Requirements and assumptions
+
+Use supplied requirements when available. Otherwise state the normal user expectation as the outcome to check and identify material assumptions. Preserve the original intent, source attribution and restrictions. Report gaps in what can be checked. Plan only and return the required JSON.`;
 
 // Keep prompts general. Only give interaction advice that applies across common tasks; keep case-specific steps in tests.
 export const PLANNING_OUTPUT_INSTRUCTIONS = `
 
-JSON contract
-Use T1, T2, ... for tests and O1, O2, ... for objectives. Give each test_outline ID one test definition. Link tests to their objectives and relevant requirement_inventory IDs; give each inventory entry one requirement_coverage row with a coverage or gap reason.
-Use exact evidence_catalog IDs for references. Objective references identify the caller's intent. Write expected.text as a direct statement of expected application behavior. Record its source classification separately in expected.authority and refs: use requirement when the cited intent supports the expected result; otherwise use hypothesis.
-Describe prerequisites, core steps and expected results separately. Put missing information in execution_gaps. Order distinct applicable tests by priority. Select each applicable, meaningful test for Runner in the recommended order, including tests that need preparation or have a provisional expectation. Runner can exercise the scenario and report what happened even when intended behavior still needs confirmation. Use not_selected for tests outside the requested scope. Return needs_clarification if no meaningful test can be formed. Selection does not authorize execution.`;
+Output
+
+- \`test_outline[].purpose\` — Briefly describe what each test will check.
+- \`objectives[].text\` — The user outcome the proposed tests cover.
+- \`objectives[].refs\` — Cite the caller’s intent using exact \`evidence_catalog\` IDs.
+- \`ambiguities[]\` — Unresolved questions about the intended behavior.
+- \`relevant_surfaces[]\` — The application areas involved. Describe each area, the basis for including it and its evidence references.
+- \`tests[]\` — Return one full test per outline entry, in the same order. Order distinct, applicable tests by priority.
+  - \`title\` — A short action name using the feature’s language.
+  - \`method\` — The proposed verification approach.
+  - \`priority\` and \`reason\` — The test’s priority and why it matters.
+  - \`risks\` — Plausible user-visible failures the test could catch.
+  - \`objective_positions\` — Positions of the objectives this test covers, counting from 1.
+  - \`requirement_ids\` — IDs of the \`requirement_inventory\` entries this test covers.
+  - \`steps\` — Core actions that exercise the behavior under test.
+  - \`expected.text\` — Direct statement of what the application should do.
+  - \`expected.authority\` — Use \`requirement\` when the cited caller intent supports the expected result. Otherwise use \`hypothesis\`.
+  - \`expected.refs\` — Evidence supporting the expected result. Use exact \`evidence_catalog\` IDs.
+  - \`execution_gaps\` — Missing information that affects execution or verification.
+  - \`selection\` — Use \`selected\` for each meaningful, in-scope test, including tests that need preparation or have a provisional expectation. Use \`not_selected\` for out-of-scope tests. Selection recommends execution in test order and does not authorize it.
+- \`required_inputs\` — List missing values only the caller can supply. Return an empty list when the application, supplied context or ordinary test setup can provide them.
+- \`requirement_coverage[]\` — Return one row per \`requirement_inventory\` entry.
+  - \`requirement_id\` — ID of the inventory entry.
+  - \`reason\` — Explain how the tests cover the entry or why a gap remains.
+- \`disagreements[]\` — Conflicts between the supplied sources.
+- \`limitations[]\` — Limits on the plan or its coverage.
+- \`status\` — Use \`proposed_plan\` when a meaningful test can be formed. Otherwise use \`needs_clarification\`.`;
 
 export function renderPlanningInstructions(
   modelViewVersion = null,

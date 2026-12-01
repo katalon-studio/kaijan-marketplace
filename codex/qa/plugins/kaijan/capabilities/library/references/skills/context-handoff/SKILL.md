@@ -14,7 +14,7 @@ analysis tool directly.
 
 Inspect `loki_capabilities_list` as `loki.capability-discovery/1`. Use typed
 per-service state fields: package readiness, provider configuration, provider
-validation, map selection and Context input compatibility are separate. Matching
+validation, app model selection and Context input compatibility are separate. Matching
 runtime metadata does not prove freshness or payload validity. Call `loki_context_submit` with one requestKey,
 a descriptive kind and original content as raw text or JSON. Partial context is
 valid. Include known subject, origin/author, revision, environment or artifact
@@ -55,7 +55,7 @@ into a frozen code packet. Incompatible context stays retained; report the preci
 missing-input/unsupported-consumption receipt instead of fabricating fields.
 
 For work-item uncertainty, `nativeInputs.riskFinder` contains `{packet}` under
-its maintained work-item contract; it does not require frozen code or a map.
+its maintained work-item contract; it does not require frozen code or an app model.
 For `unsupported-consumption`, preserve `contextId` and `detail`. Read
 `loki_context_get` and the relevant `consumption` entry. If the required original
 source fields are available, assemble the owning tool's advertised input with
