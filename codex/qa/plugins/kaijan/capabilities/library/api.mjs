@@ -159533,7 +159533,8 @@ function archive(dir, {
     });
     try {
       const requestModel = wrapFetch(
-        (_url2, options3) => sendFetch(dispatch, options3, modelRequest)
+        (_url2, options3) => sendFetch(dispatch, options3, modelRequest),
+        { directory: dir, name, page: options2.diagnosticPage }
       );
       const response = await requestModel(dispatch.url, {
         method: "POST",
@@ -159629,6 +159630,7 @@ function archive(dir, {
 
 // ../ui-modeler/lib/folder-run-budget.mjs
 var accessUnavailable = (error62) => [401, 402, 403].includes(error62.statusCode) || String(error62.message).includes("A positive credit balance is required");
+var unresolvedCharge = "Provider effect or charge unresolved; no further admissions";
 var jevReservationPolicy = "full-request-utf8-with-protocol-reserve/2";
 function folderJevUpperUsd(request4) {
   if (request4.model === "gpt-6-luna")
@@ -159698,6 +159700,7 @@ var FolderRunBudget = class {
     this.now = now;
     this.calls = [];
     this.stopReason = null;
+    this.providerStop = null;
     this.settlementWaiters = /* @__PURE__ */ new Set();
     this.admissionWaits = 0;
     this.admissionWaitMs = 0;
@@ -159721,6 +159724,7 @@ var FolderRunBudget = class {
       estimated_total_usd: unknown2.length ? null : known,
       elapsed_seconds: (this.now() - this.startedAt) / 1e3,
       stop_reason: this.stopReason,
+      ...this.providerStop ? { provider_stop: this.providerStop } : {},
       admission_waits: this.admissionWaits,
       admission_wait_ms: this.admissionWaitMs,
       calls: this.calls.map((c) => ({ ...c }))
@@ -159764,7 +159768,18 @@ var FolderRunBudget = class {
     });
     this.admissionWaitMs += this.now() - started;
   }
-  async call(kind, request4, invoke, accountingRequest = request4) {
+  recordProviderStop(reason, entry) {
+    if (this.stopReason) return;
+    this.stopReason = reason;
+    this.providerStop = {
+      reason,
+      call_id: entry.id,
+      ...entry.scope,
+      http_status: entry.provider_status_code ?? null,
+      error_code: entry.provider_error_code ?? null
+    };
+  }
+  async call(kind, request4, invoke, { accountingRequest = request4, scope } = {}) {
     this.check();
     this.checkAdmissionDeadline();
     const upper = kind === "luna" ? lunaUpperUsd(accountingRequest) : folderJevUpperUsd(accountingRequest);
@@ -159780,6 +159795,7 @@ var FolderRunBudget = class {
     const entry = {
       id: this.calls.length,
       kind,
+      ...scope ? { scope } : {},
       request_sha256: hash38(request4),
       request_utf8_bytes: Buffer6.byteLength(JSON.stringify(request4)),
       ...hash38(accountingRequest) !== hash38(request4) ? {
@@ -159819,14 +159835,19 @@ var FolderRunBudget = class {
         [this.signal, deadlineSignal].filter(Boolean)
       );
       entry.dispatched = true;
-      const { response, accountingResponse } = await invoke(signal);
+      const { response, accountingResponse, httpStatus } = await invoke(signal);
       const charge = kind === "luna" ? responseCharge(accountingResponse) : jevReceipt(accountingResponse).cost_usd;
       entry.accounted_usd = charge;
       entry.accounting = charge === null ? "unknown_reserved" : kind === "jev" ? jevReceipt(accountingResponse).accounting : "usage_accounted";
       if (kind === "jev" && jevReceipt(accountingResponse).cost_basis)
         entry.cost_basis = jevReceipt(accountingResponse).cost_basis;
-      if (charge === null)
-        this.stopReason ??= "Provider effect or charge unresolved; no further admissions";
+      if (charge === null) {
+        if (Number.isSafeInteger(httpStatus))
+          entry.provider_status_code = httpStatus;
+        if (typeof accountingResponse?.error?.code === "string")
+          entry.provider_error_code = accountingResponse.error.code;
+        this.recordProviderStop(unresolvedCharge, entry);
+      }
       if (charge !== null && charge > upper + 1e-12)
         this.stopReason = "Reported charge exceeded its request reservation";
       return response;
@@ -159840,6 +159861,9 @@ var FolderRunBudget = class {
       entry.error = error62.message;
       if (Number.isSafeInteger(error62.statusCode))
         entry.provider_status_code = error62.statusCode;
+      const providerCode = error62.providerObservation?.parsed_response?.error?.code;
+      if (typeof providerCode === "string")
+        entry.provider_error_code = providerCode;
       if (error62.providerObservation)
         await this.store.save(
           base + "/provider-observation",
@@ -159848,9 +159872,10 @@ var FolderRunBudget = class {
       if (observedCharge !== null && observedCharge > upper + 1e-12)
         this.stopReason = "Reported charge exceeded its request reservation";
       if (accessUnavailable(error62)) {
-        this.stopReason ??= "Provider access unavailable: " + error62.message;
-        if (Number.isSafeInteger(error62.statusCode))
-          entry.provider_status_code = error62.statusCode;
+        this.recordProviderStop(
+          "Provider access unavailable: " + error62.message,
+          entry
+        );
         entry.stop_reason = this.stopReason;
         const stopped = new FolderRunLimit(this.stopReason);
         stopped.notDispatched = !entry.dispatched;
@@ -159858,7 +159883,7 @@ var FolderRunBudget = class {
         throw stopped;
       }
       if (entry.dispatched && observedCharge === null)
-        this.stopReason ??= "Provider effect or charge unresolved; no further admissions";
+        this.recordProviderStop(unresolvedCharge, entry);
       if (!entry.dispatched) error62.notDispatched = true;
       throw error62;
     } finally {
@@ -159870,7 +159895,7 @@ var FolderRunBudget = class {
       }
     }
   }
-  fetch(client) {
+  fetch(client, scope) {
     return async (url2, options2) => {
       const request4 = JSON.parse(options2.body);
       let accountingRequest;
@@ -159891,13 +159916,17 @@ var FolderRunBudget = class {
             )
           });
           const data2 = await response.clone().json().catch(() => null);
-          return { response, accountingResponse: data2 };
+          return {
+            response,
+            accountingResponse: data2,
+            httpStatus: response.status
+          };
         },
-        accountingRequest
+        { accountingRequest, scope }
       );
     };
   }
-  evaluate(client) {
+  evaluate(client, scope) {
     return async (request4) => this.call(
       "jev",
       {
@@ -159913,7 +159942,8 @@ var FolderRunBudget = class {
           )
         });
         return { response, accountingResponse: response };
-      }
+      },
+      { scope }
     );
   }
 };
@@ -163817,7 +163847,8 @@ async function requestVisibleRound({
         "medium",
         {
           textFormat: format3,
-          maxOutputTokens: 24e3
+          maxOutputTokens: 24e3,
+          ...input3.page ? { diagnosticPage: { id: input3.page.id, label: input3.page.label } } : {}
         }
       );
     } finally {
@@ -165924,12 +165955,18 @@ async function runFolderWorkflow({
       "Injected folder services must cover fetch, evaluate and catalog; no live fallback"
     );
   let blockedRequests = [];
-  const wrapFetch = (dispatch) => (url2, options2) => refuseUnresolvedRequests(ledger.fetch(dispatch), blockedRequests)(
-    url2,
-    options2
+  let lastStage = "inventory";
+  const wrapFetch = (dispatch, { directory: directory3, name, page: page4 }) => refuseUnresolvedRequests(
+    ledger.fetch(dispatch, {
+      stage: lastStage,
+      archive_request: path17.relative(output2, path17.join(directory3, name)),
+      ...page4 ? { page: page4 } : {}
+    }),
+    blockedRequests
   ), jev = (request4) => refuseUnresolvedEvaluations(
     ledger.evaluate(
-      services?.evaluate ?? ((request5) => evaluate(request5, { env }))
+      services?.evaluate ?? ((request5) => evaluate(request5, { env })),
+      { stage: lastStage }
     ),
     blockedRequests
   )(request4), makeArchive = (dir) => archive(dir, {
@@ -165939,7 +165976,6 @@ async function runFolderWorkflow({
     signal,
     analysisCache: analysisCache2
   });
-  let lastStage = "inventory";
   const stages = [], unresolved = [];
   let currentVisible = null;
   const mark = async (stage, extra = {}) => {
@@ -168084,7 +168120,10 @@ async function buildMapFromCapture({
   const discoveryStore = archive(path20.join(output2, "raw/focus"), {
     env,
     signal: invocationSignal,
-    wrapFetch: (dispatch) => ledger.fetch(dispatch),
+    wrapFetch: (dispatch, { directory: directory3, name }) => ledger.fetch(dispatch, {
+      stage: "work-item-source-discovery",
+      archive_request: path20.relative(output2, path20.join(directory3, name))
+    }),
     analysisCache: cache
   });
   const settledCache = cache && {
@@ -168302,7 +168341,9 @@ async function discoverWorkItemSource({
     store: store2,
     cache,
     evidenceDirectory: path20.join(output2, "raw/focus"),
-    evaluate: ledger.evaluate((request4) => evaluate2(request4, { env })),
+    evaluate: ledger.evaluate((request4) => evaluate2(request4, { env }), {
+      stage: "work-item-path-relevance"
+    }),
     maxRequestBytes: Math.min(24e3, j.context_window - 4096),
     check: () => ledger.check()
   });
