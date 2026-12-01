@@ -20995,7 +20995,7 @@ var uiModelerPin = {
 var repositoryModelerPin = {
   capability: "ui-modeler/repository-main-v1",
   version: "2026.10.29-2108.4",
-  pipeline: "folder-definitions-global-visible/26",
+  pipeline: "folder-definitions-global-visible/27",
   adapter: "loki-repository-model-v1"
 };
 var analysisCapabilitySchema = external_exports.enum([
@@ -21191,7 +21191,10 @@ var analysisReportSchema = external_exports.discriminatedUnion("capability", [
     capability: external_exports.literal(repositoryModelerPin.capability),
     source: analysisSourceBindingSchema,
     producerVersion: external_exports.literal(repositoryModelerPin.version),
-    pipeline: external_exports.literal(repositoryModelerPin.pipeline),
+    pipeline: external_exports.enum([
+      "folder-definitions-global-visible/26",
+      repositoryModelerPin.pipeline
+    ]),
     adapter: external_exports.literal(repositoryModelerPin.adapter),
     execution: external_exports.enum(["native-module", "controlled-native-fixture"])
   })
