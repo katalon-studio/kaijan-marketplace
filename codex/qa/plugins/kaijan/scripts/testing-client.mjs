@@ -38105,6 +38105,7 @@ async function putImage(url2, headers, bytes, signal) {
 
 // apps/codex-plugin/src/testing-connection.mjs
 var reconnectDelayMs = 2e3;
+var resultShutdownTimeoutMs = 5e3;
 var transportErrors = /* @__PURE__ */ new Set([
   "EAI_AGAIN",
   "ECONNREFUSED",
@@ -38144,7 +38145,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
   });
   const openingDeadline = AbortSignal.timeout(1e4);
   const disconnected = new AbortController();
-  const lifetime2 = AbortSignal.any([signal, disconnected.signal]);
+  const lifetime2 = disconnected.signal;
   let commandId;
   let sessionId;
   socket.once("close", () => disconnected.abort());
@@ -38179,11 +38180,31 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
   });
   const completed = /* @__PURE__ */ new Set();
   const uploadedImages = /* @__PURE__ */ new Set();
-  const abort = () => socket.terminate();
+  let awaitingSave = false;
+  let shutdownTimer;
+  const terminate = () => {
+    disconnected.abort();
+    socket.terminate();
+  };
+  const abort = () => {
+    if (!awaitingSave || socket.readyState !== wrapper_default.OPEN)
+      return terminate();
+    console.error(
+      `Waiting for Core to confirm session ${sessionId} command ${commandId} before stopping.`
+    );
+    shutdownTimer = setTimeout(() => {
+      console.error(
+        `No confirmation received for session ${sessionId} command ${commandId} before shutdown.`
+      );
+      terminate();
+    }, resultShutdownTimeoutMs);
+    shutdownTimer.unref();
+  };
   signal.addEventListener("abort", abort, { once: true });
   socket.on("error", () => {
   });
   try {
+    signal.throwIfAborted();
     let unavailable = false;
     if (reconnecting)
       socket.once("unexpected-response", (_request, response) => {
@@ -38203,7 +38224,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
     const admitted = once(socket, "message", {
       signal: AbortSignal.any([signal, AbortSignal.timeout(1e4)])
     });
-    const closed = once(socket, "close", { signal });
+    const closed = once(socket, "close");
     socket.send(
       JSON.stringify({
         type: "client.tools",
@@ -38215,6 +38236,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
         assignedEnvironment: true,
         imageUpload: true,
         grantRenewal: true,
+        commandReceipts: true,
         platform: process.platform,
         runtimeVersion: build2.capabilityDigest,
         tools
@@ -38263,13 +38285,8 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
       return !lifetime2.aborted && grant.canSend();
     };
     const handle = async (frame) => {
-      if (frame.type === "command.saved" && commandId && frame.sessionId === sessionId && frame.commandId === commandId) {
-        console.error(
-          "Core saved the result of the local application command."
-        );
-        return;
-      }
       if (!await canSend()) throw Error("The Engine sign-in expired.");
+      if (signal.aborted) return;
       if (frame.type === "session.release") {
         if (!sessionId || frame.sessionId !== sessionId)
           throw Error("Unexpected session release.");
@@ -38296,6 +38313,8 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
         receipt.modelSettings === true,
         lifetime2
       );
+      lifetime2.throwIfAborted();
+      awaitingSave = receipt.commandReceipts === true;
       if (receipt.imageUpload)
         await uploadBrowserImages(
           result,
@@ -38324,6 +38343,16 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
         frame = JSON.parse(raw2.toString());
       } catch {
         return socket.close(1002, "Unexpected frame");
+      }
+      if (frame?.type === "command.saved") {
+        if (frame.sessionId !== sessionId || frame.commandId !== commandId || !completed.has(commandId))
+          return socket.close(1002, "Unexpected receipt");
+        awaitingSave = false;
+        console.error(
+          `Core saved the result of session ${sessionId} command ${commandId}.`
+        );
+        if (signal.aborted) terminate();
+        return;
       }
       if (receipt.grantRenewal === true && frame?.type === "client.renewed") {
         if (!awaitingRenewal) return socket.close(1002, "Unexpected renewal");
@@ -38354,6 +38383,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
       await release();
     }
   } finally {
+    clearTimeout(shutdownTimer);
     signal.removeEventListener("abort", abort);
     socket.terminate();
   }
@@ -39055,7 +39085,10 @@ async function connect(profile) {
 }
 process.umask(63);
 for (const signal of ["SIGTERM", "SIGINT"])
-  process.once(signal, () => controller.abort());
+  process.on(signal, () => {
+    if (lifetime.aborted) process.exit(signal === "SIGINT" ? 130 : 143);
+    controller.abort();
+  });
 try {
   await main();
 } catch (error62) {
