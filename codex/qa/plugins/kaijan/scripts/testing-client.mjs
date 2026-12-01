@@ -416,11 +416,11 @@ var require_codegen = __commonJS({
         const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names, constants3) {
         if (!names[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names, constants2);
+          this.rhs = optimizeExpr(this.rhs, names, constants3);
         return this;
       }
       get names() {
@@ -437,10 +437,10 @@ var require_codegen = __commonJS({
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names, constants3) {
         if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names, constants2);
+        this.rhs = optimizeExpr(this.rhs, names, constants3);
         return this;
       }
       get names() {
@@ -501,8 +501,8 @@ var require_codegen = __commonJS({
       optimizeNodes() {
         return `${this.code}` ? this : void 0;
       }
-      optimizeNames(names, constants2) {
-        this.code = optimizeExpr(this.code, names, constants2);
+      optimizeNames(names, constants3) {
+        this.code = optimizeExpr(this.code, names, constants3);
         return this;
       }
       get names() {
@@ -531,12 +531,12 @@ var require_codegen = __commonJS({
         }
         return nodes.length > 0 ? this : void 0;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names, constants3) {
         const { nodes } = this;
         let i = nodes.length;
         while (i--) {
           const n = nodes[i];
-          if (n.optimizeNames(names, constants2))
+          if (n.optimizeNames(names, constants3))
             continue;
           subtractNames(names, n.names);
           nodes.splice(i, 1);
@@ -589,12 +589,12 @@ var require_codegen = __commonJS({
           return void 0;
         return this;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names, constants3) {
         var _a3;
-        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
-        if (!(super.optimizeNames(names, constants2) || this.else))
+        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants3);
+        if (!(super.optimizeNames(names, constants3) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names, constants2);
+        this.condition = optimizeExpr(this.condition, names, constants3);
         return this;
       }
       get names() {
@@ -617,10 +617,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names, constants2) {
-        if (!super.optimizeNames(names, constants2))
+      optimizeNames(names, constants3) {
+        if (!super.optimizeNames(names, constants3))
           return;
-        this.iteration = optimizeExpr(this.iteration, names, constants2);
+        this.iteration = optimizeExpr(this.iteration, names, constants3);
         return this;
       }
       get names() {
@@ -656,10 +656,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names, constants2) {
-        if (!super.optimizeNames(names, constants2))
+      optimizeNames(names, constants3) {
+        if (!super.optimizeNames(names, constants3))
           return;
-        this.iterable = optimizeExpr(this.iterable, names, constants2);
+        this.iterable = optimizeExpr(this.iterable, names, constants3);
         return this;
       }
       get names() {
@@ -701,11 +701,11 @@ var require_codegen = __commonJS({
         (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNodes();
         return this;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names, constants3) {
         var _a3, _b;
-        super.optimizeNames(names, constants2);
-        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
-        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants2);
+        super.optimizeNames(names, constants3);
+        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants3);
+        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants3);
         return this;
       }
       get names() {
@@ -1006,7 +1006,7 @@ var require_codegen = __commonJS({
     function addExprNames(names, from) {
       return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
     }
-    function optimizeExpr(expr, names, constants2) {
+    function optimizeExpr(expr, names, constants3) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -1021,14 +1021,14 @@ var require_codegen = __commonJS({
         return items;
       }, []));
       function replaceName(n) {
-        const c = constants2[n.str];
+        const c = constants3[n.str];
         if (c === void 0 || names[n.str] !== 1)
           return n;
         delete names[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants3[c.str] !== void 0);
       }
     }
     function subtractNames(names, from) {
@@ -2226,25 +2226,25 @@ var require_resolve = __commonJS({
       return false;
     }
     function countKeys(schema) {
-      let count = 0;
+      let count3 = 0;
       for (const key in schema) {
         if (key === "$ref")
           return Infinity;
-        count++;
+        count3++;
         if (SIMPLE_INLINED.has(key))
           continue;
         if (typeof schema[key] == "object") {
-          (0, util_1.eachItem)(schema[key], (sch) => count += countKeys(sch));
+          (0, util_1.eachItem)(schema[key], (sch) => count3 += countKeys(sch));
         }
-        if (count === Infinity)
+        if (count3 === Infinity)
           return Infinity;
       }
-      return count;
+      return count3;
     }
-    function getFullPath(resolver, id = "", normalize) {
+    function getFullPath(resolver, id2 = "", normalize) {
       if (normalize !== false)
-        id = normalizeId(id);
-      const p = resolver.parse(id);
+        id2 = normalizeId(id2);
+      const p = resolver.parse(id2);
       return _getFullPath(resolver, p);
     }
     exports.getFullPath = getFullPath;
@@ -2254,13 +2254,13 @@ var require_resolve = __commonJS({
     }
     exports._getFullPath = _getFullPath;
     var TRAILING_SLASH_HASH = /#\/?$/;
-    function normalizeId(id) {
-      return id ? id.replace(TRAILING_SLASH_HASH, "") : "";
+    function normalizeId(id2) {
+      return id2 ? id2.replace(TRAILING_SLASH_HASH, "") : "";
     }
     exports.normalizeId = normalizeId;
-    function resolveUrl(resolver, baseId, id) {
-      id = normalizeId(id);
-      return resolver.resolve(baseId, id);
+    function resolveUrl(resolver, baseId, id2) {
+      id2 = normalizeId(id2);
+      return resolver.resolve(baseId, id2);
     }
     exports.resolveUrl = resolveUrl;
     var ANCHOR = /^[a-z_][-a-z0-9._]*$/i;
@@ -3030,8 +3030,8 @@ var require_compile = __commonJS({
       if (Object.keys(root2.schema).length > 0 && refPath === baseId) {
         return getJsonPointer.call(this, p, root2);
       }
-      const id = (0, resolve_1.normalizeId)(refPath);
-      const schOrRef = this.refs[id] || this.schemas[id];
+      const id2 = (0, resolve_1.normalizeId)(refPath);
+      const schOrRef = this.refs[id2] || this.schemas[id2];
       if (typeof schOrRef == "string") {
         const sch = resolveSchema.call(this, root2, schOrRef);
         if (typeof (sch === null || sch === void 0 ? void 0 : sch.schema) !== "object")
@@ -3042,7 +3042,7 @@ var require_compile = __commonJS({
         return;
       if (!schOrRef.validate)
         compileSchema.call(this, schOrRef);
-      if (id === (0, resolve_1.normalizeId)(ref)) {
+      if (id2 === (0, resolve_1.normalizeId)(ref)) {
         const { schema } = schOrRef;
         const { schemaId } = this.opts;
         const schId = schema[schemaId];
@@ -4525,15 +4525,15 @@ var require_core = __commonJS({
             this.addSchema(sch, void 0, _meta, _validateSchema);
           return this;
         }
-        let id;
+        let id2;
         if (typeof schema === "object") {
           const { schemaId } = this.opts;
-          id = schema[schemaId];
-          if (id !== void 0 && typeof id != "string") {
+          id2 = schema[schemaId];
+          if (id2 !== void 0 && typeof id2 != "string") {
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key = (0, resolve_1.normalizeId)(key || id);
+        key = (0, resolve_1.normalizeId)(key || id2);
         this._checkUnique(key);
         this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
         return this;
@@ -4612,11 +4612,11 @@ var require_core = __commonJS({
           case "object": {
             const cacheKey = schemaKeyRef;
             this._cache.delete(cacheKey);
-            let id = schemaKeyRef[this.opts.schemaId];
-            if (id) {
-              id = (0, resolve_1.normalizeId)(id);
-              delete this.schemas[id];
-              delete this.refs[id];
+            let id2 = schemaKeyRef[this.opts.schemaId];
+            if (id2) {
+              id2 = (0, resolve_1.normalizeId)(id2);
+              delete this.schemas[id2];
+              delete this.refs[id2];
             }
             return this;
           }
@@ -4687,7 +4687,7 @@ var require_core = __commonJS({
       errorsText(errors = this.errors, { separator = ", ", dataVar = "data" } = {}) {
         if (!errors || errors.length === 0)
           return "No errors";
-        return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text, msg) => text + separator + msg);
+        return errors.map((e) => `${dataVar}${e.instancePath} ${e.message}`).reduce((text4, msg) => text4 + separator + msg);
       }
       $dataMetaSchema(metaSchema, keywordsJsonPointers) {
         const rules = this.RULES.all;
@@ -4723,10 +4723,10 @@ var require_core = __commonJS({
         }
       }
       _addSchema(schema, meta3, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
-        let id;
+        let id2;
         const { schemaId } = this.opts;
         if (typeof schema == "object") {
-          id = schema[schemaId];
+          id2 = schema[schemaId];
         } else {
           if (this.opts.jtd)
             throw new Error("schema must be object");
@@ -4736,7 +4736,7 @@ var require_core = __commonJS({
         let sch = this._cache.get(schema);
         if (sch !== void 0)
           return sch;
-        baseId = (0, resolve_1.normalizeId)(id || baseId);
+        baseId = (0, resolve_1.normalizeId)(id2 || baseId);
         const localRefs = resolve_1.getSchemaRefs.call(this, schema, baseId);
         sch = new compile_1.SchemaEnv({ schema, schemaId, meta: meta3, baseId, localRefs });
         this._cache.set(sch.schema, sch);
@@ -4749,9 +4749,9 @@ var require_core = __commonJS({
           this.validateSchema(schema, true);
         return sch;
       }
-      _checkUnique(id) {
-        if (this.schemas[id] || this.refs[id]) {
-          throw new Error(`schema with key or id "${id}" already exists`);
+      _checkUnique(id2) {
+        if (this.schemas[id2] || this.refs[id2]) {
+          throw new Error(`schema with key or id "${id2}" already exists`);
         }
       }
       _compileSchemaEnv(sch) {
@@ -5777,8 +5777,8 @@ var require_contains = __commonJS({
         cxt.result(valid, () => cxt.reset());
         function validateItemsWithCount() {
           const schValid = gen.name("_valid");
-          const count = gen.let("count", 0);
-          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count)));
+          const count3 = gen.let("count", 0);
+          validateItems(schValid, () => gen.if(schValid, () => checkLimits(count3)));
         }
         function validateItems(_valid, block) {
           gen.forRange("i", 0, len, (i) => {
@@ -5791,16 +5791,16 @@ var require_contains = __commonJS({
             block();
           });
         }
-        function checkLimits(count) {
-          gen.code((0, codegen_1._)`${count}++`);
+        function checkLimits(count3) {
+          gen.code((0, codegen_1._)`${count3}++`);
           if (max === void 0) {
-            gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid, true).break());
+            gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true).break());
           } else {
-            gen.if((0, codegen_1._)`${count} > ${max}`, () => gen.assign(valid, false).break());
+            gen.if((0, codegen_1._)`${count3} > ${max}`, () => gen.assign(valid, false).break());
             if (min === 1)
               gen.assign(valid, true);
             else
-              gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid, true));
+              gen.if((0, codegen_1._)`${count3} >= ${min}`, () => gen.assign(valid, true));
           }
         }
       }
@@ -7738,7 +7738,7 @@ var require_cross_spawn = __commonJS({
     var cp = __require("child_process");
     var parse3 = require_parse();
     var enoent = require_enoent();
-    function spawn3(command, args, options) {
+    function spawn2(command, args, options) {
       const parsed = parse3(command, args, options);
       const spawned = cp.spawn(parsed.command, parsed.args, parsed.options);
       enoent.hookChildProcess(spawned, parsed);
@@ -7750,18 +7750,3702 @@ var require_cross_spawn = __commonJS({
       result.error = result.error || enoent.verifyENOENTSync(result.status, parsed);
       return result;
     }
-    module.exports = spawn3;
-    module.exports.spawn = spawn3;
+    module.exports = spawn2;
+    module.exports.spawn = spawn2;
     module.exports.sync = spawnSync;
     module.exports._parse = parse3;
     module.exports._enoent = enoent;
   }
 });
 
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/constants.js
+var require_constants = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/constants.js"(exports, module) {
+    "use strict";
+    var BINARY_TYPES = ["nodebuffer", "arraybuffer", "fragments"];
+    var hasBlob = typeof Blob !== "undefined";
+    if (hasBlob) BINARY_TYPES.push("blob");
+    module.exports = {
+      BINARY_TYPES,
+      CLOSE_TIMEOUT: 3e4,
+      EMPTY_BUFFER: Buffer.alloc(0),
+      GUID: "258EAFA5-E914-47DA-95CA-C5AB0DC85B11",
+      hasBlob,
+      kForOnEventAttribute: /* @__PURE__ */ Symbol("kIsForOnEventAttribute"),
+      kListener: /* @__PURE__ */ Symbol("kListener"),
+      kStatusCode: /* @__PURE__ */ Symbol("status-code"),
+      kWebSocket: /* @__PURE__ */ Symbol("websocket"),
+      NOOP: () => {
+      }
+    };
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/buffer-util.js
+var require_buffer_util = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/buffer-util.js"(exports, module) {
+    "use strict";
+    var { EMPTY_BUFFER } = require_constants();
+    var FastBuffer = Buffer[Symbol.species];
+    function concat(list, totalLength) {
+      if (list.length === 0) return EMPTY_BUFFER;
+      if (list.length === 1) return list[0];
+      const target = Buffer.allocUnsafe(totalLength);
+      let offset = 0;
+      for (let i = 0; i < list.length; i++) {
+        const buf = list[i];
+        target.set(buf, offset);
+        offset += buf.length;
+      }
+      if (offset < totalLength) {
+        return new FastBuffer(target.buffer, target.byteOffset, offset);
+      }
+      return target;
+    }
+    function _mask(source, mask, output2, offset, length) {
+      for (let i = 0; i < length; i++) {
+        output2[offset + i] = source[i] ^ mask[i & 3];
+      }
+    }
+    function _unmask(buffer, mask) {
+      for (let i = 0; i < buffer.length; i++) {
+        buffer[i] ^= mask[i & 3];
+      }
+    }
+    function toArrayBuffer(buf) {
+      if (buf.length === buf.buffer.byteLength) {
+        return buf.buffer;
+      }
+      return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length);
+    }
+    function toBuffer(data) {
+      toBuffer.readOnly = true;
+      if (Buffer.isBuffer(data)) return data;
+      let buf;
+      if (data instanceof ArrayBuffer) {
+        buf = new FastBuffer(data);
+      } else if (ArrayBuffer.isView(data)) {
+        buf = new FastBuffer(data.buffer, data.byteOffset, data.byteLength);
+      } else {
+        buf = Buffer.from(data);
+        toBuffer.readOnly = false;
+      }
+      return buf;
+    }
+    module.exports = {
+      concat,
+      mask: _mask,
+      toArrayBuffer,
+      toBuffer,
+      unmask: _unmask
+    };
+    if (!process.env.WS_NO_BUFFER_UTIL) {
+      try {
+        const bufferUtil = __require("bufferutil");
+        module.exports.mask = function(source, mask, output2, offset, length) {
+          if (length < 48) _mask(source, mask, output2, offset, length);
+          else bufferUtil.mask(source, mask, output2, offset, length);
+        };
+        module.exports.unmask = function(buffer, mask) {
+          if (buffer.length < 32) _unmask(buffer, mask);
+          else bufferUtil.unmask(buffer, mask);
+        };
+      } catch (e) {
+      }
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/limiter.js
+var require_limiter = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/limiter.js"(exports, module) {
+    "use strict";
+    var kDone = /* @__PURE__ */ Symbol("kDone");
+    var kRun = /* @__PURE__ */ Symbol("kRun");
+    var Limiter = class {
+      /**
+       * Creates a new `Limiter`.
+       *
+       * @param {Number} [concurrency=Infinity] The maximum number of jobs allowed
+       *     to run concurrently
+       */
+      constructor(concurrency) {
+        this[kDone] = () => {
+          this.pending--;
+          this[kRun]();
+        };
+        this.concurrency = concurrency || Infinity;
+        this.jobs = [];
+        this.pending = 0;
+      }
+      /**
+       * Adds a job to the queue.
+       *
+       * @param {Function} job The job to run
+       * @public
+       */
+      add(job) {
+        this.jobs.push(job);
+        this[kRun]();
+      }
+      /**
+       * Removes a job from the queue and runs it if possible.
+       *
+       * @private
+       */
+      [kRun]() {
+        if (this.pending === this.concurrency) return;
+        if (this.jobs.length) {
+          const job = this.jobs.shift();
+          this.pending++;
+          job(this[kDone]);
+        }
+      }
+    };
+    module.exports = Limiter;
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/permessage-deflate.js
+var require_permessage_deflate = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/permessage-deflate.js"(exports, module) {
+    "use strict";
+    var zlib = __require("zlib");
+    var bufferUtil = require_buffer_util();
+    var Limiter = require_limiter();
+    var { kStatusCode } = require_constants();
+    var FastBuffer = Buffer[Symbol.species];
+    var TRAILER = Buffer.from([0, 0, 255, 255]);
+    var kPerMessageDeflate = /* @__PURE__ */ Symbol("permessage-deflate");
+    var kTotalLength = /* @__PURE__ */ Symbol("total-length");
+    var kCallback = /* @__PURE__ */ Symbol("callback");
+    var kBuffers = /* @__PURE__ */ Symbol("buffers");
+    var kError = /* @__PURE__ */ Symbol("error");
+    var zlibLimiter;
+    var PerMessageDeflate2 = class {
+      /**
+       * Creates a PerMessageDeflate instance.
+       *
+       * @param {Object} [options] Configuration options
+       * @param {(Boolean|Number)} [options.clientMaxWindowBits] Advertise support
+       *     for, or request, a custom client window size
+       * @param {Boolean} [options.clientNoContextTakeover=false] Advertise/
+       *     acknowledge disabling of client context takeover
+       * @param {Number} [options.concurrencyLimit=10] The number of concurrent
+       *     calls to zlib
+       * @param {Boolean} [options.isServer=false] Create the instance in either
+       *     server or client mode
+       * @param {Number} [options.maxPayload=0] The maximum allowed message length
+       * @param {(Boolean|Number)} [options.serverMaxWindowBits] Request/confirm the
+       *     use of a custom server window size
+       * @param {Boolean} [options.serverNoContextTakeover=false] Request/accept
+       *     disabling of server context takeover
+       * @param {Number} [options.threshold=1024] Size (in bytes) below which
+       *     messages should not be compressed if context takeover is disabled
+       * @param {Object} [options.zlibDeflateOptions] Options to pass to zlib on
+       *     deflate
+       * @param {Object} [options.zlibInflateOptions] Options to pass to zlib on
+       *     inflate
+       */
+      constructor(options) {
+        this._options = options || {};
+        this._threshold = this._options.threshold !== void 0 ? this._options.threshold : 1024;
+        this._maxPayload = this._options.maxPayload | 0;
+        this._isServer = !!this._options.isServer;
+        this._deflate = null;
+        this._inflate = null;
+        this.params = null;
+        if (!zlibLimiter) {
+          const concurrency = this._options.concurrencyLimit !== void 0 ? this._options.concurrencyLimit : 10;
+          zlibLimiter = new Limiter(concurrency);
+        }
+      }
+      /**
+       * @type {String}
+       */
+      static get extensionName() {
+        return "permessage-deflate";
+      }
+      /**
+       * Create an extension negotiation offer.
+       *
+       * @return {Object} Extension parameters
+       * @public
+       */
+      offer() {
+        const params = {};
+        if (this._options.serverNoContextTakeover) {
+          params.server_no_context_takeover = true;
+        }
+        if (this._options.clientNoContextTakeover) {
+          params.client_no_context_takeover = true;
+        }
+        if (this._options.serverMaxWindowBits) {
+          params.server_max_window_bits = this._options.serverMaxWindowBits;
+        }
+        if (this._options.clientMaxWindowBits) {
+          params.client_max_window_bits = this._options.clientMaxWindowBits;
+        } else if (this._options.clientMaxWindowBits == null) {
+          params.client_max_window_bits = true;
+        }
+        return params;
+      }
+      /**
+       * Accept an extension negotiation offer/response.
+       *
+       * @param {Array} configurations The extension negotiation offers/reponse
+       * @return {Object} Accepted configuration
+       * @public
+       */
+      accept(configurations) {
+        configurations = this.normalizeParams(configurations);
+        this.params = this._isServer ? this.acceptAsServer(configurations) : this.acceptAsClient(configurations);
+        return this.params;
+      }
+      /**
+       * Releases all resources used by the extension.
+       *
+       * @public
+       */
+      cleanup() {
+        if (this._inflate) {
+          this._inflate.close();
+          this._inflate = null;
+        }
+        if (this._deflate) {
+          const callback = this._deflate[kCallback];
+          this._deflate.close();
+          this._deflate = null;
+          if (callback) {
+            callback(
+              new Error(
+                "The deflate stream was closed while data was being processed"
+              )
+            );
+          }
+        }
+      }
+      /**
+       *  Accept an extension negotiation offer.
+       *
+       * @param {Array} offers The extension negotiation offers
+       * @return {Object} Accepted configuration
+       * @private
+       */
+      acceptAsServer(offers) {
+        const opts = this._options;
+        const accepted = offers.find((params) => {
+          if (opts.serverNoContextTakeover === false && params.server_no_context_takeover || params.server_max_window_bits && (opts.serverMaxWindowBits === false || typeof opts.serverMaxWindowBits === "number" && opts.serverMaxWindowBits > params.server_max_window_bits) || typeof opts.clientMaxWindowBits === "number" && (typeof params.client_max_window_bits === "number" ? opts.clientMaxWindowBits > params.client_max_window_bits : !params.client_max_window_bits)) {
+            return false;
+          }
+          return true;
+        });
+        if (!accepted) {
+          throw new Error("None of the extension offers can be accepted");
+        }
+        if (opts.serverNoContextTakeover) {
+          accepted.server_no_context_takeover = true;
+        }
+        if (opts.clientNoContextTakeover) {
+          accepted.client_no_context_takeover = true;
+        }
+        if (typeof opts.serverMaxWindowBits === "number") {
+          accepted.server_max_window_bits = opts.serverMaxWindowBits;
+        }
+        if (typeof opts.clientMaxWindowBits === "number") {
+          accepted.client_max_window_bits = opts.clientMaxWindowBits;
+        } else if (accepted.client_max_window_bits === true || opts.clientMaxWindowBits === false) {
+          delete accepted.client_max_window_bits;
+        }
+        return accepted;
+      }
+      /**
+       * Accept the extension negotiation response.
+       *
+       * @param {Array} response The extension negotiation response
+       * @return {Object} Accepted configuration
+       * @private
+       */
+      acceptAsClient(response) {
+        const params = response[0];
+        if (this._options.clientNoContextTakeover === false && params.client_no_context_takeover) {
+          throw new Error('Unexpected parameter "client_no_context_takeover"');
+        }
+        if (!params.client_max_window_bits) {
+          if (typeof this._options.clientMaxWindowBits === "number") {
+            params.client_max_window_bits = this._options.clientMaxWindowBits;
+          }
+        } else if (this._options.clientMaxWindowBits === false || typeof this._options.clientMaxWindowBits === "number" && params.client_max_window_bits > this._options.clientMaxWindowBits) {
+          throw new Error(
+            'Unexpected or invalid parameter "client_max_window_bits"'
+          );
+        }
+        return params;
+      }
+      /**
+       * Normalize parameters.
+       *
+       * @param {Array} configurations The extension negotiation offers/reponse
+       * @return {Array} The offers/response with normalized parameters
+       * @private
+       */
+      normalizeParams(configurations) {
+        configurations.forEach((params) => {
+          Object.keys(params).forEach((key) => {
+            let value = params[key];
+            if (value.length > 1) {
+              throw new Error(`Parameter "${key}" must have only a single value`);
+            }
+            value = value[0];
+            if (key === "client_max_window_bits") {
+              if (value !== true) {
+                const num = +value;
+                if (!Number.isInteger(num) || num < 8 || num > 15) {
+                  throw new TypeError(
+                    `Invalid value for parameter "${key}": ${value}`
+                  );
+                }
+                value = num;
+              } else if (!this._isServer) {
+                throw new TypeError(
+                  `Invalid value for parameter "${key}": ${value}`
+                );
+              }
+            } else if (key === "server_max_window_bits") {
+              const num = +value;
+              if (!Number.isInteger(num) || num < 8 || num > 15) {
+                throw new TypeError(
+                  `Invalid value for parameter "${key}": ${value}`
+                );
+              }
+              value = num;
+            } else if (key === "client_no_context_takeover" || key === "server_no_context_takeover") {
+              if (value !== true) {
+                throw new TypeError(
+                  `Invalid value for parameter "${key}": ${value}`
+                );
+              }
+            } else {
+              throw new Error(`Unknown parameter "${key}"`);
+            }
+            params[key] = value;
+          });
+        });
+        return configurations;
+      }
+      /**
+       * Decompress data. Concurrency limited.
+       *
+       * @param {Buffer} data Compressed data
+       * @param {Boolean} fin Specifies whether or not this is the last fragment
+       * @param {Function} callback Callback
+       * @public
+       */
+      decompress(data, fin, callback) {
+        zlibLimiter.add((done) => {
+          this._decompress(data, fin, (err, result) => {
+            done();
+            callback(err, result);
+          });
+        });
+      }
+      /**
+       * Compress data. Concurrency limited.
+       *
+       * @param {(Buffer|String)} data Data to compress
+       * @param {Boolean} fin Specifies whether or not this is the last fragment
+       * @param {Function} callback Callback
+       * @public
+       */
+      compress(data, fin, callback) {
+        zlibLimiter.add((done) => {
+          this._compress(data, fin, (err, result) => {
+            done();
+            callback(err, result);
+          });
+        });
+      }
+      /**
+       * Decompress data.
+       *
+       * @param {Buffer} data Compressed data
+       * @param {Boolean} fin Specifies whether or not this is the last fragment
+       * @param {Function} callback Callback
+       * @private
+       */
+      _decompress(data, fin, callback) {
+        const endpoint = this._isServer ? "client" : "server";
+        if (!this._inflate) {
+          const key = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key];
+          this._inflate = zlib.createInflateRaw({
+            ...this._options.zlibInflateOptions,
+            windowBits
+          });
+          this._inflate[kPerMessageDeflate] = this;
+          this._inflate[kTotalLength] = 0;
+          this._inflate[kBuffers] = [];
+          this._inflate.on("error", inflateOnError);
+          this._inflate.on("data", inflateOnData);
+        }
+        this._inflate[kCallback] = callback;
+        this._inflate.write(data);
+        if (fin) this._inflate.write(TRAILER);
+        this._inflate.flush(() => {
+          const err = this._inflate[kError];
+          if (err) {
+            this._inflate.close();
+            this._inflate = null;
+            callback(err);
+            return;
+          }
+          const data2 = bufferUtil.concat(
+            this._inflate[kBuffers],
+            this._inflate[kTotalLength]
+          );
+          if (this._inflate._readableState.endEmitted) {
+            this._inflate.close();
+            this._inflate = null;
+          } else {
+            this._inflate[kTotalLength] = 0;
+            this._inflate[kBuffers] = [];
+            if (fin && this.params[`${endpoint}_no_context_takeover`]) {
+              this._inflate.reset();
+            }
+          }
+          callback(null, data2);
+        });
+      }
+      /**
+       * Compress data.
+       *
+       * @param {(Buffer|String)} data Data to compress
+       * @param {Boolean} fin Specifies whether or not this is the last fragment
+       * @param {Function} callback Callback
+       * @private
+       */
+      _compress(data, fin, callback) {
+        const endpoint = this._isServer ? "server" : "client";
+        if (!this._deflate) {
+          const key = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key];
+          this._deflate = zlib.createDeflateRaw({
+            ...this._options.zlibDeflateOptions,
+            windowBits
+          });
+          this._deflate[kTotalLength] = 0;
+          this._deflate[kBuffers] = [];
+          this._deflate.on("data", deflateOnData);
+        }
+        this._deflate[kCallback] = callback;
+        this._deflate.write(data);
+        this._deflate.flush(zlib.Z_SYNC_FLUSH, () => {
+          if (!this._deflate) {
+            return;
+          }
+          let data2 = bufferUtil.concat(
+            this._deflate[kBuffers],
+            this._deflate[kTotalLength]
+          );
+          if (fin) {
+            data2 = new FastBuffer(data2.buffer, data2.byteOffset, data2.length - 4);
+          }
+          this._deflate[kCallback] = null;
+          this._deflate[kTotalLength] = 0;
+          this._deflate[kBuffers] = [];
+          if (fin && this.params[`${endpoint}_no_context_takeover`]) {
+            this._deflate.reset();
+          }
+          callback(null, data2);
+        });
+      }
+    };
+    module.exports = PerMessageDeflate2;
+    function deflateOnData(chunk) {
+      this[kBuffers].push(chunk);
+      this[kTotalLength] += chunk.length;
+    }
+    function inflateOnData(chunk) {
+      this[kTotalLength] += chunk.length;
+      if (this[kPerMessageDeflate]._maxPayload < 1 || this[kTotalLength] <= this[kPerMessageDeflate]._maxPayload) {
+        this[kBuffers].push(chunk);
+        return;
+      }
+      this[kError] = new RangeError("Max payload size exceeded");
+      this[kError].code = "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH";
+      this[kError][kStatusCode] = 1009;
+      this.removeListener("data", inflateOnData);
+      this.reset();
+    }
+    function inflateOnError(err) {
+      this[kPerMessageDeflate]._inflate = null;
+      if (this[kError]) {
+        this[kCallback](this[kError]);
+        return;
+      }
+      err[kStatusCode] = 1007;
+      this[kCallback](err);
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/validation.js
+var require_validation2 = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/validation.js"(exports, module) {
+    "use strict";
+    var { isUtf8 } = __require("buffer");
+    var { hasBlob } = require_constants();
+    var tokenChars = [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      // 0 - 15
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      // 16 - 31
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      // 32 - 47
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      // 48 - 63
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      // 64 - 79
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      // 80 - 95
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      // 96 - 111
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+      // 112 - 127
+    ];
+    function isValidStatusCode(code) {
+      return code >= 1e3 && code <= 1014 && code !== 1004 && code !== 1005 && code !== 1006 || code >= 3e3 && code <= 4999;
+    }
+    function _isValidUTF8(buf) {
+      const len = buf.length;
+      let i = 0;
+      while (i < len) {
+        if ((buf[i] & 128) === 0) {
+          i++;
+        } else if ((buf[i] & 224) === 192) {
+          if (i + 1 === len || (buf[i + 1] & 192) !== 128 || (buf[i] & 254) === 192) {
+            return false;
+          }
+          i += 2;
+        } else if ((buf[i] & 240) === 224) {
+          if (i + 2 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || buf[i] === 224 && (buf[i + 1] & 224) === 128 || // Overlong
+          buf[i] === 237 && (buf[i + 1] & 224) === 160) {
+            return false;
+          }
+          i += 3;
+        } else if ((buf[i] & 248) === 240) {
+          if (i + 3 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || (buf[i + 3] & 192) !== 128 || buf[i] === 240 && (buf[i + 1] & 240) === 128 || // Overlong
+          buf[i] === 244 && buf[i + 1] > 143 || buf[i] > 244) {
+            return false;
+          }
+          i += 4;
+        } else {
+          return false;
+        }
+      }
+      return true;
+    }
+    function isBlob(value) {
+      return hasBlob && typeof value === "object" && typeof value.arrayBuffer === "function" && typeof value.type === "string" && typeof value.stream === "function" && (value[Symbol.toStringTag] === "Blob" || value[Symbol.toStringTag] === "File");
+    }
+    module.exports = {
+      isBlob,
+      isValidStatusCode,
+      isValidUTF8: _isValidUTF8,
+      tokenChars
+    };
+    if (isUtf8) {
+      module.exports.isValidUTF8 = function(buf) {
+        return buf.length < 24 ? _isValidUTF8(buf) : isUtf8(buf);
+      };
+    } else if (!process.env.WS_NO_UTF_8_VALIDATE) {
+      try {
+        const isValidUTF8 = __require("utf-8-validate");
+        module.exports.isValidUTF8 = function(buf) {
+          return buf.length < 32 ? _isValidUTF8(buf) : isValidUTF8(buf);
+        };
+      } catch (e) {
+      }
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/receiver.js
+var require_receiver = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/receiver.js"(exports, module) {
+    "use strict";
+    var { Writable } = __require("stream");
+    var PerMessageDeflate2 = require_permessage_deflate();
+    var {
+      BINARY_TYPES,
+      EMPTY_BUFFER,
+      kStatusCode,
+      kWebSocket
+    } = require_constants();
+    var { concat, toArrayBuffer, unmask } = require_buffer_util();
+    var { isValidStatusCode, isValidUTF8 } = require_validation2();
+    var FastBuffer = Buffer[Symbol.species];
+    var GET_INFO = 0;
+    var GET_PAYLOAD_LENGTH_16 = 1;
+    var GET_PAYLOAD_LENGTH_64 = 2;
+    var GET_MASK = 3;
+    var GET_DATA = 4;
+    var INFLATING = 5;
+    var DEFER_EVENT = 6;
+    var Receiver2 = class extends Writable {
+      /**
+       * Creates a Receiver instance.
+       *
+       * @param {Object} [options] Options object
+       * @param {Boolean} [options.allowSynchronousEvents=true] Specifies whether
+       *     any of the `'message'`, `'ping'`, and `'pong'` events can be emitted
+       *     multiple times in the same tick
+       * @param {String} [options.binaryType=nodebuffer] The type for binary data
+       * @param {Object} [options.extensions] An object containing the negotiated
+       *     extensions
+       * @param {Boolean} [options.isServer=false] Specifies whether to operate in
+       *     client or server mode
+       * @param {Number} [options.maxBufferedChunks=0] The maximum number of
+       *     buffered data chunks
+       * @param {Number} [options.maxFragments=0] The maximum number of message
+       *     fragments
+       * @param {Number} [options.maxPayload=0] The maximum allowed message length
+       * @param {Boolean} [options.skipUTF8Validation=false] Specifies whether or
+       *     not to skip UTF-8 validation for text and close messages
+       */
+      constructor(options = {}) {
+        super();
+        this._allowSynchronousEvents = options.allowSynchronousEvents !== void 0 ? options.allowSynchronousEvents : true;
+        this._binaryType = options.binaryType || BINARY_TYPES[0];
+        this._extensions = options.extensions || {};
+        this._isServer = !!options.isServer;
+        this._maxBufferedChunks = options.maxBufferedChunks | 0;
+        this._maxFragments = options.maxFragments | 0;
+        this._maxPayload = options.maxPayload | 0;
+        this._skipUTF8Validation = !!options.skipUTF8Validation;
+        this[kWebSocket] = void 0;
+        this._bufferedBytes = 0;
+        this._buffers = [];
+        this._compressed = false;
+        this._payloadLength = 0;
+        this._mask = void 0;
+        this._fragmented = 0;
+        this._masked = false;
+        this._fin = false;
+        this._opcode = 0;
+        this._totalPayloadLength = 0;
+        this._messageLength = 0;
+        this._numFragments = 0;
+        this._fragments = [];
+        this._errored = false;
+        this._loop = false;
+        this._state = GET_INFO;
+      }
+      /**
+       * Implements `Writable.prototype._write()`.
+       *
+       * @param {Buffer} chunk The chunk of data to write
+       * @param {String} encoding The character encoding of `chunk`
+       * @param {Function} cb Callback
+       * @private
+       */
+      _write(chunk, encoding, cb) {
+        if (this._opcode === 8 && this._state == GET_INFO) return cb();
+        if (this._maxBufferedChunks > 0 && this._buffers.length >= this._maxBufferedChunks) {
+          cb(
+            this.createError(
+              RangeError,
+              "Too many buffered chunks",
+              false,
+              1008,
+              "WS_ERR_TOO_MANY_BUFFERED_PARTS"
+            )
+          );
+          return;
+        }
+        this._bufferedBytes += chunk.length;
+        this._buffers.push(chunk);
+        this.startLoop(cb);
+      }
+      /**
+       * Consumes `n` bytes from the buffered data.
+       *
+       * @param {Number} n The number of bytes to consume
+       * @return {Buffer} The consumed bytes
+       * @private
+       */
+      consume(n) {
+        this._bufferedBytes -= n;
+        if (n === this._buffers[0].length) return this._buffers.shift();
+        if (n < this._buffers[0].length) {
+          const buf = this._buffers[0];
+          this._buffers[0] = new FastBuffer(
+            buf.buffer,
+            buf.byteOffset + n,
+            buf.length - n
+          );
+          return new FastBuffer(buf.buffer, buf.byteOffset, n);
+        }
+        const dst = Buffer.allocUnsafe(n);
+        do {
+          const buf = this._buffers[0];
+          const offset = dst.length - n;
+          if (n >= buf.length) {
+            dst.set(this._buffers.shift(), offset);
+          } else {
+            dst.set(new Uint8Array(buf.buffer, buf.byteOffset, n), offset);
+            this._buffers[0] = new FastBuffer(
+              buf.buffer,
+              buf.byteOffset + n,
+              buf.length - n
+            );
+          }
+          n -= buf.length;
+        } while (n > 0);
+        return dst;
+      }
+      /**
+       * Starts the parsing loop.
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      startLoop(cb) {
+        this._loop = true;
+        do {
+          switch (this._state) {
+            case GET_INFO:
+              this.getInfo(cb);
+              break;
+            case GET_PAYLOAD_LENGTH_16:
+              this.getPayloadLength16(cb);
+              break;
+            case GET_PAYLOAD_LENGTH_64:
+              this.getPayloadLength64(cb);
+              break;
+            case GET_MASK:
+              this.getMask();
+              break;
+            case GET_DATA:
+              this.getData(cb);
+              break;
+            case INFLATING:
+            case DEFER_EVENT:
+              this._loop = false;
+              return;
+          }
+        } while (this._loop);
+        if (!this._errored) cb();
+      }
+      /**
+       * Reads the first two bytes of a frame.
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      getInfo(cb) {
+        if (this._bufferedBytes < 2) {
+          this._loop = false;
+          return;
+        }
+        const buf = this.consume(2);
+        if ((buf[0] & 48) !== 0) {
+          const error62 = this.createError(
+            RangeError,
+            "RSV2 and RSV3 must be clear",
+            true,
+            1002,
+            "WS_ERR_UNEXPECTED_RSV_2_3"
+          );
+          cb(error62);
+          return;
+        }
+        const compressed = (buf[0] & 64) === 64;
+        if (compressed && !this._extensions[PerMessageDeflate2.extensionName]) {
+          const error62 = this.createError(
+            RangeError,
+            "RSV1 must be clear",
+            true,
+            1002,
+            "WS_ERR_UNEXPECTED_RSV_1"
+          );
+          cb(error62);
+          return;
+        }
+        this._fin = (buf[0] & 128) === 128;
+        this._opcode = buf[0] & 15;
+        this._payloadLength = buf[1] & 127;
+        if (this._opcode === 0) {
+          if (compressed) {
+            const error62 = this.createError(
+              RangeError,
+              "RSV1 must be clear",
+              true,
+              1002,
+              "WS_ERR_UNEXPECTED_RSV_1"
+            );
+            cb(error62);
+            return;
+          }
+          if (!this._fragmented) {
+            const error62 = this.createError(
+              RangeError,
+              "invalid opcode 0",
+              true,
+              1002,
+              "WS_ERR_INVALID_OPCODE"
+            );
+            cb(error62);
+            return;
+          }
+          this._opcode = this._fragmented;
+        } else if (this._opcode === 1 || this._opcode === 2) {
+          if (this._fragmented) {
+            const error62 = this.createError(
+              RangeError,
+              `invalid opcode ${this._opcode}`,
+              true,
+              1002,
+              "WS_ERR_INVALID_OPCODE"
+            );
+            cb(error62);
+            return;
+          }
+          this._compressed = compressed;
+        } else if (this._opcode > 7 && this._opcode < 11) {
+          if (!this._fin) {
+            const error62 = this.createError(
+              RangeError,
+              "FIN must be set",
+              true,
+              1002,
+              "WS_ERR_EXPECTED_FIN"
+            );
+            cb(error62);
+            return;
+          }
+          if (compressed) {
+            const error62 = this.createError(
+              RangeError,
+              "RSV1 must be clear",
+              true,
+              1002,
+              "WS_ERR_UNEXPECTED_RSV_1"
+            );
+            cb(error62);
+            return;
+          }
+          if (this._payloadLength > 125 || this._opcode === 8 && this._payloadLength === 1) {
+            const error62 = this.createError(
+              RangeError,
+              `invalid payload length ${this._payloadLength}`,
+              true,
+              1002,
+              "WS_ERR_INVALID_CONTROL_PAYLOAD_LENGTH"
+            );
+            cb(error62);
+            return;
+          }
+        } else {
+          const error62 = this.createError(
+            RangeError,
+            `invalid opcode ${this._opcode}`,
+            true,
+            1002,
+            "WS_ERR_INVALID_OPCODE"
+          );
+          cb(error62);
+          return;
+        }
+        if (!this._fin && !this._fragmented) this._fragmented = this._opcode;
+        this._masked = (buf[1] & 128) === 128;
+        if (this._isServer) {
+          if (!this._masked) {
+            const error62 = this.createError(
+              RangeError,
+              "MASK must be set",
+              true,
+              1002,
+              "WS_ERR_EXPECTED_MASK"
+            );
+            cb(error62);
+            return;
+          }
+        } else if (this._masked) {
+          const error62 = this.createError(
+            RangeError,
+            "MASK must be clear",
+            true,
+            1002,
+            "WS_ERR_UNEXPECTED_MASK"
+          );
+          cb(error62);
+          return;
+        }
+        if (this._payloadLength === 126) this._state = GET_PAYLOAD_LENGTH_16;
+        else if (this._payloadLength === 127) this._state = GET_PAYLOAD_LENGTH_64;
+        else this.haveLength(cb);
+      }
+      /**
+       * Gets extended payload length (7+16).
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      getPayloadLength16(cb) {
+        if (this._bufferedBytes < 2) {
+          this._loop = false;
+          return;
+        }
+        this._payloadLength = this.consume(2).readUInt16BE(0);
+        this.haveLength(cb);
+      }
+      /**
+       * Gets extended payload length (7+64).
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      getPayloadLength64(cb) {
+        if (this._bufferedBytes < 8) {
+          this._loop = false;
+          return;
+        }
+        const buf = this.consume(8);
+        const num = buf.readUInt32BE(0);
+        if (num > Math.pow(2, 53 - 32) - 1) {
+          const error62 = this.createError(
+            RangeError,
+            "Unsupported WebSocket frame: payload length > 2^53 - 1",
+            false,
+            1009,
+            "WS_ERR_UNSUPPORTED_DATA_PAYLOAD_LENGTH"
+          );
+          cb(error62);
+          return;
+        }
+        this._payloadLength = num * Math.pow(2, 32) + buf.readUInt32BE(4);
+        this.haveLength(cb);
+      }
+      /**
+       * Payload length has been read.
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      haveLength(cb) {
+        if (this._payloadLength && this._opcode < 8) {
+          this._totalPayloadLength += this._payloadLength;
+          if (this._totalPayloadLength > this._maxPayload && this._maxPayload > 0) {
+            const error62 = this.createError(
+              RangeError,
+              "Max payload size exceeded",
+              false,
+              1009,
+              "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH"
+            );
+            cb(error62);
+            return;
+          }
+        }
+        if (this._masked) this._state = GET_MASK;
+        else this._state = GET_DATA;
+      }
+      /**
+       * Reads mask bytes.
+       *
+       * @private
+       */
+      getMask() {
+        if (this._bufferedBytes < 4) {
+          this._loop = false;
+          return;
+        }
+        this._mask = this.consume(4);
+        this._state = GET_DATA;
+      }
+      /**
+       * Reads data bytes.
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      getData(cb) {
+        let data = EMPTY_BUFFER;
+        if (this._payloadLength) {
+          if (this._bufferedBytes < this._payloadLength) {
+            this._loop = false;
+            return;
+          }
+          data = this.consume(this._payloadLength);
+          if (this._masked && (this._mask[0] | this._mask[1] | this._mask[2] | this._mask[3]) !== 0) {
+            unmask(data, this._mask);
+          }
+        }
+        if (this._opcode > 7) {
+          this.controlMessage(data, cb);
+          return;
+        }
+        if (this._maxFragments > 0 && ++this._numFragments > this._maxFragments) {
+          const error62 = this.createError(
+            RangeError,
+            "Too many message fragments",
+            false,
+            1008,
+            "WS_ERR_TOO_MANY_BUFFERED_PARTS"
+          );
+          cb(error62);
+          return;
+        }
+        if (this._compressed) {
+          this._state = INFLATING;
+          this.decompress(data, cb);
+          return;
+        }
+        if (data.length) {
+          this._messageLength = this._totalPayloadLength;
+          this._fragments.push(data);
+        }
+        this.dataMessage(cb);
+      }
+      /**
+       * Decompresses data.
+       *
+       * @param {Buffer} data Compressed data
+       * @param {Function} cb Callback
+       * @private
+       */
+      decompress(data, cb) {
+        const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
+        perMessageDeflate.decompress(data, this._fin, (err, buf) => {
+          if (err) return cb(err);
+          if (buf.length) {
+            this._messageLength += buf.length;
+            if (this._messageLength > this._maxPayload && this._maxPayload > 0) {
+              const error62 = this.createError(
+                RangeError,
+                "Max payload size exceeded",
+                false,
+                1009,
+                "WS_ERR_UNSUPPORTED_MESSAGE_LENGTH"
+              );
+              cb(error62);
+              return;
+            }
+            this._fragments.push(buf);
+          }
+          this.dataMessage(cb);
+          if (this._state === GET_INFO) this.startLoop(cb);
+        });
+      }
+      /**
+       * Handles a data message.
+       *
+       * @param {Function} cb Callback
+       * @private
+       */
+      dataMessage(cb) {
+        if (!this._fin) {
+          this._state = GET_INFO;
+          return;
+        }
+        const messageLength = this._messageLength;
+        const fragments = this._fragments;
+        this._totalPayloadLength = 0;
+        this._messageLength = 0;
+        this._fragmented = 0;
+        this._numFragments = 0;
+        this._fragments = [];
+        if (this._opcode === 2) {
+          let data;
+          if (this._binaryType === "nodebuffer") {
+            data = concat(fragments, messageLength);
+          } else if (this._binaryType === "arraybuffer") {
+            data = toArrayBuffer(concat(fragments, messageLength));
+          } else if (this._binaryType === "blob") {
+            data = new Blob(fragments);
+          } else {
+            data = fragments;
+          }
+          if (this._allowSynchronousEvents) {
+            this.emit("message", data, true);
+            this._state = GET_INFO;
+          } else {
+            this._state = DEFER_EVENT;
+            setImmediate(() => {
+              this.emit("message", data, true);
+              this._state = GET_INFO;
+              this.startLoop(cb);
+            });
+          }
+        } else {
+          const buf = concat(fragments, messageLength);
+          if (!this._skipUTF8Validation && !isValidUTF8(buf)) {
+            const error62 = this.createError(
+              Error,
+              "invalid UTF-8 sequence",
+              true,
+              1007,
+              "WS_ERR_INVALID_UTF8"
+            );
+            cb(error62);
+            return;
+          }
+          if (this._state === INFLATING || this._allowSynchronousEvents) {
+            this.emit("message", buf, false);
+            this._state = GET_INFO;
+          } else {
+            this._state = DEFER_EVENT;
+            setImmediate(() => {
+              this.emit("message", buf, false);
+              this._state = GET_INFO;
+              this.startLoop(cb);
+            });
+          }
+        }
+      }
+      /**
+       * Handles a control message.
+       *
+       * @param {Buffer} data Data to handle
+       * @return {(Error|RangeError|undefined)} A possible error
+       * @private
+       */
+      controlMessage(data, cb) {
+        if (this._opcode === 8) {
+          if (data.length === 0) {
+            this._loop = false;
+            this.emit("conclude", 1005, EMPTY_BUFFER);
+            this.end();
+          } else {
+            const code = data.readUInt16BE(0);
+            if (!isValidStatusCode(code)) {
+              const error62 = this.createError(
+                RangeError,
+                `invalid status code ${code}`,
+                true,
+                1002,
+                "WS_ERR_INVALID_CLOSE_CODE"
+              );
+              cb(error62);
+              return;
+            }
+            const buf = new FastBuffer(
+              data.buffer,
+              data.byteOffset + 2,
+              data.length - 2
+            );
+            if (!this._skipUTF8Validation && !isValidUTF8(buf)) {
+              const error62 = this.createError(
+                Error,
+                "invalid UTF-8 sequence",
+                true,
+                1007,
+                "WS_ERR_INVALID_UTF8"
+              );
+              cb(error62);
+              return;
+            }
+            this._loop = false;
+            this.emit("conclude", code, buf);
+            this.end();
+          }
+          this._state = GET_INFO;
+          return;
+        }
+        if (this._allowSynchronousEvents) {
+          this.emit(this._opcode === 9 ? "ping" : "pong", data);
+          this._state = GET_INFO;
+        } else {
+          this._state = DEFER_EVENT;
+          setImmediate(() => {
+            this.emit(this._opcode === 9 ? "ping" : "pong", data);
+            this._state = GET_INFO;
+            this.startLoop(cb);
+          });
+        }
+      }
+      /**
+       * Builds an error object.
+       *
+       * @param {function(new:Error|RangeError)} ErrorCtor The error constructor
+       * @param {String} message The error message
+       * @param {Boolean} prefix Specifies whether or not to add a default prefix to
+       *     `message`
+       * @param {Number} statusCode The status code
+       * @param {String} errorCode The exposed error code
+       * @return {(Error|RangeError)} The error
+       * @private
+       */
+      createError(ErrorCtor, message, prefix, statusCode, errorCode) {
+        this._loop = false;
+        this._errored = true;
+        const err = new ErrorCtor(
+          prefix ? `Invalid WebSocket frame: ${message}` : message
+        );
+        Error.captureStackTrace(err, this.createError);
+        err.code = errorCode;
+        err[kStatusCode] = statusCode;
+        return err;
+      }
+    };
+    module.exports = Receiver2;
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/sender.js
+var require_sender = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/sender.js"(exports, module) {
+    "use strict";
+    var { Duplex } = __require("stream");
+    var { randomFillSync } = __require("crypto");
+    var {
+      types: { isUint8Array }
+    } = __require("util");
+    var PerMessageDeflate2 = require_permessage_deflate();
+    var { EMPTY_BUFFER, kWebSocket, NOOP } = require_constants();
+    var { isBlob, isValidStatusCode } = require_validation2();
+    var { mask: applyMask, toBuffer } = require_buffer_util();
+    var kByteLength = /* @__PURE__ */ Symbol("kByteLength");
+    var maskBuffer = Buffer.alloc(4);
+    var RANDOM_POOL_SIZE = 8 * 1024;
+    var randomPool;
+    var randomPoolPointer = RANDOM_POOL_SIZE;
+    var DEFAULT = 0;
+    var DEFLATING = 1;
+    var GET_BLOB_DATA = 2;
+    var Sender2 = class _Sender {
+      /**
+       * Creates a Sender instance.
+       *
+       * @param {Duplex} socket The connection socket
+       * @param {Object} [extensions] An object containing the negotiated extensions
+       * @param {Function} [generateMask] The function used to generate the masking
+       *     key
+       */
+      constructor(socket, extensions, generateMask) {
+        this._extensions = extensions || {};
+        if (generateMask) {
+          this._generateMask = generateMask;
+          this._maskBuffer = Buffer.alloc(4);
+        }
+        this._socket = socket;
+        this._firstFragment = true;
+        this._compress = false;
+        this._bufferedBytes = 0;
+        this._queue = [];
+        this._state = DEFAULT;
+        this.onerror = NOOP;
+        this[kWebSocket] = void 0;
+      }
+      /**
+       * Frames a piece of data according to the HyBi WebSocket protocol.
+       *
+       * @param {(Buffer|String)} data The data to frame
+       * @param {Object} options Options object
+       * @param {Boolean} [options.fin=false] Specifies whether or not to set the
+       *     FIN bit
+       * @param {Function} [options.generateMask] The function used to generate the
+       *     masking key
+       * @param {Boolean} [options.mask=false] Specifies whether or not to mask
+       *     `data`
+       * @param {Buffer} [options.maskBuffer] The buffer used to store the masking
+       *     key
+       * @param {Number} options.opcode The opcode
+       * @param {Boolean} [options.readOnly=false] Specifies whether `data` can be
+       *     modified
+       * @param {Boolean} [options.rsv1=false] Specifies whether or not to set the
+       *     RSV1 bit
+       * @return {(Buffer|String)[]} The framed data
+       * @public
+       */
+      static frame(data, options) {
+        let mask;
+        let merge2 = false;
+        let offset = 2;
+        let skipMasking = false;
+        if (options.mask) {
+          mask = options.maskBuffer || maskBuffer;
+          if (options.generateMask) {
+            options.generateMask(mask);
+          } else {
+            if (randomPoolPointer === RANDOM_POOL_SIZE) {
+              if (randomPool === void 0) {
+                randomPool = Buffer.alloc(RANDOM_POOL_SIZE);
+              }
+              randomFillSync(randomPool, 0, RANDOM_POOL_SIZE);
+              randomPoolPointer = 0;
+            }
+            mask[0] = randomPool[randomPoolPointer++];
+            mask[1] = randomPool[randomPoolPointer++];
+            mask[2] = randomPool[randomPoolPointer++];
+            mask[3] = randomPool[randomPoolPointer++];
+          }
+          skipMasking = (mask[0] | mask[1] | mask[2] | mask[3]) === 0;
+          offset = 6;
+        }
+        let dataLength;
+        if (typeof data === "string") {
+          if ((!options.mask || skipMasking) && options[kByteLength] !== void 0) {
+            dataLength = options[kByteLength];
+          } else {
+            data = Buffer.from(data);
+            dataLength = data.length;
+          }
+        } else {
+          dataLength = data.length;
+          merge2 = options.mask && options.readOnly && !skipMasking;
+        }
+        let payloadLength = dataLength;
+        if (dataLength >= 65536) {
+          offset += 8;
+          payloadLength = 127;
+        } else if (dataLength > 125) {
+          offset += 2;
+          payloadLength = 126;
+        }
+        const target = Buffer.allocUnsafe(merge2 ? dataLength + offset : offset);
+        target[0] = options.fin ? options.opcode | 128 : options.opcode;
+        if (options.rsv1) target[0] |= 64;
+        target[1] = payloadLength;
+        if (payloadLength === 126) {
+          target.writeUInt16BE(dataLength, 2);
+        } else if (payloadLength === 127) {
+          target[2] = target[3] = 0;
+          target.writeUIntBE(dataLength, 4, 6);
+        }
+        if (!options.mask) return [target, data];
+        target[1] |= 128;
+        target[offset - 4] = mask[0];
+        target[offset - 3] = mask[1];
+        target[offset - 2] = mask[2];
+        target[offset - 1] = mask[3];
+        if (skipMasking) return [target, data];
+        if (merge2) {
+          applyMask(data, mask, target, offset, dataLength);
+          return [target];
+        }
+        applyMask(data, mask, data, 0, dataLength);
+        return [target, data];
+      }
+      /**
+       * Sends a close message to the other peer.
+       *
+       * @param {Number} [code] The status code component of the body
+       * @param {(String|Buffer)} [data] The message component of the body
+       * @param {Boolean} [mask=false] Specifies whether or not to mask the message
+       * @param {Function} [cb] Callback
+       * @public
+       */
+      close(code, data, mask, cb) {
+        let buf;
+        if (code === void 0) {
+          buf = EMPTY_BUFFER;
+        } else if (typeof code !== "number" || !isValidStatusCode(code)) {
+          throw new TypeError("First argument must be a valid error code number");
+        } else if (data === void 0 || !data.length) {
+          buf = Buffer.allocUnsafe(2);
+          buf.writeUInt16BE(code, 0);
+        } else {
+          const length = Buffer.byteLength(data);
+          if (length > 123) {
+            throw new RangeError("The message must not be greater than 123 bytes");
+          }
+          buf = Buffer.allocUnsafe(2 + length);
+          buf.writeUInt16BE(code, 0);
+          if (typeof data === "string") {
+            buf.write(data, 2);
+          } else if (isUint8Array(data)) {
+            buf.set(data, 2);
+          } else {
+            throw new TypeError("Second argument must be a string or a Uint8Array");
+          }
+        }
+        const options = {
+          [kByteLength]: buf.length,
+          fin: true,
+          generateMask: this._generateMask,
+          mask,
+          maskBuffer: this._maskBuffer,
+          opcode: 8,
+          readOnly: false,
+          rsv1: false
+        };
+        if (this._state !== DEFAULT) {
+          this.enqueue([this.dispatch, buf, false, options, cb]);
+        } else {
+          this.sendFrame(_Sender.frame(buf, options), cb);
+        }
+      }
+      /**
+       * Sends a ping message to the other peer.
+       *
+       * @param {*} data The message to send
+       * @param {Boolean} [mask=false] Specifies whether or not to mask `data`
+       * @param {Function} [cb] Callback
+       * @public
+       */
+      ping(data, mask, cb) {
+        let byteLength;
+        let readOnly;
+        if (typeof data === "string") {
+          byteLength = Buffer.byteLength(data);
+          readOnly = false;
+        } else if (isBlob(data)) {
+          byteLength = data.size;
+          readOnly = false;
+        } else {
+          data = toBuffer(data);
+          byteLength = data.length;
+          readOnly = toBuffer.readOnly;
+        }
+        if (byteLength > 125) {
+          throw new RangeError("The data size must not be greater than 125 bytes");
+        }
+        const options = {
+          [kByteLength]: byteLength,
+          fin: true,
+          generateMask: this._generateMask,
+          mask,
+          maskBuffer: this._maskBuffer,
+          opcode: 9,
+          readOnly,
+          rsv1: false
+        };
+        if (isBlob(data)) {
+          if (this._state !== DEFAULT) {
+            this.enqueue([this.getBlobData, data, false, options, cb]);
+          } else {
+            this.getBlobData(data, false, options, cb);
+          }
+        } else if (this._state !== DEFAULT) {
+          this.enqueue([this.dispatch, data, false, options, cb]);
+        } else {
+          this.sendFrame(_Sender.frame(data, options), cb);
+        }
+      }
+      /**
+       * Sends a pong message to the other peer.
+       *
+       * @param {*} data The message to send
+       * @param {Boolean} [mask=false] Specifies whether or not to mask `data`
+       * @param {Function} [cb] Callback
+       * @public
+       */
+      pong(data, mask, cb) {
+        let byteLength;
+        let readOnly;
+        if (typeof data === "string") {
+          byteLength = Buffer.byteLength(data);
+          readOnly = false;
+        } else if (isBlob(data)) {
+          byteLength = data.size;
+          readOnly = false;
+        } else {
+          data = toBuffer(data);
+          byteLength = data.length;
+          readOnly = toBuffer.readOnly;
+        }
+        if (byteLength > 125) {
+          throw new RangeError("The data size must not be greater than 125 bytes");
+        }
+        const options = {
+          [kByteLength]: byteLength,
+          fin: true,
+          generateMask: this._generateMask,
+          mask,
+          maskBuffer: this._maskBuffer,
+          opcode: 10,
+          readOnly,
+          rsv1: false
+        };
+        if (isBlob(data)) {
+          if (this._state !== DEFAULT) {
+            this.enqueue([this.getBlobData, data, false, options, cb]);
+          } else {
+            this.getBlobData(data, false, options, cb);
+          }
+        } else if (this._state !== DEFAULT) {
+          this.enqueue([this.dispatch, data, false, options, cb]);
+        } else {
+          this.sendFrame(_Sender.frame(data, options), cb);
+        }
+      }
+      /**
+       * Sends a data message to the other peer.
+       *
+       * @param {*} data The message to send
+       * @param {Object} options Options object
+       * @param {Boolean} [options.binary=false] Specifies whether `data` is binary
+       *     or text
+       * @param {Boolean} [options.compress=false] Specifies whether or not to
+       *     compress `data`
+       * @param {Boolean} [options.fin=false] Specifies whether the fragment is the
+       *     last one
+       * @param {Boolean} [options.mask=false] Specifies whether or not to mask
+       *     `data`
+       * @param {Function} [cb] Callback
+       * @public
+       */
+      send(data, options, cb) {
+        const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
+        let opcode = options.binary ? 2 : 1;
+        let rsv1 = options.compress;
+        let byteLength;
+        let readOnly;
+        if (typeof data === "string") {
+          byteLength = Buffer.byteLength(data);
+          readOnly = false;
+        } else if (isBlob(data)) {
+          byteLength = data.size;
+          readOnly = false;
+        } else {
+          data = toBuffer(data);
+          byteLength = data.length;
+          readOnly = toBuffer.readOnly;
+        }
+        if (this._firstFragment) {
+          this._firstFragment = false;
+          if (rsv1 && perMessageDeflate && perMessageDeflate.params[perMessageDeflate._isServer ? "server_no_context_takeover" : "client_no_context_takeover"]) {
+            rsv1 = byteLength >= perMessageDeflate._threshold;
+          }
+          this._compress = rsv1;
+        } else {
+          rsv1 = false;
+          opcode = 0;
+        }
+        if (options.fin) this._firstFragment = true;
+        const opts = {
+          [kByteLength]: byteLength,
+          fin: options.fin,
+          generateMask: this._generateMask,
+          mask: options.mask,
+          maskBuffer: this._maskBuffer,
+          opcode,
+          readOnly,
+          rsv1
+        };
+        if (isBlob(data)) {
+          if (this._state !== DEFAULT) {
+            this.enqueue([this.getBlobData, data, this._compress, opts, cb]);
+          } else {
+            this.getBlobData(data, this._compress, opts, cb);
+          }
+        } else if (this._state !== DEFAULT) {
+          this.enqueue([this.dispatch, data, this._compress, opts, cb]);
+        } else {
+          this.dispatch(data, this._compress, opts, cb);
+        }
+      }
+      /**
+       * Gets the contents of a blob as binary data.
+       *
+       * @param {Blob} blob The blob
+       * @param {Boolean} [compress=false] Specifies whether or not to compress
+       *     the data
+       * @param {Object} options Options object
+       * @param {Boolean} [options.fin=false] Specifies whether or not to set the
+       *     FIN bit
+       * @param {Function} [options.generateMask] The function used to generate the
+       *     masking key
+       * @param {Boolean} [options.mask=false] Specifies whether or not to mask
+       *     `data`
+       * @param {Buffer} [options.maskBuffer] The buffer used to store the masking
+       *     key
+       * @param {Number} options.opcode The opcode
+       * @param {Boolean} [options.readOnly=false] Specifies whether `data` can be
+       *     modified
+       * @param {Boolean} [options.rsv1=false] Specifies whether or not to set the
+       *     RSV1 bit
+       * @param {Function} [cb] Callback
+       * @private
+       */
+      getBlobData(blob, compress, options, cb) {
+        this._bufferedBytes += options[kByteLength];
+        this._state = GET_BLOB_DATA;
+        blob.arrayBuffer().then((arrayBuffer) => {
+          if (this._socket.destroyed) {
+            const err = new Error(
+              "The socket was closed while the blob was being read"
+            );
+            process.nextTick(callCallbacks, this, err, cb);
+            return;
+          }
+          this._bufferedBytes -= options[kByteLength];
+          const data = toBuffer(arrayBuffer);
+          if (!compress) {
+            this._state = DEFAULT;
+            this.sendFrame(_Sender.frame(data, options), cb);
+            this.dequeue();
+          } else {
+            this.dispatch(data, compress, options, cb);
+          }
+        }).catch((err) => {
+          process.nextTick(onError, this, err, cb);
+        });
+      }
+      /**
+       * Dispatches a message.
+       *
+       * @param {(Buffer|String)} data The message to send
+       * @param {Boolean} [compress=false] Specifies whether or not to compress
+       *     `data`
+       * @param {Object} options Options object
+       * @param {Boolean} [options.fin=false] Specifies whether or not to set the
+       *     FIN bit
+       * @param {Function} [options.generateMask] The function used to generate the
+       *     masking key
+       * @param {Boolean} [options.mask=false] Specifies whether or not to mask
+       *     `data`
+       * @param {Buffer} [options.maskBuffer] The buffer used to store the masking
+       *     key
+       * @param {Number} options.opcode The opcode
+       * @param {Boolean} [options.readOnly=false] Specifies whether `data` can be
+       *     modified
+       * @param {Boolean} [options.rsv1=false] Specifies whether or not to set the
+       *     RSV1 bit
+       * @param {Function} [cb] Callback
+       * @private
+       */
+      dispatch(data, compress, options, cb) {
+        if (!compress) {
+          this.sendFrame(_Sender.frame(data, options), cb);
+          return;
+        }
+        const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
+        this._bufferedBytes += options[kByteLength];
+        this._state = DEFLATING;
+        perMessageDeflate.compress(data, options.fin, (_, buf) => {
+          if (this._socket.destroyed) {
+            const err = new Error(
+              "The socket was closed while data was being compressed"
+            );
+            callCallbacks(this, err, cb);
+            return;
+          }
+          this._bufferedBytes -= options[kByteLength];
+          this._state = DEFAULT;
+          options.readOnly = false;
+          this.sendFrame(_Sender.frame(buf, options), cb);
+          this.dequeue();
+        });
+      }
+      /**
+       * Executes queued send operations.
+       *
+       * @private
+       */
+      dequeue() {
+        while (this._state === DEFAULT && this._queue.length) {
+          const params = this._queue.shift();
+          this._bufferedBytes -= params[3][kByteLength];
+          Reflect.apply(params[0], this, params.slice(1));
+        }
+      }
+      /**
+       * Enqueues a send operation.
+       *
+       * @param {Array} params Send operation parameters.
+       * @private
+       */
+      enqueue(params) {
+        this._bufferedBytes += params[3][kByteLength];
+        this._queue.push(params);
+      }
+      /**
+       * Sends a frame.
+       *
+       * @param {(Buffer | String)[]} list The frame to send
+       * @param {Function} [cb] Callback
+       * @private
+       */
+      sendFrame(list, cb) {
+        if (list.length === 2) {
+          this._socket.cork();
+          this._socket.write(list[0]);
+          this._socket.write(list[1], cb);
+          this._socket.uncork();
+        } else {
+          this._socket.write(list[0], cb);
+        }
+      }
+    };
+    module.exports = Sender2;
+    function callCallbacks(sender, err, cb) {
+      if (typeof cb === "function") cb(err);
+      for (let i = 0; i < sender._queue.length; i++) {
+        const params = sender._queue[i];
+        const callback = params[params.length - 1];
+        if (typeof callback === "function") callback(err);
+      }
+    }
+    function onError(sender, err, cb) {
+      callCallbacks(sender, err, cb);
+      sender.onerror(err);
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/event-target.js
+var require_event_target = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/event-target.js"(exports, module) {
+    "use strict";
+    var { kForOnEventAttribute, kListener } = require_constants();
+    var kCode = /* @__PURE__ */ Symbol("kCode");
+    var kData = /* @__PURE__ */ Symbol("kData");
+    var kError = /* @__PURE__ */ Symbol("kError");
+    var kMessage = /* @__PURE__ */ Symbol("kMessage");
+    var kReason = /* @__PURE__ */ Symbol("kReason");
+    var kTarget = /* @__PURE__ */ Symbol("kTarget");
+    var kType = /* @__PURE__ */ Symbol("kType");
+    var kWasClean = /* @__PURE__ */ Symbol("kWasClean");
+    var Event = class {
+      /**
+       * Create a new `Event`.
+       *
+       * @param {String} type The name of the event
+       * @throws {TypeError} If the `type` argument is not specified
+       */
+      constructor(type) {
+        this[kTarget] = null;
+        this[kType] = type;
+      }
+      /**
+       * @type {*}
+       */
+      get target() {
+        return this[kTarget];
+      }
+      /**
+       * @type {String}
+       */
+      get type() {
+        return this[kType];
+      }
+    };
+    Object.defineProperty(Event.prototype, "target", { enumerable: true });
+    Object.defineProperty(Event.prototype, "type", { enumerable: true });
+    var CloseEvent = class extends Event {
+      /**
+       * Create a new `CloseEvent`.
+       *
+       * @param {String} type The name of the event
+       * @param {Object} [options] A dictionary object that allows for setting
+       *     attributes via object members of the same name
+       * @param {Number} [options.code=0] The status code explaining why the
+       *     connection was closed
+       * @param {String} [options.reason=''] A human-readable string explaining why
+       *     the connection was closed
+       * @param {Boolean} [options.wasClean=false] Indicates whether or not the
+       *     connection was cleanly closed
+       */
+      constructor(type, options = {}) {
+        super(type);
+        this[kCode] = options.code === void 0 ? 0 : options.code;
+        this[kReason] = options.reason === void 0 ? "" : options.reason;
+        this[kWasClean] = options.wasClean === void 0 ? false : options.wasClean;
+      }
+      /**
+       * @type {Number}
+       */
+      get code() {
+        return this[kCode];
+      }
+      /**
+       * @type {String}
+       */
+      get reason() {
+        return this[kReason];
+      }
+      /**
+       * @type {Boolean}
+       */
+      get wasClean() {
+        return this[kWasClean];
+      }
+    };
+    Object.defineProperty(CloseEvent.prototype, "code", { enumerable: true });
+    Object.defineProperty(CloseEvent.prototype, "reason", { enumerable: true });
+    Object.defineProperty(CloseEvent.prototype, "wasClean", { enumerable: true });
+    var ErrorEvent = class extends Event {
+      /**
+       * Create a new `ErrorEvent`.
+       *
+       * @param {String} type The name of the event
+       * @param {Object} [options] A dictionary object that allows for setting
+       *     attributes via object members of the same name
+       * @param {*} [options.error=null] The error that generated this event
+       * @param {String} [options.message=''] The error message
+       */
+      constructor(type, options = {}) {
+        super(type);
+        this[kError] = options.error === void 0 ? null : options.error;
+        this[kMessage] = options.message === void 0 ? "" : options.message;
+      }
+      /**
+       * @type {*}
+       */
+      get error() {
+        return this[kError];
+      }
+      /**
+       * @type {String}
+       */
+      get message() {
+        return this[kMessage];
+      }
+    };
+    Object.defineProperty(ErrorEvent.prototype, "error", { enumerable: true });
+    Object.defineProperty(ErrorEvent.prototype, "message", { enumerable: true });
+    var MessageEvent = class extends Event {
+      /**
+       * Create a new `MessageEvent`.
+       *
+       * @param {String} type The name of the event
+       * @param {Object} [options] A dictionary object that allows for setting
+       *     attributes via object members of the same name
+       * @param {*} [options.data=null] The message content
+       */
+      constructor(type, options = {}) {
+        super(type);
+        this[kData] = options.data === void 0 ? null : options.data;
+      }
+      /**
+       * @type {*}
+       */
+      get data() {
+        return this[kData];
+      }
+    };
+    Object.defineProperty(MessageEvent.prototype, "data", { enumerable: true });
+    var EventTarget = {
+      /**
+       * Register an event listener.
+       *
+       * @param {String} type A string representing the event type to listen for
+       * @param {(Function|Object)} handler The listener to add
+       * @param {Object} [options] An options object specifies characteristics about
+       *     the event listener
+       * @param {Boolean} [options.once=false] A `Boolean` indicating that the
+       *     listener should be invoked at most once after being added. If `true`,
+       *     the listener would be automatically removed when invoked.
+       * @public
+       */
+      addEventListener(type, handler, options = {}) {
+        for (const listener of this.listeners(type)) {
+          if (!options[kForOnEventAttribute] && listener[kListener] === handler && !listener[kForOnEventAttribute]) {
+            return;
+          }
+        }
+        let wrapper;
+        if (type === "message") {
+          wrapper = function onMessage(data, isBinary) {
+            const event = new MessageEvent("message", {
+              data: isBinary ? data : data.toString()
+            });
+            event[kTarget] = this;
+            callListener(handler, this, event);
+          };
+        } else if (type === "close") {
+          wrapper = function onClose(code, message) {
+            const event = new CloseEvent("close", {
+              code,
+              reason: message.toString(),
+              wasClean: this._closeFrameReceived && this._closeFrameSent
+            });
+            event[kTarget] = this;
+            callListener(handler, this, event);
+          };
+        } else if (type === "error") {
+          wrapper = function onError(error62) {
+            const event = new ErrorEvent("error", {
+              error: error62,
+              message: error62.message
+            });
+            event[kTarget] = this;
+            callListener(handler, this, event);
+          };
+        } else if (type === "open") {
+          wrapper = function onOpen() {
+            const event = new Event("open");
+            event[kTarget] = this;
+            callListener(handler, this, event);
+          };
+        } else {
+          return;
+        }
+        wrapper[kForOnEventAttribute] = !!options[kForOnEventAttribute];
+        wrapper[kListener] = handler;
+        if (options.once) {
+          this.once(type, wrapper);
+        } else {
+          this.on(type, wrapper);
+        }
+      },
+      /**
+       * Remove an event listener.
+       *
+       * @param {String} type A string representing the event type to remove
+       * @param {(Function|Object)} handler The listener to remove
+       * @public
+       */
+      removeEventListener(type, handler) {
+        for (const listener of this.listeners(type)) {
+          if (listener[kListener] === handler && !listener[kForOnEventAttribute]) {
+            this.removeListener(type, listener);
+            break;
+          }
+        }
+      }
+    };
+    module.exports = {
+      CloseEvent,
+      ErrorEvent,
+      Event,
+      EventTarget,
+      MessageEvent
+    };
+    function callListener(listener, thisArg, event) {
+      if (typeof listener === "object" && listener.handleEvent) {
+        listener.handleEvent.call(listener, event);
+      } else {
+        listener.call(thisArg, event);
+      }
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/extension.js
+var require_extension = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/extension.js"(exports, module) {
+    "use strict";
+    var { tokenChars } = require_validation2();
+    function push(dest, name, elem) {
+      if (dest[name] === void 0) dest[name] = [elem];
+      else dest[name].push(elem);
+    }
+    function parse3(header) {
+      const offers = /* @__PURE__ */ Object.create(null);
+      let params = /* @__PURE__ */ Object.create(null);
+      let mustUnescape = false;
+      let isEscaping = false;
+      let inQuotes = false;
+      let extensionName;
+      let paramName;
+      let start = -1;
+      let code = -1;
+      let end = -1;
+      let i = 0;
+      for (; i < header.length; i++) {
+        code = header.charCodeAt(i);
+        if (extensionName === void 0) {
+          if (end === -1 && tokenChars[code] === 1) {
+            if (start === -1) start = i;
+          } else if (i !== 0 && (code === 32 || code === 9)) {
+            if (end === -1 && start !== -1) end = i;
+          } else if (code === 59 || code === 44) {
+            if (start === -1) {
+              throw new SyntaxError(`Unexpected character at index ${i}`);
+            }
+            if (end === -1) end = i;
+            const name = header.slice(start, end);
+            if (code === 44) {
+              push(offers, name, params);
+              params = /* @__PURE__ */ Object.create(null);
+            } else {
+              extensionName = name;
+            }
+            start = end = -1;
+          } else {
+            throw new SyntaxError(`Unexpected character at index ${i}`);
+          }
+        } else if (paramName === void 0) {
+          if (end === -1 && tokenChars[code] === 1) {
+            if (start === -1) start = i;
+          } else if (code === 32 || code === 9) {
+            if (end === -1 && start !== -1) end = i;
+          } else if (code === 59 || code === 44) {
+            if (start === -1) {
+              throw new SyntaxError(`Unexpected character at index ${i}`);
+            }
+            if (end === -1) end = i;
+            push(params, header.slice(start, end), true);
+            if (code === 44) {
+              push(offers, extensionName, params);
+              params = /* @__PURE__ */ Object.create(null);
+              extensionName = void 0;
+            }
+            start = end = -1;
+          } else if (code === 61 && start !== -1 && end === -1) {
+            paramName = header.slice(start, i);
+            start = end = -1;
+          } else {
+            throw new SyntaxError(`Unexpected character at index ${i}`);
+          }
+        } else {
+          if (isEscaping) {
+            if (tokenChars[code] !== 1) {
+              throw new SyntaxError(`Unexpected character at index ${i}`);
+            }
+            if (start === -1) start = i;
+            else if (!mustUnescape) mustUnescape = true;
+            isEscaping = false;
+          } else if (inQuotes) {
+            if (tokenChars[code] === 1) {
+              if (start === -1) start = i;
+            } else if (code === 34 && start !== -1) {
+              inQuotes = false;
+              end = i;
+            } else if (code === 92) {
+              isEscaping = true;
+            } else {
+              throw new SyntaxError(`Unexpected character at index ${i}`);
+            }
+          } else if (code === 34 && header.charCodeAt(i - 1) === 61) {
+            inQuotes = true;
+          } else if (end === -1 && tokenChars[code] === 1) {
+            if (start === -1) start = i;
+          } else if (start !== -1 && (code === 32 || code === 9)) {
+            if (end === -1) end = i;
+          } else if (code === 59 || code === 44) {
+            if (start === -1) {
+              throw new SyntaxError(`Unexpected character at index ${i}`);
+            }
+            if (end === -1) end = i;
+            let value = header.slice(start, end);
+            if (mustUnescape) {
+              value = value.replace(/\\/g, "");
+              mustUnescape = false;
+            }
+            push(params, paramName, value);
+            if (code === 44) {
+              push(offers, extensionName, params);
+              params = /* @__PURE__ */ Object.create(null);
+              extensionName = void 0;
+            }
+            paramName = void 0;
+            start = end = -1;
+          } else {
+            throw new SyntaxError(`Unexpected character at index ${i}`);
+          }
+        }
+      }
+      if (start === -1 || inQuotes || code === 32 || code === 9) {
+        throw new SyntaxError("Unexpected end of input");
+      }
+      if (end === -1) end = i;
+      const token = header.slice(start, end);
+      if (extensionName === void 0) {
+        push(offers, token, params);
+      } else {
+        if (paramName === void 0) {
+          push(params, token, true);
+        } else if (mustUnescape) {
+          push(params, paramName, token.replace(/\\/g, ""));
+        } else {
+          push(params, paramName, token);
+        }
+        push(offers, extensionName, params);
+      }
+      return offers;
+    }
+    function format(extensions) {
+      return Object.keys(extensions).map((extension2) => {
+        let configurations = extensions[extension2];
+        if (!Array.isArray(configurations)) configurations = [configurations];
+        return configurations.map((params) => {
+          return [extension2].concat(
+            Object.keys(params).map((k) => {
+              let values = params[k];
+              if (!Array.isArray(values)) values = [values];
+              return values.map((v) => v === true ? k : `${k}=${v}`).join("; ");
+            })
+          ).join("; ");
+        }).join(", ");
+      }).join(", ");
+    }
+    module.exports = { format, parse: parse3 };
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/websocket.js
+var require_websocket = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/websocket.js"(exports, module) {
+    "use strict";
+    var EventEmitter = __require("events");
+    var https = __require("https");
+    var http = __require("http");
+    var net = __require("net");
+    var tls = __require("tls");
+    var { randomBytes: randomBytes3, createHash: createHash5 } = __require("crypto");
+    var { Duplex, Readable } = __require("stream");
+    var { URL: URL2 } = __require("url");
+    var PerMessageDeflate2 = require_permessage_deflate();
+    var Receiver2 = require_receiver();
+    var Sender2 = require_sender();
+    var { isBlob } = require_validation2();
+    var {
+      BINARY_TYPES,
+      CLOSE_TIMEOUT,
+      EMPTY_BUFFER,
+      GUID,
+      kForOnEventAttribute,
+      kListener,
+      kStatusCode,
+      kWebSocket,
+      NOOP
+    } = require_constants();
+    var {
+      EventTarget: { addEventListener, removeEventListener }
+    } = require_event_target();
+    var { format, parse: parse3 } = require_extension();
+    var { toBuffer } = require_buffer_util();
+    var kAborted = /* @__PURE__ */ Symbol("kAborted");
+    var protocolVersions = [8, 13];
+    var readyStates = ["CONNECTING", "OPEN", "CLOSING", "CLOSED"];
+    var subprotocolRegex = /^[!#$%&'*+\-.0-9A-Z^_`|a-z~]+$/;
+    var WebSocket2 = class _WebSocket extends EventEmitter {
+      /**
+       * Create a new `WebSocket`.
+       *
+       * @param {(String|URL)} address The URL to which to connect
+       * @param {(String|String[])} [protocols] The subprotocols
+       * @param {Object} [options] Connection options
+       */
+      constructor(address, protocols, options) {
+        super();
+        this._binaryType = BINARY_TYPES[0];
+        this._closeCode = 1006;
+        this._closeFrameReceived = false;
+        this._closeFrameSent = false;
+        this._closeMessage = EMPTY_BUFFER;
+        this._closeTimer = null;
+        this._errorEmitted = false;
+        this._extensions = {};
+        this._paused = false;
+        this._protocol = "";
+        this._readyState = _WebSocket.CONNECTING;
+        this._receiver = null;
+        this._sender = null;
+        this._socket = null;
+        if (address !== null) {
+          this._bufferedAmount = 0;
+          this._isServer = false;
+          this._redirects = 0;
+          if (protocols === void 0) {
+            if (!options || options.protocols === void 0) {
+              protocols = [];
+            } else if (Array.isArray(options.protocols)) {
+              protocols = options.protocols;
+            } else {
+              protocols = [options.protocols];
+            }
+          } else if (!Array.isArray(protocols)) {
+            if (typeof protocols === "object" && protocols !== null) {
+              options = protocols;
+              if (options.protocols === void 0) {
+                protocols = [];
+              } else if (Array.isArray(options.protocols)) {
+                protocols = options.protocols;
+              } else {
+                protocols = [options.protocols];
+              }
+            } else {
+              protocols = [protocols];
+            }
+          }
+          initAsClient(this, address, protocols, options);
+        } else {
+          this._autoPong = options.autoPong;
+          this._closeTimeout = options.closeTimeout;
+          this._isServer = true;
+        }
+      }
+      /**
+       * For historical reasons, the custom "nodebuffer" type is used by the default
+       * instead of "blob".
+       *
+       * @type {String}
+       */
+      get binaryType() {
+        return this._binaryType;
+      }
+      set binaryType(type) {
+        if (!BINARY_TYPES.includes(type)) return;
+        this._binaryType = type;
+        if (this._receiver) this._receiver._binaryType = type;
+      }
+      /**
+       * @type {Number}
+       */
+      get bufferedAmount() {
+        if (!this._socket) return this._bufferedAmount;
+        return this._socket._writableState.length + this._sender._bufferedBytes;
+      }
+      /**
+       * @type {String}
+       */
+      get extensions() {
+        return Object.keys(this._extensions).join();
+      }
+      /**
+       * @type {Boolean}
+       */
+      get isPaused() {
+        return this._paused;
+      }
+      /**
+       * @type {Function}
+       */
+      /* istanbul ignore next */
+      get onclose() {
+        return null;
+      }
+      /**
+       * @type {Function}
+       */
+      /* istanbul ignore next */
+      get onerror() {
+        return null;
+      }
+      /**
+       * @type {Function}
+       */
+      /* istanbul ignore next */
+      get onopen() {
+        return null;
+      }
+      /**
+       * @type {Function}
+       */
+      /* istanbul ignore next */
+      get onmessage() {
+        return null;
+      }
+      /**
+       * @type {String}
+       */
+      get protocol() {
+        return this._protocol;
+      }
+      /**
+       * @type {Number}
+       */
+      get readyState() {
+        return this._readyState;
+      }
+      /**
+       * @type {String}
+       */
+      get url() {
+        return this._url;
+      }
+      /**
+       * Set up the socket and the internal resources.
+       *
+       * @param {Duplex} socket The network socket between the server and client
+       * @param {Buffer} head The first packet of the upgraded stream
+       * @param {Object} options Options object
+       * @param {Boolean} [options.allowSynchronousEvents=false] Specifies whether
+       *     any of the `'message'`, `'ping'`, and `'pong'` events can be emitted
+       *     multiple times in the same tick
+       * @param {Function} [options.generateMask] The function used to generate the
+       *     masking key
+       * @param {Number} [options.maxBufferedChunks=0] The maximum number of
+       *     buffered data chunks
+       * @param {Number} [options.maxFragments=0] The maximum number of message
+       *     fragments
+       * @param {Number} [options.maxPayload=0] The maximum allowed message size
+       * @param {Boolean} [options.skipUTF8Validation=false] Specifies whether or
+       *     not to skip UTF-8 validation for text and close messages
+       * @private
+       */
+      setSocket(socket, head, options) {
+        const receiver = new Receiver2({
+          allowSynchronousEvents: options.allowSynchronousEvents,
+          binaryType: this.binaryType,
+          extensions: this._extensions,
+          isServer: this._isServer,
+          maxBufferedChunks: options.maxBufferedChunks,
+          maxFragments: options.maxFragments,
+          maxPayload: options.maxPayload,
+          skipUTF8Validation: options.skipUTF8Validation
+        });
+        const sender = new Sender2(socket, this._extensions, options.generateMask);
+        this._receiver = receiver;
+        this._sender = sender;
+        this._socket = socket;
+        receiver[kWebSocket] = this;
+        sender[kWebSocket] = this;
+        socket[kWebSocket] = this;
+        receiver.on("conclude", receiverOnConclude);
+        receiver.on("drain", receiverOnDrain);
+        receiver.on("error", receiverOnError);
+        receiver.on("message", receiverOnMessage);
+        receiver.on("ping", receiverOnPing);
+        receiver.on("pong", receiverOnPong);
+        sender.onerror = senderOnError;
+        if (socket.setTimeout) socket.setTimeout(0);
+        if (socket.setNoDelay) socket.setNoDelay();
+        if (head.length > 0) socket.unshift(head);
+        socket.on("close", socketOnClose);
+        socket.on("data", socketOnData);
+        socket.on("end", socketOnEnd);
+        socket.on("error", socketOnError);
+        this._readyState = _WebSocket.OPEN;
+        this.emit("open");
+      }
+      /**
+       * Emit the `'close'` event.
+       *
+       * @private
+       */
+      emitClose() {
+        if (!this._socket) {
+          this._readyState = _WebSocket.CLOSED;
+          this.emit("close", this._closeCode, this._closeMessage);
+          return;
+        }
+        if (this._extensions[PerMessageDeflate2.extensionName]) {
+          this._extensions[PerMessageDeflate2.extensionName].cleanup();
+        }
+        this._receiver.removeAllListeners();
+        this._readyState = _WebSocket.CLOSED;
+        this.emit("close", this._closeCode, this._closeMessage);
+      }
+      /**
+       * Start a closing handshake.
+       *
+       *          +----------+   +-----------+   +----------+
+       *     - - -|ws.close()|-->|close frame|-->|ws.close()|- - -
+       *    |     +----------+   +-----------+   +----------+     |
+       *          +----------+   +-----------+         |
+       * CLOSING  |ws.close()|<--|close frame|<--+-----+       CLOSING
+       *          +----------+   +-----------+   |
+       *    |           |                        |   +---+        |
+       *                +------------------------+-->|fin| - - - -
+       *    |         +---+                      |   +---+
+       *     - - - - -|fin|<---------------------+
+       *              +---+
+       *
+       * @param {Number} [code] Status code explaining why the connection is closing
+       * @param {(String|Buffer)} [data] The reason why the connection is
+       *     closing
+       * @public
+       */
+      close(code, data) {
+        if (this.readyState === _WebSocket.CLOSED) return;
+        if (this.readyState === _WebSocket.CONNECTING) {
+          const msg = "WebSocket was closed before the connection was established";
+          abortHandshake(this, this._req, msg);
+          return;
+        }
+        if (this.readyState === _WebSocket.CLOSING) {
+          if (this._closeFrameSent && (this._closeFrameReceived || this._receiver._writableState.errorEmitted)) {
+            this._socket.end();
+          }
+          return;
+        }
+        this._sender.close(code, data, !this._isServer, (err) => {
+          if (err) return;
+          this._closeFrameSent = true;
+          if (this._closeFrameReceived || this._receiver._writableState.errorEmitted) {
+            this._socket.end();
+          }
+        });
+        this._readyState = _WebSocket.CLOSING;
+        setCloseTimer(this);
+      }
+      /**
+       * Pause the socket.
+       *
+       * @public
+       */
+      pause() {
+        if (this.readyState === _WebSocket.CONNECTING || this.readyState === _WebSocket.CLOSED) {
+          return;
+        }
+        this._paused = true;
+        this._socket.pause();
+      }
+      /**
+       * Send a ping.
+       *
+       * @param {*} [data] The data to send
+       * @param {Boolean} [mask] Indicates whether or not to mask `data`
+       * @param {Function} [cb] Callback which is executed when the ping is sent
+       * @public
+       */
+      ping(data, mask, cb) {
+        if (this.readyState === _WebSocket.CONNECTING) {
+          throw new Error("WebSocket is not open: readyState 0 (CONNECTING)");
+        }
+        if (typeof data === "function") {
+          cb = data;
+          data = mask = void 0;
+        } else if (typeof mask === "function") {
+          cb = mask;
+          mask = void 0;
+        }
+        if (typeof data === "number") data = data.toString();
+        if (this.readyState !== _WebSocket.OPEN) {
+          sendAfterClose(this, data, cb);
+          return;
+        }
+        if (mask === void 0) mask = !this._isServer;
+        this._sender.ping(data || EMPTY_BUFFER, mask, cb);
+      }
+      /**
+       * Send a pong.
+       *
+       * @param {*} [data] The data to send
+       * @param {Boolean} [mask] Indicates whether or not to mask `data`
+       * @param {Function} [cb] Callback which is executed when the pong is sent
+       * @public
+       */
+      pong(data, mask, cb) {
+        if (this.readyState === _WebSocket.CONNECTING) {
+          throw new Error("WebSocket is not open: readyState 0 (CONNECTING)");
+        }
+        if (typeof data === "function") {
+          cb = data;
+          data = mask = void 0;
+        } else if (typeof mask === "function") {
+          cb = mask;
+          mask = void 0;
+        }
+        if (typeof data === "number") data = data.toString();
+        if (this.readyState !== _WebSocket.OPEN) {
+          sendAfterClose(this, data, cb);
+          return;
+        }
+        if (mask === void 0) mask = !this._isServer;
+        this._sender.pong(data || EMPTY_BUFFER, mask, cb);
+      }
+      /**
+       * Resume the socket.
+       *
+       * @public
+       */
+      resume() {
+        if (this.readyState === _WebSocket.CONNECTING || this.readyState === _WebSocket.CLOSED) {
+          return;
+        }
+        this._paused = false;
+        if (!this._receiver._writableState.needDrain) this._socket.resume();
+      }
+      /**
+       * Send a data message.
+       *
+       * @param {*} data The message to send
+       * @param {Object} [options] Options object
+       * @param {Boolean} [options.binary] Specifies whether `data` is binary or
+       *     text
+       * @param {Boolean} [options.compress] Specifies whether or not to compress
+       *     `data`
+       * @param {Boolean} [options.fin=true] Specifies whether the fragment is the
+       *     last one
+       * @param {Boolean} [options.mask] Specifies whether or not to mask `data`
+       * @param {Function} [cb] Callback which is executed when data is written out
+       * @public
+       */
+      send(data, options, cb) {
+        if (this.readyState === _WebSocket.CONNECTING) {
+          throw new Error("WebSocket is not open: readyState 0 (CONNECTING)");
+        }
+        if (typeof options === "function") {
+          cb = options;
+          options = {};
+        }
+        if (typeof data === "number") data = data.toString();
+        if (this.readyState !== _WebSocket.OPEN) {
+          sendAfterClose(this, data, cb);
+          return;
+        }
+        const opts = {
+          binary: typeof data !== "string",
+          mask: !this._isServer,
+          compress: true,
+          fin: true,
+          ...options
+        };
+        if (!this._extensions[PerMessageDeflate2.extensionName]) {
+          opts.compress = false;
+        }
+        this._sender.send(data || EMPTY_BUFFER, opts, cb);
+      }
+      /**
+       * Forcibly close the connection.
+       *
+       * @public
+       */
+      terminate() {
+        if (this.readyState === _WebSocket.CLOSED) return;
+        if (this.readyState === _WebSocket.CONNECTING) {
+          const msg = "WebSocket was closed before the connection was established";
+          abortHandshake(this, this._req, msg);
+          return;
+        }
+        if (this._socket) {
+          this._readyState = _WebSocket.CLOSING;
+          this._socket.destroy();
+        }
+      }
+    };
+    Object.defineProperty(WebSocket2, "CONNECTING", {
+      enumerable: true,
+      value: readyStates.indexOf("CONNECTING")
+    });
+    Object.defineProperty(WebSocket2.prototype, "CONNECTING", {
+      enumerable: true,
+      value: readyStates.indexOf("CONNECTING")
+    });
+    Object.defineProperty(WebSocket2, "OPEN", {
+      enumerable: true,
+      value: readyStates.indexOf("OPEN")
+    });
+    Object.defineProperty(WebSocket2.prototype, "OPEN", {
+      enumerable: true,
+      value: readyStates.indexOf("OPEN")
+    });
+    Object.defineProperty(WebSocket2, "CLOSING", {
+      enumerable: true,
+      value: readyStates.indexOf("CLOSING")
+    });
+    Object.defineProperty(WebSocket2.prototype, "CLOSING", {
+      enumerable: true,
+      value: readyStates.indexOf("CLOSING")
+    });
+    Object.defineProperty(WebSocket2, "CLOSED", {
+      enumerable: true,
+      value: readyStates.indexOf("CLOSED")
+    });
+    Object.defineProperty(WebSocket2.prototype, "CLOSED", {
+      enumerable: true,
+      value: readyStates.indexOf("CLOSED")
+    });
+    [
+      "binaryType",
+      "bufferedAmount",
+      "extensions",
+      "isPaused",
+      "protocol",
+      "readyState",
+      "url"
+    ].forEach((property) => {
+      Object.defineProperty(WebSocket2.prototype, property, { enumerable: true });
+    });
+    ["open", "error", "close", "message"].forEach((method) => {
+      Object.defineProperty(WebSocket2.prototype, `on${method}`, {
+        enumerable: true,
+        get() {
+          for (const listener of this.listeners(method)) {
+            if (listener[kForOnEventAttribute]) return listener[kListener];
+          }
+          return null;
+        },
+        set(handler) {
+          for (const listener of this.listeners(method)) {
+            if (listener[kForOnEventAttribute]) {
+              this.removeListener(method, listener);
+              break;
+            }
+          }
+          if (typeof handler !== "function") return;
+          this.addEventListener(method, handler, {
+            [kForOnEventAttribute]: true
+          });
+        }
+      });
+    });
+    WebSocket2.prototype.addEventListener = addEventListener;
+    WebSocket2.prototype.removeEventListener = removeEventListener;
+    module.exports = WebSocket2;
+    function initAsClient(websocket, address, protocols, options) {
+      const opts = {
+        allowSynchronousEvents: true,
+        autoPong: true,
+        closeTimeout: CLOSE_TIMEOUT,
+        protocolVersion: protocolVersions[1],
+        maxBufferedChunks: 256 * 1024,
+        maxFragments: 16 * 1024,
+        maxPayload: 100 * 1024 * 1024,
+        skipUTF8Validation: false,
+        perMessageDeflate: true,
+        followRedirects: false,
+        maxRedirects: 10,
+        ...options,
+        socketPath: void 0,
+        hostname: void 0,
+        protocol: void 0,
+        protocols: void 0,
+        timeout: void 0,
+        method: "GET",
+        host: void 0,
+        path: void 0,
+        port: void 0
+      };
+      websocket._autoPong = opts.autoPong;
+      websocket._closeTimeout = opts.closeTimeout;
+      if (!protocolVersions.includes(opts.protocolVersion)) {
+        throw new RangeError(
+          `Unsupported protocol version: ${opts.protocolVersion} (supported versions: ${protocolVersions.join(", ")})`
+        );
+      }
+      let parsedUrl;
+      if (address instanceof URL2) {
+        parsedUrl = address;
+      } else {
+        try {
+          parsedUrl = new URL2(address);
+        } catch {
+          throw new SyntaxError(`Invalid URL: ${address}`);
+        }
+      }
+      if (parsedUrl.protocol === "http:") {
+        parsedUrl.protocol = "ws:";
+      } else if (parsedUrl.protocol === "https:") {
+        parsedUrl.protocol = "wss:";
+      }
+      websocket._url = parsedUrl.href;
+      const isSecure = parsedUrl.protocol === "wss:";
+      const isIpcUrl = parsedUrl.protocol === "ws+unix:";
+      let invalidUrlMessage;
+      if (parsedUrl.protocol !== "ws:" && !isSecure && !isIpcUrl) {
+        invalidUrlMessage = `The URL's protocol must be one of "ws:", "wss:", "http:", "https:", or "ws+unix:"`;
+      } else if (isIpcUrl && !parsedUrl.pathname) {
+        invalidUrlMessage = "The URL's pathname is empty";
+      } else if (parsedUrl.hash) {
+        invalidUrlMessage = "The URL contains a fragment identifier";
+      }
+      if (invalidUrlMessage) {
+        const err = new SyntaxError(invalidUrlMessage);
+        if (websocket._redirects === 0) {
+          throw err;
+        } else {
+          emitErrorAndClose(websocket, err);
+          return;
+        }
+      }
+      const defaultPort = isSecure ? 443 : 80;
+      const key = randomBytes3(16).toString("base64");
+      const request = isSecure ? https.request : http.request;
+      const protocolSet = /* @__PURE__ */ new Set();
+      let perMessageDeflate;
+      opts.createConnection = opts.createConnection || (isSecure ? tlsConnect : netConnect);
+      opts.defaultPort = opts.defaultPort || defaultPort;
+      opts.port = parsedUrl.port || defaultPort;
+      opts.host = parsedUrl.hostname.startsWith("[") ? parsedUrl.hostname.slice(1, -1) : parsedUrl.hostname;
+      opts.headers = {
+        ...opts.headers,
+        "Sec-WebSocket-Version": opts.protocolVersion,
+        "Sec-WebSocket-Key": key,
+        Connection: "Upgrade",
+        Upgrade: "websocket"
+      };
+      opts.path = parsedUrl.pathname + parsedUrl.search;
+      opts.timeout = opts.handshakeTimeout;
+      if (opts.perMessageDeflate) {
+        perMessageDeflate = new PerMessageDeflate2({
+          ...opts.perMessageDeflate,
+          isServer: false,
+          maxPayload: opts.maxPayload
+        });
+        opts.headers["Sec-WebSocket-Extensions"] = format({
+          [PerMessageDeflate2.extensionName]: perMessageDeflate.offer()
+        });
+      }
+      if (protocols.length) {
+        for (const protocol of protocols) {
+          if (typeof protocol !== "string" || !subprotocolRegex.test(protocol) || protocolSet.has(protocol)) {
+            throw new SyntaxError(
+              "An invalid or duplicated subprotocol was specified"
+            );
+          }
+          protocolSet.add(protocol);
+        }
+        opts.headers["Sec-WebSocket-Protocol"] = protocols.join(",");
+      }
+      if (opts.origin) {
+        if (opts.protocolVersion < 13) {
+          opts.headers["Sec-WebSocket-Origin"] = opts.origin;
+        } else {
+          opts.headers.Origin = opts.origin;
+        }
+      }
+      if (parsedUrl.username || parsedUrl.password) {
+        opts.auth = `${parsedUrl.username}:${parsedUrl.password}`;
+      }
+      if (isIpcUrl) {
+        const parts = opts.path.split(":");
+        opts.socketPath = parts[0];
+        opts.path = parts[1];
+      }
+      let req;
+      if (opts.followRedirects) {
+        if (websocket._redirects === 0) {
+          websocket._originalIpc = isIpcUrl;
+          websocket._originalSecure = isSecure;
+          websocket._originalHostOrSocketPath = isIpcUrl ? opts.socketPath : parsedUrl.host;
+          const headers = options && options.headers;
+          options = { ...options, headers: {} };
+          if (headers) {
+            for (const [key2, value] of Object.entries(headers)) {
+              options.headers[key2.toLowerCase()] = value;
+            }
+          }
+        } else if (websocket.listenerCount("redirect") === 0) {
+          const isSameHost = isIpcUrl ? websocket._originalIpc ? opts.socketPath === websocket._originalHostOrSocketPath : false : websocket._originalIpc ? false : parsedUrl.host === websocket._originalHostOrSocketPath;
+          if (!isSameHost || websocket._originalSecure && !isSecure) {
+            delete opts.headers.authorization;
+            delete opts.headers.cookie;
+            if (!isSameHost) delete opts.headers.host;
+            opts.auth = void 0;
+          }
+        }
+        if (opts.auth && !options.headers.authorization) {
+          options.headers.authorization = "Basic " + Buffer.from(opts.auth).toString("base64");
+        }
+        req = websocket._req = request(opts);
+        if (websocket._redirects) {
+          websocket.emit("redirect", websocket.url, req);
+        }
+      } else {
+        req = websocket._req = request(opts);
+      }
+      if (opts.timeout) {
+        req.on("timeout", () => {
+          abortHandshake(websocket, req, "Opening handshake has timed out");
+        });
+      }
+      req.on("error", (err) => {
+        if (req === null || req[kAborted]) return;
+        req = websocket._req = null;
+        emitErrorAndClose(websocket, err);
+      });
+      req.on("response", (res) => {
+        const location = res.headers.location;
+        const statusCode = res.statusCode;
+        if (location && opts.followRedirects && statusCode >= 300 && statusCode < 400) {
+          if (++websocket._redirects > opts.maxRedirects) {
+            abortHandshake(websocket, req, "Maximum redirects exceeded");
+            return;
+          }
+          req.abort();
+          let addr;
+          try {
+            addr = new URL2(location, address);
+          } catch (e) {
+            const err = new SyntaxError(`Invalid URL: ${location}`);
+            emitErrorAndClose(websocket, err);
+            return;
+          }
+          initAsClient(websocket, addr, protocols, options);
+        } else if (!websocket.emit("unexpected-response", req, res)) {
+          abortHandshake(
+            websocket,
+            req,
+            `Unexpected server response: ${res.statusCode}`
+          );
+        }
+      });
+      req.on("upgrade", (res, socket, head) => {
+        websocket.emit("upgrade", res);
+        if (websocket.readyState !== WebSocket2.CONNECTING) return;
+        req = websocket._req = null;
+        const upgrade = res.headers.upgrade;
+        if (upgrade === void 0 || upgrade.toLowerCase() !== "websocket") {
+          abortHandshake(websocket, socket, "Invalid Upgrade header");
+          return;
+        }
+        const digest4 = createHash5("sha1").update(key + GUID).digest("base64");
+        if (res.headers["sec-websocket-accept"] !== digest4) {
+          abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
+          return;
+        }
+        const serverProt = res.headers["sec-websocket-protocol"];
+        let protError;
+        if (serverProt !== void 0) {
+          if (!protocolSet.size) {
+            protError = "Server sent a subprotocol but none was requested";
+          } else if (!protocolSet.has(serverProt)) {
+            protError = "Server sent an invalid subprotocol";
+          }
+        } else if (protocolSet.size) {
+          protError = "Server sent no subprotocol";
+        }
+        if (protError) {
+          abortHandshake(websocket, socket, protError);
+          return;
+        }
+        if (serverProt) websocket._protocol = serverProt;
+        const secWebSocketExtensions = res.headers["sec-websocket-extensions"];
+        if (secWebSocketExtensions !== void 0) {
+          if (!perMessageDeflate) {
+            const message = "Server sent a Sec-WebSocket-Extensions header but no extension was requested";
+            abortHandshake(websocket, socket, message);
+            return;
+          }
+          let extensions;
+          try {
+            extensions = parse3(secWebSocketExtensions);
+          } catch (err) {
+            const message = "Invalid Sec-WebSocket-Extensions header";
+            abortHandshake(websocket, socket, message);
+            return;
+          }
+          const extensionNames = Object.keys(extensions);
+          if (extensionNames.length !== 1 || extensionNames[0] !== PerMessageDeflate2.extensionName) {
+            const message = "Server indicated an extension that was not requested";
+            abortHandshake(websocket, socket, message);
+            return;
+          }
+          try {
+            perMessageDeflate.accept(extensions[PerMessageDeflate2.extensionName]);
+          } catch (err) {
+            const message = "Invalid Sec-WebSocket-Extensions header";
+            abortHandshake(websocket, socket, message);
+            return;
+          }
+          websocket._extensions[PerMessageDeflate2.extensionName] = perMessageDeflate;
+        }
+        websocket.setSocket(socket, head, {
+          allowSynchronousEvents: opts.allowSynchronousEvents,
+          generateMask: opts.generateMask,
+          maxBufferedChunks: opts.maxBufferedChunks,
+          maxFragments: opts.maxFragments,
+          maxPayload: opts.maxPayload,
+          skipUTF8Validation: opts.skipUTF8Validation
+        });
+      });
+      if (opts.finishRequest) {
+        opts.finishRequest(req, websocket);
+      } else {
+        req.end();
+      }
+    }
+    function emitErrorAndClose(websocket, err) {
+      websocket._readyState = WebSocket2.CLOSING;
+      websocket._errorEmitted = true;
+      websocket.emit("error", err);
+      websocket.emitClose();
+    }
+    function netConnect(options) {
+      options.path = options.socketPath;
+      return net.connect(options);
+    }
+    function tlsConnect(options) {
+      options.path = void 0;
+      if (!options.servername && options.servername !== "") {
+        options.servername = net.isIP(options.host) ? "" : options.host;
+      }
+      return tls.connect(options);
+    }
+    function abortHandshake(websocket, stream, message) {
+      websocket._readyState = WebSocket2.CLOSING;
+      const err = new Error(message);
+      Error.captureStackTrace(err, abortHandshake);
+      if (stream.setHeader) {
+        stream[kAborted] = true;
+        stream.abort();
+        if (stream.socket && !stream.socket.destroyed) {
+          stream.socket.destroy();
+        }
+        process.nextTick(emitErrorAndClose, websocket, err);
+      } else {
+        stream.destroy(err);
+        stream.once("error", websocket.emit.bind(websocket, "error"));
+        stream.once("close", websocket.emitClose.bind(websocket));
+      }
+    }
+    function sendAfterClose(websocket, data, cb) {
+      if (data) {
+        const length = isBlob(data) ? data.size : toBuffer(data).length;
+        if (websocket._socket) websocket._sender._bufferedBytes += length;
+        else websocket._bufferedAmount += length;
+      }
+      if (cb) {
+        const err = new Error(
+          `WebSocket is not open: readyState ${websocket.readyState} (${readyStates[websocket.readyState]})`
+        );
+        process.nextTick(cb, err);
+      }
+    }
+    function receiverOnConclude(code, reason) {
+      const websocket = this[kWebSocket];
+      websocket._closeFrameReceived = true;
+      websocket._closeMessage = reason;
+      websocket._closeCode = code;
+      if (websocket._socket[kWebSocket] === void 0) return;
+      websocket._socket.removeListener("data", socketOnData);
+      process.nextTick(resume, websocket._socket);
+      if (code === 1005) websocket.close();
+      else websocket.close(code, reason);
+    }
+    function receiverOnDrain() {
+      const websocket = this[kWebSocket];
+      if (!websocket.isPaused) websocket._socket.resume();
+    }
+    function receiverOnError(err) {
+      const websocket = this[kWebSocket];
+      if (websocket._socket[kWebSocket] !== void 0) {
+        websocket._socket.removeListener("data", socketOnData);
+        process.nextTick(resume, websocket._socket);
+        websocket.close(err[kStatusCode]);
+      }
+      if (!websocket._errorEmitted) {
+        websocket._errorEmitted = true;
+        websocket.emit("error", err);
+      }
+    }
+    function receiverOnFinish() {
+      this[kWebSocket].emitClose();
+    }
+    function receiverOnMessage(data, isBinary) {
+      this[kWebSocket].emit("message", data, isBinary);
+    }
+    function receiverOnPing(data) {
+      const websocket = this[kWebSocket];
+      if (websocket._autoPong) websocket.pong(data, !this._isServer, NOOP);
+      websocket.emit("ping", data);
+    }
+    function receiverOnPong(data) {
+      this[kWebSocket].emit("pong", data);
+    }
+    function resume(stream) {
+      stream.resume();
+    }
+    function senderOnError(err) {
+      const websocket = this[kWebSocket];
+      if (websocket.readyState === WebSocket2.CLOSED) return;
+      if (websocket.readyState === WebSocket2.OPEN) {
+        websocket._readyState = WebSocket2.CLOSING;
+        setCloseTimer(websocket);
+      }
+      this._socket.end();
+      if (!websocket._errorEmitted) {
+        websocket._errorEmitted = true;
+        websocket.emit("error", err);
+      }
+    }
+    function setCloseTimer(websocket) {
+      websocket._closeTimer = setTimeout(
+        websocket._socket.destroy.bind(websocket._socket),
+        websocket._closeTimeout
+      );
+    }
+    function socketOnClose() {
+      const websocket = this[kWebSocket];
+      this.removeListener("close", socketOnClose);
+      this.removeListener("data", socketOnData);
+      this.removeListener("end", socketOnEnd);
+      websocket._readyState = WebSocket2.CLOSING;
+      if (!this._readableState.endEmitted && !websocket._closeFrameReceived && !websocket._receiver._writableState.errorEmitted && this._readableState.length !== 0) {
+        const chunk = this.read(this._readableState.length);
+        websocket._receiver.write(chunk);
+      }
+      websocket._receiver.end();
+      this[kWebSocket] = void 0;
+      clearTimeout(websocket._closeTimer);
+      if (websocket._receiver._writableState.finished || websocket._receiver._writableState.errorEmitted) {
+        websocket.emitClose();
+      } else {
+        websocket._receiver.on("error", receiverOnFinish);
+        websocket._receiver.on("finish", receiverOnFinish);
+      }
+    }
+    function socketOnData(chunk) {
+      if (!this[kWebSocket]._receiver.write(chunk)) {
+        this.pause();
+      }
+    }
+    function socketOnEnd() {
+      const websocket = this[kWebSocket];
+      websocket._readyState = WebSocket2.CLOSING;
+      websocket._receiver.end();
+      this.end();
+    }
+    function socketOnError() {
+      const websocket = this[kWebSocket];
+      this.removeListener("error", socketOnError);
+      this.on("error", NOOP);
+      if (websocket) {
+        websocket._readyState = WebSocket2.CLOSING;
+        this.destroy();
+      }
+    }
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/stream.js
+var require_stream = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/stream.js"(exports, module) {
+    "use strict";
+    var WebSocket2 = require_websocket();
+    var { Duplex } = __require("stream");
+    function emitClose(stream) {
+      stream.emit("close");
+    }
+    function duplexOnEnd() {
+      if (!this.destroyed && this._writableState.finished) {
+        this.destroy();
+      }
+    }
+    function duplexOnError(err) {
+      this.removeListener("error", duplexOnError);
+      this.destroy();
+      if (this.listenerCount("error") === 0) {
+        this.emit("error", err);
+      }
+    }
+    function createWebSocketStream2(ws, options) {
+      let terminateOnDestroy = true;
+      const duplex = new Duplex({
+        ...options,
+        autoDestroy: false,
+        emitClose: false,
+        objectMode: false,
+        writableObjectMode: false
+      });
+      ws.on("message", function message(msg, isBinary) {
+        const data = !isBinary && duplex._readableState.objectMode ? msg.toString() : msg;
+        if (!duplex.push(data)) ws.pause();
+      });
+      ws.once("error", function error62(err) {
+        if (duplex.destroyed) return;
+        terminateOnDestroy = false;
+        duplex.destroy(err);
+      });
+      ws.once("close", function close() {
+        if (duplex.destroyed) return;
+        duplex.push(null);
+      });
+      duplex._destroy = function(err, callback) {
+        if (ws.readyState === ws.CLOSED) {
+          callback(err);
+          process.nextTick(emitClose, duplex);
+          return;
+        }
+        let called = false;
+        ws.once("error", function error62(err2) {
+          called = true;
+          callback(err2);
+        });
+        ws.once("close", function close() {
+          if (!called) callback(err);
+          process.nextTick(emitClose, duplex);
+        });
+        if (terminateOnDestroy) ws.terminate();
+      };
+      duplex._final = function(callback) {
+        if (ws.readyState === ws.CONNECTING) {
+          ws.once("open", function open4() {
+            duplex._final(callback);
+          });
+          return;
+        }
+        if (ws._socket === null) return;
+        if (ws._socket._writableState.finished) {
+          callback();
+          if (duplex._readableState.endEmitted) duplex.destroy();
+        } else {
+          ws._socket.once("finish", function finish() {
+            callback();
+          });
+          ws.close();
+        }
+      };
+      duplex._read = function() {
+        if (ws.isPaused) ws.resume();
+      };
+      duplex._write = function(chunk, encoding, callback) {
+        if (ws.readyState === ws.CONNECTING) {
+          ws.once("open", function open4() {
+            duplex._write(chunk, encoding, callback);
+          });
+          return;
+        }
+        ws.send(chunk, callback);
+      };
+      duplex.on("end", duplexOnEnd);
+      duplex.on("error", duplexOnError);
+      return duplex;
+    }
+    module.exports = createWebSocketStream2;
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/subprotocol.js
+var require_subprotocol = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/subprotocol.js"(exports, module) {
+    "use strict";
+    var { tokenChars } = require_validation2();
+    function parse3(header) {
+      const protocols = /* @__PURE__ */ new Set();
+      let start = -1;
+      let end = -1;
+      let i = 0;
+      for (i; i < header.length; i++) {
+        const code = header.charCodeAt(i);
+        if (end === -1 && tokenChars[code] === 1) {
+          if (start === -1) start = i;
+        } else if (i !== 0 && (code === 32 || code === 9)) {
+          if (end === -1 && start !== -1) end = i;
+        } else if (code === 44) {
+          if (start === -1) {
+            throw new SyntaxError(`Unexpected character at index ${i}`);
+          }
+          if (end === -1) end = i;
+          const protocol2 = header.slice(start, end);
+          if (protocols.has(protocol2)) {
+            throw new SyntaxError(`The "${protocol2}" subprotocol is duplicated`);
+          }
+          protocols.add(protocol2);
+          start = end = -1;
+        } else {
+          throw new SyntaxError(`Unexpected character at index ${i}`);
+        }
+      }
+      if (start === -1 || end !== -1) {
+        throw new SyntaxError("Unexpected end of input");
+      }
+      const protocol = header.slice(start, i);
+      if (protocols.has(protocol)) {
+        throw new SyntaxError(`The "${protocol}" subprotocol is duplicated`);
+      }
+      protocols.add(protocol);
+      return protocols;
+    }
+    module.exports = { parse: parse3 };
+  }
+});
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/websocket-server.js
+var require_websocket_server = __commonJS({
+  "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/websocket-server.js"(exports, module) {
+    "use strict";
+    var EventEmitter = __require("events");
+    var http = __require("http");
+    var { Duplex } = __require("stream");
+    var { createHash: createHash5 } = __require("crypto");
+    var extension2 = require_extension();
+    var PerMessageDeflate2 = require_permessage_deflate();
+    var subprotocol2 = require_subprotocol();
+    var WebSocket2 = require_websocket();
+    var { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants();
+    var keyRegex = /^[+/0-9A-Za-z]{22}==$/;
+    var RUNNING = 0;
+    var CLOSING = 1;
+    var CLOSED = 2;
+    var WebSocketServer2 = class extends EventEmitter {
+      /**
+       * Create a `WebSocketServer` instance.
+       *
+       * @param {Object} options Configuration options
+       * @param {Boolean} [options.allowSynchronousEvents=true] Specifies whether
+       *     any of the `'message'`, `'ping'`, and `'pong'` events can be emitted
+       *     multiple times in the same tick
+       * @param {Boolean} [options.autoPong=true] Specifies whether or not to
+       *     automatically send a pong in response to a ping
+       * @param {Number} [options.backlog=511] The maximum length of the queue of
+       *     pending connections
+       * @param {Boolean} [options.clientTracking=true] Specifies whether or not to
+       *     track clients
+       * @param {Number} [options.closeTimeout=30000] Duration in milliseconds to
+       *     wait for the closing handshake to finish after `websocket.close()` is
+       *     called
+       * @param {Function} [options.handleProtocols] A hook to handle protocols
+       * @param {String} [options.host] The hostname where to bind the server
+       * @param {Number} [options.maxBufferedChunks=262144] The maximum number of
+       *     buffered data chunks
+       * @param {Number} [options.maxFragments=16384] The maximum number of message
+       *     fragments
+       * @param {Number} [options.maxPayload=104857600] The maximum allowed message
+       *     size
+       * @param {Boolean} [options.noServer=false] Enable no server mode
+       * @param {String} [options.path] Accept only connections matching this path
+       * @param {(Boolean|Object)} [options.perMessageDeflate=false] Enable/disable
+       *     permessage-deflate
+       * @param {Number} [options.port] The port where to bind the server
+       * @param {(http.Server|https.Server)} [options.server] A pre-created HTTP/S
+       *     server to use
+       * @param {Boolean} [options.skipUTF8Validation=false] Specifies whether or
+       *     not to skip UTF-8 validation for text and close messages
+       * @param {Function} [options.verifyClient] A hook to reject connections
+       * @param {Function} [options.WebSocket=WebSocket] Specifies the `WebSocket`
+       *     class to use. It must be the `WebSocket` class or class that extends it
+       * @param {Function} [callback] A listener for the `listening` event
+       */
+      constructor(options, callback) {
+        super();
+        options = {
+          allowSynchronousEvents: true,
+          autoPong: true,
+          maxBufferedChunks: 256 * 1024,
+          maxFragments: 16 * 1024,
+          maxPayload: 100 * 1024 * 1024,
+          skipUTF8Validation: false,
+          perMessageDeflate: false,
+          handleProtocols: null,
+          clientTracking: true,
+          closeTimeout: CLOSE_TIMEOUT,
+          verifyClient: null,
+          noServer: false,
+          backlog: null,
+          // use default (511 as implemented in net.js)
+          server: null,
+          host: null,
+          path: null,
+          port: null,
+          WebSocket: WebSocket2,
+          ...options
+        };
+        if (options.port == null && !options.server && !options.noServer || options.port != null && (options.server || options.noServer) || options.server && options.noServer) {
+          throw new TypeError(
+            'One and only one of the "port", "server", or "noServer" options must be specified'
+          );
+        }
+        if (options.port != null) {
+          this._server = http.createServer((req, res) => {
+            const body = http.STATUS_CODES[426];
+            res.writeHead(426, {
+              "Content-Length": body.length,
+              "Content-Type": "text/plain"
+            });
+            res.end(body);
+          });
+          this._server.listen(
+            options.port,
+            options.host,
+            options.backlog,
+            callback
+          );
+        } else if (options.server) {
+          this._server = options.server;
+        }
+        if (this._server) {
+          const emitConnection = this.emit.bind(this, "connection");
+          this._removeListeners = addListeners(this._server, {
+            listening: this.emit.bind(this, "listening"),
+            error: this.emit.bind(this, "error"),
+            upgrade: (req, socket, head) => {
+              this.handleUpgrade(req, socket, head, emitConnection);
+            }
+          });
+        }
+        if (options.perMessageDeflate === true) options.perMessageDeflate = {};
+        if (options.clientTracking) {
+          this.clients = /* @__PURE__ */ new Set();
+          this._shouldEmitClose = false;
+        }
+        this.options = options;
+        this._state = RUNNING;
+      }
+      /**
+       * Returns the bound address, the address family name, and port of the server
+       * as reported by the operating system if listening on an IP socket.
+       * If the server is listening on a pipe or UNIX domain socket, the name is
+       * returned as a string.
+       *
+       * @return {(Object|String|null)} The address of the server
+       * @public
+       */
+      address() {
+        if (this.options.noServer) {
+          throw new Error('The server is operating in "noServer" mode');
+        }
+        if (!this._server) return null;
+        return this._server.address();
+      }
+      /**
+       * Stop the server from accepting new connections and emit the `'close'` event
+       * when all existing connections are closed.
+       *
+       * @param {Function} [cb] A one-time listener for the `'close'` event
+       * @public
+       */
+      close(cb) {
+        if (this._state === CLOSED) {
+          if (cb) {
+            this.once("close", () => {
+              cb(new Error("The server is not running"));
+            });
+          }
+          process.nextTick(emitClose, this);
+          return;
+        }
+        if (cb) this.once("close", cb);
+        if (this._state === CLOSING) return;
+        this._state = CLOSING;
+        if (this.options.noServer || this.options.server) {
+          if (this._server) {
+            this._removeListeners();
+            this._removeListeners = this._server = null;
+          }
+          if (this.clients) {
+            if (!this.clients.size) {
+              process.nextTick(emitClose, this);
+            } else {
+              this._shouldEmitClose = true;
+            }
+          } else {
+            process.nextTick(emitClose, this);
+          }
+        } else {
+          const server = this._server;
+          this._removeListeners();
+          this._removeListeners = this._server = null;
+          server.close(() => {
+            emitClose(this);
+          });
+        }
+      }
+      /**
+       * See if a given request should be handled by this server instance.
+       *
+       * @param {http.IncomingMessage} req Request object to inspect
+       * @return {Boolean} `true` if the request is valid, else `false`
+       * @public
+       */
+      shouldHandle(req) {
+        if (this.options.path) {
+          const index = req.url.indexOf("?");
+          const pathname = index !== -1 ? req.url.slice(0, index) : req.url;
+          if (pathname !== this.options.path) return false;
+        }
+        return true;
+      }
+      /**
+       * Handle a HTTP Upgrade request.
+       *
+       * @param {http.IncomingMessage} req The request object
+       * @param {Duplex} socket The network socket between the server and client
+       * @param {Buffer} head The first packet of the upgraded stream
+       * @param {Function} cb Callback
+       * @public
+       */
+      handleUpgrade(req, socket, head, cb) {
+        socket.on("error", socketOnError);
+        const key = req.headers["sec-websocket-key"];
+        const upgrade = req.headers.upgrade;
+        const version2 = +req.headers["sec-websocket-version"];
+        if (req.method !== "GET") {
+          const message = "Invalid HTTP method";
+          abortHandshakeOrEmitwsClientError(this, req, socket, 405, message);
+          return;
+        }
+        if (upgrade === void 0 || upgrade.toLowerCase() !== "websocket") {
+          const message = "Invalid Upgrade header";
+          abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
+          return;
+        }
+        if (key === void 0 || !keyRegex.test(key)) {
+          const message = "Missing or invalid Sec-WebSocket-Key header";
+          abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
+          return;
+        }
+        if (version2 !== 13 && version2 !== 8) {
+          const message = "Missing or invalid Sec-WebSocket-Version header";
+          abortHandshakeOrEmitwsClientError(this, req, socket, 400, message, {
+            "Sec-WebSocket-Version": "13, 8"
+          });
+          return;
+        }
+        if (!this.shouldHandle(req)) {
+          abortHandshake(socket, 400);
+          return;
+        }
+        const secWebSocketProtocol = req.headers["sec-websocket-protocol"];
+        let protocols = /* @__PURE__ */ new Set();
+        if (secWebSocketProtocol !== void 0) {
+          try {
+            protocols = subprotocol2.parse(secWebSocketProtocol);
+          } catch (err) {
+            const message = "Invalid Sec-WebSocket-Protocol header";
+            abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
+            return;
+          }
+        }
+        const secWebSocketExtensions = req.headers["sec-websocket-extensions"];
+        const extensions = {};
+        if (this.options.perMessageDeflate && secWebSocketExtensions !== void 0) {
+          const perMessageDeflate = new PerMessageDeflate2({
+            ...this.options.perMessageDeflate,
+            isServer: true,
+            maxPayload: this.options.maxPayload
+          });
+          try {
+            const offers = extension2.parse(secWebSocketExtensions);
+            if (offers[PerMessageDeflate2.extensionName]) {
+              perMessageDeflate.accept(offers[PerMessageDeflate2.extensionName]);
+              extensions[PerMessageDeflate2.extensionName] = perMessageDeflate;
+            }
+          } catch (err) {
+            const message = "Invalid or unacceptable Sec-WebSocket-Extensions header";
+            abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
+            return;
+          }
+        }
+        if (this.options.verifyClient) {
+          const info = {
+            origin: req.headers[`${version2 === 8 ? "sec-websocket-origin" : "origin"}`],
+            secure: !!(req.socket.authorized || req.socket.encrypted),
+            req
+          };
+          if (this.options.verifyClient.length === 2) {
+            this.options.verifyClient(info, (verified, code, message, headers) => {
+              if (!verified) {
+                return abortHandshake(socket, code || 401, message, headers);
+              }
+              this.completeUpgrade(
+                extensions,
+                key,
+                protocols,
+                req,
+                socket,
+                head,
+                cb
+              );
+            });
+            return;
+          }
+          if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
+        }
+        this.completeUpgrade(extensions, key, protocols, req, socket, head, cb);
+      }
+      /**
+       * Upgrade the connection to WebSocket.
+       *
+       * @param {Object} extensions The accepted extensions
+       * @param {String} key The value of the `Sec-WebSocket-Key` header
+       * @param {Set} protocols The subprotocols
+       * @param {http.IncomingMessage} req The request object
+       * @param {Duplex} socket The network socket between the server and client
+       * @param {Buffer} head The first packet of the upgraded stream
+       * @param {Function} cb Callback
+       * @throws {Error} If called more than once with the same socket
+       * @private
+       */
+      completeUpgrade(extensions, key, protocols, req, socket, head, cb) {
+        if (!socket.readable || !socket.writable) return socket.destroy();
+        if (socket[kWebSocket]) {
+          throw new Error(
+            "server.handleUpgrade() was called more than once with the same socket, possibly due to a misconfiguration"
+          );
+        }
+        if (this._state > RUNNING) return abortHandshake(socket, 503);
+        const digest4 = createHash5("sha1").update(key + GUID).digest("base64");
+        const headers = [
+          "HTTP/1.1 101 Switching Protocols",
+          "Upgrade: websocket",
+          "Connection: Upgrade",
+          `Sec-WebSocket-Accept: ${digest4}`
+        ];
+        const ws = new this.options.WebSocket(null, void 0, this.options);
+        if (protocols.size) {
+          const protocol = this.options.handleProtocols ? this.options.handleProtocols(protocols, req) : protocols.values().next().value;
+          if (protocol) {
+            headers.push(`Sec-WebSocket-Protocol: ${protocol}`);
+            ws._protocol = protocol;
+          }
+        }
+        if (extensions[PerMessageDeflate2.extensionName]) {
+          const params = extensions[PerMessageDeflate2.extensionName].params;
+          const value = extension2.format({
+            [PerMessageDeflate2.extensionName]: [params]
+          });
+          headers.push(`Sec-WebSocket-Extensions: ${value}`);
+          ws._extensions = extensions;
+        }
+        this.emit("headers", headers, req);
+        socket.write(headers.concat("\r\n").join("\r\n"));
+        socket.removeListener("error", socketOnError);
+        ws.setSocket(socket, head, {
+          allowSynchronousEvents: this.options.allowSynchronousEvents,
+          maxBufferedChunks: this.options.maxBufferedChunks,
+          maxFragments: this.options.maxFragments,
+          maxPayload: this.options.maxPayload,
+          skipUTF8Validation: this.options.skipUTF8Validation
+        });
+        if (this.clients) {
+          this.clients.add(ws);
+          ws.on("close", () => {
+            this.clients.delete(ws);
+            if (this._shouldEmitClose && !this.clients.size) {
+              process.nextTick(emitClose, this);
+            }
+          });
+        }
+        cb(ws, req);
+      }
+    };
+    module.exports = WebSocketServer2;
+    function addListeners(server, map2) {
+      for (const event of Object.keys(map2)) server.on(event, map2[event]);
+      return function removeListeners() {
+        for (const event of Object.keys(map2)) {
+          server.removeListener(event, map2[event]);
+        }
+      };
+    }
+    function emitClose(server) {
+      server._state = CLOSED;
+      server.emit("close");
+    }
+    function socketOnError() {
+      this.destroy();
+    }
+    function abortHandshake(socket, code, message, headers) {
+      message = message || http.STATUS_CODES[code];
+      headers = {
+        Connection: "close",
+        "Content-Type": "text/html",
+        "Content-Length": Buffer.byteLength(message),
+        ...headers
+      };
+      socket.once("finish", socket.destroy);
+      socket.end(
+        `HTTP/1.1 ${code} ${http.STATUS_CODES[code]}\r
+` + Object.keys(headers).map((h) => `${h}: ${headers[h]}`).join("\r\n") + "\r\n\r\n" + message
+      );
+    }
+    function abortHandshakeOrEmitwsClientError(server, req, socket, code, message, headers) {
+      if (server.listenerCount("wsClientError")) {
+        const err = new Error(message);
+        Error.captureStackTrace(err, abortHandshakeOrEmitwsClientError);
+        server.emit("wsClientError", err, socket, req);
+      } else {
+        abortHandshake(socket, code, message, headers);
+      }
+    }
+  }
+});
+
 // apps/codex-plugin/src/testing-client.mjs
-import { readFile as readFile3 } from "node:fs/promises";
+import { readFile as readFile2 } from "node:fs/promises";
 import { createRequire as createRequire2 } from "node:module";
-import { dirname as dirname3, join as join5 } from "node:path";
+import { dirname as dirname2, join as join5 } from "node:path";
+import { text as text3 } from "node:stream/consumers";
 import { pathToFileURL as pathToFileURL2 } from "node:url";
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
@@ -8728,14 +12412,14 @@ function codePointLength(str) {
   const units = str.length;
   if (!highSurrogate.test(str))
     return units;
-  let count = units;
+  let count3 = units;
   for (let i = 0; i < units - 1; i++) {
     if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
-      count--;
+      count3--;
       i++;
     }
   }
-  return count;
+  return count3;
 }
 function getLengthableOrigin(input2) {
   if (Array.isArray(input2))
@@ -11119,56 +14803,56 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     const syms = normalized.symbolKeys;
     const doc = new Doc(["payload", "ctx"], { shape, inst, memo: memo2, syms });
     const parseStr = (k) => `shape[${k}]._zod.run({ value: input[${k}], issues: [] }, ctx)`;
-    const prefixStr = (id, k) => `
-          let ${id}_ab = false;
-          for (let i = 0; i < ${id}.issues.length; i++) {
-            const iss = ${id}.issues[i];
+    const prefixStr = (id2, k) => `
+          let ${id2}_ab = false;
+          for (let i = 0; i < ${id2}.issues.length; i++) {
+            const iss = ${id2}.issues[i];
             iss.path = iss.path ? [${k}, ...iss.path] : [${k}];
             payload.issues.push(iss);
-            if (iss.continue !== true) ${id}_ab = true;
+            if (iss.continue !== true) ${id2}_ab = true;
           }
-          if (${id}_ab && ctx && ctx.abortEarly) {
+          if (${id2}_ab && ctx && ctx.abortEarly) {
             payload.value = newResult;
             return payload;
           }`;
     doc.write(`const input = payload.value;`);
-    const ids = /* @__PURE__ */ Object.create(null);
+    const ids2 = /* @__PURE__ */ Object.create(null);
     let counter = 0;
     for (const key of normalized.allKeys) {
-      ids[key] = `key_${counter++}`;
+      ids2[key] = `key_${counter++}`;
     }
     doc.write(memo2 ? `const newResult = memo.alloc(inst, payload, {}, ctx);` : `const newResult = {};`);
     for (const key of normalized.allKeys) {
       if (key === "__proto__")
         continue;
-      const id = ids[key];
+      const id2 = ids2[key];
       const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : esc(key);
       const isPresent = `${k} in input`;
       const schema = shape[key];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
-      doc.write(`const ${id} = ${parseStr(k)};`);
+      doc.write(`const ${id2} = ${parseStr(k)};`);
       if (isOptionalIn && isOptionalOut) {
-        const assign = optin === "optional" ? `${id}_present` : `${id}.value !== undefined || ${id}_present`;
+        const assign = optin === "optional" ? `${id2}_present` : `${id2}.value !== undefined || ${id2}_present`;
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (!${id}.issues.length || ${id}_present) {
-          if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (!${id2}.issues.length || ${id2}_present) {
+          if (${id2}.issues.length) {${prefixStr(id2, k)}
           }
 
           if (${assign}) {
-            newResult[${k}] = ${id}.value;
+            newResult[${k}] = ${id2}.value;
           }
         }
 
       `);
       } else if (!isOptionalIn) {
         doc.write(`
-        const ${id}_present = ${isPresent};
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        const ${id2}_present = ${isPresent};
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
-        if (!${id}_present && !${id}.issues.length) {
+        if (!${id2}_present && !${id2}.issues.length) {
           payload.issues.push({
             code: "invalid_type",
             expected: "nonoptional",
@@ -11181,22 +14865,22 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
           }
         }
 
-        if (${id}_present) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}_present) {
+          newResult[${k}] = ${id2}.value;
         }
 
       `);
       } else {
         doc.write(`
-        if (${id}.issues.length) {${prefixStr(id, k)}
+        if (${id2}.issues.length) {${prefixStr(id2, k)}
         }
       `);
         if (optin === "defaulted") {
-          doc.write(`newResult[${k}] = ${id}.value;`);
+          doc.write(`newResult[${k}] = ${id2}.value;`);
         } else {
           doc.write(`
-        if (${id}.value !== undefined || ${isPresent}) {
-          newResult[${k}] = ${id}.value;
+        if (${id2}.value !== undefined || ${isPresent}) {
+          newResult[${k}] = ${id2}.value;
         }
       `);
         }
@@ -13118,8 +16802,8 @@ function az_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
-function getBelarusianPlural(count, one, few, many) {
-  const absCount = Math.abs(count);
+function getBelarusianPlural(count3, one, few, many) {
+  const absCount = Math.abs(count3);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -15766,8 +19450,8 @@ function hu_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
-function getArmenianPlural(count, one, many) {
-  return Math.abs(count) === 1 ? one : many;
+function getArmenianPlural(count3, one, many) {
+  return Math.abs(count3) === 1 ? one : many;
 }
 function withDefiniteArticle(word) {
   if (!word)
@@ -16851,8 +20535,8 @@ function ko_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
-var capitalizeFirstCharacter = (text) => {
-  return text.charAt(0).toUpperCase() + text.slice(1);
+var capitalizeFirstCharacter = (text4) => {
+  return text4.charAt(0).toUpperCase() + text4.slice(1);
 };
 function getUnitTypeFromNumber(number4) {
   const abs = Math.abs(number4);
@@ -18505,8 +22189,8 @@ function ro_default() {
 }
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
-function getRussianPlural(count, one, few, many) {
-  const absCount = Math.abs(count);
+function getRussianPlural(count3, one, few, many) {
+  const absCount = Math.abs(count3);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
@@ -23224,26 +26908,26 @@ function extractDefs(ctx, schema) {
     return;
   const idToSchema = /* @__PURE__ */ new Map();
   for (const entry of ctx.seen.entries()) {
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
-      const existing = idToSchema.get(id);
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
+      const existing = idToSchema.get(id2);
       if (existing && existing !== entry[0]) {
-        throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+        throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
       }
-      idToSchema.set(id, entry[0]);
+      idToSchema.set(id2, entry[0]);
     }
   }
   const makeURI = (entry) => {
     const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
     if (ctx.external) {
       const externalId = ctx.external.registry.get(entry[0])?.id;
-      const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+      const uriGenerator = ctx.external.uri ?? ((id3) => id3);
       if (externalId) {
         return { ref: uriGenerator(externalId) };
       }
-      const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-      entry[1].defId = id;
-      return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id)}` };
+      const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+      entry[1].defId = id2;
+      return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${encodeJSONPointerSegment(id2)}` };
     }
     const uriPrefix = `#`;
     const defUriPrefix = `${uriPrefix}/${defsSegment}/`;
@@ -23291,8 +26975,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         continue;
       }
     }
-    const id = ctx.metadataRegistry.get(entry[0])?.id;
-    if (id) {
+    const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+    if (id2) {
       extractToDef(entry);
       continue;
     }
@@ -23525,10 +27209,10 @@ function finalize(ctx, schema) {
   } else {
   }
   if (ctx.external?.uri) {
-    const id = ctx.external.registry.get(schema)?.id;
-    if (!id)
+    const id2 = ctx.external.registry.get(schema)?.id;
+    if (!id2)
       throw new Error("Schema is missing an `id` property");
-    result.$id = ctx.external.uri(id);
+    result.$id = ctx.external.uri(id2);
   }
   assignProps(result, root2.defId ? root2.schema : root2.def ?? root2.schema);
   const rootMetaId = ctx.metadataRegistry.get(schema)?.id;
@@ -24134,7 +27818,7 @@ function stringifyKeyNames(bySchema, json2, visited) {
   const values = json2.enum ?? (json2.const !== void 0 ? [json2.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
     return json2;
-  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id, ...rest } = json2;
+  const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, format, id: id2, ...rest } = json2;
   if (rest.enum)
     rest.enum = rest.enum.map((v) => typeof v === "number" ? String(v) : v);
   else if (typeof rest.const === "number")
@@ -24154,8 +27838,8 @@ function rewriteKeyNames(ctx) {
       bySchema.set(entry.schema, entry);
   }
   const rewrites = /* @__PURE__ */ new Map();
-  for (const record2 of pendingRecords.get(ctx) ?? []) {
-    const seen = ctx.seen.get(record2);
+  for (const record5 of pendingRecords.get(ctx) ?? []) {
+    const seen = ctx.seen.get(record5);
     const names = (seen?.def ?? seen?.schema)?.propertyNames;
     if (!names || names === true || rewrites.has(names))
       continue;
@@ -29121,8 +32805,8 @@ var Protocol = class {
     this._taskStore = _options?.taskStore;
     this._taskMessageQueue = _options?.taskMessageQueue;
     if (this._taskStore) {
-      this.setRequestHandler(GetTaskRequestSchema, async (request2, extra) => {
-        const task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
+      this.setRequestHandler(GetTaskRequestSchema, async (request, extra) => {
+        const task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
         if (!task) {
           throw new McpError(ErrorCode.InvalidParams, "Failed to retrieve task: Task not found");
         }
@@ -29130,9 +32814,9 @@ var Protocol = class {
           ...task
         };
       });
-      this.setRequestHandler(GetTaskPayloadRequestSchema, async (request2, extra) => {
+      this.setRequestHandler(GetTaskPayloadRequestSchema, async (request, extra) => {
         const handleTaskResult = async () => {
-          const taskId = request2.params.taskId;
+          const taskId = request.params.taskId;
           if (!await this._taskStore.getTask(taskId, extra.sessionId)) {
             throw new McpError(ErrorCode.InvalidParams, `Task not found: ${taskId}`);
           }
@@ -29186,9 +32870,9 @@ var Protocol = class {
         };
         return await handleTaskResult();
       });
-      this.setRequestHandler(ListTasksRequestSchema, async (request2, extra) => {
+      this.setRequestHandler(ListTasksRequestSchema, async (request, extra) => {
         try {
-          const { tasks, nextCursor } = await this._taskStore.listTasks(request2.params?.cursor, extra.sessionId);
+          const { tasks, nextCursor } = await this._taskStore.listTasks(request.params?.cursor, extra.sessionId);
           return {
             tasks,
             nextCursor,
@@ -29198,20 +32882,20 @@ var Protocol = class {
           throw new McpError(ErrorCode.InvalidParams, `Failed to list tasks: ${error62 instanceof Error ? error62.message : String(error62)}`);
         }
       });
-      this.setRequestHandler(CancelTaskRequestSchema, async (request2, extra) => {
+      this.setRequestHandler(CancelTaskRequestSchema, async (request, extra) => {
         try {
-          const task = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
+          const task = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
           if (!task) {
-            throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request2.params.taskId}`);
+            throw new McpError(ErrorCode.InvalidParams, `Task not found: ${request.params.taskId}`);
           }
           if (isTerminal(task.status)) {
             throw new McpError(ErrorCode.InvalidParams, `Cannot cancel task in terminal status: ${task.status}`);
           }
-          await this._taskStore.updateTaskStatus(request2.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId);
-          this._clearTaskQueue(request2.params.taskId, extra.sessionId);
-          const cancelledTask = await this._taskStore.getTask(request2.params.taskId, extra.sessionId);
+          await this._taskStore.updateTaskStatus(request.params.taskId, "cancelled", "Client cancelled task execution.", extra.sessionId);
+          this._clearTaskQueue(request.params.taskId, extra.sessionId);
+          const cancelledTask = await this._taskStore.getTask(request.params.taskId, extra.sessionId);
           if (!cancelledTask) {
-            throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request2.params.taskId}`);
+            throw new McpError(ErrorCode.InvalidParams, `Task not found after cancellation: ${request.params.taskId}`);
           }
           return {
             _meta: {},
@@ -29332,10 +33016,10 @@ var Protocol = class {
     }
     Promise.resolve().then(() => handler(notification)).catch((error62) => this._onerror(new Error(`Uncaught error in notification handler: ${error62}`)));
   }
-  _onrequest(request2, extra) {
-    const handler = this._requestHandlers.get(request2.method) ?? this.fallbackRequestHandler;
+  _onrequest(request, extra) {
+    const handler = this._requestHandlers.get(request.method) ?? this.fallbackRequestHandler;
     const capturedTransport = this._transport;
-    const relatedTaskId = request2.params?._meta?.[RELATED_TASK_META_KEY]?.taskId;
+    const relatedTaskId = request.params?._meta?.[RELATED_TASK_META_KEY]?.taskId;
     const sessionId = capturedTransport?.sessionId;
     const store = this._taskStore;
     let relatedTaskFound = true;
@@ -29352,7 +33036,7 @@ var Protocol = class {
     if (handler === void 0) {
       const errorResponse = {
         jsonrpc: "2.0",
-        id: request2.id,
+        id: request.id,
         error: {
           code: ErrorCode.MethodNotFound,
           message: "Method not found"
@@ -29373,17 +33057,17 @@ var Protocol = class {
       return;
     }
     const abortController = new AbortController();
-    this._requestHandlerAbortControllers.set(request2.id, abortController);
-    const taskCreationParams = isTaskAugmentedRequestParams(request2.params) ? request2.params.task : void 0;
-    const taskStore = this._taskStore ? this.requestTaskStore(request2, capturedTransport?.sessionId) : void 0;
+    this._requestHandlerAbortControllers.set(request.id, abortController);
+    const taskCreationParams = isTaskAugmentedRequestParams(request.params) ? request.params.task : void 0;
+    const taskStore = this._taskStore ? this.requestTaskStore(request, capturedTransport?.sessionId) : void 0;
     const fullExtra = {
       signal: abortController.signal,
       sessionId: capturedTransport?.sessionId,
-      _meta: request2.params?._meta,
+      _meta: request.params?._meta,
       sendNotification: async (notification) => {
         if (abortController.signal.aborted)
           return;
-        const notificationOptions = { relatedRequestId: request2.id };
+        const notificationOptions = { relatedRequestId: request.id };
         if (relatedTaskId) {
           notificationOptions.relatedTask = { taskId: relatedTaskId };
         }
@@ -29393,7 +33077,7 @@ var Protocol = class {
         if (abortController.signal.aborted) {
           throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
         }
-        const requestOptions = { ...options, relatedRequestId: request2.id };
+        const requestOptions = { ...options, relatedRequestId: request.id };
         if (relatedTaskId && !requestOptions.relatedTask) {
           requestOptions.relatedTask = { taskId: relatedTaskId };
         }
@@ -29404,7 +33088,7 @@ var Protocol = class {
         return await this.request(r, resultSchema, requestOptions);
       },
       authInfo: extra?.authInfo,
-      requestId: request2.id,
+      requestId: request.id,
       requestInfo: extra?.requestInfo,
       taskId: relatedTaskId,
       taskStore,
@@ -29417,16 +33101,16 @@ var Protocol = class {
         throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
       }
       if (taskCreationParams) {
-        this.assertTaskHandlerCapability(request2.method);
+        this.assertTaskHandlerCapability(request.method);
       }
-    }).then(() => handler(request2, fullExtra)).then(async (result) => {
+    }).then(() => handler(request, fullExtra)).then(async (result) => {
       if (abortController.signal.aborted) {
         return;
       }
       const response = {
         result,
         jsonrpc: "2.0",
-        id: request2.id
+        id: request.id
       };
       if (relatedTaskId && this._taskMessageQueue) {
         await this._enqueueTaskMessage(relatedTaskId, {
@@ -29443,7 +33127,7 @@ var Protocol = class {
       }
       const errorResponse = {
         jsonrpc: "2.0",
-        id: request2.id,
+        id: request.id,
         error: {
           code: Number.isSafeInteger(error62["code"]) ? error62["code"] : ErrorCode.InternalError,
           message: error62.message ?? "Internal error",
@@ -29460,8 +33144,8 @@ var Protocol = class {
         await capturedTransport?.send(errorResponse);
       }
     }).catch((error62) => this._onerror(new Error(`Failed to send response: ${error62}`))).finally(() => {
-      if (this._requestHandlerAbortControllers.get(request2.id) === abortController) {
-        this._requestHandlerAbortControllers.delete(request2.id);
+      if (this._requestHandlerAbortControllers.get(request.id) === abortController) {
+        this._requestHandlerAbortControllers.delete(request.id);
       }
     });
   }
@@ -29565,11 +33249,11 @@ var Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.requestStream()` to access this method.
    */
-  async *requestStream(request2, resultSchema, options) {
+  async *requestStream(request, resultSchema, options) {
     const { task } = options ?? {};
     if (!task) {
       try {
-        const result = await this.request(request2, resultSchema, options);
+        const result = await this.request(request, resultSchema, options);
         yield { type: "result", result };
       } catch (error62) {
         yield {
@@ -29581,7 +33265,7 @@ var Protocol = class {
     }
     let taskId;
     try {
-      const createResult = await this.request(request2, CreateTaskResultSchema, options);
+      const createResult = await this.request(request, CreateTaskResultSchema, options);
       if (createResult.task) {
         taskId = createResult.task.taskId;
         yield { type: "taskCreated", task: createResult.task };
@@ -29629,7 +33313,7 @@ var Protocol = class {
    *
    * Do not use this method to emit notifications! Use notification() instead.
    */
-  request(request2, resultSchema, options) {
+  request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
     return new Promise((resolve2, reject) => {
       const earlyReject = (error62) => {
@@ -29641,9 +33325,9 @@ var Protocol = class {
       }
       if (this._options?.enforceStrictCapabilities === true) {
         try {
-          this.assertCapabilityForMethod(request2.method);
+          this.assertCapabilityForMethod(request.method);
           if (task) {
-            this.assertTaskCapability(request2.method);
+            this.assertTaskCapability(request.method);
           }
         } catch (e) {
           earlyReject(e);
@@ -29653,16 +33337,16 @@ var Protocol = class {
       options?.signal?.throwIfAborted();
       const messageId = this._requestMessageId++;
       const jsonrpcRequest = {
-        ...request2,
+        ...request,
         jsonrpc: "2.0",
         id: messageId
       };
       if (options?.onprogress) {
         this._progressHandlers.set(messageId, options.onprogress);
         jsonrpcRequest.params = {
-          ...request2.params,
+          ...request.params,
           _meta: {
-            ...request2.params?._meta || {},
+            ...request.params?._meta || {},
             progressToken: messageId
           }
         };
@@ -29866,8 +33550,8 @@ var Protocol = class {
   setRequestHandler(requestSchema, handler) {
     const method = getMethodLiteral(requestSchema);
     this.assertRequestHandlerCapability(method);
-    this._requestHandlers.set(method, (request2, extra) => {
-      const parsed = parseWithCompat(requestSchema, request2);
+    this._requestHandlers.set(method, (request, extra) => {
+      const parsed = parseWithCompat(requestSchema, request);
       return Promise.resolve(handler(parsed, extra));
     });
   }
@@ -29939,8 +33623,8 @@ var Protocol = class {
    */
   async _clearTaskQueue(taskId, sessionId) {
     if (this._taskMessageQueue) {
-      const messages = await this._taskMessageQueue.dequeueAll(taskId, sessionId);
-      for (const message of messages) {
+      const messages2 = await this._taskMessageQueue.dequeueAll(taskId, sessionId);
+      for (const message of messages2) {
         if (message.type === "request" && isJSONRPCRequest(message.message)) {
           const requestId = message.message.id;
           const resolver = this._requestResolvers.get(requestId);
@@ -29983,19 +33667,19 @@ var Protocol = class {
       }, { once: true });
     });
   }
-  requestTaskStore(request2, sessionId) {
+  requestTaskStore(request, sessionId) {
     const taskStore = this._taskStore;
     if (!taskStore) {
       throw new Error("No task store configured");
     }
     return {
       createTask: async (taskParams) => {
-        if (!request2) {
+        if (!request) {
           throw new Error("No request provided");
         }
-        return await taskStore.createTask(taskParams, request2.id, {
-          method: request2.method,
-          params: request2.params
+        return await taskStore.createTask(taskParams, request.id, {
+          method: request.method,
+          params: request.params
         }, sessionId);
       },
       getTask: async (taskId) => {
@@ -30286,8 +33970,8 @@ var ExperimentalClientTasks = class {
    *
    * @experimental
    */
-  requestStream(request2, resultSchema, options) {
-    return this._client.requestStream(request2, resultSchema, options);
+  requestStream(request, resultSchema, options) {
+    return this._client.requestStream(request, resultSchema, options);
   }
 };
 
@@ -30452,8 +34136,8 @@ var Client = class extends Protocol {
     }
     const method = methodValue;
     if (method === "elicitation/create") {
-      const wrappedHandler = async (request2, extra) => {
-        const validatedRequest = safeParse2(ElicitRequestSchema, request2);
+      const wrappedHandler = async (request, extra) => {
+        const validatedRequest = safeParse2(ElicitRequestSchema, request);
         if (!validatedRequest.success) {
           const errorMessage = validatedRequest.error instanceof Error ? validatedRequest.error.message : String(validatedRequest.error);
           throw new McpError(ErrorCode.InvalidParams, `Invalid elicitation request: ${errorMessage}`);
@@ -30467,7 +34151,7 @@ var Client = class extends Protocol {
         if (params.mode === "url" && !supportsUrlMode) {
           throw new McpError(ErrorCode.InvalidParams, "Client does not support URL-mode elicitation requests");
         }
-        const result = await Promise.resolve(handler(request2, extra));
+        const result = await Promise.resolve(handler(request, extra));
         if (params.task) {
           const taskValidationResult = safeParse2(CreateTaskResultSchema, result);
           if (!taskValidationResult.success) {
@@ -30496,14 +34180,14 @@ var Client = class extends Protocol {
       return super.setRequestHandler(requestSchema, wrappedHandler);
     }
     if (method === "sampling/createMessage") {
-      const wrappedHandler = async (request2, extra) => {
-        const validatedRequest = safeParse2(CreateMessageRequestSchema, request2);
+      const wrappedHandler = async (request, extra) => {
+        const validatedRequest = safeParse2(CreateMessageRequestSchema, request);
         if (!validatedRequest.success) {
           const errorMessage = validatedRequest.error instanceof Error ? validatedRequest.error.message : String(validatedRequest.error);
           throw new McpError(ErrorCode.InvalidParams, `Invalid sampling request: ${errorMessage}`);
         }
         const { params } = validatedRequest.data;
-        const result = await Promise.resolve(handler(request2, extra));
+        const result = await Promise.resolve(handler(request, extra));
         if (params.task) {
           const taskValidationResult = safeParse2(CreateTaskResultSchema, result);
           if (!taskValidationResult.success) {
@@ -31050,48 +34734,10 @@ var StdioClientTransport = class {
   }
 };
 
-// apps/codex-plugin/src/auth/client.mjs
-import { spawn as spawn2 } from "node:child_process";
-
-// apps/codex-plugin/src/auth/errors.mjs
-var KeychainUnavailableError = class extends Error {
-  constructor() {
-    super(
-      "Kaijan cannot read your saved sign-in from macOS Keychain. Reconnect Kaijan. If macOS asks for access, review its prompt. Your saved sign-in has not been removed."
-    );
-    this.name = "KeychainUnavailableError";
-    this.code = "keychain_unavailable";
-  }
-};
-var CredentialStorageUnavailableError = class extends KeychainUnavailableError {
-  constructor(operation) {
-    super();
-    this.name = "CredentialStorageUnavailableError";
-    this.code = "connection_unavailable";
-    this.message = "Kaijan cannot access its saved sign-in. Check access to its private data folder, then reconnect.";
-    this.operation = operation;
-  }
-};
-var BrokerRestartRequiredError = class extends Error {
-  constructor() {
-    super(
-      "Kaijan cannot use the sign-in service that is already running. Wait for Kaijan work in the affected profile to finish. Then follow Managed sign-in recovery in the Kaijan Setup guide."
-    );
-    this.name = "BrokerRestartRequiredError";
-    this.code = "broker_restart_required";
-  }
-};
-
-// apps/codex-plugin/src/auth/client.mjs
-import {
-  mkdir as mkdir2,
-  readFile as readFile2,
-  writeFile as writeFile2,
-  rm,
-  unlink as unlink2,
-  lstat as lstat3
-} from "node:fs/promises";
-import { join as join2 } from "node:path";
+// apps/codex-plugin/src/testing-client.mjs
+import { DatabaseSync } from "node:sqlite";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 // apps/codex-plugin/src/auth/profile.mjs
 import { createHash, randomUUID } from "node:crypto";
@@ -31107,21 +34753,7 @@ import {
 } from "node:fs/promises";
 import { join } from "node:path";
 import { homedir } from "node:os";
-
-// apps/codex-plugin/src/host.mjs
-function pluginHost(build2) {
-  const host = build2.host ?? "codex";
-  if (!["codex", "claude_code"].includes(host))
-    throw Error("Unsupported plugin host");
-  return host;
-}
-function installationPrefix(build2) {
-  return pluginHost(build2) === "claude_code" ? "kaijan-claude-plugin-" : "kaijan-codex-plugin-";
-}
-
-// apps/codex-plugin/src/auth/profile.mjs
-async function brokerProfile(build2, home = homedir()) {
-  const prefix = installationPrefix(build2);
+async function credentialProfile(build2, home = homedir()) {
   if (!["local", "qa", "production"].includes(build2.profile))
     throw Error("Invalid profile");
   const origin = new URL(build2.coreOrigin);
@@ -31138,32 +34770,7 @@ async function brokerProfile(build2, home = homedir()) {
   await mkdir(directory, { recursive: true, mode: 448 });
   const info = await lstat(directory);
   if (await realpath(directory) !== directory || info.uid !== process.getuid() || info.mode & 63)
-    throw Error("Private broker state required");
-  const identityPath = join(directory, "installation.json");
-  try {
-    await lstat(identityPath);
-  } catch (error62) {
-    if (error62.code !== "ENOENT") throw error62;
-    const temporary = join(directory, `.${randomUUID()}`);
-    await writeFile(
-      temporary,
-      JSON.stringify({ installationId: `${prefix}${randomUUID()}` }),
-      { mode: 384, flag: "wx" }
-    );
-    try {
-      await link(temporary, identityPath);
-    } catch (error63) {
-      if (error63.code !== "EEXIST") throw error63;
-    } finally {
-      await unlink(temporary);
-    }
-  }
-  const identityInfo = await lstat(identityPath);
-  if (!identityInfo.isFile() || identityInfo.isSymbolicLink() || identityInfo.uid !== process.getuid() || identityInfo.mode & 63)
-    throw Error("Unsafe installation identity");
-  const identity = JSON.parse(await readFile(identityPath, "utf8"));
-  if (typeof identity.installationId !== "string" || !identity.installationId.startsWith(prefix) || !/^[a-f0-9-]{36}$/.test(identity.installationId.slice(prefix.length)))
-    throw Error("Invalid installation identity");
+    throw Error("Private credential directory required");
   const blockedPath = join(directory, "blocked.json");
   const state = {
     read: async () => {
@@ -31183,271 +34790,3593 @@ async function brokerProfile(build2, home = homedir()) {
       await rename(temporary, blockedPath);
     }
   };
+  return { directory, account, state };
+}
+
+// apps/codex-plugin/src/auth/file-store.mjs
+import { constants } from "node:fs";
+import { lstat as lstat2, open as open2, realpath as realpath2, rename as rename2, unlink as unlink2 } from "node:fs/promises";
+import { join as join2 } from "node:path";
+import { randomUUID as randomUUID2 } from "node:crypto";
+
+// apps/codex-plugin/src/auth/errors.mjs
+var ConnectionRequiredError = class extends Error {
+  constructor() {
+    super("connection_required");
+    this.name = "ConnectionRequiredError";
+  }
+};
+var AIConnectionChangedError = class extends Error {
+  constructor() {
+    super(
+      "The connection changed before this request. Keep the saved result and create a new plan on the selected connection."
+    );
+    this.name = "AIConnectionChangedError";
+    this.code = "ai_connection_changed";
+  }
+};
+var KeychainUnavailableError = class extends Error {
+  constructor() {
+    super(
+      "Kaijan cannot read your saved sign-in from macOS Keychain. Reconnect Kaijan. If macOS asks for access, review its prompt. Your saved sign-in has not been removed."
+    );
+    this.name = "KeychainUnavailableError";
+    this.code = "keychain_unavailable";
+  }
+};
+var CredentialStorageUnavailableError = class extends KeychainUnavailableError {
+  constructor(operation) {
+    super();
+    this.name = "CredentialStorageUnavailableError";
+    this.code = "connection_unavailable";
+    this.message = "Kaijan cannot access its saved sign-in. Check access to its private data folder, then reconnect.";
+    this.operation = operation;
+  }
+};
+
+// apps/codex-plugin/src/auth/file-store.mjs
+var maximumBytes = 32768;
+function fileCredentialStore(directory) {
+  const path = join2(directory, "credentials.json");
+  const safeFile = (info) => info.isFile() && !info.isSymbolicLink() && info.uid === process.getuid() && !(info.mode & 63) && info.nlink === 1 && info.size <= maximumBytes;
+  async function checkDirectory() {
+    const info = await lstat2(directory);
+    if (!info.isDirectory() || info.isSymbolicLink() || info.uid !== process.getuid() || info.mode & 63 || await realpath2(directory) !== directory)
+      throw Error("unsafe_directory");
+  }
+  async function checkTarget() {
+    try {
+      if (!safeFile(await lstat2(path))) throw Error("unsafe_file");
+    } catch (error62) {
+      if (error62.code !== "ENOENT") throw error62;
+    }
+  }
+  const guarded = (operation, task) => async (...args) => {
+    try {
+      await checkDirectory();
+      return await task(...args);
+    } catch {
+      throw new CredentialStorageUnavailableError(operation);
+    }
+  };
   return {
-    directory,
-    account,
-    state,
-    ...identity,
-    socketPath: join(directory, "broker.sock")
+    read: guarded("read", async () => {
+      let file2;
+      try {
+        file2 = await open2(
+          path,
+          constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK
+        );
+      } catch (error62) {
+        if (error62.code === "ENOENT") return null;
+        throw error62;
+      }
+      try {
+        if (!safeFile(await file2.stat())) throw Error("unsafe_file");
+        const bytes = await file2.readFile();
+        if (bytes.length > maximumBytes) throw Error("oversized_file");
+        const value = JSON.parse(bytes.toString("utf8"));
+        if (!value || typeof value !== "object" || Array.isArray(value))
+          throw Error("invalid_file");
+        return value;
+      } finally {
+        await file2.close();
+      }
+    }),
+    write: guarded("write", async (value) => {
+      await checkTarget();
+      const bytes = Buffer.from(JSON.stringify(value));
+      if (bytes.length > maximumBytes) throw Error("oversized_file");
+      const temporary = join2(directory, `.credentials-${randomUUID2()}`);
+      try {
+        const file2 = await open2(temporary, "wx", 384);
+        try {
+          await file2.writeFile(bytes);
+          await file2.sync();
+        } finally {
+          await file2.close();
+        }
+        await rename2(temporary, path);
+      } finally {
+        await unlink2(temporary).catch((error62) => {
+          if (error62.code !== "ENOENT") throw error62;
+        });
+      }
+    }),
+    delete: guarded("delete", async () => {
+      await checkTarget();
+      await unlink2(path).catch((error62) => {
+        if (error62.code !== "ENOENT") throw error62;
+      });
+    })
   };
 }
 
-// apps/codex-plugin/src/auth/channel.mjs
-import { request } from "node:http";
-import { Readable } from "node:stream";
-import { lstat as lstat2 } from "node:fs/promises";
-import { dirname } from "node:path";
-async function checkChannel(socketPath) {
-  const directory = await lstat2(dirname(socketPath));
-  const socket = await lstat2(socketPath);
-  if (!directory.isDirectory() || directory.isSymbolicLink() || directory.mode & 63 || directory.uid !== process.getuid() || !socket.isSocket() || socket.mode & 63 || socket.uid !== process.getuid())
-    throw Error("unsafe_broker_channel");
+// apps/codex-plugin/src/auth/oauth.mjs
+import { createServer } from "node:http";
+import { randomBytes as randomBytes2, randomUUID as randomUUID3 } from "node:crypto";
+
+// node_modules/.pnpm/pkce-challenge@5.0.1/node_modules/pkce-challenge/dist/index.node.js
+var crypto;
+crypto = globalThis.crypto?.webcrypto ?? // Node.js [18-16] REPL
+globalThis.crypto ?? // Node.js >18
+import("node:crypto").then((m) => m.webcrypto);
+async function getRandomValues(size) {
+  return (await crypto).getRandomValues(new Uint8Array(size));
 }
-async function channelFetch(socketPath, path, options = {}) {
-  await checkChannel(socketPath);
-  return new Promise((resolve2, reject) => {
-    const req = request(
-      {
-        socketPath,
-        path,
-        method: options.method ?? "GET",
-        headers: { "content-type": "application/json", ...options.headers },
-        signal: options.signal
-      },
-      (res) => {
-        const headers = new Headers();
-        for (const name of [
-          "content-type",
-          "retry-after",
-          "cache-control",
-          "mcp-protocol-version"
-        ]) {
-          if (typeof res.headers[name] === "string")
-            headers.set(name, res.headers[name]);
-        }
-        resolve2(
-          new Response(
-            [204, 205, 304].includes(res.statusCode) ? null : Readable.toWeb(res),
-            { status: res.statusCode, headers }
-          )
-        );
+async function random(size) {
+  const mask = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~";
+  const evenDistCutoff = Math.pow(2, 8) - Math.pow(2, 8) % mask.length;
+  let result = "";
+  while (result.length < size) {
+    const randomBytes3 = await getRandomValues(size - result.length);
+    for (const randomByte of randomBytes3) {
+      if (randomByte < evenDistCutoff) {
+        result += mask[randomByte % mask.length];
       }
-    );
-    req.once("error", () => reject(Error("broker_unavailable_no_replay")));
-    req.end(options.body);
+    }
+  }
+  return result;
+}
+async function generateVerifier(length) {
+  return await random(length);
+}
+async function generateChallenge(code_verifier) {
+  const buffer = await (await crypto).subtle.digest("SHA-256", new TextEncoder().encode(code_verifier));
+  return btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/\//g, "_").replace(/\+/g, "-").replace(/=/g, "");
+}
+async function pkceChallenge(length) {
+  if (!length)
+    length = 43;
+  if (length < 43 || length > 128) {
+    throw `Expected a length between 43 and 128. Received ${length}.`;
+  }
+  const verifier = await generateVerifier(length);
+  const challenge = await generateChallenge(verifier);
+  return {
+    code_verifier: verifier,
+    code_challenge: challenge
+  };
+}
+
+// node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_supports-color@10.2.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth.js
+var SafeUrlSchema = url().superRefine((val, ctx) => {
+  if (!URL.canParse(val)) {
+    ctx.addIssue({
+      code: ZodIssueCode.custom,
+      message: "URL must be parseable",
+      fatal: true
+    });
+    return NEVER;
+  }
+}).refine((url2) => {
+  const u = new URL(url2);
+  return u.protocol !== "javascript:" && u.protocol !== "data:" && u.protocol !== "vbscript:";
+}, { message: "URL cannot use javascript:, data:, or vbscript: scheme" });
+var OAuthProtectedResourceMetadataSchema = looseObject({
+  resource: string2().url(),
+  authorization_servers: array(SafeUrlSchema).optional(),
+  jwks_uri: string2().url().optional(),
+  scopes_supported: array(string2()).optional(),
+  bearer_methods_supported: array(string2()).optional(),
+  resource_signing_alg_values_supported: array(string2()).optional(),
+  resource_name: string2().optional(),
+  resource_documentation: string2().optional(),
+  resource_policy_uri: string2().url().optional(),
+  resource_tos_uri: string2().url().optional(),
+  tls_client_certificate_bound_access_tokens: boolean2().optional(),
+  authorization_details_types_supported: array(string2()).optional(),
+  dpop_signing_alg_values_supported: array(string2()).optional(),
+  dpop_bound_access_tokens_required: boolean2().optional()
+});
+var OAuthMetadataSchema = looseObject({
+  issuer: string2(),
+  authorization_endpoint: SafeUrlSchema,
+  token_endpoint: SafeUrlSchema,
+  registration_endpoint: SafeUrlSchema.optional(),
+  scopes_supported: array(string2()).optional(),
+  response_types_supported: array(string2()),
+  response_modes_supported: array(string2()).optional(),
+  grant_types_supported: array(string2()).optional(),
+  token_endpoint_auth_methods_supported: array(string2()).optional(),
+  token_endpoint_auth_signing_alg_values_supported: array(string2()).optional(),
+  service_documentation: SafeUrlSchema.optional(),
+  revocation_endpoint: SafeUrlSchema.optional(),
+  revocation_endpoint_auth_methods_supported: array(string2()).optional(),
+  revocation_endpoint_auth_signing_alg_values_supported: array(string2()).optional(),
+  introspection_endpoint: string2().optional(),
+  introspection_endpoint_auth_methods_supported: array(string2()).optional(),
+  introspection_endpoint_auth_signing_alg_values_supported: array(string2()).optional(),
+  code_challenge_methods_supported: array(string2()).optional(),
+  client_id_metadata_document_supported: boolean2().optional()
+});
+var OpenIdProviderMetadataSchema = looseObject({
+  issuer: string2(),
+  authorization_endpoint: SafeUrlSchema,
+  token_endpoint: SafeUrlSchema,
+  userinfo_endpoint: SafeUrlSchema.optional(),
+  jwks_uri: SafeUrlSchema,
+  registration_endpoint: SafeUrlSchema.optional(),
+  scopes_supported: array(string2()).optional(),
+  response_types_supported: array(string2()),
+  response_modes_supported: array(string2()).optional(),
+  grant_types_supported: array(string2()).optional(),
+  acr_values_supported: array(string2()).optional(),
+  subject_types_supported: array(string2()),
+  id_token_signing_alg_values_supported: array(string2()),
+  id_token_encryption_alg_values_supported: array(string2()).optional(),
+  id_token_encryption_enc_values_supported: array(string2()).optional(),
+  userinfo_signing_alg_values_supported: array(string2()).optional(),
+  userinfo_encryption_alg_values_supported: array(string2()).optional(),
+  userinfo_encryption_enc_values_supported: array(string2()).optional(),
+  request_object_signing_alg_values_supported: array(string2()).optional(),
+  request_object_encryption_alg_values_supported: array(string2()).optional(),
+  request_object_encryption_enc_values_supported: array(string2()).optional(),
+  token_endpoint_auth_methods_supported: array(string2()).optional(),
+  token_endpoint_auth_signing_alg_values_supported: array(string2()).optional(),
+  display_values_supported: array(string2()).optional(),
+  claim_types_supported: array(string2()).optional(),
+  claims_supported: array(string2()).optional(),
+  service_documentation: string2().optional(),
+  claims_locales_supported: array(string2()).optional(),
+  ui_locales_supported: array(string2()).optional(),
+  claims_parameter_supported: boolean2().optional(),
+  request_parameter_supported: boolean2().optional(),
+  request_uri_parameter_supported: boolean2().optional(),
+  require_request_uri_registration: boolean2().optional(),
+  op_policy_uri: SafeUrlSchema.optional(),
+  op_tos_uri: SafeUrlSchema.optional(),
+  client_id_metadata_document_supported: boolean2().optional()
+});
+var OpenIdProviderDiscoveryMetadataSchema = object2({
+  ...OpenIdProviderMetadataSchema.shape,
+  ...OAuthMetadataSchema.pick({
+    code_challenge_methods_supported: true
+  }).shape
+});
+var OAuthTokensSchema = object2({
+  access_token: string2(),
+  id_token: string2().optional(),
+  // Optional for OAuth 2.1, but necessary in OpenID Connect
+  token_type: string2(),
+  expires_in: coerce_exports.number().optional(),
+  scope: string2().optional(),
+  refresh_token: string2().optional(),
+  /**
+   * Not part of the wire format: the authorization server this value was obtained from, added by
+   * the client's `auth()` before it is stored and compared when it is read back.
+   */
+  issuer: string2().optional().catch(void 0)
+}).strip();
+var OAuthErrorResponseSchema = object2({
+  error: string2(),
+  error_description: string2().optional(),
+  error_uri: string2().optional()
+});
+var OptionalSafeUrlSchema = SafeUrlSchema.optional().or(literal("").transform(() => void 0));
+var OAuthClientMetadataSchema = object2({
+  redirect_uris: array(SafeUrlSchema),
+  token_endpoint_auth_method: string2().optional(),
+  grant_types: array(string2()).optional(),
+  response_types: array(string2()).optional(),
+  client_name: string2().optional(),
+  client_uri: SafeUrlSchema.optional(),
+  logo_uri: OptionalSafeUrlSchema,
+  scope: string2().optional(),
+  contacts: array(string2()).optional(),
+  tos_uri: OptionalSafeUrlSchema,
+  policy_uri: string2().optional(),
+  jwks_uri: SafeUrlSchema.optional(),
+  jwks: any().optional(),
+  software_id: string2().optional(),
+  software_version: string2().optional(),
+  software_statement: string2().optional()
+}).strip();
+var OAuthClientInformationSchema = object2({
+  client_id: string2(),
+  client_secret: string2().optional(),
+  client_id_issued_at: number2().optional(),
+  client_secret_expires_at: number2().optional(),
+  /**
+   * Not part of the wire format: the authorization server this value was obtained from, added by
+   * the client's `auth()` before it is stored and compared when it is read back.
+   */
+  issuer: string2().optional().catch(void 0)
+}).strip();
+var OAuthClientInformationFullSchema = OAuthClientMetadataSchema.merge(OAuthClientInformationSchema);
+var OAuthClientRegistrationErrorSchema = object2({
+  error: string2(),
+  error_description: string2().optional()
+}).strip();
+var OAuthTokenRevocationRequestSchema = object2({
+  token: string2(),
+  token_type_hint: string2().optional()
+}).strip();
+
+// node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_supports-color@10.2.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/auth-utils.js
+function resourceUrlFromServerUrl(url2) {
+  const resourceURL = typeof url2 === "string" ? new URL(url2) : new URL(url2.href);
+  resourceURL.hash = "";
+  return resourceURL;
+}
+function checkResourceAllowed({ requestedResource, configuredResource }) {
+  const requested = typeof requestedResource === "string" ? new URL(requestedResource) : new URL(requestedResource.href);
+  const configured = typeof configuredResource === "string" ? new URL(configuredResource) : new URL(configuredResource.href);
+  if (requested.origin !== configured.origin) {
+    return false;
+  }
+  if (requested.pathname.length < configured.pathname.length) {
+    return false;
+  }
+  const requestedPath = requested.pathname.endsWith("/") ? requested.pathname : requested.pathname + "/";
+  const configuredPath = configured.pathname.endsWith("/") ? configured.pathname : configured.pathname + "/";
+  return requestedPath.startsWith(configuredPath);
+}
+
+// node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_supports-color@10.2.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/server/auth/errors.js
+var OAuthError = class extends Error {
+  constructor(message, errorUri) {
+    super(message);
+    this.errorUri = errorUri;
+    this.name = this.constructor.name;
+  }
+  /**
+   * Converts the error to a standard OAuth error response object
+   */
+  toResponseObject() {
+    const response = {
+      error: this.errorCode,
+      error_description: this.message
+    };
+    if (this.errorUri) {
+      response.error_uri = this.errorUri;
+    }
+    return response;
+  }
+  get errorCode() {
+    return this.constructor.errorCode;
+  }
+};
+var InvalidRequestError = class extends OAuthError {
+};
+InvalidRequestError.errorCode = "invalid_request";
+var InvalidClientError = class extends OAuthError {
+};
+InvalidClientError.errorCode = "invalid_client";
+var InvalidGrantError = class extends OAuthError {
+};
+InvalidGrantError.errorCode = "invalid_grant";
+var UnauthorizedClientError = class extends OAuthError {
+};
+UnauthorizedClientError.errorCode = "unauthorized_client";
+var UnsupportedGrantTypeError = class extends OAuthError {
+};
+UnsupportedGrantTypeError.errorCode = "unsupported_grant_type";
+var InvalidScopeError = class extends OAuthError {
+};
+InvalidScopeError.errorCode = "invalid_scope";
+var AccessDeniedError = class extends OAuthError {
+};
+AccessDeniedError.errorCode = "access_denied";
+var ServerError = class extends OAuthError {
+};
+ServerError.errorCode = "server_error";
+var TemporarilyUnavailableError = class extends OAuthError {
+};
+TemporarilyUnavailableError.errorCode = "temporarily_unavailable";
+var UnsupportedResponseTypeError = class extends OAuthError {
+};
+UnsupportedResponseTypeError.errorCode = "unsupported_response_type";
+var UnsupportedTokenTypeError = class extends OAuthError {
+};
+UnsupportedTokenTypeError.errorCode = "unsupported_token_type";
+var InvalidTokenError = class extends OAuthError {
+};
+InvalidTokenError.errorCode = "invalid_token";
+var MethodNotAllowedError = class extends OAuthError {
+};
+MethodNotAllowedError.errorCode = "method_not_allowed";
+var TooManyRequestsError = class extends OAuthError {
+};
+TooManyRequestsError.errorCode = "too_many_requests";
+var InvalidClientMetadataError = class extends OAuthError {
+};
+InvalidClientMetadataError.errorCode = "invalid_client_metadata";
+var InsufficientScopeError = class extends OAuthError {
+};
+InsufficientScopeError.errorCode = "insufficient_scope";
+var InvalidTargetError = class extends OAuthError {
+};
+InvalidTargetError.errorCode = "invalid_target";
+var OAUTH_ERRORS = {
+  [InvalidRequestError.errorCode]: InvalidRequestError,
+  [InvalidClientError.errorCode]: InvalidClientError,
+  [InvalidGrantError.errorCode]: InvalidGrantError,
+  [UnauthorizedClientError.errorCode]: UnauthorizedClientError,
+  [UnsupportedGrantTypeError.errorCode]: UnsupportedGrantTypeError,
+  [InvalidScopeError.errorCode]: InvalidScopeError,
+  [AccessDeniedError.errorCode]: AccessDeniedError,
+  [ServerError.errorCode]: ServerError,
+  [TemporarilyUnavailableError.errorCode]: TemporarilyUnavailableError,
+  [UnsupportedResponseTypeError.errorCode]: UnsupportedResponseTypeError,
+  [UnsupportedTokenTypeError.errorCode]: UnsupportedTokenTypeError,
+  [InvalidTokenError.errorCode]: InvalidTokenError,
+  [MethodNotAllowedError.errorCode]: MethodNotAllowedError,
+  [TooManyRequestsError.errorCode]: TooManyRequestsError,
+  [InvalidClientMetadataError.errorCode]: InvalidClientMetadataError,
+  [InsufficientScopeError.errorCode]: InsufficientScopeError,
+  [InvalidTargetError.errorCode]: InvalidTargetError
+};
+
+// node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_supports-color@10.2.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/transport.js
+var MAX_REDIRECTS = 5;
+var REDIRECT_STATUSES = [301, 302, 303, 307, 308];
+function isWithinOrigin(from, to) {
+  if (from.protocol === to.protocol && from.hostname === to.hostname && from.port === to.port) {
+    return true;
+  }
+  return from.hostname === to.hostname && from.protocol === "http:" && from.port === "" && to.protocol === "https:" && to.port === "";
+}
+function redirectTarget(response, requestUrl) {
+  const location = REDIRECT_STATUSES.includes(response.status) ? response.headers.get("location") : null;
+  try {
+    return location ? new URL(location, requestUrl) : void 0;
+  } catch {
+    return void 0;
+  }
+}
+function followWithinOrigin(baseFetch, url2, init, response, followed = 0) {
+  const target = redirectTarget(response, url2);
+  const keepsMethod = response.status === 307 || response.status === 308 || (init?.method ?? "GET").toUpperCase() === "GET";
+  if (!target || followed === MAX_REDIRECTS || !keepsMethod) {
+    return void 0;
+  }
+  const from = new URL(url2);
+  const addsUserinfo = (target.username || target.password) && (target.username !== from.username || target.password !== from.password);
+  if (addsUserinfo || !isWithinOrigin(from, target)) {
+    return void 0;
+  }
+  return Promise.resolve(response.body?.cancel()).then(() => baseFetch(target, { ...init, redirect: "manual" })).then((next) => followWithinOrigin(baseFetch, target, init, next, followed + 1) ?? next);
+}
+var followingFetches = /* @__PURE__ */ new WeakSet();
+function fetchWithinOrigin(baseFetch = fetch) {
+  if (followingFetches.has(baseFetch)) {
+    return baseFetch;
+  }
+  return (url2, init) => {
+    if (init?.redirect === "error" || init?.redirect === "manual") {
+      return baseFetch(url2, init);
+    }
+    return Promise.resolve(baseFetch(url2, { ...init, redirect: "manual" })).then((response) => followWithinOrigin(baseFetch, url2, init, response) ?? response);
+  };
+}
+function unfollowedRedirect(response, requestUrl) {
+  if (response.type === "opaqueredirect") {
+    return "Redirect not followed: this runtime does not expose the redirect target";
+  }
+  const from = response.url || requestUrl;
+  const target = redirectTarget(response, from);
+  if (!target) {
+    return void 0;
+  }
+  target.username = target.password = target.search = target.hash = "";
+  if (target.protocol === "http:" && new URL(from).protocol === "https:") {
+    target.protocol = "https:";
+    return `Redirect to plain http not followed; try ${target.href} instead`;
+  }
+  return `Redirect to ${target.href} not followed`;
+}
+
+// node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_supports-color@10.2.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/client/auth.js
+function isClientAuthMethod(method) {
+  return ["client_secret_basic", "client_secret_post", "none"].includes(method);
+}
+var AUTHORIZATION_CODE_RESPONSE_TYPE = "code";
+var AUTHORIZATION_CODE_CHALLENGE_METHOD = "S256";
+function selectClientAuthMethod(clientInformation, supportedMethods) {
+  const hasClientSecret = clientInformation.client_secret !== void 0;
+  if ("token_endpoint_auth_method" in clientInformation && clientInformation.token_endpoint_auth_method && isClientAuthMethod(clientInformation.token_endpoint_auth_method) && (supportedMethods.length === 0 || supportedMethods.includes(clientInformation.token_endpoint_auth_method))) {
+    return clientInformation.token_endpoint_auth_method;
+  }
+  if (supportedMethods.length === 0) {
+    return hasClientSecret ? "client_secret_basic" : "none";
+  }
+  if (hasClientSecret && supportedMethods.includes("client_secret_basic")) {
+    return "client_secret_basic";
+  }
+  if (hasClientSecret && supportedMethods.includes("client_secret_post")) {
+    return "client_secret_post";
+  }
+  if (supportedMethods.includes("none")) {
+    return "none";
+  }
+  return hasClientSecret ? "client_secret_post" : "none";
+}
+function applyClientAuthentication(method, clientInformation, headers, params) {
+  const { client_id, client_secret } = clientInformation;
+  switch (method) {
+    case "client_secret_basic":
+      applyBasicAuth(client_id, client_secret, headers);
+      return;
+    case "client_secret_post":
+      applyPostAuth(client_id, client_secret, params);
+      return;
+    case "none":
+      applyPublicAuth(client_id, params);
+      return;
+    default:
+      throw new Error(`Unsupported client authentication method: ${method}`);
+  }
+}
+function applyBasicAuth(clientId, clientSecret, headers) {
+  if (!clientSecret) {
+    throw new Error("client_secret_basic authentication requires a client_secret");
+  }
+  const credentials = btoa(`${clientId}:${clientSecret}`);
+  headers.set("Authorization", `Basic ${credentials}`);
+}
+function applyPostAuth(clientId, clientSecret, params) {
+  params.set("client_id", clientId);
+  if (clientSecret) {
+    params.set("client_secret", clientSecret);
+  }
+}
+function applyPublicAuth(clientId, params) {
+  params.set("client_id", clientId);
+}
+async function parseErrorResponse(input2) {
+  const statusCode = input2 instanceof Response ? input2.status : void 0;
+  const body = input2 instanceof Response ? await input2.text() : input2;
+  try {
+    const result = OAuthErrorResponseSchema.parse(JSON.parse(body));
+    const { error: error62, error_description, error_uri } = result;
+    const errorClass = OAUTH_ERRORS[error62] || ServerError;
+    return new errorClass(error_description || "", error_uri);
+  } catch (error62) {
+    const redirect = input2 instanceof Response ? unfollowedRedirect(input2, input2.url) : void 0;
+    const errorMessage = `${statusCode ? `HTTP ${statusCode}: ` : ""}${redirect ?? `Invalid OAuth error response: ${error62}. Raw body: ${body}`}`;
+    return new ServerError(errorMessage);
+  }
+}
+function issuersMatch(a, b) {
+  let [x, y] = [a, b];
+  try {
+    [x, y] = [new URL(a).href, new URL(b).href];
+  } catch {
+  }
+  return x === y || x.endsWith("/") && x.slice(0, -1) === y || y.endsWith("/") && y.slice(0, -1) === x;
+}
+function discardIfIssuerMismatch(stored, issuer) {
+  if (!stored)
+    return void 0;
+  if (typeof stored.issuer !== "string")
+    return stored.issuer == null ? stored : { ...stored, issuer: void 0 };
+  return issuersMatch(stored.issuer, issuer) ? stored : void 0;
+}
+var TokenResponseSchema = OAuthTokensSchema.omit({ issuer: true });
+var RegistrationResponseSchema = OAuthClientInformationFullSchema.omit({ issuer: true });
+function boundElsewhereError(stored, issuer) {
+  return new Error(`OAuth client information is bound to authorization server ${stored.issuer} and is not presented to ${issuer}. Clear the stored client information, or correct \`expectedIssuer\`, if the authorization server has moved.`);
+}
+async function auth(provider, options) {
+  try {
+    return await authInternal(provider, options);
+  } catch (error62) {
+    if (error62 instanceof InvalidClientError || error62 instanceof UnauthorizedClientError) {
+      await provider.invalidateCredentials?.("all");
+      return await authInternal(provider, options);
+    } else if (error62 instanceof InvalidGrantError) {
+      await provider.invalidateCredentials?.("tokens");
+      return await authInternal(provider, options);
+    }
+    throw error62;
+  }
+}
+async function authInternal(provider, { serverUrl, authorizationCode, scope, resourceMetadataUrl, fetchFn }) {
+  const cachedState = await provider.discoveryState?.();
+  let resourceMetadata;
+  let authorizationServerUrl;
+  let metadata;
+  let effectiveResourceMetadataUrl = resourceMetadataUrl;
+  if (!effectiveResourceMetadataUrl && cachedState?.resourceMetadataUrl) {
+    effectiveResourceMetadataUrl = new URL(cachedState.resourceMetadataUrl);
+  }
+  if (cachedState?.authorizationServerUrl) {
+    authorizationServerUrl = cachedState.authorizationServerUrl;
+    resourceMetadata = cachedState.resourceMetadata;
+    metadata = cachedState.authorizationServerMetadata ?? await discoverAuthorizationServerMetadata(authorizationServerUrl, { fetchFn });
+    if (!resourceMetadata) {
+      try {
+        resourceMetadata = await discoverOAuthProtectedResourceMetadata(serverUrl, { resourceMetadataUrl: effectiveResourceMetadataUrl }, fetchFn);
+      } catch {
+      }
+    }
+    if (metadata !== cachedState.authorizationServerMetadata || resourceMetadata !== cachedState.resourceMetadata) {
+      await provider.saveDiscoveryState?.({
+        authorizationServerUrl: String(authorizationServerUrl),
+        resourceMetadataUrl: effectiveResourceMetadataUrl?.toString(),
+        resourceMetadata,
+        authorizationServerMetadata: metadata
+      });
+    }
+  } else {
+    const serverInfo = await discoverOAuthServerInfo(serverUrl, { resourceMetadataUrl: effectiveResourceMetadataUrl, fetchFn });
+    authorizationServerUrl = serverInfo.authorizationServerUrl;
+    metadata = serverInfo.authorizationServerMetadata;
+    resourceMetadata = serverInfo.resourceMetadata;
+    await provider.saveDiscoveryState?.({
+      authorizationServerUrl: String(authorizationServerUrl),
+      resourceMetadataUrl: effectiveResourceMetadataUrl?.toString(),
+      resourceMetadata,
+      authorizationServerMetadata: metadata
+    });
+  }
+  const issuer = String(authorizationServerUrl);
+  const selectedResource = await selectResourceURL(serverUrl, provider, resourceMetadata);
+  const resource = selectedResource && resourceMetadata && !provider.validateResourceURL ? resourceMetadata.resource : selectedResource;
+  const resolvedScope = scope || resourceMetadata?.scopes_supported?.join(" ") || provider.clientMetadata.scope;
+  const storedClientInformation = await Promise.resolve(provider.clientInformation());
+  let clientInformation = discardIfIssuerMismatch(storedClientInformation, issuer);
+  const canRegisterAgain = provider.saveClientInformation !== void 0 && !!provider.redirectUrl;
+  if (storedClientInformation && !clientInformation && !canRegisterAgain) {
+    throw boundElsewhereError(storedClientInformation, issuer);
+  }
+  const unstampedClientInformation = clientInformation?.issuer == null ? clientInformation : void 0;
+  const bindClientInformation = async () => {
+    try {
+      if (unstampedClientInformation)
+        await provider.saveClientInformation?.({ ...unstampedClientInformation, issuer });
+    } catch {
+    }
+  };
+  if (!clientInformation) {
+    if (authorizationCode !== void 0) {
+      throw new Error("Existing OAuth client information is required when exchanging an authorization code");
+    }
+    const supportsUrlBasedClientId = metadata?.client_id_metadata_document_supported === true;
+    const clientMetadataUrl = provider.clientMetadataUrl;
+    if (clientMetadataUrl && !isHttpsUrl(clientMetadataUrl)) {
+      throw new InvalidClientMetadataError(`clientMetadataUrl must be a valid HTTPS URL with a non-root pathname, got: ${clientMetadataUrl}`);
+    }
+    const shouldUseUrlBasedClientId = supportsUrlBasedClientId && clientMetadataUrl;
+    if (shouldUseUrlBasedClientId) {
+      clientInformation = { client_id: clientMetadataUrl, issuer };
+      await provider.saveClientInformation?.(clientInformation);
+    } else {
+      if (!provider.saveClientInformation) {
+        throw new Error("OAuth client information must be saveable for dynamic registration");
+      }
+      const fullInformation = await registerClient(authorizationServerUrl, {
+        metadata,
+        clientMetadata: provider.clientMetadata,
+        scope: resolvedScope,
+        fetchFn
+      });
+      clientInformation = { ...fullInformation, issuer };
+      await provider.saveClientInformation(clientInformation);
+    }
+  }
+  const nonInteractiveFlow = !provider.redirectUrl;
+  if (authorizationCode !== void 0 || nonInteractiveFlow) {
+    const tokens2 = await fetchToken(provider, authorizationServerUrl, {
+      metadata,
+      resource,
+      authorizationCode,
+      fetchFn
+    });
+    await bindClientInformation();
+    await provider.saveTokens({ ...tokens2, issuer });
+    return "AUTHORIZED";
+  }
+  const tokens = discardIfIssuerMismatch(await provider.tokens(), issuer);
+  if (tokens?.refresh_token && tokens.issuer == null) {
+    console.warn("[mcp-sdk] stored OAuth tokens have no 'issuer' property (saved by an earlier version, or by a provider that does not keep it) and are used as-is; make sure your OAuthClientProvider stores what saveTokens() and saveClientInformation() receive unchanged.");
+  }
+  if (tokens?.refresh_token) {
+    try {
+      const newTokens = await refreshAuthorization(authorizationServerUrl, {
+        metadata,
+        clientInformation,
+        refreshToken: tokens.refresh_token,
+        resource,
+        addClientAuthentication: provider.addClientAuthentication,
+        fetchFn
+      });
+      await bindClientInformation();
+      await provider.saveTokens({ ...newTokens, issuer });
+      return "AUTHORIZED";
+    } catch (error62) {
+      if (!(error62 instanceof OAuthError) || error62 instanceof ServerError) {
+      } else {
+        throw error62;
+      }
+    }
+  }
+  const state = provider.state ? await provider.state() : void 0;
+  const { authorizationUrl, codeVerifier } = await startAuthorization(authorizationServerUrl, {
+    metadata,
+    clientInformation,
+    state,
+    redirectUrl: provider.redirectUrl,
+    scope: resolvedScope,
+    resource
+  });
+  await provider.saveCodeVerifier(codeVerifier);
+  await provider.redirectToAuthorization(authorizationUrl);
+  return "REDIRECT";
+}
+function isHttpsUrl(value) {
+  if (!value)
+    return false;
+  try {
+    const url2 = new URL(value);
+    return url2.protocol === "https:" && url2.pathname !== "/";
+  } catch {
+    return false;
+  }
+}
+async function selectResourceURL(serverUrl, provider, resourceMetadata) {
+  const defaultResource = resourceUrlFromServerUrl(serverUrl);
+  if (provider.validateResourceURL) {
+    return await provider.validateResourceURL(defaultResource, resourceMetadata?.resource);
+  }
+  if (!resourceMetadata) {
+    return void 0;
+  }
+  if (!checkResourceAllowed({ requestedResource: defaultResource, configuredResource: resourceMetadata.resource })) {
+    throw new Error(`Protected resource ${resourceMetadata.resource} does not match expected ${defaultResource} (or origin)`);
+  }
+  return new URL(resourceMetadata.resource);
+}
+async function discoverOAuthProtectedResourceMetadata(serverUrl, opts, fetchFn = fetch) {
+  const response = await discoverMetadataWithFallback(serverUrl, "oauth-protected-resource", fetchFn, {
+    protocolVersion: opts?.protocolVersion,
+    metadataUrl: opts?.resourceMetadataUrl
+  });
+  if (!response || response.status === 404) {
+    await response?.body?.cancel();
+    throw new Error(`Resource server does not implement OAuth 2.0 Protected Resource Metadata.`);
+  }
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`HTTP ${response.status} trying to load well-known OAuth protected resource metadata.`);
+  }
+  return OAuthProtectedResourceMetadataSchema.parse(await response.json());
+}
+async function fetchWithCorsRetry(url2, headers, fetchFn = fetch) {
+  try {
+    return await fetchWithinOrigin(fetchFn)(url2, { headers });
+  } catch (error62) {
+    if (error62 instanceof TypeError) {
+      if (headers) {
+        return fetchWithCorsRetry(url2, void 0, fetchFn);
+      } else {
+        return void 0;
+      }
+    }
+    throw error62;
+  }
+}
+function buildWellKnownPath(wellKnownPrefix, pathname = "", options = {}) {
+  if (pathname.endsWith("/")) {
+    pathname = pathname.slice(0, -1);
+  }
+  return options.prependPathname ? `${pathname}/.well-known/${wellKnownPrefix}` : `/.well-known/${wellKnownPrefix}${pathname}`;
+}
+async function tryMetadataDiscovery(url2, protocolVersion, fetchFn = fetch) {
+  const headers = {
+    "MCP-Protocol-Version": protocolVersion
+  };
+  return await fetchWithCorsRetry(url2, headers, fetchFn);
+}
+function shouldAttemptFallback(response, pathname) {
+  return !response || !response.ok && response.status < 500 && pathname !== "/";
+}
+async function discoverMetadataWithFallback(serverUrl, wellKnownType, fetchFn, opts) {
+  const issuer = new URL(serverUrl);
+  const protocolVersion = opts?.protocolVersion ?? LATEST_PROTOCOL_VERSION;
+  let url2;
+  if (opts?.metadataUrl) {
+    url2 = new URL(opts.metadataUrl);
+  } else {
+    const wellKnownPath = buildWellKnownPath(wellKnownType, issuer.pathname);
+    url2 = new URL(wellKnownPath, opts?.metadataServerUrl ?? issuer);
+    url2.search = issuer.search;
+  }
+  let response = await tryMetadataDiscovery(url2, protocolVersion, fetchFn);
+  if (!opts?.metadataUrl && shouldAttemptFallback(response, issuer.pathname)) {
+    const rootUrl = new URL(`/.well-known/${wellKnownType}`, issuer);
+    response = await tryMetadataDiscovery(rootUrl, protocolVersion, fetchFn);
+  }
+  return response;
+}
+function buildDiscoveryUrls(authorizationServerUrl) {
+  const url2 = typeof authorizationServerUrl === "string" ? new URL(authorizationServerUrl) : authorizationServerUrl;
+  const hasPath = url2.pathname !== "/";
+  const urlsToTry = [];
+  if (!hasPath) {
+    urlsToTry.push({
+      url: new URL("/.well-known/oauth-authorization-server", url2.origin),
+      type: "oauth"
+    });
+    urlsToTry.push({
+      url: new URL(`/.well-known/openid-configuration`, url2.origin),
+      type: "oidc"
+    });
+    return urlsToTry;
+  }
+  let pathname = url2.pathname;
+  if (pathname.endsWith("/")) {
+    pathname = pathname.slice(0, -1);
+  }
+  urlsToTry.push({
+    url: new URL(`/.well-known/oauth-authorization-server${pathname}`, url2.origin),
+    type: "oauth"
+  });
+  urlsToTry.push({
+    url: new URL(`/.well-known/openid-configuration${pathname}`, url2.origin),
+    type: "oidc"
+  });
+  urlsToTry.push({
+    url: new URL(`${pathname}/.well-known/openid-configuration`, url2.origin),
+    type: "oidc"
+  });
+  return urlsToTry;
+}
+async function discoverAuthorizationServerMetadata(authorizationServerUrl, { fetchFn = fetch, protocolVersion = LATEST_PROTOCOL_VERSION } = {}) {
+  const headers = {
+    "MCP-Protocol-Version": protocolVersion,
+    Accept: "application/json"
+  };
+  const urlsToTry = buildDiscoveryUrls(authorizationServerUrl);
+  for (const { url: endpointUrl, type } of urlsToTry) {
+    const response = await fetchWithCorsRetry(endpointUrl, headers, fetchFn);
+    if (!response) {
+      continue;
+    }
+    if (!response.ok) {
+      await response.body?.cancel();
+      if (response.status < 500) {
+        continue;
+      }
+      throw new Error(`HTTP ${response.status} trying to load ${type === "oauth" ? "OAuth" : "OpenID provider"} metadata from ${endpointUrl}`);
+    }
+    if (type === "oauth") {
+      return OAuthMetadataSchema.parse(await response.json());
+    } else {
+      return OpenIdProviderDiscoveryMetadataSchema.parse(await response.json());
+    }
+  }
+  return void 0;
+}
+async function discoverOAuthServerInfo(serverUrl, opts) {
+  let resourceMetadata;
+  let authorizationServerUrl;
+  try {
+    resourceMetadata = await discoverOAuthProtectedResourceMetadata(serverUrl, { resourceMetadataUrl: opts?.resourceMetadataUrl }, opts?.fetchFn);
+    if (resourceMetadata.authorization_servers && resourceMetadata.authorization_servers.length > 0) {
+      authorizationServerUrl = resourceMetadata.authorization_servers[0];
+    }
+  } catch {
+  }
+  if (!authorizationServerUrl) {
+    authorizationServerUrl = String(new URL("/", serverUrl));
+  }
+  const authorizationServerMetadata = await discoverAuthorizationServerMetadata(authorizationServerUrl, { fetchFn: opts?.fetchFn });
+  return {
+    authorizationServerUrl,
+    authorizationServerMetadata,
+    resourceMetadata
+  };
+}
+function resourceIndicatorToString(resource) {
+  return typeof resource === "string" ? resource : resource.href;
+}
+async function startAuthorization(authorizationServerUrl, { metadata, clientInformation, redirectUrl, scope, state, resource }) {
+  let authorizationUrl;
+  if (metadata) {
+    authorizationUrl = new URL(metadata.authorization_endpoint);
+    if (!metadata.response_types_supported.includes(AUTHORIZATION_CODE_RESPONSE_TYPE)) {
+      throw new Error(`Incompatible auth server: does not support response type ${AUTHORIZATION_CODE_RESPONSE_TYPE}`);
+    }
+    if (metadata.code_challenge_methods_supported && !metadata.code_challenge_methods_supported.includes(AUTHORIZATION_CODE_CHALLENGE_METHOD)) {
+      throw new Error(`Incompatible auth server: does not support code challenge method ${AUTHORIZATION_CODE_CHALLENGE_METHOD}`);
+    }
+  } else {
+    authorizationUrl = new URL("/authorize", authorizationServerUrl);
+  }
+  const challenge = await pkceChallenge();
+  const codeVerifier = challenge.code_verifier;
+  const codeChallenge = challenge.code_challenge;
+  authorizationUrl.searchParams.set("response_type", AUTHORIZATION_CODE_RESPONSE_TYPE);
+  authorizationUrl.searchParams.set("client_id", clientInformation.client_id);
+  authorizationUrl.searchParams.set("code_challenge", codeChallenge);
+  authorizationUrl.searchParams.set("code_challenge_method", AUTHORIZATION_CODE_CHALLENGE_METHOD);
+  authorizationUrl.searchParams.set("redirect_uri", String(redirectUrl));
+  if (state) {
+    authorizationUrl.searchParams.set("state", state);
+  }
+  if (scope) {
+    authorizationUrl.searchParams.set("scope", scope);
+  }
+  if (scope?.includes("offline_access")) {
+    authorizationUrl.searchParams.append("prompt", "consent");
+  }
+  if (resource) {
+    authorizationUrl.searchParams.set("resource", resourceIndicatorToString(resource));
+  }
+  return { authorizationUrl, codeVerifier };
+}
+function prepareAuthorizationCodeRequest(authorizationCode, codeVerifier, redirectUri) {
+  return new URLSearchParams({
+    grant_type: "authorization_code",
+    code: authorizationCode,
+    code_verifier: codeVerifier,
+    redirect_uri: String(redirectUri)
+  });
+}
+async function executeTokenRequest(authorizationServerUrl, { metadata, tokenRequestParams, clientInformation, addClientAuthentication, resource, fetchFn }) {
+  const tokenUrl = metadata?.token_endpoint ? new URL(metadata.token_endpoint) : new URL("/token", authorizationServerUrl);
+  const headers = new Headers({
+    "Content-Type": "application/x-www-form-urlencoded",
+    Accept: "application/json"
+  });
+  if (resource) {
+    tokenRequestParams.set("resource", resourceIndicatorToString(resource));
+  }
+  if (addClientAuthentication) {
+    await addClientAuthentication(headers, tokenRequestParams, tokenUrl, metadata);
+  } else if (clientInformation) {
+    const supportedMethods = metadata?.token_endpoint_auth_methods_supported ?? [];
+    const authMethod = selectClientAuthMethod(clientInformation, supportedMethods);
+    applyClientAuthentication(authMethod, clientInformation, headers, tokenRequestParams);
+  }
+  const response = await fetchWithinOrigin(fetchFn ?? fetch)(tokenUrl, {
+    method: "POST",
+    headers,
+    body: tokenRequestParams
+  });
+  if (!response.ok) {
+    throw await parseErrorResponse(response);
+  }
+  return TokenResponseSchema.parse(await response.json());
+}
+async function refreshAuthorization(authorizationServerUrl, { metadata, clientInformation, refreshToken, resource, addClientAuthentication, fetchFn }) {
+  const tokenRequestParams = new URLSearchParams({
+    grant_type: "refresh_token",
+    refresh_token: refreshToken
+  });
+  const tokens = await executeTokenRequest(authorizationServerUrl, {
+    metadata,
+    tokenRequestParams,
+    clientInformation,
+    addClientAuthentication,
+    resource,
+    fetchFn
+  });
+  return { refresh_token: refreshToken, ...tokens };
+}
+async function fetchToken(provider, authorizationServerUrl, { metadata, resource, authorizationCode, fetchFn } = {}) {
+  const readClientInformation = async () => {
+    const storedClientInformation = await provider.clientInformation();
+    const checked = discardIfIssuerMismatch(storedClientInformation, String(authorizationServerUrl));
+    if (storedClientInformation && !checked) {
+      throw boundElsewhereError(storedClientInformation, String(authorizationServerUrl));
+    }
+    return checked;
+  };
+  let clientInformation = await readClientInformation();
+  const scope = provider.clientMetadata.scope;
+  let tokenRequestParams;
+  if (provider.prepareTokenRequest) {
+    tokenRequestParams = await provider.prepareTokenRequest(scope);
+  }
+  if (!tokenRequestParams) {
+    if (!authorizationCode) {
+      throw new Error("Either provider.prepareTokenRequest() or authorizationCode is required");
+    }
+    if (!provider.redirectUrl) {
+      throw new Error("redirectUrl is required for authorization_code flow");
+    }
+    const codeVerifier = await provider.codeVerifier();
+    tokenRequestParams = prepareAuthorizationCodeRequest(authorizationCode, codeVerifier, provider.redirectUrl);
+  }
+  clientInformation ?? (clientInformation = await readClientInformation());
+  return executeTokenRequest(authorizationServerUrl, {
+    metadata,
+    tokenRequestParams,
+    clientInformation,
+    addClientAuthentication: provider.addClientAuthentication,
+    resource,
+    fetchFn
+  });
+}
+async function registerClient(authorizationServerUrl, { metadata, clientMetadata, scope, fetchFn }) {
+  let registrationUrl;
+  if (metadata) {
+    if (!metadata.registration_endpoint) {
+      throw new Error("Incompatible auth server: does not support dynamic client registration");
+    }
+    registrationUrl = new URL(metadata.registration_endpoint);
+  } else {
+    registrationUrl = new URL("/register", authorizationServerUrl);
+  }
+  const response = await fetchWithinOrigin(fetchFn ?? fetch)(registrationUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      ...clientMetadata,
+      ...scope !== void 0 ? { scope } : {}
+    })
+  });
+  if (!response.ok) {
+    throw await parseErrorResponse(response);
+  }
+  return RegistrationResponseSchema.parse(await response.json());
+}
+
+// apps/website/stock-controls.mjs
+var controls = {
+  menu: "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
+  menuLabel: "px-2 py-1.5 text-sm font-medium data-[inset]:pl-8",
+  menuItem: "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive dark:data-[variant=destructive]:focus:bg-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-[variant=destructive]:*:[svg]:text-destructive!",
+  avatar: "group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
+  initials: "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+  primary: "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3",
+  outline: "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-9 px-4 py-2 has-[>svg]:px-3",
+  icon: "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 size-9",
+  smallIcon: "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 size-8",
+  input: "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+  badge: "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3 border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+  card: "flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm",
+  header: "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+  content: "px-6",
+  title: "leading-none font-semibold",
+  description: "text-sm text-muted-foreground"
+};
+var controlStyles = `/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--spacing:.25rem;--container-xl:36rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--font-weight-medium:500;--font-weight-semibold:600;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}*{border-color:var(--border);outline-color:var(--ring)}@supports (color:color-mix(in lab, red, red)){*{outline-color:color-mix(in oklab, var(--ring) 50%, transparent)}}body{background-color:var(--background);font-family:var(--font-sans);color:var(--foreground)}button:not(:disabled),summary{cursor:pointer}summary{list-style:none}summary::-webkit-details-marker{display:none}}@layer components;@layer utilities{.\\@container\\/card-header{container:card-header/inline-size}.relative{position:relative}.z-50{z-index:50}.mx-auto{margin-inline:auto}.mt-8{margin-top:calc(var(--spacing) * 8)}.flex{display:flex}.grid{display:grid}.inline-flex{display:inline-flex}.size-8{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.size-full{width:100%;height:100%}.h-9{height:calc(var(--spacing) * 9)}.max-h-\\(--radix-dropdown-menu-content-available-height\\){max-height:var(--radix-dropdown-menu-content-available-height)}.w-fit{width:fit-content}.w-full{width:100%}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.min-w-\\[8rem\\]{min-width:8rem}.shrink-0{flex-shrink:0}.origin-\\(--radix-dropdown-menu-content-transform-origin\\){transform-origin:var(--radix-dropdown-menu-content-transform-origin)}.cursor-default{cursor:default}.auto-rows-min{grid-auto-rows:min-content}.grid-rows-\\[auto_auto\\]{grid-template-rows:auto auto}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-6{gap:calc(var(--spacing) * 6)}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.overflow-y-auto{overflow-y:auto}.rounded-full{border-radius:2147483647px}.rounded-md{border-radius:calc(var(--radius) - 2px)}.rounded-sm{border-radius:calc(var(--radius) - 4px)}.rounded-xl{border-radius:calc(var(--radius) + 4px)}.border{border-style:var(--tw-border-style);border-width:1px}.border-border{border-color:var(--border)}.border-input{border-color:var(--input)}.bg-background{background-color:var(--background)}.bg-card{background-color:var(--card)}.bg-muted{background-color:var(--muted)}.bg-popover{background-color:var(--card)}.bg-primary{background-color:var(--primary)}.bg-transparent{background-color:#0000}.p-1{padding:var(--spacing)}.p-4{padding:calc(var(--spacing) * 4)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-6{padding-block:calc(var(--spacing) * 6)}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-none{--tw-leading:1;line-height:1}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.whitespace-nowrap{white-space:nowrap}.text-card-foreground{color:var(--card-foreground)}.text-foreground{color:var(--foreground)}.text-muted-foreground{color:var(--muted-foreground)}.text-popover-foreground{color:var(--card-foreground)}.text-primary-foreground{color:var(--primary-foreground)}.shadow-md{--tw-shadow:0 4px 6px -1px var(--tw-shadow-color,#0000001a), 0 2px 4px -2px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-xs{--tw-shadow:0 1px 2px 0 var(--tw-shadow-color,#0000000d);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.outline-hidden{--tw-outline-style:none;outline-style:none}@media (forced-colors:active){.outline-hidden{outline-offset:2px;outline:2px solid #0000}}.transition-\\[color\\,box-shadow\\]{transition-property:color,box-shadow;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.outline-none{--tw-outline-style:none;outline-style:none}.select-none{-webkit-user-select:none;user-select:none}:is(:where(.group\\/avatar)[data-size=sm] .group-data-\\[size\\=sm\\]\\/avatar\\:text-xs){font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.selection\\:bg-primary ::selection{background-color:var(--primary)}.selection\\:bg-primary::selection{background-color:var(--primary)}.selection\\:text-primary-foreground ::selection{color:var(--primary-foreground)}.selection\\:text-primary-foreground::selection{color:var(--primary-foreground)}.file\\:inline-flex::file-selector-button{display:inline-flex}.file\\:h-7::file-selector-button{height:calc(var(--spacing) * 7)}.file\\:border-0::file-selector-button{border-style:var(--tw-border-style);border-width:0}.file\\:bg-transparent::file-selector-button{background-color:#0000}.file\\:text-sm::file-selector-button{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.file\\:font-medium::file-selector-button{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.file\\:text-foreground::file-selector-button{color:var(--foreground)}.placeholder\\:text-muted-foreground::placeholder{color:var(--muted-foreground)}@media (hover:hover){.hover\\:bg-accent:hover{background-color:var(--accent)}.hover\\:bg-primary\\/90:hover{background-color:var(--primary)}@supports (color:color-mix(in lab, red, red)){.hover\\:bg-primary\\/90:hover{background-color:color-mix(in oklab, var(--primary) 90%, transparent)}}.hover\\:text-accent-foreground:hover{color:var(--accent-foreground)}}.focus\\:bg-accent:focus{background-color:var(--accent)}.focus\\:text-accent-foreground:focus{color:var(--accent-foreground)}.focus-visible\\:border-ring:focus-visible{border-color:var(--ring)}.focus-visible\\:ring-\\[3px\\]:focus-visible{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.focus-visible\\:ring-ring\\/50:focus-visible{--tw-ring-color:var(--ring)}@supports (color:color-mix(in lab, red, red)){.focus-visible\\:ring-ring\\/50:focus-visible{--tw-ring-color:color-mix(in oklab, var(--ring) 50%, transparent)}}.disabled\\:pointer-events-none:disabled{pointer-events:none}.disabled\\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\\:opacity-50:disabled{opacity:.5}.has-data-\\[slot\\=card-action\\]\\:grid-cols-\\[1fr_auto\\]:has([data-slot=card-action]){grid-template-columns:1fr auto}.has-\\[\\>svg\\]\\:px-3:has(>svg){padding-inline:calc(var(--spacing) * 3)}.aria-invalid\\:border-destructive[aria-invalid=true]{border-color:var(--destructive)}.aria-invalid\\:ring-destructive\\/20[aria-invalid=true]{--tw-ring-color:var(--destructive)}@supports (color:color-mix(in lab, red, red)){.aria-invalid\\:ring-destructive\\/20[aria-invalid=true]{--tw-ring-color:color-mix(in oklab, var(--destructive) 20%, transparent)}}.data-\\[disabled\\]\\:pointer-events-none[data-disabled]{pointer-events:none}.data-\\[disabled\\]\\:opacity-50[data-disabled]{opacity:.5}.data-\\[inset\\]\\:pl-8[data-inset]{padding-left:calc(var(--spacing) * 8)}.data-\\[size\\=lg\\]\\:size-10[data-size=lg]{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.data-\\[size\\=sm\\]\\:size-6[data-size=sm]{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.data-\\[variant\\=destructive\\]\\:text-destructive[data-variant=destructive]{color:var(--destructive)}.data-\\[variant\\=destructive\\]\\:focus\\:bg-destructive\\/10[data-variant=destructive]:focus{background-color:var(--destructive)}@supports (color:color-mix(in lab, red, red)){.data-\\[variant\\=destructive\\]\\:focus\\:bg-destructive\\/10[data-variant=destructive]:focus{background-color:color-mix(in oklab, var(--destructive) 10%, transparent)}}.data-\\[variant\\=destructive\\]\\:focus\\:text-destructive[data-variant=destructive]:focus{color:var(--destructive)}@media (min-width:48rem){.md\\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}}.dark\\:border-input:where(body:not(.light),body:not(.light) *){border-color:var(--input)}.dark\\:bg-input\\/30:where(body:not(.light),body:not(.light) *){background-color:var(--input)}@supports (color:color-mix(in lab, red, red)){.dark\\:bg-input\\/30:where(body:not(.light),body:not(.light) *){background-color:color-mix(in oklab, var(--input) 30%, transparent)}}@media (hover:hover){.dark\\:hover\\:bg-input\\/50:where(body:not(.light),body:not(.light) *):hover{background-color:var(--input)}@supports (color:color-mix(in lab, red, red)){.dark\\:hover\\:bg-input\\/50:where(body:not(.light),body:not(.light) *):hover{background-color:color-mix(in oklab, var(--input) 50%, transparent)}}}.dark\\:aria-invalid\\:ring-destructive\\/40:where(body:not(.light),body:not(.light) *)[aria-invalid=true]{--tw-ring-color:var(--destructive)}@supports (color:color-mix(in lab, red, red)){.dark\\:aria-invalid\\:ring-destructive\\/40:where(body:not(.light),body:not(.light) *)[aria-invalid=true]{--tw-ring-color:color-mix(in oklab, var(--destructive) 40%, transparent)}}.dark\\:data-\\[variant\\=destructive\\]\\:focus\\:bg-destructive\\/20:where(body:not(.light),body:not(.light) *)[data-variant=destructive]:focus{background-color:var(--destructive)}@supports (color:color-mix(in lab, red, red)){.dark\\:data-\\[variant\\=destructive\\]\\:focus\\:bg-destructive\\/20:where(body:not(.light),body:not(.light) *)[data-variant=destructive]:focus{background-color:color-mix(in oklab, var(--destructive) 20%, transparent)}}.\\[\\&_svg\\]\\:pointer-events-none svg{pointer-events:none}.\\[\\&_svg\\]\\:shrink-0 svg{flex-shrink:0}.\\[\\&_svg\\:not\\(\\[class\\*\\=\\'size-\\'\\]\\)\\]\\:size-4 svg:not([class*=size-]){width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.\\[\\&_svg\\:not\\(\\[class\\*\\=\\'text-\\'\\]\\)\\]\\:text-muted-foreground svg:not([class*=text-]){color:var(--muted-foreground)}.\\[\\.border-b\\]\\:pb-6.border-b{padding-bottom:calc(var(--spacing) * 6)}:is(.data-\\[variant\\=destructive\\]\\:\\*\\:\\[svg\\]\\:text-destructive\\![data-variant=destructive]>*):is(svg){color:var(--destructive)!important}.\\[\\&\\>svg\\]\\:pointer-events-none>svg{pointer-events:none}.\\[\\&\\>svg\\]\\:size-3>svg{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}@media (hover:hover){a.\\[a\\&\\]\\:hover\\:bg-accent:hover{background-color:var(--accent)}a.\\[a\\&\\]\\:hover\\:text-accent-foreground:hover{color:var(--accent-foreground)}}}body{--sidebar:oklch(98.5% 0 0);--sidebar-foreground:oklch(14.5% 0 0);--sidebar-primary:oklch(20.5% 0 0);--sidebar-primary-foreground:oklch(98.5% 0 0);--sidebar-accent:oklch(97% 0 0);--sidebar-accent-foreground:oklch(20.5% 0 0);--sidebar-border:oklch(92.2% 0 0);--sidebar-ring:oklch(70.8% 0 0);--radius:.625rem;--background:oklch(100% 0 0);--foreground:oklch(14.5% 0 0);--card:oklch(100% 0 0);--card-foreground:oklch(14.5% 0 0);--primary:oklch(20.5% 0 0);--primary-foreground:oklch(98.5% 0 0);--secondary:oklch(97% 0 0);--secondary-foreground:oklch(20.5% 0 0);--muted:oklch(97% 0 0);--muted-foreground:oklch(55.6% 0 0);--accent:oklch(97% 0 0);--accent-foreground:oklch(20.5% 0 0);--destructive:oklch(57.7% .245 27.325);--border:oklch(92.2% 0 0);--input:oklch(92.2% 0 0);--ring:oklch(70.8% 0 0);color-scheme:light}body:not(.light){--sidebar:oklch(20.5% 0 0);--sidebar-foreground:oklch(98.5% 0 0);--sidebar-primary:oklch(48.8% .243 264.376);--sidebar-primary-foreground:oklch(98.5% 0 0);--sidebar-accent:oklch(26.9% 0 0);--sidebar-accent-foreground:oklch(98.5% 0 0);--sidebar-border:oklch(100% 0 0/.1);--sidebar-ring:oklch(55.6% 0 0);--background:oklch(14.5% 0 0);--foreground:oklch(98.5% 0 0);--card:oklch(20.5% 0 0);--card-foreground:oklch(98.5% 0 0);--primary:oklch(92.2% 0 0);--primary-foreground:oklch(20.5% 0 0);--secondary:oklch(26.9% 0 0);--secondary-foreground:oklch(98.5% 0 0);--muted:oklch(26.9% 0 0);--muted-foreground:oklch(70.8% 0 0);--accent:oklch(26.9% 0 0);--accent-foreground:oklch(98.5% 0 0);--destructive:oklch(70.4% .191 22.216);--border:oklch(100% 0 0/.1);--input:oklch(100% 0 0/.15);--ring:oklch(55.6% 0 0);color-scheme:dark}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}`;
+
+// apps/codex-plugin/src/auth/completion.mjs
+import { randomBytes } from "node:crypto";
+var messages = {
+  connected: ["Kaijan is connected", "Return to Codex to continue your work."],
+  cancelled: [
+    "Connection cancelled",
+    "Return to Codex. You can connect again when you are ready."
+  ],
+  failed: [
+    "Kaijan could not connect",
+    "Return to Codex and try connecting again."
+  ]
+};
+async function sendCompletion(response, outcome, host = "codex") {
+  if (response.destroyed) return;
+  const [title, originalMessage] = messages[outcome];
+  const message = host === "claude_code" ? originalMessage.replace("Codex", "Claude Code") : host === "kaijan_client" ? originalMessage.replace("Codex", "Kaijan Engine") : originalMessage;
+  const nonce = randomBytes(18).toString("base64url");
+  response.writeHead(outcome === "failed" ? 503 : 200, {
+    "Cache-Control": "no-store",
+    "Content-Type": "text/html; charset=utf-8",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`
+  });
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${title} \xB7 Kaijan</title><script nonce="${nonce}">history.replaceState(null,"","/oauth/loki/complete");</script><style nonce="${nonce}">${controlStyles}</style></head><body class="p-4"><header>Kaijan</header><main class="mx-auto mt-8 max-w-xl"><div data-slot="card" class="${controls.card}"><div data-slot="card-header" class="${controls.header}"><h1 data-slot="card-title" class="${controls.title}">${title}</h1><p data-slot="card-description" class="${controls.description}">${message}</p></div><div data-slot="card-content" class="${controls.content}"><p>You can close this tab.</p></div></div></main></body></html>`;
+  await new Promise((resolve2) => {
+    response.once("finish", resolve2);
+    response.once("close", resolve2);
+    response.end(body);
   });
 }
 
-// apps/codex-plugin/src/auth/version.mjs
-var brokerProtocol = 1;
-function compareVersions(left, right) {
-  const parse3 = (value) => {
-    if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[\w.-]+)?$/.test(
-      value ?? ""
-    ))
-      throw Error("invalid_broker_version");
-    const [core, ...suffix] = value.split("-");
-    return [core.split(".").map(BigInt), suffix.join("-").split(".")];
-  };
-  const [a, ap] = parse3(left), [b, bp] = parse3(right);
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1;
-  if (!ap[0] || !bp[0]) return ap[0] === bp[0] ? 0 : ap[0] ? -1 : 1;
-  for (let i = 0; i < Math.max(ap.length, bp.length); i++) {
-    if (ap[i] === bp[i]) continue;
-    if (ap[i] === void 0) return -1;
-    if (bp[i] === void 0) return 1;
-    const an = /^\d+$/.test(ap[i]), bn = /^\d+$/.test(bp[i]);
-    if (an && bn) return BigInt(ap[i]) > BigInt(bp[i]) ? 1 : -1;
-    if (an !== bn) return an ? -1 : 1;
-    return ap[i] > bp[i] ? 1 : -1;
+// apps/codex-plugin/src/auth/oauth.mjs
+var defaultScope = "session:read work-items:read ai:invoke";
+var allowedScopes = /* @__PURE__ */ new Set([
+  "session:read",
+  "work-items:read",
+  "ai:invoke",
+  "results:read",
+  "results:write",
+  "maps:read",
+  "maps:write",
+  "github:credential"
+]);
+var bindingId = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+var BrokerAuthorization = class {
+  constructor({
+    origin,
+    clientId,
+    store,
+    openBrowser,
+    state,
+    telemetryIdentity,
+    onCredentialsLoaded,
+    onboarding,
+    scopes = defaultScope.split(" "),
+    host = "codex"
+  }) {
+    if (!Array.isArray(scopes) || !scopes.includes("session:read") || new Set(scopes).size !== scopes.length || scopes.some((value) => !allowedScopes.has(value)))
+      throw Error("invalid_broker_scope");
+    if (!["codex", "claude_code", "kaijan_client"].includes(host))
+      throw Error("invalid_broker_host");
+    this.host = host;
+    this.scope = scopes.join(" ");
+    Object.assign(this, {
+      origin,
+      clientId,
+      store,
+      openBrowser,
+      state,
+      telemetryIdentity,
+      onCredentialsLoaded,
+      onboarding
+    });
+    this.resource = `${origin}/api/v1`;
+    this.loadProgress = { stage: "read_connection_state" };
+    this.ready = this.load();
+    this.pending = null;
   }
-  return 0;
-}
-function brokerIdentity(build2) {
-  compareVersions(build2.pluginVersion, build2.pluginVersion);
-  if (!build2.buildId) throw Error("missing_broker_build");
-  return {
-    protocol: brokerProtocol,
-    pluginVersion: build2.pluginVersion,
-    buildId: build2.buildId,
-    credentialStorage: build2.credentialStorage ?? "keychain-v1"
-  };
-}
-function brokerCompatibility(health, build2) {
-  const wanted = brokerIdentity(build2);
-  if (health.protocol !== wanted.protocol)
-    throw new BrokerRestartRequiredError();
-  const order = compareVersions(health.pluginVersion, wanted.pluginVersion);
-  if (order >= 0 && wanted.credentialStorage === "private-file-v1" && health.credentialStorage !== wanted.credentialStorage)
-    throw new BrokerRestartRequiredError();
-  if (order === 0 && health.buildId !== wanted.buildId)
-    throw Error(
-      "broker_version_conflict: publish changed bytes with a new plugin version"
+  async load() {
+    this.blocked = await this.state.read();
+    this.loadProgress.stage = "read_credentials";
+    try {
+      await this.readCredentials();
+    } catch (error62) {
+      if (!(error62 instanceof KeychainUnavailableError)) throw error62;
+      this.credentialError = error62;
+    }
+  }
+  async readCredentials(interactive = false) {
+    const saved = await this.store.read({ interactive });
+    if (saved && saved.origin !== this.origin)
+      throw Error("keychain_profile_mismatch");
+    this.onCredentialsLoaded?.(saved);
+    this.saved = saved;
+    if (saved) this.authenticatedBefore = true;
+    this.credentialsLoaded = true;
+    this.credentialError = null;
+  }
+  async requireCredentials(interactive = false) {
+    if (!this.credentialError) return;
+    if (interactive) {
+      this.credentialRead ??= this.readCredentials(true).finally(() => {
+        this.credentialRead = null;
+      });
+      await this.credentialRead;
+    }
+    if (this.credentialError) throw this.credentialError;
+  }
+  async ensure({
+    interactive = false,
+    observeProgress,
+    refreshBeforeMs = 3e4
+  } = {}) {
+    observeProgress?.(this.loadProgress);
+    await this.ready;
+    const progress2 = { stage: "read_credentials" };
+    observeProgress?.(progress2);
+    await this.requireCredentials(interactive);
+    progress2.stage = "check_saved_grant";
+    if (this.loggingOut) throw new ConnectionRequiredError();
+    if (this.pending) {
+      observeProgress?.(
+        this.pendingProgress ?? { stage: "wait_for_connection" }
+      );
+      return this.pending;
+    }
+    if (!interactive && (this.blocked || !this.saved)) {
+      progress2.stage = this.blocked ? "blocked_grant" : "missing_grant";
+      if (this.reconnectReason === "refresh_failed")
+        progress2.refreshRejected = true;
+      throw new ConnectionRequiredError();
+    }
+    if (this.saved && !this.scope.split(" ").every(
+      (value) => this.saved.tokens.scope?.split(" ").includes(value)
+    ) && !interactive) {
+      progress2.stage = "insufficient_grant_scope";
+      throw new ConnectionRequiredError();
+    }
+    if (!this.blocked && !(interactive && this.githubReconnectRequired) && this.saved?.expiresAt > Date.now() + refreshBeforeMs && this.scope.split(" ").every((value) => this.saved.tokens.scope?.split(" ").includes(value)))
+      return;
+    this.pendingProgress = progress2;
+    this.pending = Promise.resolve().then(async () => {
+      if (interactive) {
+        progress2.stage = "write_connection_state";
+        this.blocked = true;
+        await this.state.write(true);
+      }
+      progress2.stage = "start_oauth";
+      await this.authorize(interactive, progress2);
+    }).catch(async (error62) => {
+      this.blocked = true;
+      await this.state.write(true);
+      throw error62;
+    }).finally(() => {
+      this.pending = null;
+      this.pendingProgress = null;
+    });
+    return this.pending;
+  }
+  async authorize(interactive = false, progress2 = {}) {
+    let redirected = false;
+    const scope = this.scope;
+    let verifier, onboardingTicket, reconnectContext;
+    let supportsReconnectContext = false;
+    let accept, reject;
+    let callbackAccepted = false, observedStateMismatch = false;
+    const callback = new Promise((resolve2, fail) => {
+      accept = resolve2;
+      reject = fail;
+    });
+    callback.catch(() => {
+    });
+    this.cancelLogin = () => {
+      if (callbackAccepted) return;
+      callbackAccepted = true;
+      reject(new ConnectionRequiredError());
+    };
+    const server = createServer((req, res) => {
+      const url2 = new URL(req.url, redirectUrl);
+      if (callbackAccepted || req.method !== "GET" || req.headers.host !== new URL(redirectUrl).host || req.headers.origin || url2.pathname !== "/oauth/loki/callback") {
+        res.writeHead(400).end("Invalid callback");
+        return;
+      }
+      if (url2.searchParams.getAll("state").length !== 1 || url2.searchParams.get("state") !== callbackState) {
+        if (onboardingTicket && !observedStateMismatch) {
+          observedStateMismatch = true;
+          this.onboarding?.failure("state_mismatch");
+        }
+        res.writeHead(400).end("Invalid callback");
+        return;
+      }
+      if (url2.searchParams.has("error")) {
+        callbackAccepted = true;
+        clearTimeout(timer);
+        void sendCompletion(res, "cancelled", this.host).finally(
+          () => reject(new ConnectionRequiredError())
+        );
+      } else if (/^[A-Za-z0-9_-]{43}$/.test(url2.searchParams.get("code") ?? "") && url2.searchParams.getAll("code").length === 1) {
+        callbackAccepted = true;
+        clearTimeout(timer);
+        void exchange(url2.searchParams.get("code"), res);
+      } else res.writeHead(400).end("Invalid authorization code");
+    });
+    await new Promise((resolve2, fail) => {
+      server.once("error", fail);
+      server.listen(0, "127.0.0.1", resolve2);
+    });
+    const redirectUrl = `http://127.0.0.1:${server.address().port}/oauth/loki/callback`;
+    const callbackState = randomBytes2(32).toString("base64url");
+    const timer = setTimeout(this.cancelLogin, 18e4);
+    const provider = {
+      redirectUrl,
+      clientMetadata: {
+        redirect_uris: [redirectUrl],
+        token_endpoint_auth_method: "none",
+        grant_types: ["authorization_code", "refresh_token"],
+        response_types: ["code"],
+        scope
+      },
+      clientInformation: () => ({
+        client_id: this.clientId,
+        issuer: this.origin
+      }),
+      tokens: () => this.githubReconnectRequired ? void 0 : this.saved?.tokens,
+      saveTokens: (tokens) => {
+        progress2.stage = "save_credentials";
+        return this.saveTokens(tokens, {
+          interactive,
+          newIdentity: redirected
+        });
+      },
+      state: () => callbackState,
+      saveCodeVerifier: (value) => {
+        verifier = value;
+      },
+      codeVerifier: () => verifier,
+      redirectToAuthorization: async (url2) => {
+        if (!interactive) {
+          progress2.stage = "browser_sign_in_required";
+          throw new ConnectionRequiredError();
+        }
+        if (url2.origin !== this.origin || url2.pathname !== "/oauth/mcp/authorize")
+          throw Error("invalid_authorization_server");
+        redirected = true;
+        progress2.stage = "open_browser_sign_in";
+        {
+          let knownPrevious = Boolean(this.saved || this.authenticatedBefore);
+          try {
+            knownPrevious ||= this.onboarding?.authenticatedBefore?.() === true;
+          } catch {
+          }
+          reconnectContext = {
+            is_reconnect: knownPrevious ? true : null,
+            reconnect_reason: this.reconnectReason ?? (this.saved?.expiresAt <= Date.now() ? "token_expired" : "unknown")
+          };
+          if (this.onboarding && verifier) {
+            onboardingTicket = await this.onboarding.ticket(
+              verifier,
+              callbackState,
+              reconnectContext
+            );
+            if (onboardingTicket)
+              url2.searchParams.set("onboarding_ticket", onboardingTicket);
+          }
+          if (supportsReconnectContext) {
+            if (reconnectContext.is_reconnect !== null)
+              url2.searchParams.set(
+                "is_reconnect",
+                String(reconnectContext.is_reconnect)
+              );
+            url2.searchParams.set(
+              "reconnect_reason",
+              reconnectContext.reconnect_reason
+            );
+          }
+        }
+        await this.openBrowser(url2.href);
+        if (!callbackAccepted) progress2.stage = "wait_for_browser_sign_in";
+      },
+      validateResourceURL: async (serverUrl, resource) => {
+        if (new URL(serverUrl).origin !== this.origin || resource !== this.resource)
+          throw Error("invalid_resource");
+        return new URL(this.resource);
+      },
+      invalidateCredentials: async (kind) => {
+        if (["all", "tokens"].includes(kind)) {
+          if (kind === "tokens" && this.saved && !callbackAccepted) {
+            this.authenticatedBefore = true;
+            this.reconnectReason = "refresh_failed";
+            progress2.refreshRejected = true;
+          }
+          progress2.stage = "delete_rejected_credentials";
+          await this.store.delete({ interactive });
+          this.saved = null;
+        }
+      }
+    };
+    const options = {
+      serverUrl: `${this.resource}/runtime/mcp`,
+      scope,
+      resourceMetadataUrl: new URL(
+        `${this.origin}/.well-known/oauth-protected-resource/api/v1`
+      ),
+      fetchFn: async (input2, init) => {
+        if (new URL(input2 instanceof Request ? input2.url : input2).origin !== this.origin)
+          throw Error("invalid_authorization_server");
+        const url2 = new URL(input2 instanceof Request ? input2.url : input2);
+        const tokenRequest = url2.pathname === "/oauth/token";
+        progress2.stage = tokenRequest ? redirected ? "exchange_code" : "refresh_token" : "discover_oauth";
+        let body = init?.body;
+        if ((onboardingTicket || supportsReconnectContext && reconnectContext) && tokenRequest && (body instanceof URLSearchParams || typeof body === "string")) {
+          const params = new URLSearchParams(body);
+          if (params.get("grant_type") === "authorization_code") {
+            if (onboardingTicket)
+              params.set("onboarding_ticket", onboardingTicket);
+            if (supportsReconnectContext && reconnectContext) {
+              if (reconnectContext.is_reconnect !== null)
+                params.set(
+                  "is_reconnect",
+                  String(reconnectContext.is_reconnect)
+                );
+              params.set("reconnect_reason", reconnectContext.reconnect_reason);
+            }
+            body = params;
+          }
+        }
+        let response;
+        try {
+          response = await fetch(input2, {
+            ...init,
+            body,
+            redirect: "error",
+            signal: AbortSignal.timeout(2e4)
+          });
+        } catch (error62) {
+          if (tokenRequest)
+            progress2.tokenRequestFailure = error62?.name === "TimeoutError" ? "timeout" : "transport_error";
+          throw error62;
+        }
+        if (!response.ok && tokenRequest)
+          progress2.tokenHttpStatus = response.status;
+        if (url2.pathname === "/.well-known/oauth-authorization-server" && response.ok) {
+          try {
+            supportsReconnectContext = (await response.clone().json()).kaijan_oauth_telemetry_context_supported === true;
+          } catch {
+          }
+        }
+        return response;
+      }
+    };
+    const exchange = async (authorizationCode, response) => {
+      try {
+        if (await auth(provider, { ...options, authorizationCode }) !== "AUTHORIZED")
+          throw Error("authorization_failed");
+        const cancelled = this.loggingOut;
+        await sendCompletion(
+          response,
+          cancelled ? "cancelled" : "connected",
+          this.host
+        );
+        if (cancelled) reject(new ConnectionRequiredError());
+        else accept();
+      } catch (error62) {
+        if (onboardingTicket && error62 instanceof KeychainUnavailableError)
+          this.onboarding?.failure("keychain_unavailable");
+        await sendCompletion(response, "failed", this.host);
+        reject(error62);
+      }
+    };
+    try {
+      if (await auth(provider, options) === "REDIRECT") {
+        await callback;
+      }
+    } finally {
+      clearTimeout(timer);
+      server.closeAllConnections();
+      await new Promise((resolve2) => server.close(resolve2));
+      this.cancelLogin = null;
+      verifier = void 0;
+    }
+  }
+  async saveTokens(tokens, { interactive = false, newIdentity = false } = {}) {
+    if (tokens.issuer !== this.origin || !this.scope.split(" ").every((p) => tokens.scope?.split(" ").includes(p)))
+      throw new ConnectionRequiredError();
+    const saved = {
+      origin: this.origin,
+      tokens,
+      expiresAt: Date.now() + tokens.expires_in * 1e3,
+      aiConnectionId: newIdentity ? randomUUID3() : this.currentAIConnectionId() ?? randomUUID3(),
+      telemetryEpoch: this.telemetryIdentity?.({ newIdentity })
+    };
+    await this.store.write(saved, { interactive });
+    this.saved = saved;
+    this.authenticatedBefore = true;
+    this.reconnectReason = void 0;
+    this.githubReconnectRequired = false;
+    this.blocked = false;
+    await this.state.write(false);
+  }
+  currentAIConnectionId() {
+    if (bindingId(this.saved?.aiConnectionId)) return this.saved.aiConnectionId;
+    if (bindingId(this.saved?.telemetryEpoch)) return this.saved.telemetryEpoch;
+    return void 0;
+  }
+  async connectionBinding(signal) {
+    signal?.throwIfAborted();
+    await this.ensure();
+    signal?.throwIfAborted();
+    if (this.pending) {
+      await this.pending;
+      signal?.throwIfAborted();
+      if (!this.currentAIConnectionId() || this.blocked || this.loggingOut)
+        throw new AIConnectionChangedError();
+      return this.currentAIConnectionId();
+    }
+    if (this.currentAIConnectionId()) return this.currentAIConnectionId();
+    const original = this.saved;
+    this.pending = Promise.resolve().then(async () => {
+      if (this.saved !== original || this.blocked || this.loggingOut)
+        throw new AIConnectionChangedError();
+      const saved = { ...original, aiConnectionId: randomUUID3() };
+      await this.store.write(saved, { interactive: false });
+      if (this.saved !== original || this.blocked || this.loggingOut)
+        throw new AIConnectionChangedError();
+      this.saved = saved;
+    }).finally(() => {
+      this.pending = null;
+    });
+    await this.pending;
+    return this.currentAIConnectionId();
+  }
+  async requestBound(path, options, expectedConnection) {
+    if (!bindingId(expectedConnection)) throw new AIConnectionChangedError();
+    await this.connectionBinding(options.signal);
+    return this.request(path, options, expectedConnection);
+  }
+  responsesWebSocket(expectedConnection, signal) {
+    return this.#boundWebSocket(
+      "/api/v1/ai/v1/responses",
+      expectedConnection,
+      signal
     );
-  return order < 0 ? "upgrade" : "compatible";
+  }
+  async testingWebSocket(signal) {
+    const binding2 = await this.connectionBinding(signal);
+    const path = "/api/v1/testing/client/socket";
+    return {
+      ...await this.#boundWebSocket(path, binding2, signal),
+      renew: async (signal2) => {
+        signal2.throwIfAborted();
+        this.assertAIConnection(binding2);
+        await this.ensure({ refreshBeforeMs: 6e4 });
+        return this.#boundWebSocket(path, binding2, signal2);
+      }
+    };
+  }
+  async #boundWebSocket(path, expectedConnection, signal) {
+    await this.connectionBinding(signal);
+    this.assertAIConnection(expectedConnection);
+    signal?.throwIfAborted();
+    const saved = this.saved;
+    const url2 = new URL(path, this.origin);
+    url2.protocol = url2.protocol === "https:" ? "wss:" : "ws:";
+    return {
+      url: url2,
+      authorization: `Bearer ${saved.tokens.access_token}`,
+      canSend: () => {
+        this.assertAIConnection(expectedConnection);
+        return !this.pending && this.saved === saved && saved.expiresAt > Date.now();
+      }
+    };
+  }
+  assertAIConnection(expectedConnection) {
+    if (!bindingId(expectedConnection) || expectedConnection !== this.currentAIConnectionId() || this.blocked || this.loggingOut)
+      throw new AIConnectionChangedError();
+  }
+  async request(path, options, expectedConnection) {
+    options.signal?.throwIfAborted();
+    await this.ensure();
+    if (expectedConnection !== void 0) {
+      this.assertAIConnection(expectedConnection);
+      if (this.pending) throw new AIConnectionChangedError();
+    }
+    options.signal?.throwIfAborted();
+    const token = this.saved.tokens.access_token;
+    const response = await fetch(`${this.origin}${path}`, {
+      ...options,
+      redirect: "error",
+      headers: {
+        ...options.headers,
+        authorization: `Bearer ${token}`
+      }
+    });
+    const providerRejected = path === "/api/v1/github/credential" && response.status === 403 && ["github_reconnect", "github_credential_denied"].includes(
+      (await response.clone().json().catch(() => null))?.error
+    );
+    const gatewayRejected = providerRejected || response.status === 403 && path.startsWith("/api/v1/ai/") && (await response.clone().json().catch(() => null))?.code === "ai_gateway_rejected";
+    if (providerRejected) this.githubReconnectRequired = true;
+    if (path === "/api/v1/github/reconnect-required" && response.ok) {
+      const result = await response.clone().json().catch(() => null);
+      if (result?.schema === "kaijan.github-rejection/1" && result.reconnectRequired === true)
+        this.githubReconnectRequired = true;
+    }
+    if ([401, 403].includes(response.status) && !gatewayRejected) {
+      this.blocked = true;
+      await this.state.write(true);
+    }
+    return response;
+  }
+  /** Telemetry may reuse a live grant, but must never start or refresh a login. */
+  async telemetryRequest(options) {
+    await this.ready;
+    if (this.credentialError || this.blocked || this.loggingOut || this.pending || !this.saved || this.saved.expiresAt <= Date.now() + 3e4 || !this.saved.tokens.scope?.split(" ").includes("session:read"))
+      return null;
+    return fetch(`${this.origin}/api/v1/telemetry/events`, {
+      ...options,
+      redirect: "error",
+      headers: {
+        ...options.headers,
+        authorization: `Bearer ${this.saved.tokens.access_token}`
+      }
+    });
+  }
+  async logout() {
+    const wasLoggingOut = this.loggingOut;
+    this.loggingOut = true;
+    try {
+      await this.ready;
+      await this.requireCredentials();
+    } catch (error62) {
+      this.loggingOut = wasLoggingOut;
+      throw error62;
+    }
+    this.cancelLogin?.();
+    await this.pending?.catch(() => {
+    });
+    const saved = this.saved;
+    this.blocked = true;
+    await this.state.write(true);
+    if (saved?.tokens.refresh_token) {
+      const result = await fetch(`${this.origin}/oauth/revoke`, {
+        method: "POST",
+        redirect: "error",
+        signal: AbortSignal.timeout(2e4),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          client_id: this.clientId,
+          token: saved.tokens.refresh_token
+        })
+      });
+      if (!result.ok) throw Error("revocation_pending");
+      this.reconnectReason = "revoked";
+    }
+    await this.store.delete();
+    this.saved = null;
+    this.loggingOut = false;
+  }
+};
+
+// packages/contracts/dist/advisory.js
+var jsonObject = external_exports.record(external_exports.string(), external_exports.json());
+var digest = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var nonempty = external_exports.string().min(1).refine((value) => value.trim().length > 0);
+var strings = external_exports.array(external_exports.string());
+var count = external_exports.number().int().nonnegative();
+var refs = external_exports.array(external_exports.strictObject({ evidence_id: external_exports.string() }));
+var planningInputSchema = external_exports.union([
+  external_exports.looseObject({
+    title: external_exports.string(),
+    body: external_exports.string(),
+    url: nonempty,
+    map: external_exports.null().optional(),
+    version: external_exports.never().optional(),
+    sources: external_exports.never().optional()
+  }),
+  external_exports.looseObject({
+    version: external_exports.literal("pr-context-plan/3"),
+    captured_at: external_exports.string().describe("Capture time with a timezone, such as 2026-11-04T05:16:48Z or 2026-11-04T12:16:48+07:00. Use ISO 8601, not a named timezone such as UTC."),
+    work_item: external_exports.looseObject({ title: nonempty }),
+    sources: external_exports.array(external_exports.looseObject({
+      id: nonempty,
+      kind: external_exports.enum(["intent", "implementation", "context"]),
+      uri: nonempty,
+      revision: nonempty,
+      text: nonempty
+    })).min(1),
+    map: jsonObject.nullable().optional()
+  })
+]);
+var supplementInputSchema = external_exports.looseObject({
+  version: external_exports.literal("test-plan-supplement-input/1"),
+  context: planningInputSchema,
+  baseline: external_exports.looseObject({
+    text: nonempty,
+    uri: nonempty,
+    revision: nonempty,
+    plan_path: external_exports.array(nonempty).optional()
+  }),
+  risks: external_exports.array(external_exports.looseObject({
+    id: nonempty,
+    text: nonempty,
+    uri: nonempty,
+    revision: nonempty,
+    attribution: nonempty
+  }))
+});
+var record2 = external_exports.looseObject({
+  id: nonempty,
+  text: external_exports.string(),
+  provenance: jsonObject.nullable()
+});
+var assessmentImageReferenceSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.assessment-image-ref/1"),
+  reportId: digest,
+  runId: digest,
+  resultSha256: digest,
+  manifestSha256: digest,
+  artifactId: digest,
+  sha256: digest,
+  bytes: external_exports.number().int().positive()
+});
+var suppliedEvidenceInputSchema = external_exports.strictObject({
+  schema: external_exports.literal("work-verifier/supplied-test-evidence/1"),
+  work_item: external_exports.looseObject({
+    title: external_exports.string(),
+    body: external_exports.string(),
+    provenance: jsonObject.nullable()
+  }),
+  requirements: external_exports.array(record2).nullable(),
+  proposed_tests: external_exports.array(record2).nullable(),
+  outcomes: external_exports.array(record2.extend({
+    test_id: nonempty.nullable(),
+    status: nonempty,
+    evidence_ids: external_exports.array(nonempty)
+  })),
+  evidence: external_exports.array(external_exports.looseObject({
+    id: nonempty,
+    text: external_exports.string().nullable(),
+    bytes_base64: external_exports.string().nullable(),
+    media_type: external_exports.literal("image/png").optional(),
+    reference: jsonObject.nullable(),
+    provenance: jsonObject.nullable(),
+    sha256: digest.optional(),
+    artifact_ref: assessmentImageReferenceSchema.optional()
+  })),
+  target: jsonObject.nullable(),
+  provenance: jsonObject.nullable()
+});
+var planningRefs = external_exports.array(external_exports.looseObject({ evidence_id: external_exports.string() }));
+var proposedPlanSchema = external_exports.looseObject({
+  status: external_exports.enum(["proposed_plan", "needs_clarification"]),
+  objectives: external_exports.array(external_exports.looseObject({ id: external_exports.string(), text: external_exports.string(), refs: planningRefs })),
+  requirement_coverage: external_exports.array(external_exports.looseObject({
+    requirement_id: external_exports.string(),
+    status: external_exports.enum(["proposed", "gap"]),
+    test_ids: strings,
+    reason: external_exports.string()
+  })),
+  ambiguities: strings,
+  relevant_surfaces: external_exports.array(external_exports.looseObject({
+    description: external_exports.string(),
+    basis: external_exports.string(),
+    refs: planningRefs
+  })),
+  tests: external_exports.array(external_exports.looseObject({
+    title: external_exports.string().optional(),
+    // Absent only in historical saved plans.
+    method: external_exports.string(),
+    id: external_exports.string(),
+    objective_ids: strings,
+    priority: external_exports.string(),
+    reason: external_exports.string(),
+    risks: strings.optional(),
+    prerequisites: strings,
+    steps: strings,
+    expected: external_exports.looseObject({
+      text: external_exports.string(),
+      authority: external_exports.string(),
+      refs: planningRefs
+    }),
+    execution_gaps: strings
+  })),
+  disagreements: strings,
+  runner_handoff: external_exports.looseObject({
+    status: external_exports.literal("proposed_only"),
+    scenario_ids: strings,
+    required_inputs: strings
+  }),
+  limitations: strings
+});
+var nativePlanningReceiptSchema = external_exports.looseObject({
+  status: external_exports.string(),
+  unknown_charge: external_exports.boolean(),
+  unknown_usage: external_exports.boolean()
+});
+var planningFailure = (schema) => external_exports.looseObject({
+  schema: external_exports.literal(schema),
+  reason: external_exports.string(),
+  receipt_directory: external_exports.string(),
+  receipt: nativePlanningReceiptSchema
+});
+var evidenceCatalog = external_exports.array(external_exports.looseObject({
+  id: external_exports.string(),
+  source_id: external_exports.string(),
+  kind: external_exports.enum(["intent", "implementation", "context"]),
+  uri: external_exports.string(),
+  revision: external_exports.string(),
+  line: count,
+  quote: external_exports.string(),
+  quote_sha256: digest
+}));
+var nativePlanningResultSchema = external_exports.union([
+  external_exports.looseObject({
+    plan: proposedPlanSchema,
+    checks: external_exports.looseObject({
+      version: external_exports.literal("pr-context-plan-result/5"),
+      status: external_exports.enum(["structurally_valid", "structurally_valid_partial"]),
+      executed: external_exports.literal(false),
+      semantic_support: external_exports.literal("requires_review"),
+      coverage: external_exports.looseObject({ status: external_exports.enum(["complete", "partial"]) }),
+      tests: count,
+      objectives: count
+    }),
+    input_hash: digest,
+    receipt_directory: external_exports.string(),
+    receipt: nativePlanningReceiptSchema,
+    evidence: evidenceCatalog
+  }),
+  planningFailure("loki.planning-failure/1")
+]);
+var nativeSupplementResultSchema = external_exports.union([
+  external_exports.looseObject({
+    schema: external_exports.literal("test-plan-supplement-result/1"),
+    method: external_exports.literal("baseline-preserving-risk-supplement/1"),
+    supplement: external_exports.strictObject({
+      status: external_exports.enum([
+        "proposed_supplement",
+        "no_additional_tests",
+        "needs_clarification"
+      ]),
+      additional_tests: external_exports.array(external_exports.strictObject({
+        id: external_exports.string(),
+        verification_kind: external_exports.string(),
+        method: external_exports.string(),
+        reason: external_exports.string(),
+        conditions: strings,
+        prerequisites: strings,
+        steps: strings,
+        expected: external_exports.strictObject({
+          text: external_exports.string(),
+          authority: external_exports.enum(["requirement", "hypothesis", "unresolved"]),
+          refs
+        }),
+        risk_ids: strings,
+        source_refs: refs,
+        baseline_relation: external_exports.strictObject({
+          test_ids: strings,
+          explanation: external_exports.string()
+        }),
+        execution_gaps: strings
+      })),
+      baseline_concerns: external_exports.array(external_exports.strictObject({
+        test_ids: strings,
+        concern: external_exports.string(),
+        question: external_exports.string(),
+        risk_ids: strings,
+        refs
+      })),
+      unanswered_questions: external_exports.array(external_exports.strictObject({
+        question: external_exports.string(),
+        risk_ids: strings,
+        baseline_test_ids: strings,
+        refs
+      })),
+      limitations: strings
+    }),
+    baseline: external_exports.looseObject({
+      text: external_exports.string(),
+      uri: external_exports.string(),
+      revision: external_exports.string(),
+      sha256: digest,
+      bytes: count,
+      test_ids: strings
+    }),
+    checks: external_exports.looseObject({
+      version: external_exports.literal("test-plan-supplement-result/1"),
+      status: external_exports.literal("structurally_valid_supplement"),
+      executed: external_exports.literal(false),
+      semantic_support: external_exports.literal("requires_separate_review"),
+      original_baseline_sha256: digest,
+      original_baseline_test_ids: strings
+    }),
+    input_hash: digest,
+    receipt_directory: external_exports.string(),
+    receipt: nativePlanningReceiptSchema,
+    evidence: evidenceCatalog,
+    interpretation: external_exports.string()
+  }),
+  planningFailure("loki.supplement-failure/1")
+]);
+var nativeAssessmentResultSchema = external_exports.looseObject({
+  schema: external_exports.literal("work-verifier/supplied-test-assessment/1"),
+  status: external_exports.enum(["returned_assessment", "first_response_failure"]),
+  input_sha256: digest,
+  request_sha256: digest,
+  assessment: external_exports.looseObject({
+    schema: external_exports.literal("work-verifier/supplied-test-assessment/1"),
+    original_candidate: jsonObject,
+    findings: external_exports.array(external_exports.looseObject({
+      id: external_exports.string(),
+      original_finding: jsonObject,
+      literal_bindings: external_exports.array(jsonObject),
+      validation_errors: strings,
+      status: external_exports.enum(["needs_review", "bound_model_assessment"]),
+      semantic_support: external_exports.null()
+    })),
+    reported_outcomes: external_exports.array(jsonObject),
+    optional_proposal_supplied: external_exports.boolean(),
+    evidence_status: external_exports.array(jsonObject),
+    coverage: external_exports.looseObject({
+      status: external_exports.enum(["complete", "partial"]),
+      unassessed_requirement_ids: strings,
+      semantic_completeness: external_exports.null(),
+      interpretation: external_exports.string()
+    }),
+    validation_status: external_exports.enum(["partial", "complete_record_membership"]),
+    execution_authenticated: external_exports.literal(false),
+    acceptance_decision: external_exports.null()
+  }).nullable(),
+  native_receipt: nativePlanningReceiptSchema.nullable(),
+  failure: external_exports.looseObject({ reason: external_exports.string() }).nullable(),
+  native_artifact_directory: external_exports.string(),
+  complete_call_elapsed_seconds: external_exports.number().nonnegative(),
+  provider_calls_started: count,
+  native_artifacts: external_exports.array(external_exports.strictObject({ path: external_exports.string(), bytes: count, sha256: digest })),
+  result_persisted: external_exports.boolean(),
+  continuation_allowed: external_exports.boolean(),
+  limitations: external_exports.string(),
+  persistence_failure: external_exports.literal(true).optional()
+});
+var advisoryIncompleteSchema = external_exports.strictObject({
+  state: external_exports.enum(["unknown", "refused", "cancelled"]),
+  answerId: digest.optional(),
+  retainedNativeFile: external_exports.strictObject({
+    path: external_exports.string(),
+    bytes: count,
+    sha256: digest,
+    semanticAssessment: external_exports.literal("not-performed")
+  }).nullable().optional(),
+  reason: external_exports.string(),
+  replayAllowed: external_exports.literal(false),
+  accounting: external_exports.union([
+    external_exports.strictObject({
+      providerEffect: external_exports.literal("unknown"),
+      knownCostUsd: external_exports.null()
+    }),
+    external_exports.strictObject({
+      providerCallsStarted: external_exports.literal(0),
+      knownCostUsd: external_exports.literal(0)
+    })
+  ])
+});
+var advisoryContextUnavailableSchema = external_exports.strictObject({
+  state: external_exports.literal("unsupported-consumption"),
+  contextId: digest,
+  capability: external_exports.string(),
+  detail: jsonObject,
+  contextRetained: external_exports.literal(true),
+  providerCallsStarted: external_exports.literal(0)
+});
+var advisoryExecutionFailureSchema = external_exports.strictObject({
+  error: external_exports.looseObject({
+    code: nonempty,
+    message: external_exports.string(),
+    requestDispatched: external_exports.literal(false).optional(),
+    recovery: external_exports.looseObject({
+      action: external_exports.string(),
+      instruction: external_exports.string(),
+      requestKey: external_exports.string().optional()
+    }).optional()
+  })
+});
+
+// packages/contracts/dist/map-review.js
+var text = external_exports.string().max(32768);
+var record3 = external_exports.record(external_exports.string(), external_exports.json());
+var coverage = external_exports.enum([
+  "reviewed",
+  "unreviewed",
+  "missing",
+  "failed",
+  "invalid"
+]);
+var ids = external_exports.array(text).max(1e5);
+var mapReviewSchema = external_exports.strictObject({
+  schema_version: external_exports.literal("ui-modeler-map-reviews/1.0.0"),
+  processing_status: external_exports.enum(["unreviewed", "partial", "complete"]),
+  identity: record3,
+  coverage: record3,
+  page_claim_population: external_exports.enum(["recorded", "not_recorded"]).optional(),
+  page_coverage: external_exports.array(external_exports.strictObject({
+    page_id: text,
+    coverage,
+    reason: text
+  })).max(1e4),
+  problems: external_exports.array(record3).max(1e5),
+  evidence: record3,
+  limitations: external_exports.array(text).max(1e4),
+  findings: external_exports.array(external_exports.strictObject({
+    id: text,
+    stage: external_exports.enum(["page_identity", "visible_elements"]),
+    kind: text,
+    claim_id: text,
+    targets: external_exports.object({ page_ids: ids, element_ids: ids, navigation_ids: ids }).catchall(external_exports.json()),
+    coverage,
+    claim: record3,
+    judgment: record3.nullable(),
+    verdict: external_exports.enum(["supported", "contradicted", "unverifiable"]).nullable(),
+    source_evidence: external_exports.array(external_exports.object({
+      line_id: text,
+      ref: text,
+      path: text,
+      text
+    }).catchall(external_exports.json())).max(1e5),
+    identity: record3,
+    evidence_documents: ids,
+    error: text.nullable()
+  })).max(1e5)
+});
+
+// packages/contracts/dist/source.js
+var sourceIdSchema = external_exports.uuid().transform((value) => value.toLowerCase());
+var sourceLimits = {
+  // Single-request S3 upload ceiling for the staged source archive.
+  maxStreamedBundleBytes: 5e9,
+  maxGitBytes: 201326592,
+  // Compatibility envelope for older claims and Ready snapshots without a receipt.
+  maxManifestBytes: 8 * 1024 * 1024
+};
+var inlineSourceManifestLimits = {
+  maxBlobBytes: 8 * 1024 * 1024,
+  maxEntries: 1e4,
+  maxBytes: 3 * 1024 * 1024,
+  maxSourceBytes: 128 * 1024 * 1024,
+  maxBundleBytes: 160 * 1024 * 1024
+};
+var sourceProtocol = "github-source-v1";
+var maxSourceLinkTargetLength = 4096;
+var sourcePolicy = "git-tree-v1";
+var gitShaSchema = external_exports.string().regex(/^[0-9a-f]{40}$/);
+var digestSchema = external_exports.string().regex(/^[0-9a-f]{64}$/);
+var githubIdSchema = external_exports.string().regex(/^[1-9][0-9]{0,19}$/);
+var repositoryNameSchema = external_exports.string().regex(/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/).refine((name) => !name.split("/").some((part) => part === "." || part === ".."));
+var sourceBranchNameSchema = external_exports.string().min(1).max(255).refine((value) => value !== "@" && value !== "HEAD" && !value.startsWith("-") && !value.endsWith(".") && !value.includes("..") && !value.includes("@{") && ![...value].some((character) => character.charCodeAt(0) <= 32 || character.charCodeAt(0) === 127 || "~^:?*[\\".includes(character)) && value.split("/").every((part) => Boolean(part) && !part.startsWith(".") && !part.endsWith(".lock")));
+var sourceReferenceSchema = external_exports.discriminatedUnion("kind", [
+  external_exports.strictObject({ kind: external_exports.literal("commit"), sha: gitShaSchema }),
+  external_exports.strictObject({
+    kind: external_exports.literal("branch"),
+    name: sourceBranchNameSchema
+  }),
+  external_exports.strictObject({
+    kind: external_exports.literal("pull_request"),
+    number: external_exports.number().int().positive().max(2147483647),
+    revision: external_exports.strictObject({ base: gitShaSchema, head: gitShaSchema }).optional()
+  })
+]);
+var sourceRunRequestSchema = external_exports.discriminatedUnion("input", [
+  external_exports.strictObject({
+    protocol: external_exports.literal(sourceProtocol),
+    capability: external_exports.literal("github-source"),
+    version: external_exports.literal("1"),
+    requestId: sourceIdSchema,
+    input: external_exports.literal("github"),
+    repositoryId: sourceIdSchema,
+    reference: sourceReferenceSchema
+  }),
+  external_exports.strictObject({
+    protocol: external_exports.literal(sourceProtocol),
+    capability: external_exports.literal("github-source"),
+    version: external_exports.literal("1"),
+    requestId: sourceIdSchema,
+    input: external_exports.literal("snapshot"),
+    snapshotId: sourceIdSchema
+  })
+]);
+var repositoryConnectSchema = external_exports.strictObject({
+  installationId: githubIdSchema,
+  repositoryId: githubIdSchema,
+  shareWithWorkspace: external_exports.literal(true),
+  trackPullRequests: external_exports.boolean().optional()
+});
+var repositoryBindingSchema = external_exports.strictObject({
+  id: sourceIdSchema,
+  host: external_exports.literal("github.com"),
+  githubId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  installationId: githubIdSchema,
+  defaultBranch: sourceBranchNameSchema.optional(),
+  trackPullRequests: external_exports.boolean().optional()
+});
+var sourceEntrySchema = external_exports.strictObject({
+  path: external_exports.string().min(1).max(1024),
+  mode: external_exports.enum(["100644", "100755", "120000", "160000"]),
+  kind: external_exports.enum(["file", "symlink", "submodule", "lfs_pointer"]),
+  objectId: gitShaSchema,
+  size: external_exports.number().int().nonnegative(),
+  sha256: digestSchema.nullable(),
+  target: external_exports.string().max(maxSourceLinkTargetLength).nullable()
+});
+var sourceManifestSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  policy: external_exports.literal(sourcePolicy),
+  collectorVersion: external_exports.literal("1"),
+  workspaceId: sourceIdSchema,
+  snapshotId: sourceIdSchema,
+  attemptId: sourceIdSchema,
+  repositoryId: githubIdSchema,
+  host: external_exports.literal("github.com"),
+  commit: gitShaSchema,
+  tree: gitShaSchema,
+  commitObject: external_exports.string().max(87384),
+  entries: external_exports.array(sourceEntrySchema),
+  totalBytes: external_exports.number().int().nonnegative(),
+  coverage: external_exports.literal("git-tree-with-recorded-pointers"),
+  bundle: external_exports.strictObject({
+    format: external_exports.literal("tar.gz"),
+    sha256: digestSchema,
+    size: external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes)
+  })
+});
+var sourceRunSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  id: sourceIdSchema,
+  request: sourceRunRequestSchema,
+  repositoryName: repositoryNameSchema.nullable(),
+  phase: external_exports.enum([
+    "accepted",
+    "resolving",
+    "preparing_source",
+    "complete",
+    "failed",
+    "cancelled"
+  ]),
+  repositoryId: sourceIdSchema.nullable(),
+  snapshotId: sourceIdSchema.nullable(),
+  commit: gitShaSchema.nullable(),
+  attemptId: sourceIdSchema.nullable(),
+  waitReason: external_exports.string().max(100).nullable(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  failure: external_exports.string().max(100).nullable(),
+  statusUrl: external_exports.string(),
+  createdAt: external_exports.iso.datetime()
+});
+var sourceSnapshotSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  id: sourceIdSchema,
+  status: external_exports.enum(["preparing", "ready", "failed"]),
+  repositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  commit: gitShaSchema,
+  policy: external_exports.literal(sourcePolicy),
+  attemptId: sourceIdSchema.nullable(),
+  manifestDigest: digestSchema.nullable(),
+  manifest: sourceManifestSchema.nullable()
+});
+var sourceJobInputSchema = external_exports.strictObject({
+  protocol: external_exports.literal(sourceProtocol),
+  attemptId: sourceIdSchema,
+  snapshotId: sourceIdSchema,
+  workspaceId: sourceIdSchema,
+  repositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  commit: gitShaSchema,
+  gitUrl: external_exports.url(),
+  userToken: external_exports.string().min(1).max(2048),
+  leaseSeconds: external_exports.number().int().positive()
+});
+var sourceJobClaimSchema = external_exports.strictObject({
+  instance: sourceIdSchema
+});
+var sourceJobCompleteSchema = external_exports.strictObject({
+  instance: sourceIdSchema,
+  manifest: sourceManifestSchema
+});
+var sourceManifestSizeSchema = external_exports.number().int().positive().max(sourceLimits.maxStreamedBundleBytes);
+var sourceManifestReferenceSchema = external_exports.strictObject({
+  sha256: digestSchema,
+  size: sourceManifestSizeSchema
+});
+var sourceJobManifestUploadSchema = external_exports.strictObject({
+  instance: sourceIdSchema,
+  manifestRef: sourceManifestReferenceSchema
+});
+var sourceJobDeclarationSchema = external_exports.union([
+  sourceJobCompleteSchema,
+  sourceJobManifestUploadSchema
+]);
+
+// packages/contracts/dist/application-source.js
+var applicationSourceSelectionSchema = external_exports.strictObject({
+  expectedRevision: external_exports.uuid().transform((value) => value.toLowerCase()).nullable(),
+  repositoryIds: external_exports.array(external_exports.uuid().transform((value) => value.toLowerCase())).refine((ids2) => new Set(ids2).size === ids2.length, "Select each repository once."),
+  repositoryBranches: external_exports.record(external_exports.uuid(), sourceBranchNameSchema).optional()
+}).refine(({ repositoryIds, repositoryBranches }) => Object.keys(repositoryBranches ?? {}).every((id2) => repositoryIds.includes(id2)), "Set branches only for selected repositories.");
+var applicationSourceConfigurationSchema = external_exports.strictObject({
+  schema: external_exports.literal("kaijan.application-source-configuration/1"),
+  configurationId: external_exports.uuid().nullable(),
+  revision: external_exports.uuid().nullable(),
+  repositories: external_exports.array(external_exports.strictObject({
+    repositoryId: external_exports.uuid(),
+    fullName: repositoryNameSchema,
+    branch: sourceBranchNameSchema.default("main")
+  }))
+});
+var applicationSourceSnapshotSchema = external_exports.strictObject({
+  repositoryId: external_exports.uuid(),
+  githubRepositoryId: githubIdSchema,
+  fullName: repositoryNameSchema,
+  snapshotId: external_exports.uuid(),
+  commit: gitShaSchema,
+  manifestDigest: digestSchema,
+  bundleDigest: digestSchema
+});
+var applicationSourceSetSchema = external_exports.strictObject({
+  schema: external_exports.literal("kaijan.application-source-set/1"),
+  configurationId: external_exports.uuid(),
+  configurationRevision: external_exports.uuid(),
+  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source) => source.repositoryId)).size === sources.length && new Set(sources.map((source) => source.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the App Model.")
+});
+var applicationModelReferenceSchema = external_exports.strictObject({
+  modelRef: external_exports.uuid(),
+  configurationId: external_exports.uuid(),
+  configurationRevision: external_exports.uuid(),
+  sources: external_exports.array(applicationSourceSnapshotSchema.pick({
+    repositoryId: true,
+    githubRepositoryId: true,
+    fullName: true,
+    commit: true
+  })).min(1),
+  createdAt: external_exports.iso.datetime()
+});
+
+// packages/contracts/dist/analysis.js
+var uiModelerPin = {
+  capability: "ui-modeler/2026.10.18-8",
+  release: "ui-modeler/v2026.10.18-8",
+  version: "2026.10.18-8",
+  sha256: "4f6aa67e437143d33ee54e9a1b072f5493db27f8744d7a8836fff5fcb378d741",
+  adapter: "loki-ui-modeler-v1",
+  models: ["typesafe-ai/jev", "gpt-6-luna/medium"],
+  sourceBudget: 64e4
+};
+var repositoryModelerPin = {
+  capability: "ui-modeler/repository-main-v1",
+  version: "2026.10.29-2108.4",
+  pipeline: "folder-definitions-global-visible/26",
+  adapter: "loki-repository-model-v1"
+};
+var analysisCapabilitySchema = external_exports.enum([
+  uiModelerPin.capability,
+  repositoryModelerPin.capability
+]);
+var analysisLimits = {
+  maxBundleBytes: 64 * 1024 * 1024,
+  // S3 PutObject single-request limit. The job's scratch volume also bounds output.
+  maxStreamedBundleBytes: 5e9,
+  // Eleven octal size digits in the POSIX tar header.
+  maxTarEntryBytes: 8589934591,
+  maxOutputBytes: 64 * 1024 * 1024,
+  maxFileBytes: 32 * 1024 * 1024,
+  maxMapBytes: 8 * 1024 * 1024,
+  maxReportBytes: 4 * 1024 * 1024,
+  maxFiles: 1e4,
+  maxDurationSeconds: 3600
+};
+var requestFields = {
+  protocol: external_exports.literal("ui-modeler-v1"),
+  capability: analysisCapabilitySchema,
+  requestId: external_exports.uuid()
+};
+var analysisRequestSchema = external_exports.discriminatedUnion("input", [
+  external_exports.strictObject({
+    ...requestFields,
+    input: external_exports.literal("github"),
+    repositoryId: external_exports.uuid(),
+    reference: sourceReferenceSchema
+  }),
+  external_exports.strictObject({
+    ...requestFields,
+    input: external_exports.literal("snapshot"),
+    snapshotId: external_exports.uuid()
+  }),
+  external_exports.strictObject({
+    ...requestFields,
+    capability: external_exports.literal(repositoryModelerPin.capability),
+    input: external_exports.literal("application"),
+    configurationId: external_exports.uuid(),
+    configurationRevision: external_exports.uuid(),
+    repositoryIds: external_exports.array(external_exports.uuid()).min(1).refine((ids2) => new Set(ids2).size === ids2.length)
+  })
+]);
+var analysisPhaseSchema = external_exports.enum([
+  "accepted",
+  "resolving",
+  "preparing_source",
+  "queued_analysis",
+  "running",
+  "complete",
+  "partial",
+  "failed",
+  "cancelled"
+]);
+var analysisSourceSchema = external_exports.strictObject({
+  snapshotId: external_exports.uuid(),
+  repositoryId: external_exports.string().regex(/^[1-9][0-9]*$/),
+  fullName: external_exports.string().max(201),
+  commit: gitShaSchema,
+  manifestDigest: digestSchema,
+  bundleDigest: digestSchema
+});
+var analysisSourceBindingSchema = external_exports.union([
+  analysisSourceSchema,
+  applicationSourceSetSchema
+]);
+var analysisRunSchema = external_exports.strictObject({
+  protocol: external_exports.literal("ui-modeler-v1"),
+  id: external_exports.uuid(),
+  request: analysisRequestSchema,
+  phase: analysisPhaseSchema,
+  sourceRunId: external_exports.uuid().nullable(),
+  source: analysisSourceBindingSchema.nullable(),
+  sourceProgress: sourceRunSchema.nullable(),
+  attemptId: external_exports.uuid().nullable(),
+  fingerprint: digestSchema.nullable(),
+  waitReason: external_exports.string().max(100).nullable(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  failure: external_exports.string().max(100).nullable(),
+  createdAt: external_exports.iso.datetime(),
+  statusUrl: external_exports.string().max(200),
+  resultUrl: external_exports.string().max(200).nullable(),
+  mapAvailable: external_exports.boolean(),
+  cancelRequested: external_exports.boolean()
+});
+var text2 = external_exports.string().max(32768);
+var id = external_exports.string().min(1).max(2048);
+var refs2 = external_exports.array(text2).max(1e4);
+var pageSchema = external_exports.object({
+  id,
+  label: text2,
+  extraction_status: external_exports.enum([
+    "processed",
+    "incomplete",
+    "unsupported",
+    "failed",
+    "missing"
+  ])
+}).passthrough();
+var uiModelerMapSchema = external_exports.strictObject({
+  schema_version: external_exports.literal("2.0.0"),
+  kind: external_exports.literal("source_inferred_visible_ui_map"),
+  source: external_exports.record(external_exports.string(), external_exports.unknown()),
+  provenance: external_exports.record(external_exports.string(), external_exports.unknown()),
+  status: external_exports.enum(["processed", "incomplete"]),
+  pages: external_exports.array(pageSchema).max(1e4),
+  elements: external_exports.array(external_exports.strictObject({
+    id,
+    model_id: text2,
+    page_id: id,
+    parent_element_id: id.nullable(),
+    label: text2,
+    kind: text2,
+    display_condition: text2,
+    clickable: external_exports.boolean(),
+    navigation_status: external_exports.enum([
+      "not_applicable",
+      "no_page_navigation",
+      "unknown",
+      "known"
+    ]),
+    source_refs: refs2
+  })).max(1e5),
+  click_navigation: external_exports.array(external_exports.strictObject({
+    id,
+    element_id: id,
+    from_page_id: id,
+    to_page_id: id.nullable(),
+    route_or_url: text2.nullable(),
+    condition: text2,
+    source_refs: refs2
+  })).max(1e5),
+  issues: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())).max(1e5),
+  limitations: external_exports.array(text2).max(1e4),
+  summary: external_exports.record(external_exports.string(), external_exports.number().int().nonnegative()),
+  review: mapReviewSchema.optional()
+});
+var streamedAnalysisArchive = "tar.gz-v1";
+var analysisFileSchema = external_exports.strictObject({
+  path: external_exports.string().min(1).max(1024),
+  sha256: digestSchema,
+  size: external_exports.number().int().nonnegative().max(analysisLimits.maxTarEntryBytes)
+});
+var analysisReportFields = {
+  protocol: external_exports.literal("ui-modeler-output-v1"),
+  workspaceId: external_exports.uuid(),
+  runId: external_exports.uuid(),
+  attemptId: external_exports.uuid(),
+  runtime: external_exports.string().min(1).max(300),
+  fingerprint: digestSchema,
+  source: analysisSourceSchema,
+  status: external_exports.enum(["complete", "partial", "failed"]),
+  exitCode: external_exports.union([external_exports.literal(0), external_exports.literal(1), external_exports.literal(2), external_exports.null()]),
+  failure: external_exports.enum([
+    "cli_failed",
+    "execution_interrupted",
+    "output_limit_exceeded",
+    "invalid_cli_output",
+    "provider_outcome_unknown"
+  ]).nullable(),
+  mapPath: external_exports.literal("map.json").nullable(),
+  usage: external_exports.literal("unknown"),
+  accounting: external_exports.array(external_exports.strictObject({
+    path: external_exports.string().max(1024),
+    kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
+    action: external_exports.enum(["materialized", "not_hydrated"])
+  })),
+  files: external_exports.array(analysisFileSchema),
+  bundle: external_exports.union([
+    external_exports.strictObject({
+      size: external_exports.number().int().positive().max(analysisLimits.maxBundleBytes),
+      sha256: digestSchema
+    }),
+    external_exports.strictObject({
+      format: external_exports.literal(streamedAnalysisArchive),
+      size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes),
+      sha256: digestSchema
+    })
+  ])
+};
+var analysisReportSchema = external_exports.discriminatedUnion("capability", [
+  external_exports.strictObject({
+    ...analysisReportFields,
+    capability: external_exports.literal(uiModelerPin.capability),
+    cliDigest: external_exports.literal(uiModelerPin.sha256),
+    adapter: external_exports.literal(uiModelerPin.adapter),
+    execution: external_exports.enum(["released-cli", "controlled-output-fixture"])
+  }),
+  external_exports.strictObject({
+    ...analysisReportFields,
+    capability: external_exports.literal(repositoryModelerPin.capability),
+    source: analysisSourceBindingSchema,
+    producerVersion: external_exports.literal(repositoryModelerPin.version),
+    pipeline: external_exports.literal(repositoryModelerPin.pipeline),
+    adapter: external_exports.literal(repositoryModelerPin.adapter),
+    execution: external_exports.enum(["native-module", "controlled-native-fixture"])
+  })
+]).refine((report) => "format" in report.bundle || report.files.every((file2) => file2.size <= analysisLimits.maxFileBytes), {
+  message: "Legacy analysis output file exceeds its limit.",
+  path: ["files"]
+}).refine((report) => "format" in report.bundle || report.files.length <= analysisLimits.maxFiles && report.accounting.length <= analysisLimits.maxFiles, {
+  message: "Legacy analysis output has too many entries.",
+  path: ["files"]
+});
+var analysisClaimSchema = external_exports.strictObject({ instance: external_exports.uuid() });
+var analysisCompletionSchema = external_exports.strictObject({
+  instance: external_exports.uuid(),
+  report: analysisReportSchema
+});
+var analysisReportDeclarationSchema = external_exports.strictObject({
+  instance: external_exports.uuid(),
+  reportRef: external_exports.strictObject({
+    sha256: digestSchema,
+    size: external_exports.number().int().positive().max(analysisLimits.maxStreamedBundleBytes)
+  })
+});
+var analysisSourceIndexSchema = external_exports.array(external_exports.strictObject({
+  id: external_exports.string().regex(/^f[0-9]{1,5}$/),
+  path: external_exports.string().max(1024),
+  sha256: digestSchema,
+  utf16Length: external_exports.number().int().nonnegative()
+}));
+var analysisResultSchema = external_exports.strictObject({
+  run: analysisRunSchema,
+  report: analysisReportSchema,
+  map: uiModelerMapSchema.nullable(),
+  sourceIndex: analysisSourceIndexSchema
+});
+var analysisJobInputSchema = external_exports.strictObject({
+  protocol: external_exports.literal("ui-modeler-job-v1"),
+  workspaceId: external_exports.uuid(),
+  runId: external_exports.uuid(),
+  attemptId: external_exports.uuid(),
+  capability: analysisCapabilitySchema.optional(),
+  source: analysisSourceBindingSchema,
+  fingerprint: digestSchema,
+  runtime: external_exports.string().min(1).max(300),
+  leaseSeconds: external_exports.literal(90)
+});
+
+// packages/contracts/dist/analysis-customer.js
+var customerAnalysisSourceSchema = analysisSourceSchema.pick({ snapshotId: true, repositoryId: true, fullName: true, commit: true }).extend({ fullName: external_exports.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/) });
+var customerReferenceSchema = external_exports.discriminatedUnion("kind", [
+  sourceReferenceSchema.options[0].pick({ kind: true, sha: true }).strip(),
+  sourceReferenceSchema.options[1].pick({ kind: true, name: true }).strip(),
+  sourceReferenceSchema.options[2].pick({ kind: true, number: true }).strip()
+]);
+var customerAnalysisRequestSchema = external_exports.discriminatedUnion("input", [
+  analysisRequestSchema.options[0].pick({ input: true, requestId: true, repositoryId: true, reference: true }).extend({ reference: customerReferenceSchema }).strip(),
+  analysisRequestSchema.options[1].pick({ input: true, requestId: true, snapshotId: true }).strip(),
+  analysisRequestSchema.options[2].pick({
+    input: true,
+    requestId: true,
+    configurationId: true,
+    configurationRevision: true,
+    repositoryIds: true
+  }).strip()
+]);
+var customerAnalysisRunSchema = external_exports.object({
+  id: external_exports.uuid(),
+  request: customerAnalysisRequestSchema,
+  phase: analysisPhaseSchema,
+  source: customerAnalysisSourceSchema.nullable(),
+  sources: external_exports.array(customerAnalysisSourceSchema).optional(),
+  sourceProgress: external_exports.object({ commit: analysisSourceSchema.shape.commit.nullable() }).nullable(),
+  message: external_exports.string(),
+  retryAt: external_exports.iso.datetime().nullable(),
+  createdAt: external_exports.iso.datetime(),
+  statusUrl: external_exports.string(),
+  resultUrl: external_exports.string().nullable(),
+  mapAvailable: external_exports.boolean(),
+  cancelRequested: external_exports.boolean()
+});
+var pageSchema2 = uiModelerMapSchema.shape.pages.element.pick({
+  id: true,
+  label: true,
+  extraction_status: true
+}).strip();
+var elementSchema = uiModelerMapSchema.shape.elements.element.pick({
+  id: true,
+  page_id: true,
+  parent_element_id: true,
+  label: true,
+  kind: true,
+  display_condition: true,
+  clickable: true,
+  navigation_status: true,
+  source_refs: true
+}).strip();
+var navigationSchema = uiModelerMapSchema.shape.click_navigation.element.pick({
+  id: true,
+  element_id: true,
+  from_page_id: true,
+  to_page_id: true,
+  route_or_url: true,
+  condition: true,
+  source_refs: true
+}).strip();
+var issueSchema = external_exports.object({
+  pageId: external_exports.string().nullable(),
+  message: external_exports.string()
+});
+var customerMapSchema = external_exports.object({
+  status: uiModelerMapSchema.shape.status,
+  pages: external_exports.array(pageSchema2),
+  elements: external_exports.array(elementSchema),
+  click_navigation: external_exports.array(navigationSchema),
+  issues: external_exports.array(issueSchema),
+  limitations: external_exports.array(external_exports.string())
+});
+var customerAnalysisResultSchema = external_exports.object({
+  run: customerAnalysisRunSchema,
+  report: external_exports.object({
+    status: external_exports.enum(["complete", "partial", "failed"]),
+    fixture: external_exports.boolean(),
+    accounting: external_exports.array(external_exports.object({
+      path: external_exports.string(),
+      kind: external_exports.enum(["file", "lfs_pointer", "symlink", "submodule"]),
+      action: external_exports.enum(["materialized", "not_hydrated"])
+    }))
+  }),
+  map: customerMapSchema.nullable(),
+  sourceIndex: external_exports.array(analysisSourceIndexSchema.element.pick({
+    id: true,
+    path: true,
+    sha256: true,
+    utf16Length: true
+  }).strip())
+});
+
+// packages/contracts/dist/source-model.js
+var sourceModelSelectionSchema = external_exports.strictObject({
+  application: external_exports.literal(true).optional(),
+  repositoryId: external_exports.uuid().optional(),
+  repository: repositoryNameSchema.optional(),
+  modelRef: external_exports.uuid().optional(),
+  pageIds: external_exports.array(external_exports.string().min(1)).optional()
+}).refine((value) => [value.application, value.repositoryId, value.repository].filter(Boolean).length === 1, "Choose the configured application, or one legacy repository ID or full name.");
+var sourceModelReferenceSchema = external_exports.strictObject({
+  modelRef: external_exports.uuid(),
+  repositoryId: external_exports.uuid(),
+  commit: external_exports.string().regex(/^[a-f0-9]{40}$/),
+  createdAt: external_exports.iso.datetime()
+});
+var sourceModelContextRequestSchema = external_exports.strictObject({
+  pageIds: external_exports.array(external_exports.string().min(1)).optional()
+});
+var sourceModelDiscoverySchema = external_exports.strictObject({
+  items: external_exports.array(external_exports.strictObject({
+    fullName: repositoryNameSchema,
+    reference: sourceModelReferenceSchema
+  }))
+});
+var sourceModelStatusSchema = external_exports.strictObject({
+  repositoryId: external_exports.uuid(),
+  enabled: external_exports.boolean(),
+  latestAttempt: external_exports.uuid().nullable(),
+  latestModelRef: external_exports.uuid().nullable(),
+  phase: analysisPhaseSchema.nullable(),
+  latestMainCommit: external_exports.string().regex(/^[a-f0-9]{40}$/).nullable(),
+  checkedAt: external_exports.iso.datetime().nullable(),
+  checkingMain: external_exports.boolean(),
+  refreshUnavailable: external_exports.boolean()
+});
+var applicationModelStatusSchema = external_exports.strictObject({
+  configuration: applicationSourceConfigurationSchema,
+  latestAttempt: external_exports.uuid().nullable(),
+  latestModelRef: external_exports.uuid().nullable(),
+  phase: analysisPhaseSchema.nullable(),
+  checkedAt: external_exports.iso.datetime().nullable(),
+  matchesSelection: external_exports.boolean(),
+  modelStatus: external_exports.enum(["processed", "incomplete"]).nullable(),
+  incompletePages: external_exports.strictObject({
+    failed: external_exports.array(external_exports.string()),
+    browsable: external_exports.array(external_exports.string())
+  }).optional()
+});
+var contextFields = {
+  basis: external_exports.literal("source-inferred; runtime behavior unverified"),
+  model: customerAnalysisResultSchema.shape.map.unwrap(),
+  sourceIndex: customerAnalysisResultSchema.shape.sourceIndex,
+  selection: external_exports.strictObject({
+    pageIds: external_exports.array(external_exports.string()),
+    wholeModel: external_exports.boolean()
+  })
+};
+var sourceModelContextSchema = external_exports.discriminatedUnion("schema", [
+  external_exports.strictObject({
+    ...contextFields,
+    schema: external_exports.literal("kaijan.source-model-context/1"),
+    reference: sourceModelReferenceSchema
+  }),
+  external_exports.strictObject({
+    ...contextFields,
+    schema: external_exports.literal("kaijan.source-model-context/2"),
+    reference: applicationModelReferenceSchema
+  })
+]);
+
+// packages/contracts/dist/chrome-run.js
+var chromeRunSession = external_exports.enum(["chrome-new-tab", "chrome-shared-tab"]);
+var coordinates = {
+  x: external_exports.number().nonnegative(),
+  y: external_exports.number().nonnegative()
+};
+var chromeRunAction = external_exports.discriminatedUnion("type", [
+  external_exports.strictObject({
+    type: external_exports.literal("click"),
+    ...coordinates,
+    button: external_exports.enum(["left", "middle", "right"]).default("left")
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("type"),
+    text: external_exports.string().max(32768)
+  }),
+  external_exports.strictObject({ type: external_exports.literal("move"), ...coordinates }),
+  external_exports.strictObject({ type: external_exports.literal("double_click"), ...coordinates }),
+  external_exports.strictObject({
+    type: external_exports.literal("drag"),
+    path: external_exports.array(external_exports.strictObject(coordinates)).min(2)
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("scroll"),
+    ...coordinates,
+    scroll_x: external_exports.number(),
+    scroll_y: external_exports.number()
+  }),
+  external_exports.strictObject({
+    type: external_exports.literal("keypress"),
+    key: external_exports.enum([
+      "Tab",
+      "Enter",
+      "Escape",
+      "Backspace",
+      "Delete",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "PageUp",
+      "PageDown",
+      "Space"
+    ]),
+    shift: external_exports.boolean().default(false)
+  }),
+  external_exports.strictObject({ type: external_exports.literal("screenshot") })
+]);
+var chromeRunCommand = external_exports.strictObject({
+  type: external_exports.literal("action"),
+  id: external_exports.uuid(),
+  action: chromeRunAction
+});
+var chromeRunActionResult = external_exports.strictObject({
+  type: external_exports.literal("action-result"),
+  id: external_exports.uuid(),
+  png: external_exports.string().max(16 * 1024 * 1024).optional()
+});
+
+// packages/contracts/dist/clarification-presentation.js
+var binding = external_exports.object({
+  sourceId: external_exports.string(),
+  quote: external_exports.string().min(1)
+});
+var ordinaryPresentation = external_exports.object({
+  kind: external_exports.enum(["missing-value", "app-choice", "permission", "task-scope"]),
+  subject: binding,
+  choices: external_exports.array(binding)
+});
+var clarificationPresentationSchema = external_exports.union([
+  ordinaryPresentation,
+  external_exports.object({
+    kind: external_exports.literal("read-only-path"),
+    subject: binding,
+    control: binding,
+    choices: external_exports.array(binding).max(0)
+  })
+]);
+
+// packages/contracts/dist/report-evidence.js
+var digest2 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var revision = external_exports.string().regex(/^[a-f0-9]{40}$/);
+var repository = external_exports.string().regex(/^[\w.-]+\/[\w.-]+$/);
+var nonempty2 = external_exports.string().refine((value) => Boolean(value.trim()), "Nonempty text required.");
+var reportedTestStatusSchema = external_exports.enum([
+  "pass",
+  "fail",
+  "blocked",
+  "skipped",
+  "not-run"
+]);
+var observedStepSchema = external_exports.strictObject({
+  id: nonempty2,
+  title: nonempty2,
+  status: reportedTestStatusSchema,
+  expected: nonempty2,
+  actual: nonempty2,
+  evidenceIds: external_exports.array(nonempty2).min(1)
+});
+var reportedTestSchema = external_exports.strictObject({
+  testId: nonempty2,
+  title: nonempty2,
+  status: reportedTestStatusSchema,
+  expected: nonempty2,
+  actual: nonempty2,
+  deliberateFailure: external_exports.boolean(),
+  steps: external_exports.array(observedStepSchema).min(1),
+  code: external_exports.strictObject({
+    path: nonempty2,
+    revision: nonempty2,
+    language: nonempty2,
+    text: nonempty2,
+    sha256: digest2
+  }).nullable()
+}).superRefine((test, ctx) => {
+  if (new Set(test.steps.map((step) => step.id)).size !== test.steps.length)
+    ctx.addIssue({ code: "custom", message: "Step IDs must be unique." });
+  if (test.status === "pass" && test.steps.some((step) => step.status !== "pass"))
+    ctx.addIssue({
+      code: "custom",
+      message: "A passed test requires passed steps."
+    });
+  if (test.status === "fail" && !test.steps.some((step) => step.status === "fail"))
+    ctx.addIssue({
+      code: "custom",
+      message: "A failed test requires a failed step."
+    });
+});
+var reportPullRequestSchema = external_exports.strictObject({
+  repository,
+  number: external_exports.number().int().positive(),
+  url: external_exports.url(),
+  title: nonempty2,
+  state: external_exports.enum(["open", "closed", "merged"]),
+  author: nonempty2,
+  base: external_exports.strictObject({ ref: nonempty2, sha: revision }),
+  head: external_exports.strictObject({ ref: nonempty2, sha: revision }),
+  mergeCommit: revision.nullable(),
+  openedAt: external_exports.iso.datetime({ offset: true }).nullable().optional(),
+  capturedAt: external_exports.iso.datetime({ offset: true }),
+  files: external_exports.array(external_exports.strictObject({
+    path: nonempty2,
+    status: nonempty2,
+    additions: external_exports.number().int().nonnegative(),
+    deletions: external_exports.number().int().nonnegative(),
+    patch: external_exports.string().nullable()
+  })),
+  source: external_exports.strictObject({
+    kind: external_exports.literal("supplied-github-read"),
+    record: external_exports.json(),
+    sha256: digest2
+  })
+}).superRefine((pr, ctx) => {
+  if (pr.url !== `https://github.com/${pr.repository}/pull/${pr.number}`)
+    ctx.addIssue({
+      code: "custom",
+      message: "Pull request URL and identity differ."
+    });
+  if (new Set(pr.files.map((file2) => file2.path)).size !== pr.files.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "Changed-file paths must be unique."
+    });
+});
+var reportVerificationSchema = external_exports.strictObject({
+  planRef: external_exports.strictObject({ answerId: digest2, resultSha256: digest2 }),
+  repository,
+  sourceRevision: revision,
+  pullRequestUrl: external_exports.url().nullable(),
+  recordedAt: external_exports.iso.datetime({ offset: true }),
+  provenance: external_exports.literal("product-terminal-checks/1"),
+  oracle: nonempty2,
+  evidence: external_exports.array(external_exports.strictObject({ id: nonempty2, text: nonempty2, sha256: digest2 })).min(1),
+  tests: external_exports.array(reportedTestSchema).min(1)
+}).superRefine((run, ctx) => {
+  if (new Set(run.tests.map((test) => test.testId)).size !== run.tests.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "Test IDs must be unique per run."
+    });
+  const ids2 = new Set(run.evidence.map((item) => item.id));
+  if (ids2.size !== run.evidence.length || run.tests.some((test) => test.steps.some((step) => step.evidenceIds.some((id2) => !ids2.has(id2)))))
+    ctx.addIssue({
+      code: "custom",
+      message: "Each step must reference supplied evidence."
+    });
+});
+var reportExecutionSchema = reportVerificationSchema.safeExtend({
+  runId: digest2
+});
+var reportEvidenceSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.report-evidence/1"),
+  pullRequests: external_exports.array(reportPullRequestSchema),
+  executions: external_exports.array(reportExecutionSchema)
+}).superRefine((input2, ctx) => {
+  if (new Set(input2.pullRequests.map((pr) => pr.url)).size !== input2.pullRequests.length || new Set(input2.executions.map((run) => run.runId)).size !== input2.executions.length)
+    ctx.addIssue({
+      code: "custom",
+      message: "PR and run identities must be unique."
+    });
+  for (const run of input2.executions) {
+    if (run.pullRequestUrl === null)
+      continue;
+    const pr = input2.pullRequests.find((item) => item.url === run.pullRequestUrl);
+    if (!pr || pr.repository !== run.repository || !(run.sourceRevision === pr.head.sha || pr.state === "merged" && run.sourceRevision === pr.mergeCommit))
+      ctx.addIssue({
+        code: "custom",
+        message: "Run source must match the selected PR head or merge."
+      });
+  }
+});
+var reportSourcesSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.report-sources/1"),
+  pullRequests: external_exports.array(external_exports.strictObject({
+    capturedAt: external_exports.iso.datetime({ offset: true }),
+    record: external_exports.strictObject({
+      pullRequest: external_exports.json(),
+      files: external_exports.array(external_exports.json())
+    })
+  }))
+});
+
+// packages/contracts/dist/runner.js
+var digest3 = external_exports.string().regex(/^[a-f0-9]{64}$/);
+var jsonObject2 = external_exports.record(external_exports.string(), external_exports.json());
+var count2 = external_exports.number().int().nonnegative();
+var defaultExplorerTimeLimitMs = 3e5;
+var maxExecutionTimerMs = 2 ** 31 - 1;
+var desktopRunnerTargetSchema = external_exports.strictObject({
+  app: external_exports.string().max(200).refine((value) => {
+    const parts = value.split(".");
+    return parts.length > 1 && parts.every((part) => /^[A-Za-z0-9-]+$/.test(part));
+  }, "An application bundle ID is required.").describe("The installed macOS application's bundle identifier (CFBundleIdentifier)."),
+  launch: external_exports.boolean().optional()
+});
+var questions = external_exports.array(external_exports.strictObject({
+  id: external_exports.string(),
+  question: external_exports.string(),
+  kind: external_exports.string(),
+  presentation: clarificationPresentationSchema.optional()
+}));
+var progress = {
+  reason: external_exports.string(),
+  completedSteps: external_exports.array(external_exports.string()),
+  remainingSteps: external_exports.array(external_exports.string()),
+  evidence: external_exports.array(external_exports.string()),
+  questions
+};
+var legacyRunnerExecutionReportSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner.execution-report/1"),
+  status: external_exports.enum(["needs_input", "stuck", "blocked", "complete"]),
+  ...progress,
+  effects: external_exports.enum(["known", "uncertain"]).optional(),
+  basis: external_exports.literal("model-authored-unverified"),
+  responseId: external_exports.string(),
+  callId: external_exports.string()
+});
+var runnerFindingSchema = external_exports.strictObject({
+  observation: external_exports.string(),
+  affects_test_objective: external_exports.boolean().optional(),
+  relevance_reason: external_exports.string().optional(),
+  basis: external_exports.enum(["stated_requirement", "common_sense"]).optional(),
+  why_unconfirmed: external_exports.string().nullable().optional(),
+  reason: external_exports.string(),
+  what_to_check: external_exports.string(),
+  evidence: external_exports.array(external_exports.string())
+});
+var runnerTestResultsSchema = external_exports.array(external_exports.object({
+  test_id: external_exports.string(),
+  scenario_finished: external_exports.boolean(),
+  bug_found: external_exports.boolean(),
+  bug_count: external_exports.int().nonnegative().optional(),
+  bug_found_against_expected: external_exports.enum(["yes", "no", "no_expected_behavior"]).optional(),
+  bug_found_by_common_sense: external_exports.boolean().optional(),
+  expectation_result: external_exports.enum(["met", "not_met", "not_specified", "unverified"]).optional(),
+  findings: external_exports.array(runnerFindingSchema).optional(),
+  actual: external_exports.string(),
+  execution_details: external_exports.string(),
+  warning: external_exports.string().nullable()
+}));
+var runnerExecutionReportSchema = external_exports.preprocess((value) => {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    return value;
+  const view = { ...value };
+  if (view.effects !== "known" && view.effects !== "uncertain")
+    delete view.effects;
+  return view;
+}, external_exports.union([
+  legacyRunnerExecutionReportSchema,
+  legacyRunnerExecutionReportSchema.omit({ completedSteps: true }).extend({
+    schema: external_exports.literal("loki.runner.execution-report/2"),
+    test_results: runnerTestResultsSchema.optional()
+  })
+]));
+var runnerRecoverySchema = external_exports.strictObject({
+  enabled: external_exports.boolean().optional(),
+  used: external_exports.boolean(),
+  initialEffort: external_exports.enum(["none", "low", "medium", "high", "xhigh", "max"]),
+  currentEffort: external_exports.enum(["none", "low", "medium", "high", "xhigh", "max"]),
+  transitions: external_exports.array(external_exports.strictObject({
+    responseId: external_exports.string(),
+    callId: external_exports.string(),
+    from: external_exports.enum(["low", "medium"]),
+    to: external_exports.literal("medium"),
+    reason: external_exports.string()
+  })).max(1)
+});
+var runnerClarificationSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner.clarification/1"),
+  clarificationId: external_exports.string(),
+  ...progress,
+  deadlineAt: external_exports.string().nullable(),
+  state: external_exports.enum(["live", "unknown"]),
+  redaction: external_exports.strictObject({
+    schema: external_exports.literal("loki.runner.safe-projection/1"),
+    revision: count2
+  }).optional()
+});
+var originalReference = external_exports.strictObject({
+  path: external_exports.string(),
+  sha256: digest3,
+  bytes: count2
+});
+var checkpointReference = originalReference.extend({
+  checkpointPath: external_exports.string()
+});
+var executionReportProvenance = external_exports.strictObject({
+  responseReference: originalReference.nullable(),
+  evidenceReferences: external_exports.array(checkpointReference),
+  providerCall: count2
+});
+var runnerNativeResultSchema = external_exports.looseObject({
+  correlation: external_exports.looseObject({
+    requestId: external_exports.string().min(1),
+    scenarioId: external_exports.string().min(1),
+    planRef: external_exports.json().optional()
+  }),
+  executionState: external_exports.enum([
+    "completed",
+    "incomplete",
+    "cancelled",
+    "blocked",
+    "unknown"
+  ]),
+  testVerdict: external_exports.string().min(1),
+  terminal: external_exports.looseObject({
+    executionReportProvenance: executionReportProvenance.nullable().optional()
+  }),
+  executionReport: runnerExecutionReportSchema.nullable().optional(),
+  recovery: runnerRecoverySchema.optional(),
+  effortAccounting: external_exports.strictObject({
+    low: count2,
+    medium: count2,
+    none: count2.optional(),
+    high: count2.optional(),
+    xhigh: count2.optional(),
+    max: count2.optional()
+  }).optional()
+});
+var runnerResultSchema = external_exports.discriminatedUnion("status", [
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("reuse-not-executed"),
+    reason: external_exports.string().min(1),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    reuse: jsonObject2,
+    nativeDispatched: external_exports.literal(false)
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("not-executed"),
+    reason: external_exports.string().min(1),
+    scenarioId: external_exports.string().min(1),
+    unresolvedInputs: external_exports.array(external_exports.string()),
+    executionMethod: external_exports.string(),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    providerCallsStarted: external_exports.literal(0)
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("native-exception"),
+    reuse: jsonObject2.optional(),
+    nativeResult: external_exports.null(),
+    assessmentFragment: external_exports.null(),
+    effects: external_exports.literal("unknown-do-not-replay"),
+    partialHandoff: jsonObject2,
+    privateFailure: external_exports.string(),
+    workerReceipt: external_exports.string()
+  }),
+  external_exports.strictObject({
+    schema: external_exports.literal("loki.computer-runner-operation/1"),
+    status: external_exports.literal("returned"),
+    reuse: jsonObject2.optional(),
+    executionHost: external_exports.json(),
+    nativeResult: runnerNativeResultSchema,
+    executionConfig: jsonObject2,
+    assessmentFragment: external_exports.looseObject({
+      outcomes: external_exports.array(jsonObject2),
+      evidence: external_exports.array(jsonObject2),
+      target: jsonObject2,
+      provenance: jsonObject2
+    }),
+    verification: reportVerificationSchema.optional(),
+    sourceContextId: digest3.nullable().optional()
+  })
+]);
+var runnerNextActionSchema = external_exports.strictObject({
+  kind: external_exports.literal("input-required"),
+  tool: external_exports.literal("loki_runner_answer"),
+  runId: digest3,
+  clarificationId: external_exports.string().min(1),
+  deadlineAt: external_exports.string().nullable(),
+  questions,
+  instruction: external_exports.string()
+});
+var operationBase = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner-operation/1"),
+  runId: digest3,
+  state: external_exports.enum([
+    "accepted",
+    "running",
+    "finished",
+    "unknown",
+    "not-started",
+    "stopped-before-start"
+  ]),
+  replayAllowed: external_exports.literal(false),
+  pendingClarification: runnerClarificationSchema.nullable().optional(),
+  nextAction: runnerNextActionSchema.optional(),
+  identity: jsonObject2.optional(),
+  execution: external_exports.literal("programmatic/1").optional(),
+  createdAt: external_exports.string().optional(),
+  reason: external_exports.string().optional(),
+  lastRecordedState: external_exports.enum(["accepted", "running"]).optional(),
+  stopRequested: external_exports.boolean().optional(),
+  receiptDirectory: external_exports.string().optional(),
+  providerCallsStarted: external_exports.literal(0).optional(),
+  resultValidated: external_exports.boolean().optional(),
+  resultSha256: digest3.optional(),
+  resultBytes: count2.optional(),
+  resultRecordSha256: digest3.optional(),
+  resultRecord: external_exports.json().optional(),
+  retainedNativeFile: external_exports.strictObject({
+    path: external_exports.string(),
+    bytes: count2,
+    sha256: digest3,
+    semanticAssessment: external_exports.literal("not-performed")
+  }).nullable().optional()
+});
+var resultRead = external_exports.strictObject({
+  nextOffset: external_exports.literal(0),
+  totalCharacters: external_exports.number().int().positive(),
+  instruction: external_exports.string()
+});
+var resultChunk = external_exports.strictObject({
+  encoding: external_exports.literal("JSON text, UTF-16 offsets"),
+  offset: count2,
+  text: external_exports.string().min(1),
+  nextOffset: external_exports.number().int().positive().nullable(),
+  totalCharacters: external_exports.number().int().positive()
+});
+var finished = operationBase.extend({
+  state: external_exports.literal("finished"),
+  resultValidated: external_exports.literal(true),
+  resultSha256: digest3,
+  resultBytes: external_exports.number().int().positive()
+});
+var runnerOperationSchema = external_exports.union([
+  operationBase.extend({
+    state: external_exports.enum([
+      "accepted",
+      "running",
+      "unknown",
+      "not-started",
+      "stopped-before-start"
+    ]),
+    resultValidated: external_exports.literal(false).optional()
+  }),
+  finished.extend({ result: runnerResultSchema }),
+  finished.extend({ resultRead }),
+  finished.extend({ resultChunk })
+]);
+var runnerErrorSchema = external_exports.strictObject({
+  schema: external_exports.literal("loki.runner-error/1"),
+  method: external_exports.enum(["execute", "get", "stop"]),
+  runId: digest3.optional(),
+  error: external_exports.strictObject({
+    code: external_exports.enum([
+      "invalid_arguments",
+      "request_key_conflict",
+      "operation_not_found_in_scope",
+      "operation_unavailable",
+      "private_parameter_invalid",
+      "private_parameter_unavailable",
+      "private_parameter_scope_mismatch",
+      "private_parameter_target_mismatch",
+      "private_parameter_collision",
+      "private_parameter_revoked"
+    ]),
+    message: external_exports.string(),
+    // null means dispatch may have happened; failure never permits replay.
+    requestDispatched: external_exports.boolean().nullable(),
+    recovery: external_exports.strictObject({
+      action: external_exports.string(),
+      instruction: external_exports.string(),
+      requestKey: external_exports.string().optional(),
+      existingRunId: digest3.optional(),
+      existingRunScope: external_exports.string().optional()
+    })
+  })
+});
+var runnerOutputSchema = external_exports.union([runnerOperationSchema, runnerErrorSchema]).meta({ $id: "urn:kaijan:runner-output:1" });
+
+// packages/contracts/dist/testing-input.js
+var environmentTarget = external_exports.union([
+  external_exports.strictObject({
+    initialURL: external_exports.url({ protocol: /^https?$/ }).refine((value) => {
+      const url2 = URL.parse(value);
+      return url2 !== null && !url2.username && !url2.password;
+    }, "Use the application address. Keep login details on the Client.")
+  }),
+  desktopRunnerTargetSchema
+]);
+var environmentVariables = external_exports.record(external_exports.string(), external_exports.string());
+var assignedEnvironment = external_exports.strictObject({
+  target: environmentTarget,
+  revision: external_exports.int().positive(),
+  variables: environmentVariables.optional()
+});
+var requestKey = external_exports.string().min(1);
+var answerDigest = /^[a-f0-9]{64}$/;
+var planId = external_exports.string().regex(/^[a-f0-9]{64}\.[a-f0-9]{64}$/);
+var sourceOptions = {
+  repositories: external_exports.array(external_exports.string()).optional(),
+  change: external_exports.record(external_exports.string(), external_exports.json()).optional(),
+  procedures: external_exports.array(external_exports.json()).optional(),
+  riskAnswers: external_exports.array(external_exports.json()).optional(),
+  agentInstructions: external_exports.string().optional(),
+  taskInstructions: external_exports.string().optional()
+};
+var planInput = external_exports.strictObject({
+  requestKey,
+  testObjective: external_exports.string().refine((text4) => Boolean(text4.trim())).optional(),
+  input: planningInputSchema.optional(),
+  contextId: external_exports.string().regex(answerDigest).optional(),
+  ...sourceOptions,
+  testEnvironmentId: external_exports.uuid().describe("The saved Test Environment ID."),
+  testDataId: external_exports.uuid().optional().describe("The saved Test Data ID, when needed."),
+  sourceModel: sourceModelSelectionSchema.optional().describe("Use { application: true } to read the current shared App Model."),
+  explorerTimeLimitMs: external_exports.int().min(defaultExplorerTimeLimitMs).max(maxExecutionTimerMs).optional().describe("Optional longer exploration time limit in milliseconds. Omit for the five-minute default.")
+}).refine(({ testObjective, input: input2, contextId }) => [testObjective, input2, contextId].filter((value) => value !== void 0).length === 1);
+var runInput = external_exports.strictObject({
+  requestKey,
+  planId,
+  testIds: external_exports.array(external_exports.string().min(1)).min(1),
+  runInstructions: external_exports.string().min(1).optional().describe("The person's current instructions and limits for this Run.")
+});
+var codexRunInput = runInput.extend({
+  browserSession: external_exports.enum(["isolated", ...chromeRunSession.options]).optional().describe("For this browser Run only. Default to isolated. Use chrome-new-tab when the person wants their own Chrome session at the saved target URL. Use chrome-shared-tab when the task depends on the current state of a tab they already have open. A test account or a Chrome target alone does not select a personal session.")
+});
+var sessionState = external_exports.enum([
+  "queued",
+  "running",
+  "completed",
+  "failed"
+]);
+var sessionReceipt = external_exports.strictObject({
+  sessionId: external_exports.uuid(),
+  threadId: external_exports.uuid(),
+  reportId: external_exports.string().regex(answerDigest).optional(),
+  kind: external_exports.enum(["plan", "run"]),
+  state: sessionState,
+  outcome: external_exports.json().optional()
+});
+
+// apps/codex-plugin/src/testing-connection.mjs
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+
+// node_modules/.pnpm/ws@8.22.0/node_modules/ws/wrapper.mjs
+var import_stream = __toESM(require_stream(), 1);
+var import_extension = __toESM(require_extension(), 1);
+var import_permessage_deflate = __toESM(require_permessage_deflate(), 1);
+var import_receiver = __toESM(require_receiver(), 1);
+var import_sender = __toESM(require_sender(), 1);
+var import_subprotocol = __toESM(require_subprotocol(), 1);
+var import_websocket = __toESM(require_websocket(), 1);
+var import_websocket_server = __toESM(require_websocket_server(), 1);
+var wrapper_default = import_websocket.default;
+
+// apps/codex-plugin/src/testing-images.mjs
+import { createHash as createHash2 } from "node:crypto";
+
+// packages/contracts/dist/testing-images.js
+function* browserImageSlots(result) {
+  if (!record4(result))
+    return;
+  const capture = result.state === "observed" ? result : result.frame;
+  if (record4(capture) && "png" in capture)
+    yield { owner: capture, field: "png" };
+  if (result.state !== "returned" || !Array.isArray(result.value))
+    return;
+  for (const item of result.value) {
+    if (!record4(item))
+      continue;
+    for (const parts of [item.content, item.output]) {
+      if (!Array.isArray(parts))
+        continue;
+      for (const part of parts)
+        if (record4(part) && part.type === "input_image" && (record4(part.image_url) || typeof part.image_url === "string" && part.image_url.startsWith("data:image/")))
+          yield { owner: part, field: "image_url" };
+    }
+  }
+}
+function record4(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// apps/codex-plugin/src/auth/client.mjs
-var delay = (ms) => new Promise((resolve2) => setTimeout(resolve2, ms));
-async function connectBroker(root2, build2, { home, launch } = {}) {
-  const profile = await brokerProfile(build2, home);
-  const probe = async () => {
-    try {
-      const r = await channelFetch(profile.socketPath, "/health", {
-        signal: AbortSignal.timeout(1e3)
-      });
-      if (!r.ok) return null;
-      const health = await r.json();
-      return health.installationId === profile.installationId ? health : null;
-    } catch {
-      return null;
-    }
-  };
-  const lock = join2(profile.directory, "startup.lock");
-  const ready = async () => {
-    let health = await probe();
-    if (health && brokerCompatibility(health, build2) === "compatible") return;
-    let acquired = false;
-    for (let attempt = 0; attempt < 150; attempt++) {
-      try {
-        await mkdir2(lock, { mode: 448 });
-        acquired = true;
-        await writeFile2(join2(lock, "pid"), String(process.pid), {
-          mode: 384
-        });
-        break;
-      } catch (error62) {
-        if (error62.code !== "EEXIST") throw error62;
-        try {
-          const pid = Number(await readFile2(join2(lock, "pid"), "utf8"));
-          if (!Number.isSafeInteger(pid) || pid <= 0)
-            throw Error("invalid_startup_owner", { cause: error62 });
-          try {
-            process.kill(pid, 0);
-          } catch (error63) {
-            if (error63.code === "ESRCH")
-              await rm(lock, { recursive: true, force: true });
-          }
-        } catch (error63) {
-          if (error63.code !== "ENOENT") throw error63;
-          try {
-            if (Date.now() - (await lstat3(lock)).mtimeMs > 1e4)
-              await rm(lock, { recursive: true, force: true });
-          } catch (error64) {
-            if (error64.code !== "ENOENT") throw error64;
-          }
-        }
-        health = await probe();
-        if (health && brokerCompatibility(health, build2) === "compatible")
-          return;
-        await delay(100);
-      }
-    }
-    if (!acquired) throw Error("broker_startup_busy");
-    try {
-      health = await probe();
-      if (health) {
-        if (brokerCompatibility(health, build2) === "compatible") return;
-        const response = await channelFetch(profile.socketPath, "/upgrade", {
+// apps/codex-plugin/src/testing-images.mjs
+async function uploadBrowserImages(result, command, authorization, signal, uploaded) {
+  for (const { owner, field } of browserImageSlots(result)) {
+    const data = owner[field];
+    const comma = field === "image_url" ? data.indexOf(",") : -1;
+    const mediaType = field === "png" ? "image/png" : /^data:(image\/[\w.+-]+);base64$/.exec(data.slice(0, comma))?.[1];
+    if (!mediaType) throw Error("Unexpected native browser image format");
+    const bytes = Buffer.from(data.slice(comma + 1), "base64");
+    const sha256 = createHash2("sha256").update(bytes).digest("hex");
+    const image = { sha256, bytes: bytes.length, mediaType };
+    if (!uploaded.has(sha256)) {
+      const grant = await authorization.request(
+        "/api/v1/testing/client/image-upload",
+        {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(brokerIdentity(build2)),
-          signal: AbortSignal.timeout(3e3)
-        });
-        const result = await response.json();
-        if (response.status === 409 && result.error === "broker_busy") {
-          if (build2.credentialStorage === "private-file-v1" && health.credentialStorage !== build2.credentialStorage)
-            throw new BrokerRestartRequiredError();
-          return;
+          body: JSON.stringify({
+            sessionId: command.sessionId,
+            commandId: command.commandId,
+            image
+          }),
+          signal
         }
-        if (!response.ok) throw Error("broker_upgrade_refused");
-        for (let attempt = 0; attempt < 100 && await probe(); attempt++)
-          await delay(100);
-        if (await probe()) throw Error("broker_upgrade_pending");
-      }
-      try {
-        const socket = await lstat3(profile.socketPath);
-        if (!socket.isSocket() || socket.uid !== process.getuid())
-          throw Error("unsafe_broker_socket");
-        await unlink2(profile.socketPath);
-      } catch (error62) {
-        if (error62.code !== "ENOENT") throw error62;
-      }
-      if (launch) await launch(profile, build2);
-      else {
-        const child = spawn2(
-          process.execPath,
-          [join2(root2, "scripts/auth-broker.mjs")],
-          {
-            detached: true,
-            stdio: "ignore"
-          }
-        );
-        child.unref();
-      }
-      for (let attempt = 0; attempt < 100 && !await probe(); attempt++)
-        await delay(100);
-      health = await probe();
-      if (!health || brokerCompatibility(health, build2) !== "compatible")
-        throw Error("broker_unavailable");
-    } finally {
-      await rm(lock, { recursive: true, force: true });
-    }
-  };
-  await ready();
-  const send = async (path, options) => {
-    await ready();
-    return channelFetch(profile.socketPath, path, options);
-  };
-  const control = async (path) => {
-    const response = await send(path, {
-      method: "POST",
-      signal: AbortSignal.timeout(2e5)
-    });
-    if (!response.ok) {
-      const body = await response.json().catch(() => null);
-      if (response.status === 503 && body?.error === "connection_unavailable" && body?.reason === "local_credential_storage")
-        throw new CredentialStorageUnavailableError("connect");
-      if (response.status === 503 && body?.error === "keychain_unavailable")
-        throw new KeychainUnavailableError();
-      throw Error(
-        response.status === 401 ? "connection_required" : "broker_unavailable"
       );
+      if (!grant.ok) {
+        await grant.body?.cancel();
+        throw Error("Core could not authorize the screenshot upload");
+      }
+      const { url: url2, headers } = await grant.json();
+      await putImage(url2, headers, bytes, signal);
+      uploaded.add(sha256);
     }
-    return response.json();
-  };
-  return {
-    ...profile,
-    send,
-    initialize: () => control("/initialize"),
-    connect: () => control("/connect"),
-    logout: () => control("/logout")
-  };
+    owner[field] = image;
+  }
+}
+async function putImage(url2, headers, bytes, signal) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url2, {
+        method: "PUT",
+        headers,
+        body: bytes,
+        signal,
+        redirect: "error"
+      });
+    } catch (error62) {
+      if (attempt || signal.aborted || !(error62 instanceof TypeError))
+        throw error62;
+      continue;
+    }
+    await response.body?.cancel();
+    if (response.ok || response.status === 412) return;
+    if (attempt || response.status !== 409 && response.status < 500)
+      throw Error("Screenshot upload failed");
+  }
+}
+
+// apps/codex-plugin/src/testing-connection.mjs
+var reconnectDelayMs = 2e3;
+var transportErrors = /* @__PURE__ */ new Set([
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "EPIPE",
+  "ETIMEDOUT"
+]);
+async function serveTestingClient(authorization, build2, tools, signal, execute2, release, binding2) {
+  let reconnecting = false;
+  while (!signal.aborted) {
+    if (reconnecting) await delay(reconnectDelayMs, void 0, { signal });
+    authorization.assertAIConnection(binding2);
+    reconnecting = await serveAssignments(
+      authorization,
+      build2,
+      tools,
+      signal,
+      execute2,
+      release,
+      reconnecting,
+      binding2
+    );
+    if (!reconnecting) return;
+  }
+}
+async function serveAssignments(authorization, build2, tools, signal, execute2, release, reconnecting, binding2) {
+  const connection = await authorization.testingWebSocket(signal);
+  authorization.assertAIConnection(binding2);
+  let grant = connection;
+  const socket = new wrapper_default(grant.url, {
+    headers: { authorization: grant.authorization },
+    followRedirects: false,
+    allowSynchronousEvents: false,
+    perMessageDeflate: false
+  });
+  const openingDeadline = AbortSignal.timeout(1e4);
+  const disconnected = new AbortController();
+  const lifetime2 = AbortSignal.any([signal, disconnected.signal]);
+  let commandId;
+  let sessionId;
+  socket.once("close", () => disconnected.abort());
+  const command = external_exports.strictObject({
+    type: external_exports.literal("client.command"),
+    sessionId: external_exports.uuid(),
+    commandId: external_exports.uuid(),
+    command: external_exports.union([
+      external_exports.strictObject({
+        type: external_exports.literal("application.start"),
+        agent: external_exports.literal("runner").optional(),
+        testEnvironmentId: external_exports.uuid(),
+        environment: assignedEnvironment.optional(),
+        environmentRevision: external_exports.int().positive().optional(),
+        planEnvironmentCommandId: external_exports.uuid().optional(),
+        testDataId: external_exports.uuid().optional(),
+        browserSession: external_exports.enum(["isolated", "chrome-new-tab", "chrome-shared-tab"]).optional()
+      }),
+      external_exports.strictObject({
+        type: external_exports.literal("application.finish"),
+        call_id: external_exports.string()
+      }),
+      external_exports.object({
+        type: external_exports.literal("function_call"),
+        responseId: external_exports.string().optional(),
+        call_id: external_exports.string(),
+        name: external_exports.string(),
+        arguments: external_exports.string()
+      }),
+      external_exports.looseObject({ type: external_exports.literal("computer_call"), call_id: external_exports.string() })
+    ])
+  });
+  const completed = /* @__PURE__ */ new Set();
+  const uploadedImages = /* @__PURE__ */ new Set();
+  const abort = () => socket.terminate();
+  signal.addEventListener("abort", abort, { once: true });
+  socket.on("error", () => {
+  });
+  try {
+    let unavailable = false;
+    if (reconnecting)
+      socket.once("unexpected-response", (_request, response) => {
+        unavailable = [502, 503, 504].includes(response.statusCode);
+        socket.terminate();
+      });
+    try {
+      await once(socket, "open", {
+        signal: AbortSignal.any([signal, openingDeadline])
+      });
+    } catch (error62) {
+      if (reconnecting && !signal.aborted && (unavailable || openingDeadline.aborted || transportErrors.has(error62.code)))
+        return true;
+      throw error62;
+    }
+    if (!grant.canSend()) throw Error("The Engine sign-in expired.");
+    const admitted = once(socket, "message", {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(1e4)])
+    });
+    const closed = once(socket, "close", { signal });
+    socket.send(
+      JSON.stringify({
+        type: "client.tools",
+        version: 6,
+        nativeRunner: true,
+        sessionReuse: true,
+        savedTestData: true,
+        retainedEnvironment: true,
+        assignedEnvironment: true,
+        imageUpload: true,
+        grantRenewal: true,
+        platform: process.platform,
+        runtimeVersion: build2.capabilityDigest,
+        tools
+      })
+    );
+    const [raw] = await Promise.race([admitted, closed]);
+    if (raw === 1006) return true;
+    if (typeof raw === "number")
+      throw Error("Core closed before accepting the Engine tools.");
+    const receipt = JSON.parse(raw.toString());
+    if (receipt.type !== "client.ready" || receipt.version !== 6)
+      throw Error("Core did not accept the Engine tools.");
+    console.error(
+      `Kaijan Engine connected. Core registered ${tools.explorer.length} Explorer and ${tools.runner.length} Runner tool definitions.`
+    );
+    let active;
+    let renewal;
+    let awaitingRenewal = false;
+    const renew = () => {
+      renewal ??= (async () => {
+        const next = await connection.renew(lifetime2);
+        if (next.authorization === grant.authorization) return;
+        lifetime2.throwIfAborted();
+        awaitingRenewal = true;
+        const confirmed = once(socket, "grant-renewed", { signal: lifetime2 });
+        try {
+          socket.send(
+            JSON.stringify({
+              type: "client.renew",
+              accessToken: next.authorization.slice("Bearer ".length)
+            })
+          );
+          await confirmed;
+          grant = next;
+        } finally {
+          awaitingRenewal = false;
+        }
+      })().finally(() => {
+        renewal = void 0;
+      });
+      return renewal;
+    };
+    const canSend = async () => {
+      if (renewal) await renewal;
+      if (!grant.canSend() && receipt.grantRenewal === true) await renew();
+      return !lifetime2.aborted && grant.canSend();
+    };
+    const handle = async (frame) => {
+      if (frame.type === "command.saved" && commandId && frame.sessionId === sessionId && frame.commandId === commandId) {
+        console.error(
+          "Core saved the result of the local application command."
+        );
+        return;
+      }
+      if (!await canSend()) throw Error("The Engine sign-in expired.");
+      if (frame.type === "session.release") {
+        if (!sessionId || frame.sessionId !== sessionId)
+          throw Error("Unexpected session release.");
+        await release();
+        uploadedImages.clear();
+        commandId = void 0;
+        sessionId = void 0;
+        if (await canSend())
+          socket.send(
+            JSON.stringify({
+              type: "client.available",
+              sessionId: frame.sessionId
+            })
+          );
+        return;
+      }
+      const next = command.parse(frame);
+      if (completed.has(next.commandId) || sessionId && next.sessionId !== sessionId)
+        throw Error("Unexpected session command.");
+      commandId = next.commandId;
+      sessionId = next.sessionId;
+      const result = await execute2(
+        next,
+        receipt.modelSettings === true,
+        lifetime2
+      );
+      if (receipt.imageUpload)
+        await uploadBrowserImages(
+          result,
+          next,
+          {
+            request: (path, options) => authorization.requestBound(path, options, binding2)
+          },
+          lifetime2,
+          uploadedImages
+        );
+      completed.add(commandId);
+      if (await canSend())
+        socket.send(
+          JSON.stringify({
+            type: receipt.imageUpload ? "command.image-result" : "command.result",
+            sessionId,
+            commandId,
+            result
+          })
+        );
+    };
+    socket.on("message", (raw2, binary) => {
+      if (binary) return socket.close(1002, "Unexpected frame");
+      let frame;
+      try {
+        frame = JSON.parse(raw2.toString());
+      } catch {
+        return socket.close(1002, "Unexpected frame");
+      }
+      if (receipt.grantRenewal === true && frame?.type === "client.renewed") {
+        if (!awaitingRenewal) return socket.close(1002, "Unexpected renewal");
+        awaitingRenewal = false;
+        socket.emit("grant-renewed");
+        return;
+      }
+      if (receipt.grantRenewal === true && frame?.type === "client.renewal-required") {
+        void renew().catch(() => socket.close(4001, "Engine renewal failed"));
+        return;
+      }
+      if (active) return socket.close(1002, "Unexpected frame");
+      active = Promise.resolve().then(() => handle(frame)).catch(() => socket.close(1002, "Unexpected command")).finally(() => {
+        active = void 0;
+      });
+    });
+    try {
+      const [code] = await closed;
+      if (code === 4001 || signal.aborted) return false;
+      if (code === 1006) return true;
+      throw Error("The connection to Core closed.");
+    } catch (error62) {
+      if (!signal.aborted && transportErrors.has(error62.code)) return true;
+      throw error62;
+    } finally {
+      disconnected.abort();
+      await Promise.allSettled([active, renewal]);
+      await release();
+    }
+  } finally {
+    signal.removeEventListener("abort", abort);
+    socket.terminate();
+  }
 }
 
 // apps/codex-plugin/src/testing-browser.mjs
 import { homedir as homedir2 } from "node:os";
-import { createHash as createHash3 } from "node:crypto";
-import { once } from "node:events";
-import { lstat as lstat4, mkdir as mkdir4, realpath as realpath3 } from "node:fs/promises";
+import { createHash as createHash4 } from "node:crypto";
+import { once as once2 } from "node:events";
+import { lstat as lstat3, mkdir as mkdir3, realpath as realpath4 } from "node:fs/promises";
 import { join as join4 } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 
 // apps/codex-plugin/plugin/scripts/profile-state.mjs
 import { TextDecoder } from "node:util";
-import { constants } from "node:fs";
+import { constants as constants2 } from "node:fs";
 import {
-  mkdir as mkdir3,
-  open as open2,
+  mkdir as mkdir2,
+  open as open3,
   readdir,
-  realpath as realpath2,
+  realpath as realpath3,
   stat,
   link as link2,
   unlink as unlink3
 } from "node:fs/promises";
-import { createHash as createHash2, randomUUID as randomUUID2 } from "node:crypto";
-import { dirname as dirname2, join as join3, resolve } from "node:path";
+import { createHash as createHash3, randomUUID as randomUUID4 } from "node:crypto";
+import { dirname, join as join3, resolve } from "node:path";
 async function bindProfileState(build2, args, home) {
   const host = build2.host ?? "codex";
   if (!["codex", "claude_code"].includes(host))
@@ -31461,7 +38390,7 @@ async function bindProfileState(build2, args, home) {
     origin: build2.coreOrigin,
     client: build2.oauthClientId
   });
-  const key = createHash2("sha256").update(identity).digest("hex").slice(0, 20);
+  const key = createHash3("sha256").update(identity).digest("hex").slice(0, 20);
   let selected;
   const forwarded = [];
   for (let i = 0; i < args.length; i++) {
@@ -31483,8 +38412,8 @@ async function bindProfileState(build2, args, home) {
   const state = resolve(
     selected ?? join3(home, ".local", "share", "loki", host, build2.profile, key)
   );
-  await mkdir3(state, { recursive: true, mode: 448 });
-  if (await realpath2(state) !== state || ((await stat(state)).mode & 63) !== 0)
+  await mkdir2(state, { recursive: true, mode: 448 });
+  if (await realpath3(state) !== state || ((await stat(state)).mode & 63) !== 0)
     throw new Error("Use a canonical private state directory with mode 0700.");
   const path = join3(state, "plugin-profile.json");
   const expected = {
@@ -31494,9 +38423,9 @@ async function bindProfileState(build2, args, home) {
     oauthClientId: build2.oauthClientId
   };
   let file2;
-  const readBinding = () => open2(
+  const readBinding = () => open3(
     path,
-    constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK
+    constants2.O_RDONLY | constants2.O_NOFOLLOW | constants2.O_NONBLOCK
   );
   try {
     file2 = await readBinding();
@@ -31513,8 +38442,8 @@ async function bindProfileState(build2, args, home) {
         );
       }
     } else {
-      const temporary = join3(dirname2(state), `.loki-profile-${randomUUID2()}`);
-      const created = await open2(temporary, "wx", 384);
+      const temporary = join3(dirname(state), `.loki-profile-${randomUUID4()}`);
+      const created = await open3(temporary, "wx", 384);
       try {
         try {
           await created.writeFile(JSON.stringify(expected));
@@ -31561,13 +38490,13 @@ function localStateArguments(directory) {
 
 // apps/codex-plugin/src/testing-browser.mjs
 function openingEnvironment(store, command) {
-  const id = command.testEnvironmentId;
+  const id2 = command.testEnvironmentId;
   const assigned = command.environment;
-  if (!assigned) return store.execution(id);
+  if (!assigned) return store.execution(id2);
   if (!("initialURL" in assigned.target)) return;
   const address = new URL(assigned.target.initialURL);
   try {
-    const local = store.execution(id);
+    const local = store.execution(id2);
     if (local.application && new URL(local.application).href === address.href && !local.desktopTarget) {
       return {
         ...local,
@@ -31579,7 +38508,7 @@ function openingEnvironment(store, command) {
     if (error62.code !== "configuration_missing") throw error62;
   }
   return {
-    configuration: { id, revision: assigned.revision },
+    configuration: { id: id2, revision: assigned.revision },
     application: address.href,
     allowedHosts: [address.hostname],
     params: {},
@@ -31602,14 +38531,14 @@ async function planEnvironment(store, library, state, origin, command, privateIn
     const { secrets, ...preparation } = opening;
     if (!preparation.application || preparation.desktopTarget) return;
     if (Object.keys(secrets).length) {
-      const binding = await library.provisionRunnerParameters(state, scope, {
+      const binding2 = await library.provisionRunnerParameters(state, scope, {
         allowedHosts: preparation.allowedHosts,
         values: secrets
       });
       preparation.privateParams = Object.fromEntries(
-        binding.fields.map((field) => [
+        binding2.fields.map((field) => [
           field,
-          { bindingId: binding.bindingId, field }
+          { bindingId: binding2.bindingId, field }
         ])
       );
     }
@@ -31629,7 +38558,7 @@ async function planEnvironment(store, library, state, origin, command, privateIn
   );
   return { ...saved, secrets: resolved.params ?? {} };
 }
-async function browserInstallation(root2, build2) {
+async function clientInstallation(root2, build2) {
   const { state } = await bindProfileState(
     build2,
     localStateArguments(process.env.LOKI_CODEX_STATE_DIR),
@@ -31639,11 +38568,8 @@ async function browserInstallation(root2, build2) {
   const library = await import(pathToFileURL(join4(libraryRoot, "api.mjs")).href);
   return { state, library, libraryRoot };
 }
-async function prepareReusableBrowser(root2, build2, environmentId, binding, signIn, signal) {
-  const { state, library, libraryRoot } = await browserInstallation(
-    root2,
-    build2
-  );
+async function prepareReusableBrowser(root2, build2, environmentId, binding2, signIn, signal) {
+  const { state, library, libraryRoot } = await clientInstallation(root2, build2);
   const store = await library.ConfigurationStore.open(state);
   let environment;
   try {
@@ -31653,12 +38579,12 @@ async function prepareReusableBrowser(root2, build2, environmentId, binding, sig
   }
   if (!environment.application || environment.desktopTarget)
     throw Error("Select a saved browser Test Environment.");
-  const revision = environment.revision;
-  const profileKey = createHash3("sha256").update(JSON.stringify([binding, environmentId, revision])).digest("hex");
+  const revision2 = environment.revision;
+  const profileKey = createHash4("sha256").update(JSON.stringify([binding2, environmentId, revision2])).digest("hex");
   const directory = join4(state, "browser-" + profileKey);
-  await mkdir4(directory, { recursive: true, mode: 448 });
-  const info = await lstat4(directory);
-  if (await realpath3(directory) !== directory || !info.isDirectory() || info.uid !== process.getuid() || (info.mode & 63) !== 0)
+  await mkdir3(directory, { recursive: true, mode: 448 });
+  const info = await lstat3(directory);
+  if (await realpath4(directory) !== directory || !info.isDirectory() || info.uid !== process.getuid() || (info.mode & 63) !== 0)
     throw Error("The selected browser profile requires a private directory.");
   if (signIn) {
     const installed = createRequire(join4(libraryRoot, "package.json"));
@@ -31668,7 +38594,7 @@ async function prepareReusableBrowser(root2, build2, environmentId, binding, sig
       headless: false
     });
     try {
-      const closed = once(context, "close", { signal });
+      const closed = once2(context, "close", { signal });
       closed.catch(() => {
       });
       const page = context.pages()[0] ?? await context.newPage();
@@ -31676,24 +38602,21 @@ async function prepareReusableBrowser(root2, build2, environmentId, binding, sig
         waitUntil: "domcontentloaded"
       });
       console.error(
-        "Sign in to the application in the Kaijan browser, then close that window to connect the Client."
+        "Sign in to the application in the Kaijan browser, then close that window to connect the Engine."
       );
       await closed;
     } finally {
       await context.close();
     }
   }
-  return { environmentId, revision, binding, directory };
+  return { environmentId, revision: revision2, binding: binding2, directory };
 }
 async function startTestingBrowser(root2, build2, command, signal, includeModelSettings, reusableBrowser2) {
   if (command.browserSession && command.browserSession !== "isolated")
     return {
       result: { state: "unavailable", reason: "browser_session_unavailable" }
     };
-  const { state, library, libraryRoot } = await browserInstallation(
-    root2,
-    build2
-  );
+  const { state, library, libraryRoot } = await clientInstallation(root2, build2);
   const { ConfigurationStore, runnerSettings, analysisSettings } = library;
   const privateInputHosts = /* @__PURE__ */ new Map();
   if (!command.environment && !await ConfigurationStore.exists(state)) return;
@@ -31741,6 +38664,10 @@ async function startTestingBrowser(root2, build2, command, signal, includeModelS
       result: { state: "unavailable", reason: "saved_environment_changed" }
     };
   if (environment.desktopTarget || !environment.application) return;
+  environment = {
+    ...environment,
+    params: { ...environment.params, ...command.environment?.variables }
+  };
   let browserProfileDirectory;
   if (!command.browserSession && (!command.environment || environment.localRevision !== void 0) && reusableBrowser2?.environmentId === command.testEnvironmentId) {
     if ((environment.localRevision ?? environment.configuration.revision) !== reusableBrowser2.revision)
@@ -31848,8 +38775,70 @@ async function startTestingBrowser(root2, build2, command, signal, includeModelS
   }
 }
 
+// apps/codex-plugin/profiles.json
+var profiles_default = {
+  local: {
+    displayName: "Kaijan \u2014 Local",
+    pluginName: "kaijan-local",
+    marketplaceName: "kaijan-local",
+    oauthClientId: "loki-codex",
+    mcpServerName: "kaijan_core_local",
+    localMcpServerName: "kaijan_local_local"
+  },
+  qa: {
+    displayName: "Kaijan \u2014 QA",
+    pluginName: "kaijan-qa",
+    marketplaceName: "kaijan-qa",
+    oauthClientId: "loki-codex",
+    coreOrigin: "https://loki-app.qa.katalon.com",
+    mcpServerName: "kaijan_core_qa",
+    localMcpServerName: "kaijan_local_qa"
+  },
+  production: {
+    displayName: "Kaijan",
+    pluginName: "kaijan",
+    marketplaceName: "kaijan",
+    coreOrigin: "https://kaijan.ai",
+    oauthClientId: "loki-codex",
+    mcpServerName: "kaijan_core",
+    localMcpServerName: "kaijan_local"
+  }
+};
+
+// apps/codex-plugin/scripts/runtime-profile.mjs
+var runtimeProfileVariable = "KAIJAN_PROFILE";
+var runtimeProfileMode = "runtime-env/1";
+var RuntimeProfileError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.code = "runtime_profile_invalid";
+  }
+};
+function resolveRuntimeBuild(build2, env = process.env) {
+  if (build2.profileMode !== runtimeProfileMode) return build2;
+  if (build2.profile !== "production" || build2.authArchitecture !== "shared-broker-v1" || build2.host && build2.host !== "codex")
+    throw Error("Invalid runtime-profile package.");
+  const requested = env[runtimeProfileVariable];
+  const profile = requested === void 0 || requested === "prod" ? "production" : requested;
+  if (!["production", "qa"].includes(profile))
+    throw new RuntimeProfileError(
+      "Set KAIJAN_PROFILE to qa or production, or unset it for Production."
+    );
+  const selected = profiles_default[profile];
+  if (env.LOKI_CORE_ORIGIN && env.LOKI_CORE_ORIGIN !== selected.coreOrigin)
+    throw new RuntimeProfileError(
+      "KAIJAN_PROFILE and LOKI_CORE_ORIGIN differ."
+    );
+  return {
+    ...build2,
+    profile,
+    coreOrigin: selected.coreOrigin,
+    mcpUrl: `${selected.coreOrigin}/mcp`,
+    oauthClientId: selected.oauthClientId
+  };
+}
+
 // apps/codex-plugin/src/testing-client.mjs
-import { resolveRuntimeBuild } from "./runtime-profile.mjs";
 async function browserTools(root2, signal) {
   const installed = createRequire2(
     join5(root2, "capabilities/library/package.json")
@@ -31860,8 +38849,8 @@ async function browserTools(root2, signal) {
   const explorer = await import(pathToFileURL2(
     installed.resolve("@katalon-loki/computer-runner/explorer-browser")
   ).href);
-  const playwright = dirname3(installed.resolve("playwright-core/package.json"));
-  const local = new Client({ name: "kaijan-client", version: "1" });
+  const playwright = dirname2(installed.resolve("playwright-core/package.json"));
+  const local = new Client({ name: "kaijan-engine", version: "1" });
   try {
     await local.connect(
       new StdioClientTransport({
@@ -31890,9 +38879,9 @@ async function browserTools(root2, signal) {
     await local.close();
   }
 }
-var root = dirname3(import.meta.dirname);
+var root = dirname2(import.meta.dirname);
 var build = resolveRuntimeBuild(
-  JSON.parse(await readFile3(join5(root, "loki-build.json"), "utf8"))
+  JSON.parse(await readFile2(join5(root, "loki-build.json"), "utf8"))
 );
 var controller = new AbortController();
 var lifetime = controller.signal;
@@ -31902,92 +38891,177 @@ var closeBrowser = async () => {
   heldBrowser = void 0;
 };
 var reusableBrowser;
-if (!process.send) {
+async function execute(next, modelSettings, signal) {
+  let result;
+  if (next.command.type === "application.finish") {
+    if (!heldBrowser?.finish) throw Error("Runner browser unavailable.");
+    result = {
+      state: "returned",
+      callId: next.command.call_id,
+      value: await heldBrowser.finish()
+    };
+  } else if (next.command.type !== "application.start") {
+    if (!heldBrowser?.execute)
+      throw Error("The assigned browser is unavailable.");
+    try {
+      result = await heldBrowser.execute(next.command);
+    } catch {
+      result = { state: "tool_error", callId: next.command.call_id };
+    }
+  } else {
+    if (heldBrowser) throw Error("This Engine already opened the application.");
+    try {
+      heldBrowser = await startTestingBrowser(
+        root,
+        build,
+        next.command,
+        signal,
+        modelSettings,
+        reusableBrowser
+      );
+      result = heldBrowser?.result ?? {
+        state: "unavailable",
+        reason: "browser_target_unavailable"
+      };
+    } catch {
+      result = { state: "unavailable", reason: "browser_start_failed" };
+    }
+  }
+  return result;
+}
+async function manageTestData(args) {
+  const [command, ...fields] = args;
+  const { library, state } = await clientInstallation(root, build);
+  const store = await library.ConfigurationStore.open(state);
+  try {
+    if (command === "list") {
+      const [autId2] = external_exports.union([external_exports.tuple([]), external_exports.tuple([external_exports.uuid()])]).parse(fields);
+      return autId2 ? store.listTestData(autId2) : store.listApplications();
+    }
+    if (command === "add-application") {
+      const [name2] = external_exports.tuple([external_exports.string().min(1)]).parse(fields);
+      return store.saveApplication(name2);
+    }
+    if (command !== "save") throw Error("Unknown Test Data command");
+    const [autId, name, id2] = external_exports.union([
+      external_exports.tuple([external_exports.uuid(), external_exports.string().min(1)]),
+      external_exports.tuple([external_exports.uuid(), external_exports.string().min(1), external_exports.uuid()])
+    ]).parse(fields);
+    const data = JSON.parse(await text3(process.stdin));
+    return store.saveTestData(autId, name, data, id2);
+  } finally {
+    store.close();
+  }
+}
+async function main() {
+  if (process.argv.length === 3 && process.argv[2] === "--help") {
+    console.log(
+      "kaijan-engine [--reuse-browser ENVIRONMENT_ID [--sign-in]] | --sign-out"
+    );
+    console.log(
+      "Sign in to Core and keep Kaijan Engine running to execute assigned work."
+    );
+    console.log("kaijan-engine test-data list [APPLICATION_ID]");
+    console.log("kaijan-engine test-data add-application NAME");
+    console.log(
+      "kaijan-engine test-data save APPLICATION_ID NAME [TEST_DATA_ID] < JSON_FILE"
+    );
+    return;
+  }
+  if (process.argv[2] === "test-data") {
+    try {
+      const saved = await manageTestData(process.argv.slice(3));
+      console.log(JSON.stringify(saved));
+    } catch {
+      console.error(
+        "Check the Test Data command, JSON input and saved IDs. Use --help for the command syntax."
+      );
+      process.exitCode = 1;
+    }
+    return;
+  }
+  const profile = await credentialProfile(build);
+  const lock = new DatabaseSync(join5(profile.directory, "client-lock.sqlite"));
+  try {
+    lock.exec("BEGIN EXCLUSIVE");
+    await connect(profile);
+  } finally {
+    lock.close();
+  }
+}
+async function connect(profile) {
   const args = external_exports.union([
     external_exports.tuple([]),
     external_exports.tuple([external_exports.literal("--reuse-browser"), external_exports.uuid()]),
-    external_exports.tuple([external_exports.literal("--reuse-browser"), external_exports.uuid(), external_exports.literal("--sign-in")])
+    external_exports.tuple([external_exports.literal("--reuse-browser"), external_exports.uuid(), external_exports.literal("--sign-in")]),
+    external_exports.tuple([external_exports.literal("--sign-out")])
   ]).parse(process.argv.slice(2));
-  const broker = await connectBroker(root, build);
-  const response = await broker.send("/client/prepare", {
-    method: "POST",
-    body: JSON.stringify({
-      environmentId: args[1],
-      signIn: args[2] === "--sign-in"
-    })
+  const authorization = new BrokerAuthorization({
+    origin: build.coreOrigin,
+    host: "kaijan_client",
+    clientId: build.runtimeClientId,
+    scopes: build.runtimeScopes,
+    store: fileCredentialStore(profile.directory),
+    state: profile.state,
+    openBrowser: (url2) => promisify(execFile)("/usr/bin/open", [url2], { timeout: 1e4 })
   });
-  await response.body?.cancel();
-  if (!response.ok)
-    throw Error(
-      "Complete Kaijan setup and check the selected Test Environment."
-    );
-} else {
-  process.once("disconnect", () => {
-    controller.abort();
-    void closeBrowser();
+  if (args[0] === "--sign-out") {
+    await authorization.ready;
+    await authorization.logout();
+    return;
+  }
+  lifetime.addEventListener("abort", () => authorization.cancelLogin?.(), {
+    once: true
   });
-  process.on(
-    "message",
-    async ({ id, operation, next, modelSettings, browser }) => {
-      try {
-        let value;
-        if (operation === "prepare") {
-          if (heldBrowser) throw Error("Client is executing a command.");
-          reusableBrowser = await prepareReusableBrowser(
-            root,
-            build,
-            browser.environmentId,
-            browser.binding,
-            browser.signIn,
-            lifetime
-          );
-        } else if (operation === "catalog")
-          value = await browserTools(root, lifetime);
-        else if (operation === "release") await closeBrowser();
-        else if (operation === "command") {
-          let result;
-          if (next.command.type === "application.finish") {
-            if (!heldBrowser?.finish)
-              throw Error("Runner browser unavailable.");
-            result = {
-              state: "returned",
-              callId: next.command.call_id,
-              value: await heldBrowser.finish()
-            };
-          } else if (next.command.type !== "application.start") {
-            if (!heldBrowser?.execute)
-              throw Error("The assigned browser is unavailable.");
-            try {
-              result = await heldBrowser.execute(next.command);
-            } catch {
-              result = { state: "tool_error", callId: next.command.call_id };
-            }
-          } else {
-            if (heldBrowser)
-              throw Error("This Client already opened the application.");
-            try {
-              heldBrowser = await startTestingBrowser(
-                root,
-                build,
-                next.command,
-                lifetime,
-                modelSettings,
-                reusableBrowser
-              );
-              result = heldBrowser?.result ?? {
-                state: "unavailable",
-                reason: "browser_target_unavailable"
-              };
-            } catch {
-              result = { state: "unavailable", reason: "browser_start_failed" };
-            }
-          }
-          value = result;
-        } else throw Error("Unknown Client operation");
-        if (process.connected) process.send({ id, value });
-      } catch {
-        if (process.connected) process.send({ id, error: true });
-      }
-    }
+  await authorization.ensure({ interactive: true });
+  const binding2 = await authorization.connectionBinding(lifetime);
+  const registered = await authorization.requestBound(
+    "/api/v1/testing/client/register",
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+      signal: lifetime
+    },
+    binding2
   );
+  await registered.body?.cancel();
+  if (!registered.ok)
+    throw Error("Core could not register this Kaijan Engine.");
+  if (args[1])
+    reusableBrowser = await prepareReusableBrowser(
+      root,
+      build,
+      args[1],
+      binding2,
+      args[2] === "--sign-in",
+      lifetime
+    );
+  const tools = await browserTools(root, lifetime);
+  await serveTestingClient(
+    authorization,
+    build,
+    tools,
+    lifetime,
+    execute,
+    closeBrowser,
+    binding2
+  );
+}
+process.umask(63);
+for (const signal of ["SIGTERM", "SIGINT"])
+  process.once(signal, () => controller.abort());
+try {
+  await main();
+} catch (error62) {
+  if (!lifetime.aborted) {
+    console.error(
+      "Kaijan Engine could not continue. Check the Engine sign-in and connection to Core.",
+      error62.code ?? error62.name
+    );
+    process.exitCode = 1;
+  }
+} finally {
+  controller.abort();
+  await closeBrowser();
 }

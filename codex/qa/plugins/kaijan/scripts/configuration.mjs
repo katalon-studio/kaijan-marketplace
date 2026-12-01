@@ -33,9 +33,53 @@ async function readEntries(path, mappings) {
   }
 }
 
-async function saveConfiguration(root, argv) {
-  const [command, ...args] = argv;
-  if (command !== "save") throw Error("Expected save");
+async function openConfigurationStore(root, { existingOnly = false } = {}) {
+  const build = resolveRuntimeBuild(
+    JSON.parse(await readFile(join(root, "loki-build.json"), "utf8")),
+  );
+  if (
+    process.env.LOKI_CORE_ORIGIN &&
+    process.env.LOKI_CORE_ORIGIN !== build.coreOrigin
+  )
+    throw Error("Profile mismatch");
+  const directory =
+    build.host === "claude_code"
+      ? process.env.LOKI_CLAUDE_STATE_DIR
+      : process.env.LOKI_CODEX_STATE_DIR;
+  if (directory !== undefined && !isAbsolute(directory))
+    throw Error("Expected an absolute state directory");
+  const { state } = await bindProfileState(
+    build,
+    directory === undefined ? [] : ["--state", directory],
+    homedir(),
+  );
+  // eslint-disable-next-line no-restricted-syntax -- Fixed library in the installed package.
+  const { ConfigurationStore } = await import(
+    pathToFileURL(join(root, "capabilities/library/api.mjs")).href
+  );
+  if (existingOnly && !(await ConfigurationStore.exists(state)))
+    throw Error("No Configuration is saved");
+  return ConfigurationStore.open(state);
+}
+
+function configurationSummary({ id, revision, name }) {
+  return { id, revision, name };
+}
+
+async function readConfiguration(root, args) {
+  const {
+    values: { id },
+  } = parseArgs({ args, options: { id: { type: "string" } } });
+  if (!id) throw Error("Select a Configuration ID");
+  const store = await openConfigurationStore(root, { existingOnly: true });
+  try {
+    return configurationSummary(store.read(id));
+  } finally {
+    store.close();
+  }
+}
+
+async function saveConfiguration(root, args) {
   const { values } = parseArgs({
     args,
     options: {
@@ -60,7 +104,6 @@ async function saveConfiguration(root, argv) {
   } = values;
   const revision =
     values.revision === undefined ? undefined : Number(values.revision);
-  if (!file || !secret?.length) throw Error("Select the file and fields");
   const creating = id === undefined || values.revision === "0";
   if (
     creating
@@ -78,33 +121,18 @@ async function saveConfiguration(root, argv) {
     throw Error(
       "Select a new application or an existing Configuration revision",
     );
-  const entries = await readEntries(file, secret);
-  if (entries.size !== secret.length) throw Error("Use each field once");
+  let entries;
+  if (file && secret?.length) {
+    entries = await readEntries(file, secret);
+    if (entries.size !== secret.length) throw Error("Use each field once");
+  } else if (id && creating && file === undefined && secret === undefined) {
+    // A first save at the Core Environment ID can use interactive browser sign-in.
+    entries = new Map();
+  } else {
+    throw Error("Select the file and fields");
+  }
 
-  const build = resolveRuntimeBuild(
-    JSON.parse(await readFile(join(root, "loki-build.json"), "utf8")),
-  );
-  if (
-    process.env.LOKI_CORE_ORIGIN &&
-    process.env.LOKI_CORE_ORIGIN !== build.coreOrigin
-  )
-    throw Error("Profile mismatch");
-  const directory =
-    build.host === "claude_code"
-      ? process.env.LOKI_CLAUDE_STATE_DIR
-      : process.env.LOKI_CODEX_STATE_DIR;
-  if (directory !== undefined && !isAbsolute(directory))
-    throw Error("Expected an absolute state directory");
-  const { state } = await bindProfileState(
-    build,
-    directory === undefined ? [] : ["--state", directory],
-    homedir(),
-  );
-  // eslint-disable-next-line no-restricted-syntax -- Fixed library in the installed package.
-  const { ConfigurationStore } = await import(
-    pathToFileURL(join(root, "capabilities/library/api.mjs")).href
-  );
-  const store = await ConfigurationStore.open(state);
+  const store = await openConfigurationStore(root);
   try {
     const previous = creating
       ? { name, application, autId, allowedHosts: host ?? [], entries: [] }
@@ -124,22 +152,27 @@ async function saveConfiguration(root, argv) {
       id,
       revision,
     );
-    return { id: saved.id, revision: saved.revision, name: saved.name };
+    return configurationSummary(saved);
   } finally {
     store.close();
   }
 }
 
+const [command, ...args] = process.argv.slice(2);
 try {
-  const saved = await saveConfiguration(
-    resolve(import.meta.dirname, ".."),
-    process.argv.slice(2),
-  );
-  process.stdout.write(JSON.stringify(saved) + "\n");
+  if (command !== "read" && command !== "save")
+    throw Error("Select read or save");
+  const operation = command === "read" ? readConfiguration : saveConfiguration;
+  const result = await operation(resolve(import.meta.dirname, ".."), args);
+  process.stdout.write(JSON.stringify(result) + "\n");
 } catch {
   // File, parser, and store errors can contain input values.
   process.stderr.write(
-    "Configuration was not confirmed. Check the local file, field names, and current Configuration revision. For the first save, follow the command for your Test Environment in references/private-parameters.md. For an update, read the saved Configuration and use its ID and revision.\n",
+    command === "read"
+      ? "Configuration could not be read. Use read --id CONFIGURATION_ID in the profile that saved it.\n"
+      : "Configuration was not confirmed. Use read --id CONFIGURATION_ID to check for a saved Configuration and get its revision for an update.\n" +
+          "For the first local save of a cloud browser Environment, use save --id ENVIRONMENT_ID --revision 0 --name NAME --application URL.\n" +
+          "For a file-based login, check --from-file FILE and --secret FIELD=VARIABLE.\n",
   );
   process.exitCode = 1;
 }

@@ -2,13 +2,28 @@
 
 ## Save an app login to Test Environment Config
 
-In Codex, when the person chooses to save an approved app account from a local
-environment file, use the command for the selected Test Environment.
+On the execution machine, use the command for the selected Test Environment
+and the person's chosen sign-in method.
 
 ### Cloud Test Environment
 
-Use the Environment ID returned by Core and its saved browser URL. Set revision
-zero on the first local save.
+Use the Environment ID returned by Core and its saved browser URL. Set
+`PLUGIN_ROOT` to the [installed Engine's package directory](#save-or-update-either-login).
+Choose one of the two first-save commands below. If saved login fields will
+be used on another approved sign-in host, include its `--host` on this first
+save. Later field updates keep the saved host list.
+
+For manual browser sign-in, create the local Configuration with revision zero:
+
+```sh
+"$PLUGIN_ROOT/capabilities/runtime/node" "$PLUGIN_ROOT/scripts/configuration.mjs" save \
+  --id ENVIRONMENT_ID --revision 0 \
+  --name "Browser Environment" --application APPLICATION_URL
+```
+
+Start `kaijan-engine --reuse-browser ENVIRONMENT_ID --sign-in` and sign in
+through the Chromium window. If you choose to save approved login fields on
+the first save, use the file-based command below.
 
 ```sh
 "$PLUGIN_ROOT/capabilities/runtime/node" "$PLUGIN_ROOT/scripts/configuration.mjs" save \
@@ -18,7 +33,7 @@ zero on the first local save.
   --secret email=APP_TEST_EMAIL --secret password=APP_TEST_PASSWORD
 ```
 
-The Client uses these settings when the assigned Environment ID and URL match.
+The Engine uses these settings when the assigned Environment ID and URL match.
 
 ### Local Test Environment
 
@@ -34,15 +49,32 @@ Use the application ID from the local setup.
 
 ### Save or update either login
 
-Use the plugin directory containing this guide as `PLUGIN_ROOT` and the same
-Kaijan environment as the chat. The command saves the named file variables
-under the specified keys and prints the Configuration name, ID and revision.
-Include each approved sign-in host on another domain with `--host` on first save.
+On the execution machine, set `PLUGIN_ROOT` to the installation that runs the
+Engine for this Kaijan environment. For the bundled Engine, use the plugin
+directory. For the private npm install, use its package directory:
 
-To replace selected values, repeat `save --from-file ... --secret ...` with
-`--id` and `--revision` from the latest Configuration read. Supply only the
-secret fields you want to replace. The command keeps the other settings.
+```sh
+PLUGIN_ROOT="$(npm root --global --prefix "$CLIENT_PREFIX")/kaijan-engine"
+```
+
+Use the same npm prefix you selected at install time. The command saves the named file variables
+under the specified keys and prints the Configuration name, ID and revision.
+For a Local Test Environment, the first save also accepts `--host` for each
+approved sign-in host on another domain.
+
+On the execution machine, get the saved Configuration name, ID and revision
+from the same installed profile:
+
+```sh
+"$PLUGIN_ROOT/capabilities/runtime/node" "$PLUGIN_ROOT/scripts/configuration.mjs" read \
+  --id CONFIGURATION_ID
+```
+
+For a cloud Environment, use its Environment ID. To replace selected values,
+repeat `save --from-file ... --secret ...` with the returned `--id` and
+`--revision`. Supply only the secret fields you want to replace. The command
+keeps the other settings.
 Use the saved environment ID in the next Plan and choose the saved Configuration if
 more than one matches. A save applies to new operations. See the
-[Run steps](../skills/run-test/SKILL.md#restart-after-an-app-login-change) when
+[Run steps](../skills/run-test/SKILL.md) when
 the person needs to continue testing after a login change.

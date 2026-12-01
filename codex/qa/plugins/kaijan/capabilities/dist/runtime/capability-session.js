@@ -20196,7 +20196,7 @@ var applicationSourceSetSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.application-source-set/1"),
   configurationId: external_exports.uuid(),
   configurationRevision: external_exports.uuid(),
-  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the application model.")
+  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the App Model.")
 });
 var applicationModelReferenceSchema = external_exports.strictObject({
   modelRef: external_exports.uuid(),
@@ -22129,13 +22129,18 @@ var reportExecutionRejectionNoticeSchema = external_exports.enum([
   "The run stopped because the test service rejected a request. Ask Kaijan to read this saved result in chat."
 ]);
 var reportResponseLimitNotice = "The run stopped because the test service reached its response limit.";
-var clientDisconnectNoticeSchema = external_exports.enum({
-  applicationStart: "The Client disconnected before Core could confirm whether the application opened.",
-  applicationCommand: "The Client disconnected before Core could confirm the outcome of this application command.",
-  session: "The Client disconnected and Core could not finish this session."
+var responseLimitTerminal = external_exports.object({
+  actor: external_exports.literal("API"),
+  reason: external_exports.literal("incomplete"),
+  details: external_exports.object({ reason: external_exports.enum(["max_messages", "max_output_tokens"]) })
+});
+var engineDisconnectNoticeSchema = external_exports.enum({
+  applicationStart: "The Engine disconnected before Core could confirm whether the application opened.",
+  applicationCommand: "The Engine disconnected before Core could confirm the outcome of this application command.",
+  session: "The Engine disconnected and Core could not finish this session."
 });
 var reportOutcomeNoticeSchema = external_exports.enum([
-  ...clientDisconnectNoticeSchema.options,
+  ...engineDisconnectNoticeSchema.options,
   "The test stopped when the app tried to open a website that was not allowed for this test.",
   "The test stopped because it could not confirm whether the page was allowed for this test.",
   "The test stopped because it could not reach an allowed website.",

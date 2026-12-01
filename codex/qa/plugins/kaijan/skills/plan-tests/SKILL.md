@@ -6,51 +6,60 @@ description: Propose practical tests for the caller's task and available applica
 # Propose tests from current work
 
 Use the [shared Product MCP guidance](../../references/local-capabilities.md)
-and the readiness returned by `kaijan_capabilities_list`. Use `kaijan_plan_create`
-to plan useful observable checks and expected results for the original task.
+and check the tools available in the current chat. Plan observable checks
+and expected results for the person's task.
 
 <!-- codex-only -->
 
-When Core returns `planId` and `attemptId` from Plan Create or Update, pass
-that pair to the installed `kaijan_client_work` tool in the original chat.
-If the Client handoff is interrupted, retry only the handoff with the exact
-IDs from that tool result.
-
-If the reply to `kaijan_plan_update` was lost before the chat received those
-IDs, tell the person their requested update is unconfirmed. You may use
+If the reply to `kaijan_plan_update` was lost before the chat received the updated Plan, tell the person their requested update is unconfirmed. You may use
 `kaijan_plan_get` with the known `planId` to show the latest saved Plan as
 context. It can show an earlier attempt or a later refresh. Never infer an
 attempt ID or automatically repeat Update. If the person explicitly requests
 another refresh, treat it as a new update even when the changes are identical.
 
-When Core advertises `kaijan_plan_get`, use its Plan tools. Select the Test
-Environment using `kaijan_environment_list`. Call
-`kaijan_plan_create` with `environmentId`, the person's `objective`, and,
-when the task concerns a PR, `pullRequest: { repository, number }`. Use the
-repository slug and PR number. Include `testDataId` when the tester selects a
-saved local data set. Core reads the connected GitHub source.
+When the person identifies a saved
+Plan, start with Get on its `planId`. Include the saved `attemptId` when
+opening a particular attempt. To reopen Tests
+from an Environment-filtered Plan list, use the attempt ID from that row
+when available.
 
-Read the returned `planId` with `kaijan_plan_get`. Create can return an
-existing Plan for the same PR and Environment. If the tester selected data,
-compare its ID with `plan.testDataId`. When they differ, call
-`kaijan_plan_update` on that Plan with the selected `changes.testDataId`
-and read the updated attempt before presenting its tests.
+Use `kaijan_task_run_create` for each new testing request.
+Supply the objective, Environment and selected Test Data. Include the person’s
+action limits in `taskInstructions` so they apply to exploration and to any
+later authorized Test phase for this Run.
+Identify the PR for PR work. For a standalone follow-up, pass the existing
+`taskId`. Omit both for unrelated standalone work. Keep the same request UUID
+and arguments to recover a delivery retry. Keep the returned Task, Run, Plan
+and attempt IDs. Use `kaijan_task_history_get` for that Task's Runs and
+`kaijan_plan_get` with the exact attempt for its planned Tests.
+
+Select the saved Environment with `kaijan_environment_list`. Use the Engine’s Test Data commands in the configurations skill when the person selects a local data set.
+
+Reuse saved Tests when the objective, source revision, prepared Environment,
+Test Data and action limits still fit the request. Use the saved report or
+source to verify the revision when needed. To refresh preparation within the same Run, call `kaijan_task_run_refresh` with its `runId` and latest `attemptId`. Use the same arguments to recover an interrupted refresh. Omit `testDataId` to retain the Task’s selection, supply a selected ID
+to replace it, or supply null to clear it. Follow the returned attempt to
+completion and keep its ID for Run. A deliberate follow-up starts a new Run.
+
+When the person requests a revision of a specific saved Plan, call `kaijan_plan_update` on the same ID with only the changed
+fields in `changes`. Use `objective` for the current objective and limits
+and `testDataId` for a changed data selection.
+
+After a successful Create or Update, follow its returned `planId` with
+`kaijan_plan_get`. If the reply includes an `attemptId`, pass it on every
+Get for that attempt. When it completes, use the Tests and report from that read.
 
 Updates keep the previous selection when `changes.testDataId` is omitted.
-If the assigned Client cannot find that data, ask which locally available
-data set to use, or whether to continue without one. Update the same Plan
+If the assigned Engine cannot find that data, ask which locally available
+data set to use, or whether to continue without one. For a Plan Update, update the same Plan
 with the chosen ID or clear it with `changes.testDataId: null`.
-A selected Run uses the data retained with its Plan attempt.
+The Test phase uses the data retained with its Plan attempt.
 
 Give the person the saved tests or the progress message. If Core returns
 `plan.reportId`, use it with `kaijan_report_show` to show the saved Plan.
-A Run requires a separate request.
-
-The remaining planning input instructions apply to servers advertising
-the earlier Plan schema. When such a Core advertises `kaijan_session_get`,
-start new Plans on Core. Read
-the returned `sessionId` there in the original chat. Use the saved
-`outcome.planId` and its test IDs for a separately requested Run.
+For a planning-only request, finish here. For a full Task, continue to Run
+with the saved Tests covered by the caller’s request. Ask for a selection
+when the choice falls outside that scope.
 
 <!-- end-codex-only -->
 

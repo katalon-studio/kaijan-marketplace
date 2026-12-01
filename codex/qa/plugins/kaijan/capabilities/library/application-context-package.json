@@ -3,7 +3,7 @@
   "contract": "engineering.bound-documents/1-draft1",
   "representation": "engineering-bound-documents-contract/1-draft1",
   "sourceImplementationSha256": "d01f4adf0d830f615e4313410c94b5cfc18a33334c0e0df5477836be5f491c34",
-  "packagedImplementationSha256": "6d0cb27338b46bfe90086538fe9e448e6e0a45c851ad2f021496b68ff4a19855",
+  "packagedImplementationSha256": "11bf3d93daefff88c6eca4f637ce3064bab9af5a4d7d1fedcee6c8a59527991a",
   "implementationIdentityFiles": [
     "index.mjs",
     "store.mjs",
@@ -45,7 +45,7 @@
       ],
       "transformation": "esbuild ESM/node24 bundle with named re-exports and tree shaking; maintained implementations, no source rewrite; source-adapters shares staged component-contracts",
       "sourceSha256": "2101f0e898456fa21a8f7e7886c3422bb7fc22a0f7e957fed2b4e97b33b85fcf",
-      "packagedSha256": "b5cc47da93bec2962e440bfef9de515caaa3e018c6cb5b88884b813c55484149",
+      "packagedSha256": "3a8e95e3c61520b571e42b7e315afffad3f89dc409a393d71435414af92afe5f",
       "inputs": {
         "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js": "bb08133b11b478c8e715038fff26ebea204d7fd5443fba31fe138b142d202efb",
         "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js": "c7ce485c97263e42568d16b11bb4a90133221c7e807498a9273d70f41ba16ef6",
@@ -147,7 +147,7 @@
         "packages/contracts/dist/work-items.js": "4c69340cb5d3fee434dc8e00aa88c205163393a2c943143c85849ac74fd66c22",
         "packages/contracts/dist/source.js": "75b554c7db2745be8078dda020aa4e36f56afb75671180c763dd82bd3da854f2",
         "packages/contracts/dist/map-review.js": "6b84ade2e6969f20ade1dca39c46673c8ae451c44dca060881ef898c392ee2b2",
-        "packages/contracts/dist/application-source.js": "85e0dc49ce723c356a0a747e2565928af2b9f41df8e230379debb3432fc93bdd",
+        "packages/contracts/dist/application-source.js": "7697794fe19d7a7480ced04f3bda450c8523fa851db06f67d7ddecde932fbd06",
         "packages/contracts/dist/analysis.js": "d38a5cbbd2984542a9ad15708c42dc15031d2aaa0e55a154c9207d0dda06e059",
         "packages/contracts/dist/analysis-customer.js": "cc362ce9b7c3a9b6fc9f9dce958a16fc404a1aa622ca806553a72395a56256bb",
         "packages/contracts/dist/privacy.js": "a62ad8ee95f19764d07aa755e0b2fe64fdbbc02773bb660270f286d52786ad14",
@@ -178,6 +178,6 @@
     "application-context-query/runner-context.mjs": "9867c9e7a40a5e9497ff2ef1f485fa4f8458e4ecbc74890c8afa092f601e2132",
     "application-context-query/runner-context.d.mts": "dd32b8c63a77bc451ed2410fd9f6e4334ffa8d827a228ca99f6c15e60e4476c7",
     "source-adapters/index.mjs": "eb0494c7d6f2c77cb848045617ca0ff5dd687802068c24fee610158c6646aa4d",
-    "component-contracts/index.mjs": "b5cc47da93bec2962e440bfef9de515caaa3e018c6cb5b88884b813c55484149"
+    "component-contracts/index.mjs": "3a8e95e3c61520b571e42b7e315afffad3f89dc409a393d71435414af92afe5f"
   }
 }
