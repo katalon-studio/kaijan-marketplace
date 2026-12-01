@@ -69,7 +69,7 @@ export async function modelSettingsCommand(root, state, args) {
     fixedAnalysis: [
       "work-item risk",
       "related work",
-      "UI Modeler",
+      "App Model Builder",
       "JEV stages",
     ],
     precedence: {

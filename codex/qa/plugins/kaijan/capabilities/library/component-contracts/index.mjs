@@ -20967,7 +20967,7 @@ var applicationSourceSetSchema = external_exports.strictObject({
   schema: external_exports.literal("kaijan.application-source-set/1"),
   configurationId: external_exports.uuid(),
   configurationRevision: external_exports.uuid(),
-  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the application model.")
+  repositories: external_exports.array(applicationSourceSnapshotSchema).min(1).refine((sources) => new Set(sources.map((source2) => source2.repositoryId)).size === sources.length && new Set(sources.map((source2) => source2.githubRepositoryId)).size === sources.length, "Each repository must have one source capture in the App Model.")
 });
 var applicationModelReferenceSchema = external_exports.strictObject({
   modelRef: external_exports.uuid(),

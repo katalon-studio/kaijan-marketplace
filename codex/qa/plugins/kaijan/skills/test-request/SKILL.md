@@ -32,6 +32,13 @@ the requested work below.
 
 ## Carry out the requested testing work
 
+Each deliberate request is a Run within a Kaijan Task. Its phases are
+**Explore**, **Plan**, and **Test**. Continue the same Task for follow-ups on
+the same PR or a named standalone effort. Give Kaijan the original objective, the
+change, the current target and relevant earlier results. Kaijan decides what
+needs fresh planning and testing. Report fresh observations separately from
+earlier evidence.
+
 Keep the caller's original task, selected application and any source, target and
 action constraints. Identify the testing objective using the shared guidance
 before choosing checks. Keep unknown requirements open. A plan-only request

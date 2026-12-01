@@ -935,7 +935,7 @@
     "files": {
       "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275",
       "packages/computer-runner/src/runner.mjs": "db4f95b0bf2bee4f101e12938ebc0fa8b0e2baf6ca488b14b0faecd7245fc451",
-      "packages/computer-runner/src/private.mjs": "529c42686dbf207aedd71c7cb54660738b4e8068987614c756132718f2c8312a",
+      "packages/computer-runner/src/private.mjs": "37939d39c1374b6f91dbcb485be9da3d7ee108ab4f9cfa58fac6c487b26a8d68",
       "packages/computer-runner/README.md": "77c7015ff3234b0b96006787eff5b418d603a94d43128befa3ffcb380ee2b48a",
       "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59",
       "packages/computer-runner/src/runner.d.mts": "5df712719f0e7c2aacc2e6d2e5d1b956055f5e05686285e23f3f1b3c2cf4f8c5",
@@ -1051,7 +1051,7 @@
       "package.json": "6f6e987cc1c3db4c1549c2fc36068e4a7ffbb176e8b9a2f247ac4657baaf4c16",
       "promotion.json": "ce3119674e8db0be543f95fc562e95e483e9f8ff8b3f7e174ffb58cc1786f545",
       "published-license-notices.json": "11117612e071cd5d39514d555383f940a89054dc97fc99cf559674b772837a69",
-      "README.md": "c1ae62770f2633c822253beb6a60938cbe7543ac5c10910fe3b40db6c2201935",
+      "README.md": "3e84601b98aa1bdad1f867be8a89748ef871884ae364290cced91e9681dcdaca",
       "scripts/extract_ui_visible_elements.mjs": "88f3f621266f52eb9e4df9813e7c677a70748e88f052309b12b8fd94616954fe",
       "scripts/ui_binding_batches.mjs": "2991e584dfbb5f63990eed5511b6ffe22406270a0f32eab2cb37e3f4645bf137",
       "scripts/ui_binding_read_lines.mjs": "193f7ed0b0741cc08eccaef6936e7c06ae5fd4291edb51d514191b136d8e95b4",

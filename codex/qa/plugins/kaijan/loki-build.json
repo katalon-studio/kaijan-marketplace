@@ -1,34 +1,29 @@
 {
   "schemaVersion": 1,
-  "buildId": "d3e911e7-e824-4ea4-bb75-de26ffbefb41",
-  "builtAt": "2026-12-01T02:32:12.380Z",
-  "sourceRevision": "cc81b4f76cf1e2a3fd23a16fc13d59de4adca4ef",
+  "buildId": "1438b574-aad6-438a-8268-1855527bb49b",
+  "builtAt": "2026-12-01T03:50:35.826Z",
+  "sourceRevision": "a997f98303c480b7f360efa4b2aef206b315075e",
   "sourceDirty": false,
-  "profile": "production",
+  "profile": "qa",
   "cloudTesting": true,
-  "profileMode": "runtime-env/1",
-  "coreOrigin": "https://kaijan.ai",
-  "mcpUrl": "https://kaijan.ai/mcp",
-  "mcpServerName": "kaijan_core",
-  "oauthClientId": "loki-codex",
-  "authArchitecture": "shared-broker-v1",
-  "credentialStorage": "private-file-v1",
+  "coreOrigin": "https://loki-app.qa.katalon.com",
+  "mcpUrl": "https://loki-app.qa.katalon.com/mcp",
+  "mcpServerName": "kaijan_core_qa",
+  "oauthClientId": "kaijan-cloud-codex",
+  "authArchitecture": "independent-client-v1",
+  "runtimeClientId": "kaijan-execution-client",
   "runtimeScopes": [
-    "session:read",
-    "work-items:read",
-    "ai:invoke",
-    "github:credential"
+    "session:read"
   ],
-  "runtimeClientId": "kaijan-cloud-desktop",
+  "credentialStorage": "private-file-v1",
   "pluginName": "kaijan",
-  "pluginVersion": "2026.1201.22450",
-  "marketplaceName": "kaijan",
-  "capabilityDigest": "415acfe230e4dfe962c02b65119bea3d1cb16100a925c386e105c7e7911830a6",
+  "pluginVersion": "2026.1201.34046",
+  "marketplaceName": "kaijan-qa",
+  "capabilityDigest": "4fc0451d98b5e18ed99d773b8ed80d169d4ab9f89535f4be55839ea157140267",
   "browserViewer": true,
   "chromeRunExtensions": {
     "qa": "ncpbpaldhmidgpcaoanagkjdhdlpcmlg"
   },
   "setupContract": "loki.setup-context/4",
-  "runtimeLayout": "installed",
-  "localMcpServerName": "kaijan_local"
+  "runtimeLayout": "installed"
 }

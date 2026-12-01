@@ -1,6 +1,6 @@
 {
   "name": "kaijan",
-  "version": "2026.1201.22450",
+  "version": "2026.1201.34046",
   "description": "Understand your application, plan tests and review results with Kaijan.",
   "author": {
     "name": "Kaijan"
@@ -13,7 +13,7 @@
     }
   },
   "interface": {
-    "displayName": "Kaijan",
+    "displayName": "Kaijan — QA",
     "shortDescription": "Explore apps and test changes",
     "defaultPrompt": [
       "Use Kaijan to plan tests for this work item.",
@@ -23,6 +23,5 @@
     "logo": "./assets/kaijan-ready.png",
     "composerIcon": "./assets/kaijan-ready.png",
     "longDescription": "Use Kaijan in chat to understand an application, assess changes and run test scenarios.\n\nStart with a message:\n\n• Use Kaijan to plan tests for this work item.\n\n• Use Kaijan to run the saved tests on my app and show the results.\n\n• Use Kaijan to retest the failed tests after the fix.\n\nSelect Try now to start a chat, then send one of these messages or describe your own goal. Kaijan will ask for the missing repository, change or test details.\n\nSome actions need a connection. You can save your goal during Setup and connect before testing."
-  },
-  "requires_local_executor": true
+  }
 }
