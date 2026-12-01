@@ -90940,7 +90940,7 @@ var uiModelerPin = {
 var repositoryModelerPin = {
   capability: "ui-modeler/repository-main-v1",
   version: "2026.10.29-2108.4",
-  pipeline: "folder-definitions-global-visible/27",
+  pipeline: "folder-definitions-global-visible/28",
   adapter: "loki-repository-model-v1"
 };
 var analysisCapabilitySchema = external_exports.enum([
@@ -91138,6 +91138,7 @@ var analysisReportSchema = external_exports.discriminatedUnion("capability", [
     producerVersion: external_exports.literal(repositoryModelerPin.version),
     pipeline: external_exports.enum([
       "folder-definitions-global-visible/26",
+      "folder-definitions-global-visible/27",
       repositoryModelerPin.pipeline
     ]),
     adapter: external_exports.literal(repositoryModelerPin.adapter),
@@ -162166,6 +162167,7 @@ init_define_LOKI_PR_CONTEXT_PINS();
 init_define_LOKI_TEST_PLANNING_PINS();
 init_define_LOKI_WORK_ITEM_RISK_INPUT_SCHEMA();
 init_define_LOKI_WORK_ITEM_RISK_PINS();
+var maxArchivedVisibleRounds = 100;
 var legacyVisibleReadPolicy = "captured-visible-read-requests/1";
 var duplicateTolerantVisibleReadPolicy = "captured-visible-read-requests/2";
 var boundedVisibleReadPolicy = "captured-visible-read-requests/3";
@@ -163685,6 +163687,7 @@ function contextDecisions(response, items, threshold = 0.2) {
 }
 
 // ../ui-modeler/lib/visible-inference.mjs
+var visibleCorrectionSuffix = "\nCorrect the previous output using validation_feedback. Return the full inventory under the same schema. Keep source-supported states and evidence. Every element record needs a unique ID, including different states of one control. Do not invent source facts to satisfy validation.";
 async function screenVisibleRound({
   state: state2,
   page: page4,
@@ -163697,7 +163700,8 @@ async function screenVisibleRound({
   filePaths,
   budget,
   previous: previous2,
-  screeningContextPolicy
+  screeningContextPolicy,
+  maxRounds = 3
 }) {
   const full = state2.input, { chunks: chunks2, groups } = state2.delivered_input ? { chunks: [], groups: [] } : visibleFilterPlan(
     full.sources.map((s) => ({
@@ -163784,7 +163788,7 @@ async function screenVisibleRound({
       lines: s.lines.filter((l) => keep.has(l.id))
     })).filter((s) => s.lines.length),
     file_paths: filePaths,
-    remaining_read_rounds: 2 - round,
+    remaining_read_rounds: maxRounds - 1 - round,
     remaining_unique_source_characters: budget - sourceCharacters2(full),
     read_receipts: state2.read_receipts ?? [],
     previous_visible_output: previous2
@@ -163807,7 +163811,7 @@ async function requestVisibleRound({
     try {
       judgment = await a.ask(
         name,
-        feedback ? prompt + "\nCorrect the previous output using validation_feedback. Return the full inventory under the same schema. Keep source-supported states and evidence. Every element record needs a unique ID, including different states of one control. Do not invent source facts to satisfy validation." : prompt,
+        feedback ? prompt + visibleCorrectionSuffix : prompt,
         feedback ? { ...input3, validation_feedback: feedback } : input3,
         "gpt-6-luna",
         "medium",
@@ -164214,13 +164218,13 @@ function visibleExtractionPrompt(version3) {
   if (version3 !== "v4") throw Error("Unknown visible extraction version");
   return visibleReadPrompt + " Citation strings must be exact individual IDs from the supplied sources, never range aliases or IDs from absent source. A known destination needs a source-established target; otherwise retain unknown navigation. Requested source on subsequent rounds is delivered without another JEV filter." + (version3 === "v4" ? " supplied_source_files describes exact delivered ranges after filtering, not merely staged source. A complete file has no additional bytes to reread; request a different needed dependency or state the precise limitation. A disabled control remains displayed but is not clickable in its disabled state. If enabled and disabled states differ, preserve their source-established conditions without asserting a click affordance for the disabled state. " + visibleElementMeaning : "");
 }
-function nextVisibleRound(result, corpus, budget) {
+function nextVisibleRound(result, corpus, budget, maxRounds = 3) {
   if (["v3", "v4"].includes(result.format_version)) {
     const delivery = visibleReadDelivery(
       result,
       corpus,
       budget,
-      1 - result.round
+      maxRounds - 2 - result.round
     );
     return {
       state: {
@@ -164302,6 +164306,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
     );
   if (context.protocol.empty_source_policy !== void 0 && context.protocol.empty_source_policy !== emptySourcePolicy)
     throw Error("Unknown empty source policy");
+  const maxRounds = readPolicy ? Math.min(corpus.sources.length + 1, maxArchivedVisibleRounds) : 3;
   const protocol = {
     scope: "visible_ui_extraction",
     ...workItemScope ? {
@@ -164338,7 +164343,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
     prompt_hash: hash38(prompt),
     question_hash: hash38(visibleQuestion("id")),
     threshold: 0.2,
-    max_rounds: 3,
+    max_rounds: maxRounds,
     source_budget: budget,
     boundary: "Pages, displayed elements, click navigation only. Registry and exact source; no historical control/activity answers, audits, references or manual product hints. Source reads follow only this extractor."
   };
@@ -164384,7 +164389,7 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
           );
           additionalContexts.push({ page: i2, ...extra.scope });
         }
-        for (let round = 0; round < 3; round++) {
+        for (let round = 0; round < maxRounds; round++) {
           const roundBase = base + "/round" + round;
           const { full, originalInput, decisions } = await screenVisibleRound({
             state: state2,
@@ -164398,7 +164403,8 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
             filePaths,
             budget,
             previous: previous2,
-            screeningContextPolicy
+            screeningContextPolicy,
+            maxRounds
           });
           const input3 = originalInput;
           if (version3 === "v4")
@@ -164455,9 +164461,9 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
               error: error62
             })
           );
-          if (validation !== "valid" || !visibleReadRequests(judgment, input3).length || round === 2)
+          if (validation !== "valid" || !visibleReadRequests(judgment, input3).length || round + 1 === maxRounds)
             break;
-          const next2 = nextVisibleRound(result, corpus, budget);
+          const next2 = nextVisibleRound(result, corpus, budget, maxRounds);
           await a.save(roundBase + "/read-receipts", next2.read_receipts);
           if (!next2.can_continue) {
             result.read_receipts = next2.read_receipts;
@@ -164495,12 +164501,15 @@ async function extractVisibleElements({ sourceRun, out, budget: budgetArg, versi
   );
   modelReceipts.length = 0;
   for (let i2 = 0; i2 < registry2.pages.length; i2++)
-    for (let round = 0; round < 3; round++)
+    for (let round = 0; round < maxRounds; round++) {
+      if (!await a.exists("pages/" + i2 + "/round" + round + "/full-input"))
+        break;
       for (let attempt = 0; attempt < 2; attempt++) {
         const b = "pages/" + i2 + "/round" + round + "/attempt" + attempt;
         if (await a.exists(b + "/receipt"))
           modelReceipts.push(await a.read(b + "/receipt"));
       }
+    }
   const summary2 = {
     pages: registry2.pages.length,
     ...contextExpansion ? {
@@ -165852,7 +165861,7 @@ async function expandJevImplementationContext(options2) {
 }
 
 // ../ui-modeler/lib/folder-workflow.mjs
-var completeFolderPipelineVersion = "folder-definitions-global-visible/27";
+var completeFolderPipelineVersion = "folder-definitions-global-visible/28";
 var read4 = async (root5, name) => JSON.parse(await fs9.readFile(path17.join(root5, name + ".json"), "utf8"));
 var localLimits2 = { ...batchLimits, rounds: 4, files_per_round: 6 };
 var globalLimits = {
@@ -167258,6 +167267,14 @@ function normalizeVisible(registry2, results, corpus, run, { interruptedRounds =
   });
   return map2;
 }
+async function readVisibleAttempt(a, attempt, expectedInput, promptHash, format3, provider) {
+  const request4 = await a.read(attempt + "/request");
+  const response = await a.read(attempt + "/response");
+  const parsed = await a.read(attempt + "/parsed");
+  if (response.status !== "completed" || hash38(decodeFinalResponse(response).value) !== hash38(parsed) || !isLunaProviderRequest(request4, provider) || hash38(JSON.parse(request4.input)) !== hash38({ output_format: "JSON", ...expectedInput }) || hash38(request4.instructions) !== promptHash || hash38(request4.text.format) !== hash38(format3))
+    throw Error("Interrupted visible round ancestry differs");
+  return { parsed, instructions: request4.instructions };
+}
 async function visiblePageResult(a, index2, protocol) {
   protocol = await continuationPageProtocol(a, protocol, index2, void 0, {
     validateResult: false
@@ -167267,20 +167284,46 @@ async function visiblePageResult(a, index2, protocol) {
     return { result: await a.read(base + "/result") };
   const failure2 = await a.exists(base + "/failure") ? await a.read(base + "/failure") : null;
   const rounds = protocol.max_rounds ?? 3;
-  if (!Number.isSafeInteger(rounds) || rounds < 1 || rounds > 100)
+  if (!Number.isSafeInteger(rounds) || rounds < 1 || rounds > maxArchivedVisibleRounds)
     throw Error("Unknown interrupted round bound");
   for (let round = rounds - 1; round >= 0; round--) {
     const b = base + "/round" + round;
     if (!await a.exists(b + "/result")) continue;
     const result = await a.read(b + "/result");
     if (result.validation !== "valid") return { result };
-    const input3 = await a.read(b + "/input"), request4 = await a.read(b + "/attempt0/request"), response = await a.read(b + "/attempt0/response"), parsed = await a.read(b + "/attempt0/parsed");
-    if (response.status !== "completed" || result.round !== round || result.format_version !== protocol.format_version || hash38(decodeFinalResponse(response).value) !== hash38(parsed) || hash38(parsed) !== hash38(result.judgment) || hash38(result.input) !== hash38(input3) || !isLunaProviderRequest(request4, protocol.model_provider) || hash38(JSON.parse(request4.input)) !== hash38({ output_format: "JSON", ...input3 }) || hash38(request4.instructions) !== protocol.prompt_hash || hash38(request4.text.format) !== hash38(
-      visibleContractFormat(input3, protocol.format_version, {
-        citationPolicy: protocol.citation_policy,
-        controlSiteAccountingPolicy: protocol.control_site_accounting_policy
-      })
-    ))
+    const input3 = await a.read(b + "/input");
+    if (result.round !== round || result.format_version !== protocol.format_version || hash38(result.input) !== hash38(input3))
+      throw Error("Interrupted visible round ancestry differs");
+    const format3 = visibleContractFormat(input3, protocol.format_version, {
+      citationPolicy: protocol.citation_policy,
+      controlSiteAccountingPolicy: protocol.control_site_accounting_policy
+    });
+    const first2 = await readVisibleAttempt(
+      a,
+      b + "/attempt0",
+      input3,
+      protocol.prompt_hash,
+      format3,
+      protocol.model_provider
+    );
+    let accepted = first2.parsed;
+    if (await a.exists(b + "/attempt1/request")) {
+      const original = await a.read(b + "/attempt0/validation");
+      const correction = await a.read(b + "/attempt1/validation");
+      if (original.validation !== "invalid" || !original.error || correction.validation !== "valid" || correction.error !== null)
+        throw Error("Interrupted visible round correction validation differs");
+      const feedback = { error: original.error, previous_output: first2.parsed };
+      const corrected = await readVisibleAttempt(
+        a,
+        b + "/attempt1",
+        { ...input3, validation_feedback: feedback },
+        hash38(first2.instructions + visibleCorrectionSuffix),
+        format3,
+        protocol.model_provider
+      );
+      accepted = corrected.parsed;
+    }
+    if (hash38(accepted) !== hash38(result.judgment))
       throw Error("Interrupted visible round ancestry differs");
     return {
       result,
