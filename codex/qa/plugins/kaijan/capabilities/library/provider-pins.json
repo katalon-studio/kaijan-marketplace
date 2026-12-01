@@ -934,7 +934,7 @@
     },
     "files": {
       "packages/computer-runner/package.json": "2bd61bddc2cb70018ad4c8fdcf8a14ecfca6839b521798ca638e0cc54f102275",
-      "packages/computer-runner/src/runner.mjs": "2d1d08ffb3f7433463a45788ecc9a48ea3b3ca28ee4fcb10898581d0fbfffbae",
+      "packages/computer-runner/src/runner.mjs": "3f9f21b5002399f8bfd52bfa5175eb58ff21164f8387315219910834fdaa5197",
       "packages/computer-runner/src/private.mjs": "37939d39c1374b6f91dbcb485be9da3d7ee108ab4f9cfa58fac6c487b26a8d68",
       "packages/computer-runner/README.md": "c93f565c1c52fead3f002d3f5316e28c599248a5f6e1ba6fa1709ff7425d095d",
       "packages/computer-runner/flow.md": "4a58bedeb7b17beef26de53a34e467d27af8d9bd758e89d679ab9096efaa4b59",
