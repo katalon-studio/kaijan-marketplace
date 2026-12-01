@@ -146,7 +146,7 @@ export function validateInput(packet) {
     need(
       Array.isArray(map.source_ids) &&
         map.source_ids.every((i) => ids.includes(i)),
-      "Unknown optional map sources",
+      "Unknown optional app model sources",
     );
     need(
       !sources.some(
@@ -181,25 +181,24 @@ function validateSchemaAt(value, schema, at) {
       rule: "nonempty_string",
     }));
   if (kind === "object") {
+    const required = schema.required ?? Object.keys(schema.properties);
     need(
-      equal(
-        new Set(Object.keys(value)).size,
-        Object.keys(schema.properties).length,
-      ) && Object.keys(value).every((k) => Object.hasOwn(schema.properties, k)),
+      required.every((key) => Object.hasOwn(value, key)) &&
+        Object.keys(value).every((key) =>
+          Object.hasOwn(schema.properties, key),
+        ),
       "Output keys mismatch",
       () => ({
         path: at,
         rule: "output_keys",
-        missing_keys: Object.keys(schema.properties).filter(
-          (key) => !Object.hasOwn(value, key),
-        ),
+        missing_keys: required.filter((key) => !Object.hasOwn(value, key)),
         unexpected_keys: Object.keys(value).filter(
           (key) => !Object.hasOwn(schema.properties, key),
         ),
       }),
     );
-    for (const [key, child] of Object.entries(schema.properties))
-      validateSchemaAt(value[key], child, pointer(at, key));
+    for (const key of Object.keys(value))
+      validateSchemaAt(value[key], schema.properties[key], pointer(at, key));
   }
   if (kind === "array")
     for (const [index, item] of value.entries())
@@ -240,6 +239,8 @@ function retainedTestSchema(schema, tests) {
 export function validatePlan(plan, packet) {
   validateInput(packet);
   const schema = retainedTestSchema(structuredClone(SCHEMA), plan?.tests);
+  const test = schema.properties.tests.items;
+  test.required = test.required.filter((key) => key !== "prerequisites");
   validateSchema(plan, schema);
   const sources = new Map(packet.sources.map((s) => [s.id, s])),
     computed = evidenceCatalog(packet);
@@ -492,7 +493,7 @@ export function suppliedInput(value) {
       unpropagated_conflicting_claims: claims.length > 1 && copied === null,
     },
     omissions: [
-      "Only supplied original work-item content; no GitHub, linked source, comments or application map acquired.",
+      "Only supplied original work-item content; no GitHub, linked source, comments or app model acquired.",
     ],
   };
   validateInput(packet);

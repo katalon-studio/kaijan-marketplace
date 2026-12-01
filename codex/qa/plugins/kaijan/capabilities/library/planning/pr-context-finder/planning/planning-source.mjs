@@ -11,7 +11,11 @@ import {
 export const SOURCE_PLAN_VERSION = "planning-source-relations/1";
 export const EXCERPT_PLAN_VERSION = "planning-source-relations/2";
 // Generated proposal prose is not a literal source quote or an observed result.
-export const GENERATED_PLAN_VERSION = "planning-generated-proposal/1";
+export const GENERATED_PLAN_WITH_IDS_VERSION = "planning-generated-proposal/1";
+export const NUMBERED_PLAN_VERSION = "planning-generated-proposal/2";
+export const GENERATED_PLAN_VERSION = "planning-generated-proposal/3";
+export const isNumberedPlan = (version) =>
+  version === NUMBERED_PLAN_VERSION || version === GENERATED_PLAN_VERSION;
 export function renderSourcePlanText(value, catalog, version) {
   need([SOURCE_PLAN_VERSION, EXCERPT_PLAN_VERSION].includes(version));
   return (
@@ -62,7 +66,9 @@ export function mapPlanningText(plan, transform) {
       method: transform(row.method, "method"),
       reason: transform(row.reason, "reason"),
       ...(row.risks && { risks: list(row.risks, "risk") }),
-      prerequisites: list(row.prerequisites, "prerequisite"),
+      ...(row.prerequisites && {
+        prerequisites: list(row.prerequisites, "prerequisite"),
+      }),
       steps: list(row.steps, "step"),
       expected: {
         ...row.expected,
@@ -94,11 +100,14 @@ export function sourceGenerationSchema(
     [
       SOURCE_PLAN_VERSION,
       EXCERPT_PLAN_VERSION,
+      GENERATED_PLAN_WITH_IDS_VERSION,
+      NUMBERED_PLAN_VERSION,
       GENERATED_PLAN_VERSION,
     ].includes(version),
   );
   const output = clone(schema);
-  if (version === GENERATED_PLAN_VERSION) {
+  if (isNumberedPlan(version)) return output;
+  if (version === GENERATED_PLAN_WITH_IDS_VERSION) {
     output.properties.tests.items.properties.id.pattern = "^T[1-9][0-9]*$";
     output.properties.objectives.items.properties.id.pattern = "^O[1-9][0-9]*$";
     return output;
@@ -194,7 +203,8 @@ export function verifyGeneratedProposalRecord(result, project) {
       "candidateSha256",
       "catalogSha256",
     ]) &&
-      proof.schema === GENERATED_PLAN_VERSION &&
+      (isNumberedPlan(proof.schema) ||
+        proof.schema === GENERATED_PLAN_WITH_IDS_VERSION) &&
       proof.semantics === "generated-proposal-only" &&
       proof.catalogSha256 === hash(result.evidence) &&
       proof.candidateSha256 === digest(proof.candidate) &&

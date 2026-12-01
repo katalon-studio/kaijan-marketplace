@@ -7,7 +7,7 @@ description: Find or update the organization's Test Environments, their applicat
 
 Use `kaijan_environment_list` to find an existing Environment. Read it with
 `kaijan_environment_get` to see its target, linked repositories and App Model.
-The map distinguishes what Explorer saw in this Environment from what a
+The app model distinguishes what Explorer saw in this Environment from what a
 repository scan found in source.
 
 To create an Environment, pass its name and target to `kaijan_environment_create`.

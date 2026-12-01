@@ -25173,7 +25173,8 @@ var proposedPlanSchema = external_exports.looseObject({
     priority: external_exports.string(),
     reason: external_exports.string(),
     risks: strings.optional(),
-    prerequisites: strings,
+    prerequisites: strings.optional(),
+    // Earlier initial Plans include this field.
     steps: strings,
     expected: external_exports.looseObject({
       text: external_exports.string(),

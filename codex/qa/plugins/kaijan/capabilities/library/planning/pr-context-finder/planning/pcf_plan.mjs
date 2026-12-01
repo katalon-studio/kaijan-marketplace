@@ -8,6 +8,8 @@ import {
   validatePlanningRelationAuthority,
   SOURCE_PLAN_VERSION,
   GENERATED_PLAN_VERSION,
+  GENERATED_PLAN_WITH_IDS_VERSION,
+  isNumberedPlan,
   generatedProposalRecord,
   verifyGeneratedProposalRecord,
   renderSourcePlanText,
@@ -177,7 +179,7 @@ export function validateInput(packet) {
     need(
       Array.isArray(map.source_ids) &&
         map.source_ids.every((i) => ids.includes(i)),
-      "Unknown optional map sources",
+      "Unknown optional app model sources",
     );
     need(
       !sources.some(
@@ -248,8 +250,10 @@ function validateSchemaAt(value, schema, at) {
       rule: "output_enum",
     }));
   if (kind === "object") {
-    for (const [key, child] of Object.entries(schema.properties))
-      validateSchemaAt(value[key], child, pointer(at, key));
+    for (const [key, child] of Object.entries(schema.properties)) {
+      if (Object.hasOwn(value, key) || (schema.required?.includes(key) ?? true))
+        validateSchemaAt(value[key], child, pointer(at, key));
+    }
   }
   if (kind === "array")
     for (const [index, item] of value.entries())
@@ -290,6 +294,8 @@ function retainedTestSchema(schema, tests) {
 export function validatePlan(plan, packet) {
   validateInput(packet);
   const schema = retainedTestSchema(structuredClone(SCHEMA), plan?.tests);
+  const test = schema.properties.tests.items;
+  test.required = test.required.filter((key) => key !== "prerequisites");
   validateSchema(plan, schema);
   const computed = evidenceCatalog(packet);
   if (Object.hasOwn(packet, "evidence_catalog"))
@@ -414,7 +420,7 @@ export function suppliedInput(value) {
       unpropagated_conflicting_claims: claims.length > 1 && copied === null,
     },
     omissions: [
-      "Only supplied original work-item content; no GitHub, linked source, comments or application map acquired.",
+      "Only supplied original work-item content; no GitHub, linked source, comments or app model acquired.",
     ],
   };
   validateInput(packet);
@@ -464,8 +470,32 @@ function generationShape(schema, includesHandoffStatus) {
 export function generationSchemaFor(packet, version = GENERATED_PLAN_VERSION) {
   const schema = generationShape(
     schemaFor(packet),
-    version !== GENERATED_PLAN_VERSION,
+    !isNumberedPlan(version) && version !== GENERATED_PLAN_WITH_IDS_VERSION,
   );
+  if (isNumberedPlan(version)) {
+    const { objectives, tests, test_outline } = schema.properties;
+    for (const row of [objectives.items, tests.items, test_outline.items]) {
+      delete row.properties.id;
+      row.required = row.required.filter((key) => key !== "id");
+    }
+    const test = tests.items;
+    delete test.properties.objective_ids;
+    delete test.properties.prerequisites;
+    test.properties.objective_positions = {
+      ...arr({ type: "integer", minimum: 1 }),
+      description:
+        "Positions of the objectives this test covers, counting from 1.",
+    };
+    if (version === GENERATED_PLAN_VERSION) {
+      test.properties.selection = test.properties.runner_selection;
+      delete test.properties.runner_selection;
+      schema.properties.required_inputs =
+        schema.properties.runner_handoff.properties.required_inputs;
+      delete schema.properties.runner_handoff;
+      schema.required = Object.keys(schema.properties);
+    }
+    test.required = Object.keys(test.properties);
+  }
   return sourceGenerationSchema(schema, packet.evidence_catalog, version);
 }
 export function projectGeneratedSourcePlan(
@@ -474,8 +504,20 @@ export function projectGeneratedSourcePlan(
   version = SOURCE_PLAN_VERSION,
 ) {
   validateSchema(value, generationSchemaFor(packet, version));
-  if (version === GENERATED_PLAN_VERSION)
-    return projectGeneratedPlan(value, packet);
+  if (version === GENERATED_PLAN_VERSION) {
+    const { required_inputs, tests, ...plan } = value;
+    return projectNumberedPlan({
+      ...plan,
+      tests: tests.map(({ selection, ...test }) => ({
+        ...test,
+        runner_selection: selection,
+      })),
+      runner_handoff: { required_inputs },
+    });
+  }
+  if (isNumberedPlan(version)) return projectNumberedPlan(value);
+  if (version === GENERATED_PLAN_WITH_IDS_VERSION)
+    return projectGeneratedPlan(value);
   validatePlanningRelationAuthority(value, packet.evidence_catalog);
   return projectGeneratedPlan(
     mapPlanningText(value, (text) =>
@@ -497,7 +539,12 @@ export function customerPlanFromRetained(result, input) {
     equal(result.checks, validatePlan(result.plan, packet)),
     "Saved planning checks do not match the original input",
   );
-  if (result.source_projection?.schema === GENERATED_PLAN_VERSION)
+  const version = result.source_projection?.schema;
+  if (isNumberedPlan(version))
+    return verifyGeneratedProposalRecord(result, (candidate) =>
+      projectGeneratedSourcePlan(candidate, packet, version),
+    );
+  if (version === GENERATED_PLAN_WITH_IDS_VERSION)
     return verifyGeneratedProposalRecord(result, (candidate) => {
       // The proof covers the original reply. Newer replies omit the fixed status.
       const proposal = object(candidate?.runner_handoff)
@@ -509,7 +556,7 @@ export function customerPlanFromRetained(result, input) {
             },
           }
         : candidate;
-      const schema = generationSchemaFor(packet, GENERATED_PLAN_VERSION);
+      const schema = generationSchemaFor(packet, version);
       validateSchema(proposal, retainedTestSchema(schema, proposal?.tests));
       return projectGeneratedPlan(proposal);
     });
@@ -528,6 +575,23 @@ export function projectGeneratedPlan(value) {
       value?.tests,
     ),
   );
+  return projectTestMembership(value);
+}
+
+function projectNumberedPlan(value) {
+  const objectives = value.objectives.map((objective, index) => ({
+    ...objective,
+    id: `O${index + 1}`,
+  }));
+  const tests = value.tests.map(({ objective_positions, ...test }, index) => ({
+    ...test,
+    id: `T${index + 1}`,
+    objective_ids: objective_positions.map((position) => `O${position}`),
+  }));
+  return projectTestMembership({ ...value, objectives, tests });
+}
+
+function projectTestMembership(value) {
   // copy handles the lossless JSON parser's values. Never mutate provider data.
   const projected = copy(value);
   delete projected.test_outline;
