@@ -38117,6 +38117,7 @@ var transportErrors = /* @__PURE__ */ new Set([
 ]);
 async function serveTestingClient(authorization, build2, tools, signal, execute2, release, binding2) {
   let reconnecting = false;
+  const unconfirmed = { command: void 0 };
   while (!signal.aborted) {
     if (reconnecting) await delay(reconnectDelayMs, void 0, { signal });
     authorization.assertAIConnection(binding2);
@@ -38128,12 +38129,13 @@ async function serveTestingClient(authorization, build2, tools, signal, execute2
       execute2,
       release,
       reconnecting,
-      binding2
+      binding2,
+      unconfirmed
     );
     if (!reconnecting) return;
   }
 }
-async function serveAssignments(authorization, build2, tools, signal, execute2, release, reconnecting, binding2) {
+async function serveAssignments(authorization, build2, tools, signal, execute2, release, reconnecting, binding2, unconfirmed) {
   const connection = await authorization.testingWebSocket(signal);
   authorization.assertAIConnection(binding2);
   let grant = connection;
@@ -38237,6 +38239,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
         imageUpload: true,
         grantRenewal: true,
         commandReceipts: true,
+        ...unconfirmed.command && { pendingReceipt: unconfirmed.command },
         platform: process.platform,
         runtimeVersion: build2.capabilityDigest,
         tools
@@ -38249,6 +38252,20 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
     const receipt = JSON.parse(raw.toString());
     if (receipt.type !== "client.ready" || receipt.version !== 6)
       throw Error("Core did not accept the Engine tools.");
+    const pending = unconfirmed.command;
+    if (pending) {
+      const previous = receipt.previousReceipt;
+      if (previous?.sessionId === pending.sessionId && previous.commandId === pending.commandId && previous.saved === true) {
+        unconfirmed.command = void 0;
+        console.error(
+          `Core confirmed the saved result of session ${pending.sessionId} command ${pending.commandId} after reconnect.`
+        );
+      } else {
+        console.error(
+          `Core has not confirmed the result of session ${pending.sessionId} command ${pending.commandId}.`
+        );
+      }
+    }
     console.error(
       `Kaijan Engine connected. Core registered ${tools.explorer.length} Explorer and ${tools.runner.length} Runner tool definitions.`
     );
@@ -38326,7 +38343,9 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
           uploadedImages
         );
       completed.add(commandId);
-      if (await canSend())
+      if (await canSend()) {
+        if (receipt.commandReceipts === true)
+          unconfirmed.command = { sessionId, commandId };
         socket.send(
           JSON.stringify({
             type: receipt.imageUpload ? "command.image-result" : "command.result",
@@ -38335,6 +38354,7 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
             result
           })
         );
+      }
     };
     socket.on("message", (raw2, binary) => {
       if (binary) return socket.close(1002, "Unexpected frame");
@@ -38348,6 +38368,8 @@ async function serveAssignments(authorization, build2, tools, signal, execute2, 
         if (frame.sessionId !== sessionId || frame.commandId !== commandId || !completed.has(commandId))
           return socket.close(1002, "Unexpected receipt");
         awaitingSave = false;
+        if (unconfirmed.command?.commandId === frame.commandId && unconfirmed.command.sessionId === frame.sessionId)
+          unconfirmed.command = void 0;
         console.error(
           `Core saved the result of session ${sessionId} command ${commandId}.`
         );
