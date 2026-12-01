@@ -299,7 +299,7 @@
     "apps/core/ui/local-capabilities/test-plan/index.html": "4649f34fc837fdebaedbcbf60de717473f553406921bd4649966e9523cd0ef52",
     "apps/core/ui/local-capabilities/test-plan/shadcn.css": "a5c467d4f9cf87d595c02b2f1ff1ce33a64636b9a0110add131129eacb47c637",
     "apps/core/compile-shadcn-styles.mjs": "6138080afcd1cc3233f74ebbb0c4098c1d8f3926c8f9e7c3f60b6e3996e4528d",
-    "apps/core/ui/local-capabilities/shadcn-theme.css": "8a6a7dd900f008d5a2762f3a29dc2ad3ec596e3296f1168c47739bc0801124b7",
+    "apps/core/ui/local-capabilities/shadcn-theme.css": "81eeaa51543cabebde362383f5a6ed349f5169a09162470b977142b7f3118b7c",
     "apps/core/ui/local-capabilities/shadcn.tsx": "dfeff18a3384ee607cc863e796c063dd7f6f7711705b5121a7b20347ddc0bbe8",
     "apps/core/ui/components/accordion.tsx": "ad41504274b3d6b68195db98daf7db66af7784cdf683f2b8aed56b75a3c96d45",
     "apps/core/ui/components/badge.tsx": "78cde0d5abae1462e4c3c268824d2d00d2267a64b5a4dd958339ee2df50bc663",
