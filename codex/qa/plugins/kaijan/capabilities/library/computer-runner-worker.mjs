@@ -29484,11 +29484,15 @@ var uiModelerPin = {
   models: ["typesafe-ai/jev", "gpt-6-luna/medium"],
   sourceBudget: 64e4
 };
-var repositoryModelerPin = {
+var previousRepositoryModelerPin = {
   capability: "ui-modeler/repository-main-v1",
   version: "2026.10.29-2108.4",
   pipeline: "folder-definitions-global-visible/28",
   adapter: "loki-repository-model-v1"
+};
+var repositoryModelerPin = {
+  ...previousRepositoryModelerPin,
+  pipeline: "folder-definitions-global-visible/31"
 };
 var analysisCapabilitySchema = external_exports.enum([
   uiModelerPin.capability,
@@ -29613,6 +29617,16 @@ var uiModelerMapSchema = external_exports.strictObject({
     ]),
     source_refs: refs4
   })).max(1e5),
+  unconfirmed_prior_inventories: external_exports.array(external_exports.strictObject({
+    page_id: id3,
+    round: external_exports.number().int().nonnegative(),
+    elements: external_exports.array(external_exports.strictObject({
+      label: text2,
+      kind: text2,
+      display_condition: text2,
+      source_refs: refs4
+    })).max(1e5)
+  })).max(1e4).exactOptional(),
   click_navigation: external_exports.array(external_exports.strictObject({
     id: id3,
     element_id: id3,
@@ -29686,6 +29700,7 @@ var analysisReportSchema = external_exports.discriminatedUnion("capability", [
     pipeline: external_exports.enum([
       "folder-definitions-global-visible/26",
       "folder-definitions-global-visible/27",
+      previousRepositoryModelerPin.pipeline,
       repositoryModelerPin.pipeline
     ]),
     adapter: external_exports.literal(repositoryModelerPin.adapter),
@@ -29809,6 +29824,7 @@ var customerMapSchema = external_exports.object({
   status: uiModelerMapSchema.shape.status,
   pages: external_exports.array(pageSchema2),
   elements: external_exports.array(elementSchema),
+  unconfirmed_prior_inventories: uiModelerMapSchema.shape.unconfirmed_prior_inventories,
   click_navigation: external_exports.array(navigationSchema),
   issues: external_exports.array(issueSchema),
   limitations: external_exports.array(external_exports.string())

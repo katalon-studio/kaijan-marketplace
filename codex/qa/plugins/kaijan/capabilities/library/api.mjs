@@ -90937,11 +90937,15 @@ var uiModelerPin = {
   models: ["typesafe-ai/jev", "gpt-6-luna/medium"],
   sourceBudget: 64e4
 };
-var repositoryModelerPin = {
+var previousRepositoryModelerPin = {
   capability: "ui-modeler/repository-main-v1",
   version: "2026.10.29-2108.4",
   pipeline: "folder-definitions-global-visible/28",
   adapter: "loki-repository-model-v1"
+};
+var repositoryModelerPin = {
+  ...previousRepositoryModelerPin,
+  pipeline: "folder-definitions-global-visible/31"
 };
 var analysisCapabilitySchema = external_exports.enum([
   uiModelerPin.capability,
@@ -91066,6 +91070,16 @@ var uiModelerMapSchema = external_exports.strictObject({
     ]),
     source_refs: refs
   })).max(1e5),
+  unconfirmed_prior_inventories: external_exports.array(external_exports.strictObject({
+    page_id: id,
+    round: external_exports.number().int().nonnegative(),
+    elements: external_exports.array(external_exports.strictObject({
+      label: text2,
+      kind: text2,
+      display_condition: text2,
+      source_refs: refs
+    })).max(1e5)
+  })).max(1e4).exactOptional(),
   click_navigation: external_exports.array(external_exports.strictObject({
     id,
     element_id: id,
@@ -91139,6 +91153,7 @@ var analysisReportSchema = external_exports.discriminatedUnion("capability", [
     pipeline: external_exports.enum([
       "folder-definitions-global-visible/26",
       "folder-definitions-global-visible/27",
+      previousRepositoryModelerPin.pipeline,
       repositoryModelerPin.pipeline
     ]),
     adapter: external_exports.literal(repositoryModelerPin.adapter),
@@ -91262,6 +91277,7 @@ var customerMapSchema = external_exports.object({
   status: uiModelerMapSchema.shape.status,
   pages: external_exports.array(pageSchema2),
   elements: external_exports.array(elementSchema),
+  unconfirmed_prior_inventories: uiModelerMapSchema.shape.unconfirmed_prior_inventories,
   click_navigation: external_exports.array(navigationSchema),
   issues: external_exports.array(issueSchema),
   limitations: external_exports.array(external_exports.string())
@@ -165892,7 +165908,7 @@ async function expandJevImplementationContext(options2) {
 }
 
 // ../ui-modeler/lib/folder-workflow.mjs
-var completeFolderPipelineVersion = "folder-definitions-global-visible/28";
+var completeFolderPipelineVersion = "folder-definitions-global-visible/31";
 var read4 = async (root5, name) => JSON.parse(await fs9.readFile(path17.join(root5, name + ".json"), "utf8"));
 var localLimits2 = { ...batchLimits, rounds: 4, files_per_round: 6 };
 var globalLimits = {
@@ -167142,10 +167158,54 @@ var visibleShape = obj8({
 });
 var visibleMapSchema = {
   ...visibleShape,
-  properties: { ...visibleShape.properties, review: mapReviewSchema2 },
+  properties: {
+    ...visibleShape.properties,
+    review: mapReviewSchema2,
+    unconfirmed_prior_inventories: arr7(
+      obj8({
+        page_id: str5,
+        round: { type: "integer", minimum: 0 },
+        elements: arr7(
+          obj8({
+            label: str5,
+            kind: str5,
+            display_condition: str5,
+            source_refs: arr7(str5)
+          })
+        )
+      })
+    )
+  },
   $schema: "http://json-schema.org/draft-07/schema#"
 };
 var key4 = (page4, id8) => "element:" + JSON.stringify([page4, id8]);
+function verifiedInventory(r, page4, files, input3 = r.input) {
+  const inventory2 = inspectVisibleContract(
+    r.judgment,
+    input3,
+    r.format_version === "v4" ? "v4" : "v1",
+    { controlSiteAccountingPolicy: r.control_site_accounting_policy }
+  );
+  const refs6 = new Map(r.source_identities.map((x) => [x.id, x]));
+  for (const id8 of refs6.values()) {
+    const m = /^(.+)@(\d+):(\d+)$/.exec(id8.ref), f = files.get(id8.file_id);
+    if (!m || m[1] !== id8.file_id || f?.path !== id8.path || f.text.slice(+m[2], +m[3]) !== id8.text)
+      throw Error("Visible export source identity differs");
+  }
+  for (const source5 of r.input.sources)
+    for (const l of source5.lines) {
+      const ref5 = refs6.get(l.id);
+      if (ref5?.path !== source5.path || ref5.text !== l.text)
+        throw Error("Visible export input differs");
+    }
+  if (r.input.page.id !== page4.id || r.page.id !== page4.id)
+    throw Error("Visible export page differs");
+  const sourceRefs = (ids2) => ids2.map((id8) => {
+    if (!refs6.has(id8)) throw Error("Unknown citation identity");
+    return refs6.get(id8).ref;
+  });
+  return { inventory: inventory2, sourceRefs };
+}
 function normalizeVisible(registry2, results, corpus, run, { interruptedRounds = {}, validationPolicyUpgrade, selectedPageIds } = {}) {
   const pages = [], elements = [], click_navigation = [], issues = [], files = new Map(corpus.sources.map((f) => [f.id, f])), validationUpgrades = [];
   if (validationPolicyUpgrade !== void 0 && validationPolicyUpgrade !== duplicateReadUpgradePolicy)
@@ -167169,30 +167229,12 @@ function normalizeVisible(registry2, results, corpus, run, { interruptedRounds =
     if (upgrade)
       validationUpgrades.push({ page_id: page4.id, ...upgrade.receipt });
     if (r?.validation === "valid" || upgrade) {
-      const inventory2 = inspectVisibleContract(
-        r.judgment,
-        upgrade?.input ?? r.input,
-        r.format_version === "v4" ? "v4" : "v1",
-        { controlSiteAccountingPolicy: r.control_site_accounting_policy }
+      const { inventory: inventory2, sourceRefs } = verifiedInventory(
+        r,
+        page4,
+        files,
+        upgrade?.input
       );
-      const refs6 = new Map(r.source_identities.map((x) => [x.id, x]));
-      for (const id8 of refs6.values()) {
-        const m = /^(.+)@(\d+):(\d+)$/.exec(id8.ref), f = files.get(id8.file_id);
-        if (!m || m[1] !== id8.file_id || f?.path !== id8.path || f.text.slice(+m[2], +m[3]) !== id8.text)
-          throw Error("Visible export source identity differs");
-      }
-      for (const source5 of r.input.sources)
-        for (const l of source5.lines) {
-          const ref5 = refs6.get(l.id);
-          if (ref5?.path !== source5.path || ref5.text !== l.text)
-            throw Error("Visible export input differs");
-        }
-      if (r.input.page.id !== page4.id || r.page.id !== page4.id)
-        throw Error("Visible export page differs");
-      const sourceRefs = (ids2) => ids2.map((id8) => {
-        if (!refs6.has(id8)) throw Error("Unknown citation identity");
-        return refs6.get(id8).ref;
-      });
       for (const e2 of inventory2.elements) {
         const id8 = key4(page4.id, e2.id);
         elements.push({
@@ -167311,6 +167353,42 @@ async function readVisibleAttempt(a, attempt, expectedInput, promptHash, format3
     throw Error("Interrupted visible round ancestry differs");
   return { parsed, instructions: request4.instructions };
 }
+async function verifyInterruptedRound(a, b, round, result, protocol) {
+  const input3 = await a.read(b + "/input");
+  if (result.round !== round || result.format_version !== protocol.format_version || hash38(result.input) !== hash38(input3))
+    throw Error("Interrupted visible round ancestry differs");
+  const format3 = visibleContractFormat(input3, protocol.format_version, {
+    citationPolicy: protocol.citation_policy,
+    controlSiteAccountingPolicy: protocol.control_site_accounting_policy
+  });
+  const first2 = await readVisibleAttempt(
+    a,
+    b + "/attempt0",
+    input3,
+    protocol.prompt_hash,
+    format3,
+    protocol.model_provider
+  );
+  let accepted = first2.parsed;
+  if (await a.exists(b + "/attempt1/request")) {
+    const original = await a.read(b + "/attempt0/validation");
+    const correction = await a.read(b + "/attempt1/validation");
+    if (original.validation !== "invalid" || !original.error || correction.validation !== "valid" || correction.error !== null)
+      throw Error("Interrupted visible round correction validation differs");
+    const feedback = { error: original.error, previous_output: first2.parsed };
+    const corrected = await readVisibleAttempt(
+      a,
+      b + "/attempt1",
+      { ...input3, validation_feedback: feedback },
+      hash38(first2.instructions + visibleCorrectionSuffix),
+      format3,
+      protocol.model_provider
+    );
+    accepted = corrected.parsed;
+  }
+  if (hash38(accepted) !== hash38(result.judgment))
+    throw Error("Interrupted visible round ancestry differs");
+}
 async function visiblePageResult(a, index2, protocol) {
   protocol = await continuationPageProtocol(a, protocol, index2, void 0, {
     validateResult: false
@@ -167327,40 +167405,7 @@ async function visiblePageResult(a, index2, protocol) {
     if (!await a.exists(b + "/result")) continue;
     const result = await a.read(b + "/result");
     if (result.validation !== "valid") return { result };
-    const input3 = await a.read(b + "/input");
-    if (result.round !== round || result.format_version !== protocol.format_version || hash38(result.input) !== hash38(input3))
-      throw Error("Interrupted visible round ancestry differs");
-    const format3 = visibleContractFormat(input3, protocol.format_version, {
-      citationPolicy: protocol.citation_policy,
-      controlSiteAccountingPolicy: protocol.control_site_accounting_policy
-    });
-    const first2 = await readVisibleAttempt(
-      a,
-      b + "/attempt0",
-      input3,
-      protocol.prompt_hash,
-      format3,
-      protocol.model_provider
-    );
-    let accepted = first2.parsed;
-    if (await a.exists(b + "/attempt1/request")) {
-      const original = await a.read(b + "/attempt0/validation");
-      const correction = await a.read(b + "/attempt1/validation");
-      if (original.validation !== "invalid" || !original.error || correction.validation !== "valid" || correction.error !== null)
-        throw Error("Interrupted visible round correction validation differs");
-      const feedback = { error: original.error, previous_output: first2.parsed };
-      const corrected = await readVisibleAttempt(
-        a,
-        b + "/attempt1",
-        { ...input3, validation_feedback: feedback },
-        hash38(first2.instructions + visibleCorrectionSuffix),
-        format3,
-        protocol.model_provider
-      );
-      accepted = corrected.parsed;
-    }
-    if (hash38(accepted) !== hash38(result.judgment))
-      throw Error("Interrupted visible round ancestry differs");
+    await verifyInterruptedRound(a, b, round, result, protocol);
     return {
       result,
       interruption: {
@@ -167372,6 +167417,32 @@ async function visiblePageResult(a, index2, protocol) {
     };
   }
   return { result: failure2 };
+}
+async function priorInventory(a, index2, protocol, page4, files, currentRound) {
+  for (let round = currentRound - 1; round >= 0; round--) {
+    const base = "pages/" + index2 + "/round" + round;
+    if (!await a.exists(base + "/result")) break;
+    const result = await a.read(base + "/result");
+    if (result.validation !== "valid") break;
+    await verifyInterruptedRound(a, base, round, result, protocol);
+    if (result.control_site_accounting_policy !== protocol.control_site_accounting_policy)
+      throw Error("Visible control-site result policy differs");
+    const { inventory: inventory2, sourceRefs } = verifiedInventory(result, page4, files);
+    if (!inventory2.page_supported) break;
+    if (inventory2.elements.length) {
+      return {
+        page_id: page4.id,
+        round,
+        elements: inventory2.elements.map((item) => ({
+          label: item.label,
+          kind: item.kind,
+          display_condition: item.display_condition,
+          source_refs: sourceRefs(item.source_line_ids)
+        }))
+      };
+    }
+    if (!inventory2.read_requests?.length) break;
+  }
 }
 async function exportVisibleRun(run, output2, { validationPolicyUpgrade, readContext = visibleContext } = {}) {
   const a = archive(run), p = await a.read("protocol"), corpus = await a.read("corpus"), registry2 = await a.read("registry-result"), results = {}, interruptedRounds = {};
@@ -167435,6 +167506,34 @@ async function exportVisibleRun(run, output2, { validationPolicyUpgrade, readCon
     results,
     map2
   ), out = archive(output2);
+  const emptyPages = new Set(
+    map2.issues.filter((issue4) => issue4.kind === "empty_supported_inventory").map((issue4) => issue4.page_id)
+  );
+  const files = new Map(corpus.sources.map((file3) => [file3.id, file3]));
+  for (const [index2, interruption] of Object.entries(interruptedRounds)) {
+    const page4 = registry2.pages[index2];
+    if (!emptyPages.has(page4.id) || !results[index2].judgment.read_requests?.length)
+      continue;
+    const original = await continuationPageProtocol(
+      a,
+      p,
+      Number(index2),
+      results[index2]
+    );
+    try {
+      const prior = await priorInventory(
+        a,
+        index2,
+        original,
+        page4,
+        files,
+        interruption.round
+      );
+      if (prior) (map2.unconfirmed_prior_inventories ??= []).push(prior);
+    } catch (error62) {
+      if (error62.code !== "ENOENT") throw error62;
+    }
+  }
   if (p.focused_work_item_scope) {
     map2.status = "incomplete";
     map2.limitations.push(
