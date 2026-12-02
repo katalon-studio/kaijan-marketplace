@@ -20227,10 +20227,19 @@ var previousRepositoryModelerPin = {
   pipeline: "folder-definitions-global-visible/28",
   adapter: "loki-repository-model-v1"
 };
-var repositoryModelerPin = {
+var priorInventoryModelerPin = {
   ...previousRepositoryModelerPin,
   pipeline: "folder-definitions-global-visible/31"
 };
+var repositoryModelerPin = {
+  ...priorInventoryModelerPin,
+  pipeline: "folder-definitions-global-visible/38"
+};
+var admittedRepositoryModelerPins = [
+  repositoryModelerPin,
+  priorInventoryModelerPin,
+  previousRepositoryModelerPin
+];
 var analysisCapabilitySchema = external_exports.enum([
   uiModelerPin.capability,
   repositoryModelerPin.capability
@@ -20437,8 +20446,7 @@ var analysisReportSchema = external_exports.discriminatedUnion("capability", [
     pipeline: external_exports.enum([
       "folder-definitions-global-visible/26",
       "folder-definitions-global-visible/27",
-      previousRepositoryModelerPin.pipeline,
-      repositoryModelerPin.pipeline
+      ...admittedRepositoryModelerPins.map((pin) => pin.pipeline)
     ]),
     adapter: external_exports.literal(repositoryModelerPin.adapter),
     execution: external_exports.enum(["native-module", "controlled-native-fixture"])
