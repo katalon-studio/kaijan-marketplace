@@ -802,6 +802,34 @@ export async function plan(packet, output_dir, model, options = {}) {
     requireManagedBinding(options.env ?? process.env);
     request.include = ["reasoning.encrypted_content"];
   }
+  const sourceTools = options.sourceTools?.map(
+    ({ name, description, parameters, read }) => ({
+      name,
+      description,
+      parameters,
+      read: async (args) => {
+        const { sources, coverage } = await read(args);
+        for (const source of sources) {
+          const existing = prepared.sources.find((row) => row.id === source.id);
+          if (existing && !equal(existing, source))
+            throw Error("Planner source identity changed");
+          if (!existing) prepared.sources.push(source);
+        }
+        validateInput(prepared);
+        prepared.evidence_catalog = evidenceCatalog(prepared);
+        prepared.requirement_inventory = literalRequirements(prepared);
+        request.text.format.schema = generationSchemaFor(prepared);
+        const ids = new Set(sources.map((source) => source.id));
+        return encodedJson({
+          coverage,
+          sources,
+          evidence_catalog: prepared.evidence_catalog.filter((row) =>
+            ids.has(row.source_id),
+          ),
+        });
+      },
+    }),
+  );
   let projected, projection, sourceProjection;
   const result = await generate(
     prepared,
@@ -829,7 +857,7 @@ export async function plan(packet, output_dir, model, options = {}) {
       save(join(output_dir, "generation-projection.json"), projection);
       return checks;
     },
-    options,
+    { ...options, sourceTools },
   );
   result.plan = projected;
   result.source_projection = sourceProjection;
