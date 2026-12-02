@@ -42,7 +42,7 @@ For a broad workflow request, cover each relevant operation shown in the app mod
 
 Entry points and starting states
 
-For each operation, identify its entry points and meaningful starting states.
+For each operation, identify its entry points and meaningful starting states. When a change affects how the app represents data, use the app model to identify different ways users produce and consume that data. Plan end-to-end checks across those paths where a mismatch could change what users see.
 
 When users can start with new work or with an existing result, exercise both if the observable effects differ.
 
