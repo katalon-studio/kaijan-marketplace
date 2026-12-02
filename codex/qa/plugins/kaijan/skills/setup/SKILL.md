@@ -10,10 +10,9 @@ Reuse the application, repository and testing goal the person already supplied.
 
 Connect through Codex's OAuth sign-in for the installed Kaijan MCP server.
 Call `loki_connection_status` with an empty object to check the account and
-workspace. On the execution machine, start the installed `kaijan-engine` command
-and approve it in the same workspace. For a bundled Engine, use the full path
-to `bin/kaijan-engine` inside its installation. Saved Plans, Runs and
-screenshots can be read through Core while the Engine is offline.
+workspace. Install Kaijan Engine separately on the machine that will run
+the tests. Start `kaijan-engine` and approve it in the same workspace.
+Read saved Plans, Runs and screenshots through Core while the Engine is offline.
 
 Use the [Configurations skill](../configurations/SKILL.md) to find or save
 the selected Test Environment. If a needed repository is missing, check its

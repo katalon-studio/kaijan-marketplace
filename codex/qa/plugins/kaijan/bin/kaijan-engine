@@ -1,5 +1,0 @@
-#!/bin/sh
-set -eu
-launcher=$(/bin/realpath -- "$0")
-root=$(CDPATH= cd -- "$(dirname -- "$launcher")/.." && pwd)
-exec "$root/capabilities/runtime/node" "$root/scripts/testing-client.mjs" "$@"
