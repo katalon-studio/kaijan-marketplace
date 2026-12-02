@@ -25,15 +25,3 @@ the selected local file with `--from-file` and private fields with
 `--secret FIELD=VARIABLE`. Before updating an existing local login, use the
 [Configuration read command](../../references/private-parameters.md#save-or-update-either-login)
 with that Environment ID to get the revision of the saved local Configuration.
-
-## Select local Test Data
-
-On the execution machine, use `kaijan-engine test-data list` to find saved
-applications. For a bundled Engine, use the full path to its `bin/kaijan-engine`
-executable. Use `test-data list APPLICATION_ID` to find data sets
-by name and ID. For a new application use `test-data add-application NAME`.
-To save ordinary Test Data, read JSON from the local file the person selected
-with `kaijan-engine test-data save APPLICATION_ID NAME < JSON_FILE`.
-For an update, put the existing Test Data ID before `< JSON_FILE`. Use the
-returned ID in the cloud Plan. Browser login credentials belong in the local
-Configuration.

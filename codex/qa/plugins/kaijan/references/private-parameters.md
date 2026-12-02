@@ -49,15 +49,24 @@ Use the application ID from the local setup.
 
 ### Save or update either login
 
-On the execution machine, set `PLUGIN_ROOT` to the installation that runs the
-Engine for this Kaijan environment. For the bundled Engine, use the plugin
-directory. For the private npm install, use its package directory:
+On the execution machine, set `PLUGIN_ROOT` to the installed package that
+owns the Configuration. For a Local Test Environment, use the installed
+plugin directory. For a cloud Test Environment, use the standalone Engine's
+npm package directory. After the global install shown on the QA installation
+page, locate the Engine with the same npm installation:
+
+```sh
+PLUGIN_ROOT="$(npm root --global)/kaijan-engine"
+```
+
+If you passed an explicit prefix to npm when installing, set `CLIENT_PREFIX`
+to that directory and run:
 
 ```sh
 PLUGIN_ROOT="$(npm root --global --prefix "$CLIENT_PREFIX")/kaijan-engine"
 ```
 
-Use the same npm prefix you selected at install time. The command saves the named file variables
+The Configuration save command saves the named file variables
 under the specified keys and prints the Configuration name, ID and revision.
 For a Local Test Environment, the first save also accepts `--host` for each
 approved sign-in host on another domain.
