@@ -37028,12 +37028,27 @@ var previousVisibleModelerPin = {
   ...priorInventoryModelerPin,
   pipeline: "folder-definitions-global-visible/38"
 };
-var repositoryModelerPin = {
+var htmlDiscoveryModelerPin = {
   ...previousVisibleModelerPin,
   pipeline: "folder-definitions-global-visible/41"
 };
+var groupedKindsModelerPin = {
+  ...htmlDiscoveryModelerPin,
+  pipeline: "folder-definitions-global-visible/46"
+};
+var navigationModelerPin = {
+  ...groupedKindsModelerPin,
+  pipeline: "folder-definitions-global-visible/47"
+};
+var repositoryModelerPin = {
+  ...navigationModelerPin,
+  pipeline: "folder-definitions-global-visible/48"
+};
 var admittedRepositoryModelerPins = [
   repositoryModelerPin,
+  navigationModelerPin,
+  groupedKindsModelerPin,
+  htmlDiscoveryModelerPin,
   previousVisibleModelerPin,
   priorInventoryModelerPin,
   previousRepositoryModelerPin
@@ -37129,6 +37144,7 @@ var refs2 = external_exports.array(text2).max(1e4);
 var pageSchema = external_exports.object({
   id,
   label: text2,
+  purpose: external_exports.strictObject({ text: text2, source_refs: refs2 }).exactOptional(),
   extraction_status: external_exports.enum([
     "processed",
     "incomplete",
@@ -37151,6 +37167,8 @@ var uiModelerMapSchema = external_exports.strictObject({
     parent_element_id: id.nullable(),
     label: text2,
     kind: text2,
+    other_kind: text2.exactOptional(),
+    outcome: text2.exactOptional(),
     display_condition: text2,
     clickable: external_exports.boolean(),
     navigation_status: external_exports.enum([
@@ -37167,6 +37185,8 @@ var uiModelerMapSchema = external_exports.strictObject({
     elements: external_exports.array(external_exports.strictObject({
       label: text2,
       kind: text2,
+      other_kind: text2.exactOptional(),
+      outcome: text2.exactOptional(),
       display_condition: text2,
       source_refs: refs2
     })).max(1e5)
@@ -37328,6 +37348,7 @@ var customerAnalysisRunSchema = external_exports.object({
 var pageSchema2 = uiModelerMapSchema.shape.pages.element.pick({
   id: true,
   label: true,
+  purpose: true,
   extraction_status: true
 }).strip();
 var elementSchema = uiModelerMapSchema.shape.elements.element.pick({
@@ -37336,6 +37357,8 @@ var elementSchema = uiModelerMapSchema.shape.elements.element.pick({
   parent_element_id: true,
   label: true,
   kind: true,
+  other_kind: true,
+  outcome: true,
   display_condition: true,
   clickable: true,
   navigation_status: true,

@@ -25,11 +25,11 @@
       "channel": {
         "schema": "kaijan-marketplace-channel/1",
         "profile": "qa",
-        "version": "2026.1202.52945",
-        "buildId": "a049a675-456f-41c4-aef4-10520bf1ff8f",
-        "sourceRevision": "4ce05c058307f07e3e6ea36b45324f89d5ca84fb",
-        "treeDigest": "1eddc8363115401debfacda41990725d73af1af31e6731052bbbb732b2eec039",
-        "run": "46817510426",
+        "version": "2026.1202.62726",
+        "buildId": "3732df45-719c-4520-8e16-6a7626aad126",
+        "sourceRevision": "a880ca5927e7ebf2e8a4ec86e36ae86c216b220c",
+        "treeDigest": "d0b40f8dc972a3f07780efe8493b518515807810fd17977be36871ad6d856787",
+        "run": "46824771767",
         "attempt": "1"
       }
     }
