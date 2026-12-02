@@ -37024,12 +37024,17 @@ var priorInventoryModelerPin = {
   ...previousRepositoryModelerPin,
   pipeline: "folder-definitions-global-visible/31"
 };
-var repositoryModelerPin = {
+var previousVisibleModelerPin = {
   ...priorInventoryModelerPin,
   pipeline: "folder-definitions-global-visible/38"
 };
+var repositoryModelerPin = {
+  ...previousVisibleModelerPin,
+  pipeline: "folder-definitions-global-visible/41"
+};
 var admittedRepositoryModelerPins = [
   repositoryModelerPin,
+  previousVisibleModelerPin,
   priorInventoryModelerPin,
   previousRepositoryModelerPin
 ];
