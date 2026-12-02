@@ -365,7 +365,7 @@
     "packages/capabilities/scripts/bundle-codex-dependencies.mjs": "c1231c183b6b807eb542938290f44d94de403ad87a10259ef5cd0e401da6362b",
     "packages/capabilities/scripts/stage-application-context.mjs": "ec48ce676ceecb22a45c77d3147272bc58b58669a340f3314e4ad4db78ea02f6",
     "scripts/package-source.mjs": "eabca4e8706982839f8ed9764e2a7cb1a55119c08090689d9394e102eebd9606",
-    "pnpm-lock.yaml": "66f33fd807d389eb63786786d241b7c1656a17d7b229791574b898405e2f5025",
+    "pnpm-lock.yaml": "004ef8b9353459e64a995c8736f4841f23e01ecf7016c1496faee13246b47af2",
     "pnpm-workspace.yaml": "8e1fe0804708d8ff76f6429515a59f443e2e90a400509ab6ec69eb599757ba26",
     "tsconfig.base.json": "15040c04e8e8711a0f760316a657982f9aa47f91561de105a0832d5732538351"
   },
