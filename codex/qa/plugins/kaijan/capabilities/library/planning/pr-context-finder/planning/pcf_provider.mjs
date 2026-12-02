@@ -1,4 +1,4 @@
-import { Agent, MemorySession } from "@openai/agents-core";
+import { Agent, MemorySession, tool } from "@openai/agents-core";
 import { createRetainedAgentRunner } from "@katalon-experiments/ai-client/agents";
 import {
   providerConnection,
@@ -226,8 +226,23 @@ function outputLimit(body, max_output_tokens_limit) {
 export async function generate(packet, body, root, validate, options = {}) {
   const ceiling = outputLimit(body, options.max_output_tokens_limit);
   const session = options.session ?? new MemorySession();
+  const sourceTools = (options.sourceTools ?? []).map(
+    ({ name, description, parameters, read }) =>
+      tool({
+        name,
+        description,
+        parameters,
+        strict: true,
+        errorFunction: null,
+        execute: (args) => {
+          options.signal?.throwIfAborted();
+          return read(args);
+        },
+      }),
+  );
   const agent = new Agent({
     name: "Planner",
+    tools: sourceTools,
     instructions: body.instructions,
     modelSettings: {
       reasoning: body.reasoning,
@@ -237,6 +252,7 @@ export async function generate(packet, body, root, validate, options = {}) {
     outputType: body.text.format,
   });
   let retained;
+  let sourceTurn = 0;
   const runner = createRetainedAgentRunner({
     model: body.model,
     store: body.store,
@@ -250,18 +266,37 @@ export async function generate(packet, body, root, validate, options = {}) {
         : wireInput;
       const completed = await dispatchPlan(
         packet,
-        { ...body, input },
+        {
+          ...body,
+          input,
+          ...(sourceTools.length && {
+            tools: JSON.parse(JSON.stringify(request.tools)),
+            parallel_tool_calls: false,
+          }),
+          ...(request.previous_response_id && {
+            previous_response_id: request.previous_response_id,
+          }),
+        },
         root,
         validate,
         options,
       );
-      retained = completed.result;
+      if (completed.result) {
+        retained = completed.result;
+      } else {
+        const directory = root + "-source-turn-" + ++sourceTurn;
+        fs.renameSync(root, directory);
+        await options.retainSourceTurn(directory);
+      }
       return completed.response;
     },
   });
   // The native dispatch owner saves the caller's Stop receipt, including
   // when Stop arrives before the first transport call.
-  await runner.run(agent, body.input, { session, maxTurns: 1 });
+  await runner.run(agent, body.input, {
+    session,
+    ...(sourceTools.length === 0 && { maxTurns: 1 }),
+  });
   if (!retained) throw new Error("Planner finished without a retained plan");
   return retained;
 }
@@ -537,6 +572,16 @@ async function dispatchPlan(
             root,
             receipt,
           );
+        }
+        if (
+          body.tools?.length &&
+          raw.output?.some((item) => item.type === "function_call")
+        ) {
+          receipt.status = "source_tool_requested";
+          completedResponse = JSON.parse(
+            readBytes(path.join(root, "response.bin")).toString("utf8"),
+          );
+          break nativeOperation;
         }
         let candidate, checks, text;
         let failureStage = "response_parsing";
