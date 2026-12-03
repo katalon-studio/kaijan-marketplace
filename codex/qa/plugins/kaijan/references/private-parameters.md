@@ -35,24 +35,9 @@ the first save, use the file-based command below.
 
 The Engine uses these settings when the assigned Environment ID and URL match.
 
-### Local Test Environment
-
-Use the application ID from the local setup.
-
-```sh
-"$PLUGIN_ROOT/capabilities/runtime/node" "$PLUGIN_ROOT/scripts/configuration.mjs" save \
-  --from-file /absolute/path/to/approved.env \
-  --aut-id APPLICATION_ID \
-  --name "App test account" --application https://app.example.com \
-  --secret email=APP_TEST_EMAIL --secret password=APP_TEST_PASSWORD
-```
-
 ### Save or update either login
 
-On the execution machine, set `PLUGIN_ROOT` to the installed package that
-owns the Configuration. For a Local Test Environment, use the installed
-plugin directory. For a cloud Test Environment, use the standalone Engine's
-npm package directory. After the global install shown on the QA installation
+On the execution machine, set `PLUGIN_ROOT` to the standalone Engine’s npm package directory. After the global install shown on the QA installation
 page, locate the Engine with the same npm installation:
 
 ```sh
@@ -68,8 +53,6 @@ PLUGIN_ROOT="$(npm root --global --prefix "$CLIENT_PREFIX")/kaijan-engine"
 
 The Configuration save command saves the named file variables
 under the specified keys and prints the Configuration name, ID and revision.
-For a Local Test Environment, the first save also accepts `--host` for each
-approved sign-in host on another domain.
 
 On the execution machine, get the saved Configuration name, ID and revision
 from the same installed profile:
