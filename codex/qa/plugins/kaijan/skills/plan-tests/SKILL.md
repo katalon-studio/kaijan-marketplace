@@ -27,7 +27,7 @@ action limits in `taskInstructions` so they apply to exploration and to any
 later authorized Test phase for this Run.
 Identify the PR for PR work. For a standalone follow-up, pass the existing
 `taskId`. Omit both for unrelated standalone work. Keep the same request UUID
-and arguments to recover a delivery retry. Keep the returned Task, Run, Plan
+and arguments in the original chat to recover a delivery retry. Keep the returned Task, Run, Plan
 and attempt IDs. Use `kaijan_task_history_get` for that Task's Runs and
 `kaijan_plan_get` with the exact attempt for its planned Tests.
 
