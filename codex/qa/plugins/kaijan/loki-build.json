@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "buildId": "43e35fea-a955-4769-b1a7-b18b09d87cff",
-  "builtAt": "2026-12-03T00:20:45.020Z",
-  "sourceRevision": "01fe6b45a67fbd862913148b30a98008978ce810",
+  "buildId": "77e1a530-c617-4097-8481-f041af24176f",
+  "builtAt": "2026-12-03T00:49:48.955Z",
+  "sourceRevision": "305718461b7b12a6399cfb5dd97aaac9ce5ec0e8",
   "sourceDirty": false,
   "profile": "qa",
   "cloudTesting": true,
@@ -13,9 +13,9 @@
   "authArchitecture": "independent-client-v1",
   "enginePackaging": "separate-v1",
   "pluginName": "kaijan",
-  "pluginVersion": "2026.1203.1230",
+  "pluginVersion": "2026.1203.4115",
   "marketplaceName": "kaijan-qa",
-  "capabilityDigest": "c1ddcb25675b1733a86b35fc22b8f36ed8cf877b15913c2da2f95528e494169f",
+  "capabilityDigest": "e9ce4d677d21cbc4c38ae5557b3b2cdce2627e814a8a76709a6f2e8d51183c55",
   "setupContract": "loki.setup-context/4",
   "runtimeLayout": "installed"
 }
