@@ -9,22 +9,17 @@ Use the [Setup skill](../setup/SKILL.md) to verify the selected workspace
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
 A planning-only request ends after Plan. If the selection is unclear, ask before starting.
 
-Call `kaijan_run_start` with the saved `planId`, the selected `testIds` and
-the `environmentId`. When the tool accepts `attemptId`, include the one from
-the Plan that supplied the selected Tests. Use `runInstructions` for the person's current limits
-and directions. Read the returned execution identifier (`runId`) with `kaijan_run_get`. Use
-`kaijan_ui_show_report` with the same ID to open the report.
+Call `kaijan_run_start` with the saved `planId`, selected `testIds`,
+`environmentId` and a new UUID for `requestId`. Use `runInstructions`
+for the person's current limits and directions. Keep the returned
+`executionId`. Use it with `kaijan_run_get` or `kaijan_ui_show_report`.
 
 ## Recover an interrupted Start
 
-A new Start call can start another execution. If the reply is missing, look
-for the original execution ID in the tool history. Otherwise use
-`kaijan_run_list` with the saved `planId` and the original `attemptId` when
-available. Consider entries marked `startedInThisChat` and exclude executions
-known to predate the request. Open a clear match with `kaijan_run_get`. If
-several entries fit, show their times, Environments and selected tests so the
-person can choose. If the lookup is unavailable or inconclusive, report the
-uncertain Start.
+From any signed-in host, repeat Start with the same request ID and exact
+arguments to recover that execution. Use `kaijan_run_list` with the saved
+Plan ID to see its executions. When the original request ID is unavailable
+and several executions fit, ask which one to open before taking further action.
 
 ## Continue with current preparation
 
