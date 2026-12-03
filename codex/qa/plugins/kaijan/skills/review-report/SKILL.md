@@ -8,12 +8,19 @@ description: Reopen a saved Kaijan Plan or Run, read its result and inspect its 
 Use the signed-in organization that owns the record. Members can open a
 saved Plan in the workspace and select Explore, Plan or Test. The Kaijan Engine can be offline.
 
+If the person describes saved work without an ID, call `kaijan_plan_list`.
+Use objectives and Environments to find candidate Tasks, then read their
+Run histories. History summaries omit the Tests actually executed and the
+schedule. Use `kaijan_run_get` on candidate Execution IDs to check those
+details. Exclude Executions that omitted the requested Test, even if their
+Plan includes it. Apply "latest" only to the remaining matches. If a
+requested detail is unavailable or the choice is still ambiguous, explain
+what matches and ask before opening a panel.
+
 - For a saved Task, open its `taskId` with `kaijan_task_history_get`. Choose the Run by its objective and ID. Read its exact Plan attempt and the test executions linked to that Run.
-- For a Plan, call `kaijan_plan_get` with the saved `planId`. To reopen a specific
-  attempt, include its saved `attemptId` when Core accepts it. A read using
-  only the Plan ID shows the latest attempt. Read the Tests from the selected attempt. If the response includes `plan.reportId`, pass only `reportId` to
+- For a Plan, call `kaijan_plan_get` with the saved `planId`. If the response includes `plan.reportId`, pass only `reportId` to
   `kaijan_report_show` to open the panel or `kaijan_report_get` to read it in chat.
-- For a test execution, call `kaijan_run_get` with its `executionId` as the tool’s `runId`. Open it with
+- For a test execution, call `kaijan_run_get` with its `executionId`. Open it with
   `kaijan_ui_show_report` using the same ID. To inspect a screenshot, list
   the Run's artifacts with `kaijan_run_read_artifact` and read the selected
   `artifactId` from that list.
@@ -21,7 +28,3 @@ saved Plan in the workspace and select Explore, Plan or Test. The Kaijan Engine 
 Report the recorded outcome, expected and actual results, and available
 evidence. Preserve incomplete and unavailable results. Reopening a report
 uses the saved records without starting a new Plan, Run or assessment.
-
-For a report saved only by an earlier Local MCP installation, reopen it
-through the original installation and profile that hold the record. If that
-store is unavailable, explain the gap.

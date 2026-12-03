@@ -13,11 +13,11 @@ Test Environment and use its saved ID with the [Plan skill](../skills/plan-tests
 For each deliberate request, use `kaijan_task_run_create`.
 Keep the parent Task ID and the Run ID. Read the Task’s Runs with
 `kaijan_task_history_get`. A Run has Explore, Plan and Test phases.
-Read the returned Plan and attempt IDs with `kaijan_plan_get` for progress and saved tests.
+Read the returned Plan ID with `kaijan_plan_get` for progress and saved tests.
 
 Run only the Tests the person selected and authorized. Use the
 [Run skill](../skills/run-test/SKILL.md) with the saved Plan, selected Test
-IDs, Environment and current instructions. Read the returned `runId` on
+IDs, Environment and current instructions. Read the returned `executionId` on
 Core. If a Start reply was interrupted, recover the original Run before
 considering another execution. Read its result and screenshots with the
 [Review Report skill](../skills/review-report/SKILL.md). Core can serve
