@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Kaijan in Codex, check the signed-in workspace and prepare the selected application for testing.
+description: Set up Kaijan, check the signed-in workspace and prepare the selected application for testing.
 ---
 
 # Set up Kaijan
@@ -8,11 +8,11 @@ description: Set up Kaijan in Codex, check the signed-in workspace and prepare t
 Welcome a first-time user briefly in English. Use ordinary chat for Setup.
 Reuse the application, repository and testing goal the person already supplied.
 
-Connect through Codex's OAuth sign-in for the installed Kaijan MCP server.
+Connect through the host’s OAuth sign-in for the installed Kaijan MCP server.
 Call `loki_connection_status` with an empty object to check the account and
 workspace. Install Kaijan Engine separately on the machine that will run
 the tests. Start `kaijan-engine` and approve it in the same workspace.
-Read saved Plans, Runs and screenshots through Core while the Engine is offline.
+Read saved Plans, Executions and screenshots through Core while the Engine is offline.
 
 Use the [Configurations skill](../configurations/SKILL.md) to find or save
 the selected Test Environment. If a needed repository is missing, check its
