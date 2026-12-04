@@ -11,10 +11,11 @@ connection and runtime.
 
 ## Codex CLI
 
-For QA, use the dedicated QA catalog. Refresh its Git source before updating the installation.
+For QA, use the dedicated QA catalog. If you previously added it without sparse
+paths, run `codex plugin marketplace remove kaijan-codex-qa` once before adding it again.
 
 ```sh
-codex plugin marketplace add https://github.com/katalon-studio/kaijan-marketplace.git --ref qa
+codex plugin marketplace add https://github.com/katalon-studio/kaijan-marketplace.git --ref qa --sparse .agents --sparse plugins/kaijan
 codex plugin marketplace upgrade kaijan-codex-qa
 codex plugin add kaijan@kaijan-codex-qa
 ```
