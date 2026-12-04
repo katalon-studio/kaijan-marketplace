@@ -1,6 +1,6 @@
 # Kaijan cloud testing
 
-Use the tools advertised by the signed-in Core MCP server. Codex connects
+Use the tools advertised by the signed-in Core MCP server. The plugin connects
 directly over HTTP. The Kaijan Engine signs in separately to the same
 workspace and operates the selected local application. Use the
 [Setup skill](../skills/setup/SKILL.md) for connection checks.
@@ -10,7 +10,9 @@ workspace and operates the selected local application. Use the
 Keep the supplied testing objective, application, source and action limits.
 Ask for a missing choice only when it affects the work. Find the selected
 Test Environment and use its saved ID with the [Plan skill](../skills/plan-tests/SKILL.md).
-For each deliberate request, use `kaijan_task_run_create`.
+For a new testing objective, use `kaijan_task_run_create`. For an authorized
+retest on a Plan that still applies, use the [Run skill](../skills/run-test/SKILL.md).
+Retry a request only as its original owner in the same organization.
 Keep the parent Task ID and the Run ID. Read the Task’s Runs with
 `kaijan_task_history_get`. A Run has Explore, Plan and Test phases.
 Read the returned Plan ID with `kaijan_plan_get` for progress and saved tests.
@@ -18,8 +20,8 @@ Read the returned Plan ID with `kaijan_plan_get` for progress and saved tests.
 Run only the Tests the person selected and authorized. Use the
 [Run skill](../skills/run-test/SKILL.md) with the saved Plan, selected Test
 IDs, Environment and current instructions. Read the returned `executionId` on
-Core. If a Start reply was interrupted, recover the original Run before
-considering another execution. Read its result and screenshots with the
+Core. If a Start reply was interrupted, recover the original Execution before
+considering another Start. Read its result and screenshots with the
 [Review Report skill](../skills/review-report/SKILL.md). Core can serve
 the saved report while the Engine is offline.
 

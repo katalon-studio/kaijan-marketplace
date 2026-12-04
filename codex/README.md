@@ -11,7 +11,15 @@ connection and runtime.
 
 ## Codex CLI
 
-Use the Production package on Apple silicon macOS. In an up-to-date Codex CLI,
+For QA, use the dedicated QA catalog. Refresh its Git source before updating the installation.
+
+```sh
+codex plugin marketplace add https://github.com/katalon-studio/kaijan-marketplace.git --ref qa
+codex plugin marketplace upgrade kaijan-codex-qa
+codex plugin add kaijan@kaijan-codex-qa
+```
+
+For Production on Apple silicon macOS, in an up-to-date Codex CLI,
 add the Marketplace and install Kaijan once.
 
 ```sh
@@ -34,18 +42,12 @@ workspace or application access.
    report for that Run and show its results and available evidence. If you
    closed the CLI, resume the same session first.
 
-Package releases include checksums and a standalone install guide. See the root
-README for version releases, preview limits and future platform adapters.
-
 ## Start Codex with QA
 
-The shared Codex package installed from `codex/qa` defaults to Production
-when `KAIJAN_PROFILE` is unset.
-
-- In the CLI, start a QA session with `KAIJAN_PROFILE=qa codex`.
-- On macOS Desktop, save your work and fully quit Codex. In Terminal, run
-  `launchctl setenv KAIJAN_PROFILE qa`, then reopen Codex. This setting applies
-  to new processes in your macOS login session.
+On Desktop, add this marketplace with Git ref `qa` and no
+sparse paths. Select Kaijan for Codex — QA. In the CLI, use the QA commands
+above. The current QA plugin connects to QA without a profile override.
+Use the separate Engine from your QA workspace for new tests.
 
 Open Kaijan Setup and sign in if prompted. Once connected, confirm that the
 service URL is `https://loki-app.qa.katalon.com` before planning or running a test.

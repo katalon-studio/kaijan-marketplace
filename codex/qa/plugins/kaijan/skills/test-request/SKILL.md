@@ -32,7 +32,7 @@ the requested work below.
 
 ## Carry out the requested testing work
 
-Each deliberate request is a Run within a Kaijan Task. Its phases are
+A new testing objective starts a Run within a Kaijan Task. Its phases are
 **Explore**, **Plan**, and **Test**. Continue the same Task for follow-ups on
 the same PR or a named standalone effort. Give Kaijan the original objective, the
 change, the current target and relevant earlier results. Kaijan decides what
@@ -89,8 +89,9 @@ evidence. Refresh affected observations after a source or server change.
 If repairs are authorized, diagnose the observed mismatch in the selected
 application and fix it within scope. Retest the failed and affected behavior
 using the original tests and expectations. Add coverage separately when needed.
-Keep the first failure and each retest as separate Runs with their actual source
-and target. Preserve their report snapshots and link the selected original and
+Keep the first failure and each authorized retest as separate Executions.
+Reuse the saved Plan when it still applies. Record the actual source and target
+for each Execution. Preserve their report snapshots and link the selected original and
 retest results in the final report. State what changed and what the retest showed.
 
 For Stop or an uncertain reply, use the original operation's recovery path
