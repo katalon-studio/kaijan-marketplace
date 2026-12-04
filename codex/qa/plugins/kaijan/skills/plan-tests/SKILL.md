@@ -27,6 +27,6 @@ and arguments. A deliberate new request gets a new ID.
 
 Give the person the saved tests or the progress message. If Core returns
 `plan.reportId`, use it with `kaijan_report_show` to show the saved Plan.
-For a planning-only request, finish here. For a full Task, continue to Run
-with the saved Tests covered by the caller’s request. Ask for a selection
+For a planning-only request, finish here. When testing is authorized,
+start an Execution with the saved Tests covered by the caller’s request. Ask for a selection
 when the choice falls outside that scope.

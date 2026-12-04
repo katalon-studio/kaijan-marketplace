@@ -68,7 +68,7 @@ matching records matters, ask for that decision.
 - Open the actual saved result with [review-report](../review-report/SKILL.md).
   Include the review findings and any partial preparation when requested.
   Keep execution status, actual observations, assessment and coverage distinct.
-  Preserve the selected Plan, Run and Assessment identities. Report the
+  Keep the Task, Run, selected Plan and Execution IDs together. Report the
   specific missing source or input if it blocks a requested outcome.
 
 When the server offers `kaijan_capabilities_list`, use it for action availability and connection guidance.
