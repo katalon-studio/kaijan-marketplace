@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "kaijan_core_qa": {
+      "type": "http",
+      "url": "https://loki-app.qa.katalon.com/mcp",
+      "oauth": {
+        "clientId": "kaijan-cloud-codex"
+      },
+      "scopes": [
+        "session:read",
+        "work-items:read"
+      ]
+    }
+  }
+}
