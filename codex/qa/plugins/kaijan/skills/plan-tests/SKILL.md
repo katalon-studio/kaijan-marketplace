@@ -10,8 +10,9 @@ and check the tools available in the current chat. Plan observable checks
 and expected results for the person's task.
 
 Use `kaijan_task_run_create` for each new testing request. Select the saved
-Environment with `kaijan_environment_list`. Supply the objective and the
-person's action limits in `taskInstructions`. Identify the PR for PR work.
+Environment with `kaijan_environment_list`. Put the testing goal in `objective`.
+Include `taskInstructions` only when the person supplies additional directions
+or limits. Identify the PR for PR work.
 For a standalone follow-up, pass the existing `taskId`. Omit both for
 unrelated standalone work. Generate a fresh UUID for `requestId`.
 
