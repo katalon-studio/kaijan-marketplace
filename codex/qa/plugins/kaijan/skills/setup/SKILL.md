@@ -11,7 +11,9 @@ Reuse the application, repository and testing goal the person already supplied.
 Connect through the host’s OAuth sign-in for the installed Kaijan MCP server.
 Call `loki_connection_status` with an empty object to check the account and
 workspace. Install Kaijan Engine separately on the machine that will run
-the tests. Start `kaijan-engine` and approve it in the same workspace.
+the tests. Use the start command from workspace onboarding. Select the Engine
+profile that matches the plugin connection. For QA, set `KAIJAN_PROFILE=qa`.
+Approve Engine in the same workspace.
 Read saved Plans, Executions and screenshots through Core while the Engine is offline.
 
 Use the [Configurations skill](../configurations/SKILL.md) to find or save
