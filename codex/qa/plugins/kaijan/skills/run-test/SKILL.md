@@ -14,6 +14,14 @@ Call `kaijan_execution_start` with the saved `planId`, selected `testIds`,
 for the person's current limits and directions. Keep the returned
 `executionId`. Use it with `kaijan_execution_get` or `kaijan_ui_show_report`.
 
+If the person requests a completion notification, set `notifyOnCompletion`
+on Start for their verified account email, the Run’s pull request, or both
+as requested. Omit it when they ask for neither. If the tool lacks this
+option or a requested channel is unavailable, tell the person before starting.
+Let them choose whether to change the request.
+The selection returned by Start records what was requested. Report acceptance,
+delivery or failure only when the corresponding provider evidence is available.
+
 ## Stop one Execution
 
 When asked to stop, identify the saved Execution. If several match, ask
