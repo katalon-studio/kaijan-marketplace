@@ -7,6 +7,16 @@ Use the host’s sign-in for the installed Kaijan MCP server. Call
 workspace. Core runs inference for Plans and Executions. The Kaijan Engine
 signs in separately on the machine that operates the application.
 
+## Switch a running Engine
+
+On the Mac that runs Engine, use `kaijan-engine workspace switch --to WORKSPACE_ID`.
+Use the workspace ID from the current Kaijan connection. Prefix the command with `KAIJAN_PROFILE=qa` for the QA service.
+For a local service, use the profile and Core origin from its Engine start
+instructions. The browser opens the workspace approval. Ask the person to
+approve the intended workspace, then recheck `kaijan_engine_list`.
+
+## Disconnect
+
 When the person asks to disconnect this host, call `loki_disconnect` with an
 empty object. This revokes this host’s grant. To sign out the Kaijan Engine,
 stop its running process. Append `--sign-out` to the command that started
