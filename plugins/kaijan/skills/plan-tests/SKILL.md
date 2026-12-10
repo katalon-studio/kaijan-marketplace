@@ -7,7 +7,8 @@ description: Propose practical tests for the caller's task and available applica
 
 Use the [shared Product MCP guidance](../../references/local-capabilities.md)
 and check the tools available in the current chat. Plan observable checks
-and expected results for the person's task.
+and expected results for the person's task. For a new preparation, follow
+[Setup](../setup/SKILL.md) when the workspace or Engine needs attention.
 
 Use `kaijan_task_run_create` for each new testing request. Select the saved
 Environment with `kaijan_environment_list`. Put the testing goal in `objective`.
