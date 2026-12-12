@@ -23,5 +23,5 @@ the Engine's local Configuration save command with the Environment's `--id`,
 `--revision 0`, a `--name` and its browser URL as `--application`. Supply
 the selected local file with `--from-file` and private fields with
 `--secret FIELD=VARIABLE`. Before updating an existing local login, use the
-[Configuration read command](../../references/private-parameters.md#save-or-update-either-login)
+[Configuration read command](../../references/private-parameters.md#save-or-update-login-fields)
 with that Environment ID to get the revision of the saved local Configuration.
