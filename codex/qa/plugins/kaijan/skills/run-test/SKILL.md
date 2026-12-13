@@ -14,6 +14,14 @@ Call `kaijan_execution_start` with the saved `planId`, selected `testIds`,
 for the person's current limits and directions. Keep the returned
 `executionId`. Use it with `kaijan_execution_get` or `kaijan_ui_show_report`.
 
+Pass the chosen `engineId` when starting on a selected Engine. A retained
+preparation stays on its original Engine. To change that Engine, refresh
+the Plan there first and recheck the selected Tests.
+
+For a requested future start, resolve the time zone and set `schedule.startAt`
+to the earliest start time in UTC. Confirm the saved schedule separately
+from evidence that testing started.
+
 If the person requests a completion notification, set `notifyOnCompletion`
 on Start for their verified account email, the Run’s pull request, or both
 as requested. Omit it when they ask for neither. If the tool lacks this
@@ -33,12 +41,30 @@ A stopping request does not confirm that work or cleanup has finished.
 
 ## Recover an interrupted Start
 
-From either host, retry Start only as the original owner in the same
-organization. Reuse the original request ID and exact arguments to recover
+If the Start reply was lost, retry only as the original owner in the same
+workspace. Reuse the original request ID and exact arguments to recover
 the same Execution. If ownership is uncertain, read the saved work without
 calling Start. Use `kaijan_execution_list` with the saved
 Plan ID to see its executions. When the original request ID is unavailable
 and several executions fit, ask which one to open before taking further action.
+
+## Resume an interrupted Execution
+
+When the owner asks to continue, read the interrupted Execution and its
+evidence. Call `kaijan_execution_restart` in the same workspace with
+`restartFromExecutionId` and a fresh UUID for `requestId`. Recover a lost
+reply with the same arguments. Follow the returned `executionId`. Restart
+uses the saved checkpoint and excludes Tests with finished judgments.
+
+If Restart returns `needs_reconciliation`, check the saved evidence and
+current application before repeating any action. If the effect is unclear,
+ask the person. Once established, repeat Restart with `resolution` containing
+the returned `commandId`, the interrupted `action`, the observed `effect`
+(`applied` or `not_applied`) and the supporting `observation`.
+
+If all Tests finished, open the original result. If the checkpoint is
+unavailable or incompatible, review prior effects and confirm which Tests
+are authorized and safe to start again.
 
 ## Continue with current preparation
 
