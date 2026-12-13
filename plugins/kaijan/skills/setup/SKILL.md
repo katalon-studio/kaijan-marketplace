@@ -14,7 +14,7 @@ For new testing work, call `kaijan_engine_list` for that connection.
 Use the person's Engine choice. When they have not chosen one, use the
 single online Engine if there is one. Show the names and states when
 there are several Engines, and ask which can open the target if several
-are online.
+are online. Keep the selected `engineId` with the testing request.
 
 If the chosen or only approved Engine is offline, name it and give the
 matching start instructions. If several Engines are all offline, ask
