@@ -12,7 +12,7 @@ and expected results for the person's task.
 ## Recover an interrupted request
 
 If a Run creation or refresh reply was lost, verify the original service,
-member and Workspace with `loki_connection_status` before checking readiness
+member and organization with loki_connection_status before checking readiness
 or changing setup. Reuse the authorized session. Repeat the original tool
 call with the same `requestId`, arguments and omissions. Preserve the
 objective, repository ID, explicit choices, PR or source, test data and

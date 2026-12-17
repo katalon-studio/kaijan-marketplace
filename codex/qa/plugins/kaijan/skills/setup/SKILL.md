@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Kaijan, check the signed-in workspace and prepare the selected application for testing.
+description: Set up Kaijan, check the signed-in organization and prepare the selected application for testing.
 ---
 
 # Set up Kaijan
@@ -9,7 +9,7 @@ Welcome a first-time user briefly in English. Use ordinary chat for Setup.
 Reuse the application, repository and testing goal the person already supplied.
 
 Reuse the installed Kaijan MCP connection. Check `loki_connection_status`
-for the service, member and Workspace. Use the host’s OAuth sign-in only if
+for the service, member and organization. Use the host’s OAuth sign-in only if
 needed. If a Run creation or refresh reply was lost,
 [recover that request](../plan-tests/SKILL.md#recover-an-interrupted-request) before
 checking readiness, changing setup or starting another Run.
@@ -18,9 +18,9 @@ checking readiness, changing setup or starting another Run.
 
 For new repository work and resumed setup, call `kaijan_setup_get` without
 arguments. Match the intended repository to a configured entry in this
-Workspace. Keep its `repositoryId` across steps. If missing, check GitHub
+Organization. Keep its repositoryId across steps. If missing, check GitHub
 access and selection in **Repositories**. If ambiguous, ask which connection
-to use. After a Workspace change, resolve the connection again.
+to use. After an organization change, resolve the connection again.
 
 Call `kaijan_setup_get` with just `repositoryId` first. Name the saved
 Engine and Environment and explain any `engineAction` or `environmentAction`.
@@ -37,9 +37,9 @@ work with no explicit choice, use the only online Engine if there is one.
 Otherwise help the person choose or start an Engine. Core can still open
 saved Plans, Executions and screenshots offline.
 
-If the list is empty, compare the Workspace in chat with the one printed
+If the list is empty, compare the organization in chat with the one printed
 by the Engine. Let the person choose where the Task belongs. If they
-switch Workspaces, sign in there and recheck the repository, Engines and
+switch Organizations, sign in there and recheck the repository, Engines and
 Environments before continuing with the original objective. To switch
 the running Engine, follow the [connection guide](references/provider-setup.md).
 
@@ -51,7 +51,7 @@ Silicon Mac that can reach the application, use the one-command installer
 and start command from that service’s **Downloads**. Use `KAIJAN_PROFILE=qa`
 for QA. If the installer is missing, confirm the service and report which
 command is unavailable.
-Have the person approve the intended Workspace in the browser.
+Have the person approve the intended Organization in the browser.
 Recheck the Engine list for registration and online status before reporting
 success. The Engine can run on a different Mac from the chat.
 
@@ -64,11 +64,11 @@ setup read when the person supplies the URL. Keep private login fields
 on the Engine using [Configurations](../configurations/SKILL.md).
 
 To save a name and HTTP(S) address without login details, use `kaijan_setup_environment` with
-`expectedUserId`, `expectedWorkspaceId`, `repositoryId`, a fresh `requestId`
+expectedUserId, expectedWorkspaceId, repositoryId, a fresh requestId
 and a `choice` containing `action` set to `save`, `name` and `target.initialURL`.
 Saving leaves defaults unchanged. Reuse the returned Environment.
 If given choices, ask which to select or
-link. Keep the same member, Workspace and repository. Use a fresh request
+link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
 `environmentId`, `revision` and `target.initialURL`. Preserve other links.
 
@@ -88,11 +88,11 @@ requests separate from Run requests.
 ## Confirm readiness
 
 Use `kaijan_setup_save` with `repositoryId` and only the fields the member
-wants to remember. Their `engineId` applies across this Workspace and
+wants to remember. Their engineId applies across this organization and
 `environmentId` only to this repository. Reread with just `repositoryId`
 after saving. Report saved readiness and any remaining action.
 If a setup tool is unavailable, name it and check the connected service
-and Workspace. Use **Settings → Engines** to check registration or
+and organization. Use **Settings → Engines** to check registration or
 **Repositories** to check access. Resume with a fresh setup read when
 the tool is available.
 

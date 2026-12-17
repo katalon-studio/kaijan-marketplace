@@ -2,7 +2,7 @@
 
 Use the tools advertised by the signed-in Core MCP server. The plugin connects
 directly over HTTP. The Kaijan Engine signs in separately to the same
-workspace and operates the selected local application. Use the
+organization and operates the selected local application. Use the
 [Setup skill](../skills/setup/SKILL.md) for connection checks.
 
 ## Task and Run

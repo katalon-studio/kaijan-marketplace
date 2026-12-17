@@ -6,7 +6,7 @@ description: Check the status of a saved Kaijan Task, Run, Plan or Execution. Ex
 # Read a saved Plan or Execution
 
 Use the signed-in organization that owns the record. Members can open a
-saved Plan in the workspace and select Explore, Plan or Test. The Kaijan Engine can be offline.
+saved Plan in the organization and select Explore, Plan or Test. The Kaijan Engine can be offline.
 
 For a Run ID, match `runId` in `kaijan_plan_list`. Open that `taskId`
 with `kaijan_task_history_get` and find the same Run. Read the requested
