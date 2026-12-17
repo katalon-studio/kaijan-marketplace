@@ -5,7 +5,7 @@ description: Use the Test phase of a Kaijan Run to perform authorized tests and 
 
 # Run saved Plan tests
 
-Use the [Setup skill](../setup/SKILL.md) to verify the selected workspace
+Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
 A planning-only request ends after Plan. If the selection is unclear, ask before starting.
 
@@ -42,7 +42,7 @@ A stopping request does not confirm that work or cleanup has finished.
 ## Recover an interrupted Start
 
 If the Start reply was lost, retry only as the original owner in the same
-workspace. Reuse the original request ID and exact arguments to recover
+organization. Reuse the original request ID and exact arguments to recover
 the same Execution. If ownership is uncertain, read the saved work without
 calling Start. Use `kaijan_execution_list` with the saved
 Plan ID to see its executions. When the original request ID is unavailable
@@ -51,7 +51,7 @@ and several executions fit, ask which one to open before taking further action.
 ## Resume an interrupted Execution
 
 When the owner asks to continue, read the interrupted Execution and its
-evidence. Call `kaijan_execution_restart` in the same workspace with
+evidence. Call kaijan_execution_restart in the same organization with
 `restartFromExecutionId` and a fresh UUID for `requestId`. Recover a lost
 reply with the same arguments. Follow the returned `executionId`. Restart
 uses the saved checkpoint and excludes Tests with finished judgments.

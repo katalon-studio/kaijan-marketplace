@@ -16,7 +16,7 @@ Include any connected repositories the person selected in `repositories`.
 To edit it, use `kaijan_environment_update` with its saved `environmentId`
 and the requested `changes`. Use `addRepositories` and `removeRepositories`
 to change the links. If a repository is unavailable, open **Repositories** in
-the selected Kaijan workspace to check the GitHub connection and repository selection.
+the selected Kaijan organization to check the GitHub connection and repository selection.
 
 Use the returned Environment ID for planning. To save a browser login, run
 the Engine's local Configuration save command with the Environment's `--id`,
