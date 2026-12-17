@@ -8,14 +8,6 @@ organization. Use `loki_connection_status` only if the server lists just
 the older name. Core runs inference for Plans and Executions. The Kaijan Engine
 signs in separately on the machine that operates the application.
 
-## Switch a running Engine
-
-On the Mac that runs Engine, use `kaijan-engine workspace switch --to WORKSPACE_ID`.
-Use the organization ID from the current Kaijan connection. Prefix the command with KAIJAN_PROFILE=qa for the QA service.
-For a local service, use the profile and Core origin from its Engine start
-instructions. The browser opens the organization approval. Ask the person to
-approve the intended organization, then recheck kaijan_engine_list.
-
 ## Disconnect
 
 When the person asks to disconnect this host, call `loki_disconnect` with an
