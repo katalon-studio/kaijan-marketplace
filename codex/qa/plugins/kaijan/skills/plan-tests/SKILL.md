@@ -12,8 +12,9 @@ and expected results for the person's task.
 ## Recover an interrupted request
 
 If a Run creation or refresh reply was lost, verify the original service,
-member and organization with loki_connection_status before checking readiness
-or changing setup. Reuse the authorized session. Repeat the original tool
+member and organization with `kaijan_connection_status` before checking
+readiness or changing setup. Use `loki_connection_status` only if the
+server lists just the older name. Reuse the authorized session. Repeat the original tool
 call with the same `requestId`, arguments and omissions. Preserve the
 objective, repository ID, explicit choices, PR or source, test data and
 instructions exactly. Core returns an accepted request before resolving
