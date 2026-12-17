@@ -3,8 +3,9 @@
 ## Managed sign-in
 
 Use the host’s sign-in for the installed Kaijan MCP server. Call
-`loki_connection_status` with an empty object to verify the account and
-organization. Core runs inference for Plans and Executions. The Kaijan Engine
+`kaijan_connection_status` with an empty object to verify the account and
+organization. Use `loki_connection_status` only if the server lists just
+the older name. Core runs inference for Plans and Executions. The Kaijan Engine
 signs in separately on the machine that operates the application.
 
 ## Switch a running Engine
