@@ -3,7 +3,7 @@
 ## Save an app login to Test Environment Config
 
 On the execution machine, use the Environment ID returned by Core and its
-saved browser URL. Use the same Engine version and profile as the workspace
+saved browser URL. Use the same Engine version and profile as the organization
 onboarding command. The examples below use a downloaded QA archive. Set
 `ENGINE_ARCHIVE` to its absolute path.
 
