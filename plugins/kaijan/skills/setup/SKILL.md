@@ -175,6 +175,14 @@ Before creating or linking an Environment or saving defaults, summarize
 the repository, Engine and application URL. Identify what will change
 and what will be remembered. An Engine default applies across this
 Workspace. An application default applies only to this repository.
+Show the linked Environment as **My default**. Explain that Codex, Claude Code
+and GitHub use this personal choice for new repository requests. For
+`@kaijan test this`, check that it is a linked browser Environment and
+remind the member to serve the PR changes there. If it is missing or
+incompatible, the commenter can choose a linked browser Environment for
+that request in Insight. To change future requests, use **Settings →
+Environments → Edit repositories → My default** or save it here.
+A one-time choice leaves the default unchanged.
 Ask “Save these changes?” with “Save changes”, “Edit choices” and
 “Cancel”. Use one confirmation for the proposed
 changes. Honor explicit instructions already given and keep one-time
