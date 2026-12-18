@@ -30,6 +30,7 @@ defaults or issue a new request ID for a retry.
 
 For a new repository Run, including a direct planning request, follow
 [Setup](../setup/SKILL.md) until the repository is ready for this request.
+Use the member’s **My default** from setup, including for a PR. Never infer a shared target from another request.
 Carry forward its repository ID, the original objective and any one-time
 choices. If setup is incomplete, explain the next action and pause.
 
