@@ -1,6 +1,6 @@
 ---
 name: run-test
-description: Use the Test phase of a Kaijan Run to perform authorized tests and reopen the result.
+description: Run the requested tests from a saved Kaijan Plan. Match a request for one test to one saved test or ask which one before starting. Reopen the result.
 ---
 
 # Run saved Plan tests
@@ -10,6 +10,12 @@ and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, autho
 A planning-only request ends after Plan. Resolve “test again” with the
 [repair guidance](../test-request/SKILL.md#fix-and-retest). Ask only if
 the authorized scope or the original Execution remains unclear.
+
+For an ordinary selection, match the request to the saved test titles and
+steps before announcing what will run. If the person asks for one test,
+send only its ID in `testIds`. If there is no unique match, ask which test
+they mean and wait for their answer before starting. Use the whole Plan
+only when the person has authorized all its tests.
 
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
