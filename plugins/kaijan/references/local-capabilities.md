@@ -18,8 +18,9 @@ Keep the parent Task ID and the Run ID. Read the Task’s Runs with
 Read the returned Plan ID with `kaijan_plan_get` for progress and saved tests.
 
 Run only the Tests the person selected and authorized. Use the
-[Run skill](../skills/run-test/SKILL.md) with the saved Plan, selected Test
-IDs, Environment and current instructions. Read the returned `executionId` on
+[Run skill](../skills/run-test/SKILL.md) with the saved Plan, Environment
+and current instructions. Supply the follow-up action for a repair or the
+selected Test IDs for an ordinary selection. Read the returned `executionId` on
 Core. If a Start reply was interrupted, recover the original Execution before
 considering another Start. Read its result and screenshots with the
 [Review Report skill](../skills/review-report/SKILL.md). Core can serve

@@ -40,6 +40,14 @@ Omit each defaulted field independently. Include `engineId` or
 `environmentId` only for a one-time override. Identify PR work with
 `pullRequest`. Use `sourceRevisions` only for supplied standalone revisions.
 
+For Replan after an Execution, call `kaijan_task_run_create` with its
+`taskId`, `replanFromExecutionId` set to the original Execution ID, the
+authorized Environment, updated objective and a fresh request ID. Omit
+`setupRepositoryId` and `pullRequest`. A linked Task identifies its PR.
+For standalone work, include known latest `sourceRevisions`. Once the Plan
+is ready, [execute it](../run-test/SKILL.md) with the same original ID and
+the `replan` action.
+
 For an existing standalone Task, pass `taskId` and its selected
 `environmentId` without `setupRepositoryId` or a PR. For unrelated work
 without a repository, omit both IDs and use a saved Environment from

@@ -62,6 +62,22 @@ the Execution report's `testVerdict`.
 If unavailable, name the Test that received each verdict and leave the
 overall verdict unknown, even when every selected Test passed. If the
 values differ, report their scopes and leave the cause unknown unless recorded.
+
+For a repair follow-up, read `followUp` from the report or
+`kaijan_execution_get`. The top-level `executionId` identifies this attempt.
+Open `followUp.executionId` separately for the earlier result. Keep both
+links and report the action and Environment. Compare the Tests with evidence
+to `selectedTestIds` and the Plan's `total`. Label a passing `subset` with
+its count. Never count historical passes toward this attempt or treat an
+`all` selection as proof that all Tests ran.
+
+`expectedTargetCommit` identifies the intended revision.
+`observedTargetCommit` records what the host saw before Start. State any
+difference and attribute time-of-test build evidence separately. When that
+evidence is missing, say which build ran remains unverified. Never fill the
+gap from the Environment revision, another Execution or the current preview.
+Preserve a blocked attempt's reason even if it has no report.
+
 List its saved artifacts before saying whether screenshots are available.
 Follow `nextOffset` for more screenshots. `omittedArtifacts` counts files
 excluded from the screenshot catalog. Their types and availability are unknown.
