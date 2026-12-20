@@ -7,16 +7,38 @@ description: Use the Test phase of a Kaijan Run to perform authorized tests and 
 
 Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
-A planning-only request ends after Plan. If the selection is unclear, ask before starting.
+A planning-only request ends after Plan. Resolve “test again” with the
+[repair guidance](../test-request/SKILL.md#fix-and-retest). Ask only if
+the authorized scope or the original Execution remains unclear.
 
-Call `kaijan_execution_start` with the saved `planId`, selected `testIds`,
-`environmentId` and a new UUID for `requestId`. Use `runInstructions`
+Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
+for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions. Keep the returned
 `executionId`. Use it with `kaijan_execution_get` or `kaijan_ui_show_report`.
 
+For repair follow-ups, omit `testIds`. Send `followUp` with the original
+`executionId` and `action`.
+For `retest` or `retest_all`, pass the original `planId`. For `replan`,
+pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
+If the tool supports `followUp.expectedTargetCommit`, supply the full
+application commit intended for this attempt when known. Only set
+`followUp.observedTargetCommit` from a direct reading of the running target
+for this attempt. A push, a person's statement and an earlier result cannot
+verify the serving commit. Omit unknown fields. Attribute reported builds
+to their source. If the target differs or is unavailable, explain what you
+found. When permission is limited to the intended build, wait for that build
+or authorization to test another. Record both commits if authorized to
+proceed on a different build. A pre-start observation alone cannot confirm
+what ran later, especially after a queue or scheduled delay.
+Check the returned `followUp.selectedTestIds`, `total` and `scope` against
+the saved result. A selection records requested work. Report what actually
+ran from Execution evidence. If the tool lacks follow-up support, explain
+the limitation and stop before starting an ordinary selection.
+
 Pass the chosen `engineId` when starting on a selected Engine. A retained
-preparation stays on its original Engine. To change that Engine, refresh
-the Plan there first and recheck the selected Tests.
+preparation stays on its original Engine. If a saved follow-up cannot use
+that Engine, explain the conflict and offer Replan. For ordinary selections,
+refresh the Plan on the new Engine first and recheck the selected Tests.
 
 For a requested future start, resolve the time zone and set `schedule.startAt`
 to the earliest start time in UTC. Confirm the saved schedule separately

@@ -32,12 +32,15 @@ the requested work below.
 
 ## Carry out the requested testing work
 
+For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
+before starting any new Run. Choose the action in this conversation. Only
+Replan needs a new Run. Send the action to Kaijan for test selection.
+
 A new testing objective starts a Run within a Kaijan Task. Its phases are
-**Explore**, **Plan**, and **Test**. Continue the same Task for follow-ups on
-the same PR or a named standalone effort. Give Kaijan the original objective, the
-change, the current target and relevant earlier results. Kaijan decides what
-needs fresh planning and testing. Report fresh observations separately from
-earlier evidence.
+**Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
+or named standalone effort. Give Kaijan the original objective, the change,
+the current target and relevant earlier results. Report fresh observations
+separately from earlier evidence.
 
 Keep the caller's original task, selected application and any source, target and
 action constraints. Identify the testing objective using the shared guidance
@@ -60,7 +63,8 @@ matching records matters, ask for that decision.
   Open the saved Test plan with [review-report](../review-report/SKILL.md).
   Save a Plan for a complete caller-supplied scenario before execution.
 - For authorized execution, use [run-test](../run-test/SKILL.md) with the exact
-  saved Plan reference and selected test IDs. The saved Plan supplies the
+  saved Plan reference and either the follow-up action or ordinary test IDs.
+  The saved Plan supplies the
   target and inputs. Kaijan runs the selected tests, assesses retained
   evidence and saves a combined report. Keep gaps for unexecuted tests visible
   and continue independent checks with sufficient inputs. Attribute any external
@@ -86,13 +90,50 @@ evidence. Refresh affected observations after a source or server change.
 
 ## Fix and retest
 
-If repairs are authorized, diagnose the observed mismatch in the selected
-application and fix it within scope. Retest the failed and affected behavior
-using the original tests and expectations. Add coverage separately when needed.
-Keep the first failure and each authorized retest as separate Executions.
-Reuse the saved Plan when it still applies. Record the actual source and target
-for each Execution. Preserve their report snapshots and link the selected original and
-retest results in the final report. State what changed and what the retest showed.
+Open the selected Execution with
+`kaijan_execution_get` and [review its evidence](../review-report/SKILL.md).
+Identify the expected behavior, observation, source revision and actual target.
+If the Environment or saved coverage is missing, use the Execution’s
+`planId` with `kaijan_plan_get` to recover it before choosing a scope.
+Distinguish a product failure from a blocked test. Only the coding agent may
+edit the application or push a fix, within the person's permission for each.
+Kaijan tests the application. Verify which build the target serves after a push.
+
+Identify the requested action before weighing regression risk. **Retest**,
+**Retest all** and **Replan** are explicit choices. Keep **Retest** limited
+to failed and incomplete tests even when the change affects every test.
+A wider impact alone never authorizes a wider selection.
+Likewise, **Retest all** after a targeted fix still runs every saved test.
+If the choice conflicts with the authorized scope, ask before starting.
+
+When the person leaves the action open, as in “test again”, use your own
+judgment from the request, diff, prior outcomes and saved coverage.
+Explain the choice briefly and proceed when authorized. Do not call another
+model to decide. Ask only for missing context or authority.
+
+- **Retest** suits a targeted fix. From the selected Execution, rerun only
+  failed and incomplete tests, including selected tests left unfinished.
+  Exclude earlier passes and tests outside that selection. If none qualify,
+  explain why and stop without starting an Execution.
+- **Retest all** suits wider regression risk within existing coverage. Run
+  every test in the original saved Plan, even earlier passes and tests
+  omitted from the selected Execution.
+- **Replan** suits changed requirements or gaps in coverage. Use the
+  [planning skill](../plan-tests/SKILL.md) for a new Run in the same Task.
+  Review the latest changes, refresh affected exploration as needed, generate
+  a new Plan and [run its tests](../run-test/SKILL.md).
+
+For either saved choice, [run the selected tests](../run-test/SKILL.md) with
+the original Plan, IDs and expectations. Skip exploration and planning.
+If access, results or the target prevent safe selection, describe the block.
+If the Plan is incompatible, explain why and offer Replan. Never switch
+silently or use checkpoint restart to retest a repair.
+
+Link the original and new results with their evidence. Report the action,
+Environment, verified build or revision (or what remains unknown), tests run
+versus total Plan size, and any persistent failures or blocks. Label a passing
+subset explicitly. Earlier passes remain historical. Stop after reporting
+unless the person authorizes another repair.
 
 For Stop or an uncertain reply, use the original operation's recovery path
 in its owning skill. Preserve partial results and reconcile uncertain effects
