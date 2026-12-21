@@ -22,6 +22,11 @@ queued past its requested start (`scheduledFor`). Leave report generation,
 actual start and completion times unknown unless the records you read date
 those events.
 
+When the report includes `metrics`, summarize time, cost, price basis and
+token counts by provider and model. Label incomplete costs and report only
+the known subtotal. Keep the saved stop or timeout reason. Omit unavailable
+metrics and coding agent usage. Count a reused Plan once across Executions.
+
 A Plan report describes the proposed Tests. Its empty results do not establish
 whether the Tests ran. To check, list Executions for the saved `planId`. If
 the Plan ID is unavailable, limit the answer to what the report contains.
