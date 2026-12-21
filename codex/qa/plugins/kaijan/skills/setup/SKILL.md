@@ -15,7 +15,7 @@ verified facts support it. When uncertain, present neutral choices without
 conditional advice. Allow free text for other values and offer “Finish later”
 where applicable. Wait for an answer. A preselection is not consent.
 Skip decisions already made. Use “Engine” throughout and briefly explain
-that it runs tests on a computer the first time it comes up.
+that it is the test driver that runs tests on a computer the first time it comes up.
 A repository alone is enough to start. Reuse the application, repository
 and testing goal the person already supplied. Ask only for missing choices or consent.
 Use the current signed-in Workspace throughout. Never ask the person to
@@ -41,6 +41,9 @@ check the host’s registered connections. An enabled server alone does not
 prove sign-in. Give the sign-in action for that server, then ask the person
 to reopen the original prompt in a fresh chat. Do not diagnose an expired
 grant from missing tools alone. Recheck the account and Workspace on resume.
+
+If the connection is still unverified, stop at sign-in. A working plugin
+does not establish an Online Engine.
 
 If a Run creation or refresh reply was lost,
 [recover that request](../plan-tests/SKILL.md#recover-an-interrupted-request) before
@@ -101,52 +104,51 @@ for this setup and leave it alone. Ask before installing or starting an
 Engine unless already requested. Saved Plans, Executions and screenshots
 remain available offline.
 
-Before installing or resuming an interrupted installation, check the
-selected Mac for an existing installation, running process and pending
-browser approval in the correct service profile. Resume approval or start
-the existing Engine where possible. For a first installation on an Apple
-Silicon Mac that can reach the application, use the one-command installer
-and start command from that service’s **Downloads**. Use `KAIJAN_PROFILE=qa`
-for QA. If the installer is missing, confirm the service and report which
-command is unavailable.
+### Install or resume on this Mac
 
-### Name a new Engine
+If the person declines installation, startup or browser approval, stop at
+that step. Explain what remains and leave completed choices intact. On
+resume, check the selected Mac and service profile for an installation,
+running process and pending approval. Continue a pending approval or reuse
+the running Engine. Start an existing stopped Engine without reinstalling.
+Keep its registration and saved name, including any rename.
 
-Only for first registration, ask “What would you like to name your Engine?”
-Offer the selected Mac’s computer name (read with `scutil --get ComputerName`
-on that Mac), a freshly generated four-character uppercase letter and digit
-code like `03DH` and a custom name via free text. Skip unavailable or taken
-suggestions. Label the actual values “Computer name” and “Generated”.
-Mention once that the name appears in Workspace settings. Trim names,
-require 1–64 characters without control or format characters and flag
-duplicates in the Engine list. Never send a suggested name before selection.
-Preserve existing registrations and pending approvals without a name override.
+For a new Apple Silicon Mac that can reach the application, use the
+installer from that service’s **Downloads**. Confirm the service and
+published command first. If unavailable, report the missing command.
+Let registration assign the name. Never ask for a name or pass a name
+override, even with an older installer.
 
-### Start in Terminal
+Run the installer or launcher in a **new visible Terminal window on the
+selected Mac**, independent of the chat. Use Terminal’s `do script` without
+a target window via `osascript`. Pass verified paths and values as separate
+arguments and use `quoted form of` for each. Never interpolate user text
+into executable code. Use the correct service profile (`KAIJAN_PROFILE=qa`
+for QA). If automation is unavailable or the Mac is remote, give the
+safely quoted command to run in a new Terminal there.
 
-After consent, start the Engine in the foreground in a **new visible Terminal
-window on the selected Mac**, independent of the chat’s command session.
-Use Terminal’s `do script` without a target window via `osascript`. Pass the
-verified launcher path and values as separate arguments to the script and
-use `quoted form of` for each when building the shell command. Use the
-correct service profile explicitly. Set `KAIJAN_ENGINE_NAME` only for a
-confirmed new Engine name, scoped to that command. Never interpolate user text
-into executable code. Leave the window open. Do not install a service,
-detach the process or enable automatic startup. If automation is unavailable
-or the Mac is remote, give the safely quoted command to run in a new
-Terminal there. Check for a running process before retrying.
+If installation starts the Engine, leave it running. If an older installer
+finishes successfully and prints a separate start command, verify it
+against Downloads and use it only after confirming there is no process
+or pending approval. Recheck both after any interruption before retrying.
+Keep foreground mode. Do not install a service or enable automatic startup.
 
-Have the person approve registration for the current Workspace in the browser
-if required. Recheck `kaijan_engine_list` and verify the intended Engine is
-online before reporting success. Explain that the chat can end while Terminal
-stays open. Keep that window open to receive work. Press Control-C there to
-stop the Engine. Closing the window may stop it too.
+Have the person approve registration for the current Workspace in the
+browser if required. Recheck `kaijan_engine_list` for the intended Engine
+in that Workspace. Report Online only on a verified match. If the match
+is uncertain or offline, explain what is pending. Use the returned name
+and, when available, point to Settings for renaming. The chat can end
+while Terminal stays open. Keep the window open to receive work.
+Press Control-C there to stop the Engine. Closing it may stop it too.
 
 ## Choose a browser Environment
 
 For the connected repository, check linked choices and use
 `kaijan_environment_list` to confirm the target. Preserve a saved choice even
 when unreachable. Explain the problem before offering alternatives.
+Confirm the application address in this conversation unless already
+confirmed. Reuse the matching linked Environment by ID. If several match,
+ask which to use. Do not create a copy on resume.
 
 If the address is missing, look for a running preview tied to this
 repository, such as a preview link on the selected pull request or a
