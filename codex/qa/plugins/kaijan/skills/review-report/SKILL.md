@@ -22,7 +22,12 @@ queued past its requested start (`scheduledFor`). Leave report generation,
 actual start and completion times unknown unless the records you read date
 those events.
 
-When the report includes `metrics`, summarize time, cost, price basis and
+Use `metrics` from `kaijan_execution_get` even when a stopped Execution
+has no report. Count the same Execution only once. A missing stage has no
+saved receipts for that stage. Unconfirmed delivery means more receipts
+could be missing. `unknownCalls` counts only saved calls without a price.
+
+When metrics are available, summarize time, cost, price basis and
 token counts by provider and model. Label incomplete costs and report only
 the known subtotal. Keep the saved stop or timeout reason. Omit unavailable
 metrics and coding agent usage. Count a reused Plan once across Executions.
