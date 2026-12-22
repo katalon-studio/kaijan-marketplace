@@ -30,6 +30,7 @@ before prompting about an Engine or reporting its offline status. Skip completed
 steps. Show only the next unresolved decision. If everything is ready,
 summarize the saved setup without asking again or rewriting it.
 
+Reuse any sign-in completed during installation.
 Check `kaijan_connection_status` on the installed Kaijan MCP connection
 for the service, member and organization. If the server lists only
 `loki_connection_status`, use that name instead. Do not retry an access
@@ -146,6 +147,34 @@ Press Control-C there to stop the Engine. Closing it may stop it too.
 For the connected repository, check linked choices and use
 `kaijan_environment_list` to confirm the target. Preserve a saved choice even
 when unreachable. Explain the problem before offering alternatives.
+
+For any application that needs sign-in, warn the person before entry:
+never put sign-in values in shared Variables, chat or on the Engine.
+Use only a verified private, masked field for that application in Insight.
+If private entry is unavailable or uncertain, explain what is missing
+and leave sign-in setup pending. Do not request the values or report
+readiness for a test that needs them.
+
+For first-time repository setup, including resume, wait until the intended
+Engine is Online. If registration is pending or the Engine is offline,
+stop here and explain how to resume.
+
+- If a linked Environment matches, reuse it by ID. If several match, ask
+  which to use.
+- If none matches, direct the person to **Kaijan Insight → Settings →
+  Environments** in the same account and Workspace. Ask them to declare the
+  application there for this repository. For sign-in, follow the private
+  entry check above. If it cannot be verified, stop before entry.
+  Pause until they return. Recheck the connection, `kaijan_setup_get` for the
+  same repository and `kaijan_environment_list`. If the link is still missing,
+  explain what remains in Insight and stop.
+
+During first setup, skip chat address collection and default offers.
+Report readiness from the fresh read without saving preferences or starting
+a test. Finish here for setup alone.
+
+### Explicit address changes after setup
+
 Confirm the application address in this conversation unless already
 confirmed. Reuse the matching linked Environment by ID. If several match,
 ask which to use. Do not create a copy on resume.
@@ -162,8 +191,8 @@ such as “Preview · Access unverified”. Offer a custom URL. Include a sugges
 review before saving. If no candidate is supported, ask for the running app URL.
 If the person needs to come back later,
 keep the repository ID, objective and completed steps. Resume with a fresh
-setup read when the person supplies the URL. Keep private login fields
-on the Engine using [Configurations](../configurations/SKILL.md).
+setup read when the person supplies the URL. Apply the same private entry check
+before proceeding with sign-in.
 
 Check `recentEnvironmentSaves` on the repository setup read before any new
 save on resume. Reuse a confirmed result.
