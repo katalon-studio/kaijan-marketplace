@@ -50,7 +50,10 @@ For a requested future start, resolve the time zone and set `schedule.startAt`
 to the earliest start time in UTC. Confirm the saved schedule separately
 from evidence that testing started.
 
-If the person requests a completion notification, set `notifyOnCompletion`
+When Start says it posts progress for a connected pull request, tell the
+person about the comment and use `notifyOnCompletion` as Start directs.
+Respect a request to keep results private. For other tests, if the person
+requests a completion notification, set `notifyOnCompletion`
 on Start for their verified account email, the Run’s pull request, or both
 as requested. Omit it when they ask for neither. If the tool lacks this
 option or a requested channel is unavailable, tell the person before starting.
