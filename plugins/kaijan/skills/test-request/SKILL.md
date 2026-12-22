@@ -5,6 +5,9 @@ description: Help people learn what Kaijan can do and get started, or use Kaijan
 
 # Carry the testing request to its result
 
+For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+from acceptance through the confirmed end of the run.
+
 Use the [shared Product MCP guidance](../../references/local-capabilities.md).
 
 ## Help the person get started

@@ -5,6 +5,9 @@ description: Run the requested tests from a saved Kaijan Plan. Match a request f
 
 # Run saved Plan tests
 
+For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+from acceptance through the confirmed end of the run.
+
 Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
 A planning-only request ends after Plan. Resolve “test again” with the
