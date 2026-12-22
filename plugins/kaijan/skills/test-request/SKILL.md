@@ -1,0 +1,140 @@
+---
+name: test-request
+description: Help people learn what Kaijan can do and get started, or use Kaijan to plan tests, test an application or change, and report the results. Also handles review of requirements or risks, assessment, and authorized fixes.
+---
+
+# Carry the testing request to its result
+
+Use the [shared Product MCP guidance](../../references/local-capabilities.md).
+
+## Help the person get started
+
+When the person asks what Kaijan can do or how to start, answer briefly in
+terms of the result they can get: a test plan, an executed test, or a report
+they can review. Use what they have shared to suggest a first action they
+can take in this chat. Choose it based on their goal and the available
+context. A change or behavior can lead to a plan, a selected test can lead
+to running it, and a saved result can lead to reviewing it.
+
+Make the suggested action easy to take. Give a request they can send and
+reuse their stated target, source, selected test, or report. When an
+application is known but the goal is open, help them choose what to check
+without asking for the application again. With no useful context, give a
+fillable request: “Use Kaijan to plan tests for [behavior or change].
+Here is the context: [app address, ticket, or pull request].”
+
+If the suggested action requires a connection you know is missing, explain
+the existing connection step for this chat, such as **Set up** when available.
+A question about capabilities alone does not start Setup, planning, or a test.
+A question about what Kaijan did in a past Run asks you to explain that result.
+When the person also explicitly asks for planning or execution, continue with
+the requested work below.
+
+## Carry out the requested testing work
+
+For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
+before starting any new Run. Choose the action in this conversation. Only
+Replan needs a new Run. Send the action to Kaijan for test selection.
+
+A new testing objective starts a Run within a Kaijan Task. Its phases are
+**Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
+or named standalone effort. Give Kaijan the original objective, the change,
+the current target and relevant earlier results. Report fresh observations
+separately from earlier evidence.
+
+Keep the caller's original task, selected application and any source, target and
+action constraints. Identify the testing objective using the shared guidance
+before choosing checks. Keep unknown requirements open. A plan-only request
+ends at the plan. A full test
+request with sufficient inputs can proceed through execution and report under
+the same authority.
+
+Reuse the selected Test Environment and any saved Test Data that fit the
+current request. Look for existing records before
+creating another or asking the person for a value that is already available.
+Follow the person's explicit selection. If a missing input or a choice among
+matching records matters, ask for that decision.
+
+- Use [plan-tests](../plan-tests/SKILL.md) for requested planning or to prepare
+  tests for a full request. Give it the original task and relevant attributed
+  sources, including the actual frozen change when the request concerns a
+  change. Planner derives scenarios from these inputs. Cover ordinary requested behavior and acceptance conditions as well
+  as relevant risks. Keep assumptions distinct from supplied requirements.
+  Open the saved Test plan with [review-report](../review-report/SKILL.md).
+  Save a Plan for a complete caller-supplied scenario before execution.
+- For authorized execution, use [run-test](../run-test/SKILL.md) with the exact
+  saved Plan reference and either the follow-up action or ordinary test IDs.
+  The saved Plan supplies the
+  target and inputs. Kaijan runs the selected tests, assesses retained
+  evidence and saves a combined report. Keep gaps for unexecuted tests visible
+  and continue independent checks with sufficient inputs. Attribute any external
+  observations to their source.
+- Open the actual saved result with [review-report](../review-report/SKILL.md).
+  Include the review findings and any partial preparation when requested.
+  Keep execution status, actual observations, assessment and coverage distinct.
+  Keep the Task, Run, selected Plan and Execution IDs together. Report the
+  specific missing source or input if it blocks a requested outcome.
+
+When the server offers `kaijan_capabilities_list`, use it for action availability and connection guidance.
+Verify the responding build, inference and application access separately when
+needed. Pass authorized related-work discovery scope to `plan-tests`.
+
+Use the caller's selected or authorized sources and reuse context already
+available. Ask a native host Question only when the task cannot be completed
+without the person's answer. Continue work that can proceed independently. When a task
+depends on the running application matching a local checkout, retain the actual
+revision and dirty content digests, how the target was started, and observations
+that connect the listener and served build to the source. Supply these as
+attributed host observations with capture times and any gaps, separate from UI
+evidence. Refresh affected observations after a source or server change.
+
+## Fix and retest
+
+Open the selected Execution with
+`kaijan_execution_get` and [review its evidence](../review-report/SKILL.md).
+Identify the expected behavior, observation, source revision and actual target.
+If the Environment or saved coverage is missing, use the Execution’s
+`planId` with `kaijan_plan_get` to recover it before choosing a scope.
+Distinguish a product failure from a blocked test. Only the coding agent may
+edit the application or push a fix, within the person's permission for each.
+Kaijan tests the application. Verify which build the target serves after a push.
+
+Identify the requested action before weighing regression risk. **Retest**,
+**Retest all** and **Replan** are explicit choices. Keep **Retest** limited
+to failed and incomplete tests even when the change affects every test.
+A wider impact alone never authorizes a wider selection.
+Likewise, **Retest all** after a targeted fix still runs every saved test.
+If the choice conflicts with the authorized scope, ask before starting.
+
+When the person leaves the action open, as in “test again”, use your own
+judgment from the request, diff, prior outcomes and saved coverage.
+Explain the choice briefly and proceed when authorized. Do not call another
+model to decide. Ask only for missing context or authority.
+
+- **Retest** suits a targeted fix. From the selected Execution, rerun only
+  failed and incomplete tests, including selected tests left unfinished.
+  Exclude earlier passes and tests outside that selection. If none qualify,
+  explain why and stop without starting an Execution.
+- **Retest all** suits wider regression risk within existing coverage. Run
+  every test in the original saved Plan, even earlier passes and tests
+  omitted from the selected Execution.
+- **Replan** suits changed requirements or gaps in coverage. Use the
+  [planning skill](../plan-tests/SKILL.md) for a new Run in the same Task.
+  Review the latest changes, refresh affected exploration as needed, generate
+  a new Plan and [run its tests](../run-test/SKILL.md).
+
+For either saved choice, [run the selected tests](../run-test/SKILL.md) with
+the original Plan, IDs and expectations. Skip exploration and planning.
+If access, results or the target prevent safe selection, describe the block.
+If the Plan is incompatible, explain why and offer Replan. Never switch
+silently or use checkpoint restart to retest a repair.
+
+Link the original and new results with their evidence. Report the action,
+Environment, verified build or revision (or what remains unknown), tests run
+versus total Plan size, and any persistent failures or blocks. Label a passing
+subset explicitly. Earlier passes remain historical. Stop after reporting
+unless the person authorizes another repair.
+
+For Stop or an uncertain reply, use the original operation's recovery path
+in its owning skill. Preserve partial results and reconcile uncertain effects
+before starting any separate execution.

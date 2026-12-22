@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "kaijan_core_staging": {
+      "type": "http",
+      "url": "https://kaijan-app.staging.katalon.com/mcp",
+      "oauth": {
+        "clientId": "kaijan-cloud-codex"
+      },
+      "scopes": [
+        "session:read",
+        "work-items:read"
+      ]
+    }
+  }
+}
