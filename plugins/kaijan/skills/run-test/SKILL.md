@@ -87,6 +87,24 @@ evidence. Call kaijan_execution_restart in the same organization with
 reply with the same arguments. Follow the returned `executionId`. Restart
 uses the saved checkpoint and excludes Tests with finished judgments.
 
+If Restart returns `needs_continuation_review`, no new Execution has started.
+Read the saved Plan and the original evidence. Keep the saved judgments and
+leave the interrupted test unassessed. Never repeat its commands or request
+another judgment. Check each returned command against the evidence and
+current application state, including acknowledged writes. If any effect is
+uncertain, stop and explain which command needs clarification.
+
+For each candidate, check the setup, data, prerequisites and prior effects.
+Include only authorized tests that can start independently in an isolated
+browser, without relying on another test or repeating a prior write. Explain
+each exclusion. Never infer independence from order. If none qualify, stop.
+Otherwise call Restart again with the original IDs and `continuation`. Use
+the returned `reviewId`, one `effects` entry per listed command (commandId,
+effect and observation) and one `independentTests` entry per chosen test
+(testId and supporting prerequisites). Omit secrets. Reopen both Executions
+and report their counts separately. If review is unavailable, do not use
+Start to bypass it.
+
 If Restart returns `needs_reconciliation`, check the saved evidence and
 current application before repeating any action. If the effect is unclear,
 ask the person. Once established, repeat Restart with `resolution` containing
