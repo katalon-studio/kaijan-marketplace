@@ -14,19 +14,19 @@ or add a recommendation sentence. Mark one option “Recommended” only when
 verified facts support it. When uncertain, present neutral choices without
 conditional advice. Allow free text for other values and offer “Finish later”
 where applicable. Wait for an answer. A preselection is not consent.
-Skip decisions already made. Use “Engine” throughout and briefly explain
-that it is the test driver that runs tests on a computer the first time it comes up.
+Skip decisions already made. Say “test driver” throughout. On first mention, explain that
+the Kaijan program on a Mac tests the application in a browser.
 A repository alone is enough to start. Reuse the application, repository
 and testing goal the person already supplied. Ask only for missing choices or consent.
 Use the current signed-in Workspace throughout. Never ask the person to
-choose a Workspace, suggest switching, or move the host or Engine to another
+choose a Workspace, suggest switching, or move the host or test driver to another
 Workspace during setup. If the account or Workspace changed outside setup,
 read the current choices again before continuing. Keep pending saves and
 recovery requests bound to their original account and Workspace.
 
 After discovery, briefly show what is ready and what still needs a decision
-for the account, repository, Engine and application. Resolve the repository
-before prompting about an Engine or reporting its offline status. Skip completed
+for the account, repository, test driver and application. Resolve the repository
+before prompting about a test driver or reporting its offline status. Skip completed
 steps. Show only the next unresolved decision. If everything is ready,
 summarize the saved setup without asking again or rewriting it.
 
@@ -44,7 +44,7 @@ to reopen the original prompt in a fresh chat. Do not diagnose an expired
 grant from missing tools alone. Recheck the account and Workspace on resume.
 
 If the connection is still unverified, stop at sign-in. A working plugin
-does not establish an Online Engine.
+does not establish that a test driver is online.
 
 If a Run creation or refresh reply was lost,
 [recover that request](../plan-tests/SKILL.md#recover-an-interrupted-request) before
@@ -80,29 +80,29 @@ Continue only with a confirmed match in the current list. Keep its
 `repositoryId` across steps.
 
 Call `kaijan_setup_get` with just `repositoryId` first. Use the saved
-Engine, Environment, `engineAction` and `environmentAction` to show the
+test driver, Environment, `engineAction` and `environmentAction` to show the
 relevant status beside each choice.
 Keep the saved choices separate from what the person wants for this Run.
 
-## Connect an Engine
+## Connect a test driver
 
 Match `defaults.engineId` against `kaijan_engine_list` to identify the
-saved Engine. Registration alone does not establish a preference.
-Respect an explicit choice and reuse a suitable saved Engine. If it is
-offline, offer to start it or use another Engine for this request.
+saved test driver. Registration alone does not establish a preference.
+Respect an explicit choice and reuse a suitable saved test driver. If it is
+offline, offer to start it or use another test driver for this request.
 Keep unavailable preferences intact.
 
-Ask “Which Engine would you like to use?” Label each option with its name,
+Ask “Which test driver would you like to use?” Label each option with its name,
 Online or Offline and Saved when applicable. Add “This Mac” only for a
-verified local match. Offer “Connect a new Engine” and “Finish later”.
-Recommend an Engine only when it can reach the app. Online status or a
+verified local match. Offer “Connect a new test driver” and “Finish later”.
+Recommend a test driver only when it can reach the app. Online status or a
 saved preference alone cannot establish access. When access is unknown,
-keep the options neutral. Ask before choosing even the only online Engine.
+keep the options neutral. Ask before choosing even the only online test driver.
 
-If no Engine is available, offer to connect one here or resume later.
-If an Engine belongs to another Workspace, explain that it is unavailable
-for this setup and leave it alone. Ask before installing or starting an
-Engine unless already requested. Saved Plans, Executions and screenshots
+If no test driver is available, offer to connect one here or resume later.
+If a test driver belongs to another Workspace, explain that it is unavailable
+for this setup and leave it alone. Ask before installing or starting a
+test driver unless already requested. Saved Plans, Executions and screenshots
 remain available offline.
 
 ### Install or resume on this Mac
@@ -111,7 +111,7 @@ If the person declines installation, startup or browser approval, stop at
 that step. Explain what remains and leave completed choices intact. On
 resume, check the selected Mac and service profile for an installation,
 running process and pending approval. Continue a pending approval or reuse
-the running Engine. Start an existing stopped Engine without reinstalling.
+the running test driver. Start an existing stopped test driver without reinstalling.
 Keep its registration and saved name, including any rename.
 
 For a new Apple Silicon Mac that can reach the application, use the
@@ -128,19 +128,19 @@ into executable code. Use the correct service profile (`KAIJAN_PROFILE=qa`
 for QA). If automation is unavailable or the Mac is remote, give the
 safely quoted command to run in a new Terminal there.
 
-If installation starts the Engine, leave it running. If an older installer
+If installation starts the test driver, leave it running. If an older installer
 finishes successfully and prints a separate start command, verify it
 against Downloads and use it only after confirming there is no process
 or pending approval. Recheck both after any interruption before retrying.
 Keep foreground mode. Do not install a service or enable automatic startup.
 
 Have the person approve registration for the current Workspace in the
-browser if required. Recheck `kaijan_engine_list` for the intended Engine
+browser if required. Recheck `kaijan_engine_list` for the intended test driver
 in that Workspace. Report Online only on a verified match. If the match
 is uncertain or offline, explain what is pending. Use the returned name
 and, when available, point to Settings for renaming. The chat can end
 while Terminal stays open. Keep the window open to receive work.
-Press Control-C there to stop the Engine. Closing it may stop it too.
+Press Control-C there to stop the test driver. Closing it may stop it too.
 
 ## Choose a browser Environment
 
@@ -148,28 +148,29 @@ For the connected repository, check linked choices and use
 `kaijan_environment_list` to confirm the target. Preserve a saved choice even
 when unreachable. Explain the problem before offering alternatives.
 
-For any application that needs sign-in, warn the person before entry:
-never put sign-in values in shared Variables, chat or on the Engine.
+If the application requires a username and password, call them the
+“test account”. Reserve “sign-in” for Kaijan. Before entry, warn the person
+never to put test account credentials in shared Variables, chat or on the test driver.
 Use only a verified private, masked field for that application in Insight.
 If private entry is unavailable or uncertain, explain what is missing
-and leave sign-in setup pending. Do not request the values or report
+and leave test account setup pending. Do not request the values or report
 readiness for a test that needs them.
 
 For first-time repository setup, including resume, wait until the intended
-Engine is Online. If registration is pending or the Engine is offline,
+test driver is Online. If registration is pending or the test driver is offline,
 stop here and explain how to resume.
 
 - If a linked Environment matches, reuse it by ID. If several match, ask
   which to use.
 - If none matches, direct the person to **Kaijan Insight → Settings →
   Environments** in the same account and Workspace. Ask them to declare the
-  application there for this repository. For sign-in, follow the private
+  application there for this repository. For a test account, follow the private
   entry check above. If it cannot be verified, stop before entry.
   Pause until they return. Recheck the connection, `kaijan_setup_get` for the
   same repository and `kaijan_environment_list`. If the link is still missing,
   explain what remains in Insight and stop.
 
-During first setup, skip chat address collection and default offers.
+During first setup, skip chat address collection and offers to save preferences.
 Report readiness from the fresh read without saving preferences or starting
 a test. Finish here for setup alone.
 
@@ -183,16 +184,16 @@ If the address is missing, look for a running preview tied to this
 repository, such as a preview link on the selected pull request or a
 running server in the matching checkout. A documented port or public
 homepage alone does not identify the running build. A loopback address
-points to the computer running the Engine. A response on another computer
+points to the computer running the test driver. A response on another computer
 does not prove access from there.
 
-Show each URL with its source and reachability from the selected Engine,
+Show each URL with its source and reachability from the selected test driver,
 such as “Preview · Access unverified”. Offer a custom URL. Include a suggested address in the
 review before saving. If no candidate is supported, ask for the running app URL.
 If the person needs to come back later,
 keep the repository ID, objective and completed steps. Resume with a fresh
 setup read when the person supplies the URL. Apply the same private entry check
-before proceeding with sign-in.
+before directing the person to enter test account credentials.
 
 Check `recentEnvironmentSaves` on the repository setup read before any new
 save on resume. Reuse a confirmed result.
@@ -202,27 +203,32 @@ requests separate from Run requests.
 
 ## Review proposed changes
 
-Before creating or linking an Environment or saving defaults, summarize
-the repository, Engine and application URL. Identify what will change
-and what will be remembered. An Engine default applies across this
-Workspace. An application default applies only to this repository.
-Show the linked Environment as **My default**. Explain that Codex, Claude Code
-and GitHub use this personal choice for new repository requests. For
-`@kaijan test this`, check that it is a linked browser Environment and
-remind the member to serve the PR changes there. If it is missing or
-incompatible, the commenter can choose a linked browser Environment for
-that request in Insight. To change future requests, use **Settings →
-Environments → Edit repositories → My default** or save it here.
-A one-time choice leaves the default unchanged.
+Before creating or linking an Environment or saving choices, summarize
+the repository, test driver and application URL. Identify what will change.
+For each choice the person wants to save, explain its scope before asking
+for confirmation. A saved test driver applies across the Workspace. A saved
+application Environment applies only to this repository. New requests from
+Codex, Claude Code and GitHub use the saved choices unless the person
+specifies another target. To change the test driver, return to Kaijan setup
+in the coding agent. To change the application, open **Settings →
+Environments → Edit repositories** in Insight and use the personal selection
+for that repository. If the screen still labels it **My default**, use that
+label only to locate the control. Do not suggest saving a preference.
+
+For `@kaijan test this`, check that the browser Environment is linked to
+the repository and remind the member to serve the PR changes there.
+If it is missing or incompatible, the commenter can choose a linked browser
+Environment for that request in Insight. A one-time choice leaves saved
+choices unchanged.
 Ask “Save these changes?” with “Save changes”, “Edit choices” and
 “Cancel”. Use one confirmation for the proposed
 changes. Honor explicit instructions already given and keep one-time
 choices separate. If the person pauses, resume from a fresh setup read.
 
-To save a name and HTTP(S) address without login details, use `kaijan_setup_environment` with
+To save a name and HTTP(S) address without test account credentials, use `kaijan_setup_environment` with
 expectedUserId, expectedWorkspaceId, repositoryId, a fresh requestId
 and a `choice` containing `action` set to `save`, `name` and `target.initialURL`.
-Saving leaves defaults unchanged. Reuse the returned Environment.
+Saving leaves preferences unchanged. Reuse the returned Environment.
 If given choices, ask which to select or
 link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
@@ -243,7 +249,7 @@ wants to remember. Reread with just `repositoryId`
 after saving. Report saved readiness and any remaining action.
 
 For repository setup alone, finish after checking saved readiness without starting tests. Give the full repository
-name, saved Engine, application (Environment) and address when
+name, saved test driver, application (Environment) and address when
 known. Distinguish saved readiness from verified access to the app.
 Point to **Insight → Settings → Repository setup** in the same Workspace.
 When the service’s Insight origin is known, link to
@@ -252,7 +258,7 @@ choose the same full repository name in Repository setup. Explain which
 saved choices should match. Only claim a match after checking Insight.
 
 If a setup tool is unavailable, name it and check the connected service
-and organization. Use **Settings → Engines** to check registration or
+and organization. Use **Settings → Test drivers** to check registration or
 **Repositories** to check access. Resume with a fresh setup read when
 the tool is available.
 
@@ -261,7 +267,7 @@ ID and only the explicit overrides. Report this Run’s readiness separately.
 If the person asked for planning, hand the ready choices to
 [Plan tests](../plan-tests/SKILL.md) with the original objective and the
 one-time choices. For repository-free work use
-[Configurations](../configurations/SKILL.md) and the selected Engine.
+[Configurations](../configurations/SKILL.md) and the selected test driver.
 For a full Run, carry the objective through Explore, Plan and Test.
 
 For a disconnect request, follow the [sign-in guide](references/provider-setup.md)
