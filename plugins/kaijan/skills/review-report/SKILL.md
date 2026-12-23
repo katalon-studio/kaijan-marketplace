@@ -123,6 +123,12 @@ has no report. Count the same Execution only once. A missing stage has no
 saved receipts for that stage. Unconfirmed delivery means more receipts
 could be missing. `unknownCalls` counts only saved calls without a price.
 
+When `metrics.steps` is present, show each Plan and Execution step with
+its known USD, price basis, unpriced calls, model time, calls and token counts
+by model. Test numbers follow the Execution selection, starting at one.
+Keep “Not attributed” separate. Never treat missing prices as zero or add
+the model breakdown to the step subtotals.
+
 When metrics are available, summarize time, cost, price basis and
 token counts by provider and model. Label incomplete costs and report only
 the known subtotal. Keep the saved stop or timeout reason. Omit unavailable
