@@ -5,6 +5,10 @@ description: Run the requested tests from a saved Kaijan Plan. Match a request f
 
 # Run saved Plan tests
 
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
+
 Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
 including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.

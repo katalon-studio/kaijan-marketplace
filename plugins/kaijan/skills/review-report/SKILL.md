@@ -23,6 +23,28 @@ Keep the execution query intact. If unavailable, say so. Never reuse another
 Execution’s link. Give the recorded outcome, important findings and next
 action. Distinguish a failed request from a failed test.
 
+## When Kaijan cannot proceed
+
+When Kaijan confirms it cannot proceed, report the result in chat and stop.
+Never run the remaining tests yourself or start a replacement run.
+If the Kaijan tools are unavailable before submission, say the request
+could not be sent, explain how to reconnect and stop. Only relay a Kaijan
+end state when Kaijan returned it.
+
+- **Not started** — relay the returned headline and action, then end with
+  “No test ran.” Preserve the previous PR quality. Follow the request
+  details below for a PR.
+- **Not completed** — relay Kaijan’s headline and recovery action verbatim.
+  Keep completed results, distinguish Blocked from Not run and include the
+  saved Insight link when available. Wait for an explicit retest request.
+- **Status unknown** — a lost reply, timeout or driver reconnect alone
+  does not prove the run ended. Recover the same request or follow the
+  existing execution. If status remains unavailable, give the last known
+  progress, available IDs and how to reopen it. Never infer a verdict.
+
+A blocked test alone does not end an active run. Keep following Kaijan
+until it reports an end state or you can no longer read its progress.
+
 ## Pull request progress
 
 Relay the accepted request’s `receipt` once, verbatim. Give the Run ID
@@ -41,7 +63,7 @@ and use the Task’s `pullRequest`. Keep the recorded commit for each run.
 | Per failed test   | Failed: {test name}. Step {n} of {m}: {failed assertion}. Expected result: {expected result}. Actual result: {actual result}. Screenshot: {screenshot address} |
 | Ended, incomplete | Incomplete: {passed} of {planned} passed, {blocked} blocked. {reason}                                                                                          |
 | Not started       | {headline} {action} No test ran.                                                                                                                               |
-| Not completed     | Kaijan did not complete the run: {reason} {done} of {planned} tests ended. {action}                                                                            |
+| Not completed     | {headline} {action}                                                                                                                                            |
 | Stopped           | The run was stopped. {done} of {planned} tests ended.                                                                                                          |
 | Canceled          | A newer commit replaced this run.                                                                                                                              |
 
