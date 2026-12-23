@@ -38,7 +38,30 @@ to make the request pass.
 Before submitting a new full PR test from chat, check the selected
 environment once, whether the result will be private or posted to GitHub.
 Keep this comparison read-only. Do not check out, pull, build or deploy
-anything. Compare commits only, ignoring uncommitted changes.
+anything. Skip both checks for requests initiated by GitHub comments.
+
+Match the intended checkout on this Mac to the GitHub repository by
+remote owner and repository, accounting for a fork's upstream. Never
+guess between worktrees or assume the current directory is correct.
+
+For a confirmed checkout, even with a remote environment, check privately
+for staged, unstaged or untracked changes. Return only a flag. Never show
+or send file paths, contents or raw status output.
+
+```sh
+(
+  set +x
+  if changes=$(git --no-optional-locks -C "$checkout" status --porcelain=v1 --untracked-files=normal 2>/dev/null) && [ -n "$changes" ]; then
+    echo dirty
+  fi
+)
+```
+
+Only on `dirty`, say once before any mismatch question or submission,
+“Kaijan uses the PR commit on GitHub. The PR diff excludes your uncommitted
+local changes.” This notice requires no reply. If status is unavailable,
+skip the notice. Either way, compare commits independently. Never infer
+which build is running from the checkout.
 
 1. Read `environment.target.initialURL` with `kaijan_environment_get` for
    the selected ID. Only compare for an address local to this Mac (such as
@@ -46,10 +69,8 @@ anything. Compare commits only, ignoring uncommitted changes.
    Mac's registration for the connected service and organization. Use
    [driver identification](../setup/SKILL.md#connect-a-test-driver) only.
    A loopback URL on another driver points to that driver's machine.
-2. Match the intended checkout on this Mac to the GitHub repository by
-   remote owner and repository, accounting for a fork's upstream. Never
-   guess between worktrees or assume the current directory is correct.
-   Read `git -C "$checkout" rev-parse --verify 'HEAD^{commit}'` there.
+2. In the confirmed checkout, read
+   `git -C "$checkout" rev-parse --verify 'HEAD^{commit}'`.
    Get the current `head.sha` from GitHub for the base repository and PR
    number. Compare full commit IDs, even when their short forms match.
    Neither commit establishes which build the application serves.
@@ -62,7 +83,7 @@ anything. Compare commits only, ignoring uncommitted changes.
    Wait for the answer. On No, send nothing, say “No test was requested.”
    and stop. On Yes, continue with the same selection and submit once.
    A lost reply follows [recovery](#recover-an-interrupted-request) without
-   another question. Requests initiated by GitHub comments skip this check.
+   another question.
 
 When Start supports PR comments, tell the person Kaijan will post one
 comment and set `testPullRequest` to `github`. Use `private` if they decline
