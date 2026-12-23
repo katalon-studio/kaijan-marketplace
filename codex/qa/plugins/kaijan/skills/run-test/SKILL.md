@@ -26,8 +26,9 @@ for `requestId`. For an ordinary selection include `testIds`. Use `runInstructio
 for the person's current limits and directions. Keep the returned
 `executionId`. Follow that same Execution with `kaijan_execution_get`.
 
-For repair follow-ups, omit `testIds`. Send `followUp` with the original
-`executionId` and `action`.
+For a full PR test on a new commit, run the new Plan as an ordinary full
+selection without `followUp`. For saved repair follow-ups, omit `testIds`.
+Send `followUp` with the original `executionId` and `action`.
 For `retest` or `retest_all`, pass the original `planId`. For `replan`,
 pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
 If the tool supports `followUp.expectedTargetCommit`, supply the full

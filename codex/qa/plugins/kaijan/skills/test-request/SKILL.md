@@ -37,8 +37,8 @@ the requested work below.
 ## Carry out the requested testing work
 
 For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
-before starting any new Run. Choose the action in this conversation. Only
-Replan needs a new Run. Send the action to Kaijan for test selection.
+before starting a Run or Execution. A full PR test starts a new Run.
+Retest uses the saved Plan.
 
 A new testing objective starts a Run within a Kaijan Task. Its phases are
 **Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
@@ -103,6 +103,46 @@ Distinguish a product failure from a blocked test. Only the coding agent may
 edit the application or push a fix, within the person's permission for each.
 Kaijan tests the application. Verify which build the target serves after a push.
 
+### Pull request repairs
+
+Choose the action in this conversation without another model call. Explain
+the choice in one sentence. Before requesting any test, match the base
+repository and PR number. Compare the selected Execution’s tested source
+commit with GitHub’s current full `head.sha`. Check whether that head
+contains the intended repair, even for
+a remote Environment. A clean checkout can have unpushed commits and a
+different head can contain someone else’s change. If the revision or
+publication is uncertain, explain what is missing and pause before testing.
+Unrelated edits alone do not block testing. Keep the
+[ordinary local-change notice](../plan-tests/SKILL.md#prepare-a-new-run).
+
+- **Repair still local**, including uncommitted edits or an unpushed commit:
+  explain that Kaijan would test the old code and the fix needs pushing to
+  this PR. Use existing permission to commit and push only the repair to
+  the intended branch. Ask only for missing permission. Start nothing while
+  waiting. If declined, leave the fix local and stop. After a push, read
+  GitHub again. On failure or a missing repair, explain and stop.
+- **New PR head** containing the fix, however small: explain why it needs
+  **Test this pull request**. [Plan a full test](../plan-tests/SKILL.md)
+  on that head in the same Task and [run the new Plan](../run-test/SKILL.md).
+  Never reuse the old selection. If the person explicitly chose only Retest,
+  ask before expanding scope.
+- **Same commit**, for example after correcting Environment settings:
+  use **Retest** for “test again”. Rerun only failed, blocked and unfinished
+  tests from the selected Execution on its original Plan. Exclude passes
+  and unselected tests. If none qualify, explain why and start nothing.
+  When all planned tests passed, say “Nothing to retest: every test on this
+  commit has passed.” Honor an explicit full test on this commit too.
+
+Check the serving build independently. Report each previously failed test
+by name only from Kaijan’s explicit comparison with the earlier failure.
+Say “Fixed: {test name}.” for a linked pass or “Still failing: {test name}.”
+for a linked failure.
+Leave blocked, unfinished or unlinked checks unconfirmed. Never infer a
+match from similar titles, reused IDs or the overall verdict.
+
+### Non-PR repairs
+
 Identify the requested action before weighing regression risk. **Retest**,
 **Retest all** and **Replan** are explicit choices. Keep **Retest** limited
 to failed and incomplete tests even when the change affects every test.
@@ -127,11 +167,14 @@ model to decide. Ask only for missing context or authority.
   Review the latest changes, refresh affected exploration as needed, generate
   a new Plan and [run its tests](../run-test/SKILL.md).
 
-For either saved choice, [run the selected tests](../run-test/SKILL.md) with
+### Run a saved selection and report results
+
+For a saved choice, [run the selected tests](../run-test/SKILL.md) with
 the original Plan, IDs and expectations. Skip exploration and planning.
 If access, results or the target prevent safe selection, describe the block.
-If the Plan is incompatible, explain why and offer Replan. Never switch
-silently or use checkpoint restart to retest a repair.
+If the Plan is incompatible, explain why and offer a full PR test or, for
+standalone work, Replan. Never switch silently or use checkpoint restart
+to retest a repair.
 
 Link the original and new results with their evidence. Report the action,
 Environment, verified build or revision (or what remains unknown), tests run
