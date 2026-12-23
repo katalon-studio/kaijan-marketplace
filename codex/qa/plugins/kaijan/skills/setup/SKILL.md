@@ -119,16 +119,27 @@ use Computer Use, browser inspection, UI scripting or simulated keystrokes.
 Leave browser approval to the person. If local execution is unavailable,
 give the verified instructions for the selected Mac and wait for confirmation.
 
-After consent, call `kaijan_setup_get` with the repository ID and
-`includeInstaller: true`. Check `driverInstallation` against the connected
-service and the Mac (`uname -s` Darwin and `uname -m` arm64). For a new
-install require the published darwin-arm64 release for that service.
+After consent, check the connected service’s profile on the selected Mac.
+For a managed installation use the matching `KAIJAN_PROFILE` (QA `qa`,
+staging `staging`, production `production`) with
+`"$HOME/.local/bin/kaijan-engine" --help` to verify the profile and service
+URL, then run `kaijan-engine status` separately with the same profile.
+If the installed driver matches, skip installer discovery
+and download. Reuse it or, when confirmed stopped with no pending approval,
+go directly to the Terminal launch below. If the profile or URL is
+uncertain, stop and explain. A missing installation for the intended
+profile can proceed to a new install. Never start a different service’s driver.
+
+Only for a new installation, call `kaijan_setup_get` with the repository ID
+and `includeInstaller: true`. Check `driverInstallation` against the connected
+service and the Mac (`uname -s` Darwin and `uname -m` arm64). Require
+`available: true`, platform `darwin-arm64`, the matching `profile`,
+`installerUrl` and `installerArgs`. QA takes no arguments. Staging requires
+`--staging`. The installer selects and verifies the release on the Mac.
 If unavailable or mismatched, give the connected service’s `/downloads`
 link and stop. Never substitute another channel, inspect the page or guess
 a command. Let registration assign the name. Never pass a name override.
 
-Require `available: true` and use the connected service’s returned
-`installerUrl`, `installerArgs` and `profile`. Stop if any are missing.
 Download the HTTPS URL as one quoted argument with
 `/usr/bin/curl -q -fsS --proto '=https'` to a fresh private file without
 redirects. Require HTTP 200 before running the file with `/bin/bash`.
