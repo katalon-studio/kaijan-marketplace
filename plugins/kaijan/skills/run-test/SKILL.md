@@ -5,6 +5,9 @@ description: Run the requested tests from a saved Kaijan Plan. Match a request f
 
 # Run saved Plan tests
 
+For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+from acceptance through the confirmed end of the run.
+
 Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
 A planning-only request ends after Plan. Resolve “test again” with the
@@ -41,10 +44,10 @@ the saved result. A selection records requested work. Report what actually
 ran from Execution evidence. If the tool lacks follow-up support, explain
 the limitation and stop before starting an ordinary selection.
 
-Pass the chosen `engineId` when starting on a selected Engine. A retained
-preparation stays on its original Engine. If a saved follow-up cannot use
-that Engine, explain the conflict and offer Replan. For ordinary selections,
-refresh the Plan on the new Engine first and recheck the selected Tests.
+Use the environment’s assigned test driver. Omit engineId for browser tests.
+If a retained preparation uses a different driver, explain the conflict and offer Replan.
+Report **Tested on** from the actual execution environment and driver when available.
+Keep private addresses and driver names out of GitHub comments.
 
 For a requested future start, resolve the time zone and set `schedule.startAt`
 to the earliest start time in UTC. Confirm the saved schedule separately
@@ -86,6 +89,24 @@ evidence. Call kaijan_execution_restart in the same organization with
 `restartFromExecutionId` and a fresh UUID for `requestId`. Recover a lost
 reply with the same arguments. Follow the returned `executionId`. Restart
 uses the saved checkpoint and excludes Tests with finished judgments.
+
+If Restart returns `needs_continuation_review`, no new Execution has started.
+Read the saved Plan and the original evidence. Keep the saved judgments and
+leave the interrupted test unassessed. Never repeat its commands or request
+another judgment. Check each returned command against the evidence and
+current application state, including acknowledged writes. If any effect is
+uncertain, stop and explain which command needs clarification.
+
+For each candidate, check the setup, data, prerequisites and prior effects.
+Include only authorized tests that can start independently in an isolated
+browser, without relying on another test or repeating a prior write. Explain
+each exclusion. Never infer independence from order. If none qualify, stop.
+Otherwise call Restart again with the original IDs and `continuation`. Use
+the returned `reviewId`, one `effects` entry per listed command (commandId,
+effect and observation) and one `independentTests` entry per chosen test
+(testId and supporting prerequisites). Omit secrets. Reopen both Executions
+and report their counts separately. If review is unavailable, do not use
+Start to bypass it.
 
 If Restart returns `needs_reconciliation`, check the saved evidence and
 current application before repeating any action. If the effect is unclear,
