@@ -35,6 +35,35 @@ Use the sole linked environment by default. If several are linked and
 the person has not chosen one, ask which environment to use. Never change saved settings or start a driver
 to make the request pass.
 
+Before submitting a new full PR test from chat, check the selected
+environment once, whether the result will be private or posted to GitHub.
+Keep this comparison read-only. Do not check out, pull, build or deploy
+anything. Compare commits only, ignoring uncommitted changes.
+
+1. Read `environment.target.initialURL` with `kaijan_environment_get` for
+   the selected ID. Only compare for an address local to this Mac (such as
+   localhost, 127.0.0.1 or [::1]) when the assigned `engineId` matches this
+   Mac's registration for the connected service and organization. Use
+   [driver identification](../setup/SKILL.md#connect-a-test-driver) only.
+   A loopback URL on another driver points to that driver's machine.
+2. Match the intended checkout on this Mac to the GitHub repository by
+   remote owner and repository, accounting for a fork's upstream. Never
+   guess between worktrees or assume the current directory is correct.
+   Read `git -C "$checkout" rev-parse --verify 'HEAD^{commit}'` there.
+   Get the current `head.sha` from GitHub for the base repository and PR
+   number. Compare full commit IDs, even when their short forms match.
+   Neither commit establishes which build the application serves.
+3. For equal commits, a nonlocal environment or any uncertain match or
+   unavailable read, continue without a question. Only for a confirmed
+   mismatch, pause before submission and ask once, using distinct prefixes.
+
+   “This Mac is on commit {local sha}. Pull request #{number} is at {short sha}. Test anyway?”
+
+   Wait for the answer. On No, send nothing, say “No test was requested.”
+   and stop. On Yes, continue with the same selection and submit once.
+   A lost reply follows [recovery](#recover-an-interrupted-request) without
+   another question. Requests initiated by GitHub comments skip this check.
+
 When Start supports PR comments, tell the person Kaijan will post one
 comment and set `testPullRequest` to `github`. Use `private` if they decline
 or posting is unavailable. Submit the request even when the driver is
