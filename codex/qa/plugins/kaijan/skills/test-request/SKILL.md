@@ -5,6 +5,10 @@ description: Help people learn what Kaijan can do and get started, or use Kaijan
 
 # Carry the testing request to its result
 
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
+
 Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
 including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.
@@ -70,9 +74,9 @@ matching records matters, ask for that decision.
   saved Plan reference and either the follow-up action or ordinary test IDs.
   The saved Plan supplies the
   target and inputs. Kaijan runs the selected tests, assesses retained
-  evidence and saves a combined report. Keep gaps for unexecuted tests visible
-  and continue independent checks with sufficient inputs. Attribute any external
-  observations to their source.
+  evidence and saves a combined report. Identify any tests left unexecuted.
+  Only perform independent testing when the person explicitly requests it
+  separately. Label those observations separately from Kaijan’s results.
 - Read the actual saved result with [review-report](../review-report/SKILL.md).
   Include the review findings and any partial preparation when requested.
   Keep execution status, actual observations, assessment and coverage distinct.
@@ -85,7 +89,7 @@ needed. Pass authorized related-work discovery scope to `plan-tests`.
 
 Use the caller's selected or authorized sources and reuse context already
 available. Ask a native host Question only when the task cannot be completed
-without the person's answer. Continue work that can proceed independently. When a task
+without the person's answer. When a task
 depends on the running application matching a local checkout, retain the actual
 revision and dirty content digests, how the target was started, and observations
 that connect the listener and served build to the source. Supply these as

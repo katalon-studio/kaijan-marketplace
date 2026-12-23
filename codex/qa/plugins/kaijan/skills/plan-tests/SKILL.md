@@ -5,6 +5,10 @@ description: Propose practical tests for the caller's task and available applica
 
 # Propose tests from current work
 
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
+
 Use the [shared Product MCP guidance](../../references/local-capabilities.md)
 and check the tools available in the current chat. Plan observable checks
 and expected results for the person's task.
