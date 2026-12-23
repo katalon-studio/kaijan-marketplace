@@ -79,25 +79,17 @@ ownership from the Workspace name or its internal ID.
 Continue only with a confirmed match in the current list. Keep its
 `repositoryId` across steps.
 
-Call `kaijan_setup_get` with just `repositoryId` first. Use the saved
-test driver, Environment, `engineAction` and `environmentAction` to show the
-relevant status beside each choice.
-Keep the saved choices separate from what the person wants for this Run.
+Call `kaijan_setup_get` with the repository ID. Use the requested linked
+environment, or the only one returned. If several match, ask which one
+and check again with its environmentId. Never choose the first.
+Use only its assigned test driver. If it is offline, report the next action
+from engineAction and stop. Never move a local address to a different Mac.
 
 ## Connect a test driver
 
-Match `defaults.engineId` against `kaijan_engine_list` to identify the
-saved test driver. Registration alone does not establish a preference.
-Respect an explicit choice and reuse a suitable saved test driver. If it is
-offline, offer to start it or use another test driver for this request.
-Keep unavailable preferences intact.
-
-Ask “Which test driver would you like to use?” Label each option with its name,
-Online or Offline and Saved when applicable. Add “This Mac” only for a
-verified local match. Offer “Connect a new test driver” and “Finish later”.
-Recommend a test driver only when it can reach the app. Online status or a
-saved preference alone cannot establish access. When access is unknown,
-keep the options neutral. Ask before choosing even the only online test driver.
+When configuring a new environment, list the user's test drivers with
+`kaijan_engine_list`. Ask which Mac can reach the address and record its
+driver ID with the environment. Show names and connection status.
 
 If no test driver is available, offer to connect one here or resume later.
 If a test driver belongs to another Workspace, explain that it is unavailable
@@ -170,9 +162,8 @@ stop here and explain how to resume.
   same repository and `kaijan_environment_list`. If the link is still missing,
   explain what remains in Insight and stop.
 
-During first setup, skip chat address collection and offers to save preferences.
-Report readiness from the fresh read without saving preferences or starting
-a test. Finish here for setup alone.
+During first setup, skip chat address collection. Report readiness from the
+fresh read. For setup alone, finish here without starting a test.
 
 ### Explicit address changes after setup
 
@@ -205,15 +196,8 @@ requests separate from Run requests.
 
 Before creating or linking an Environment or saving choices, summarize
 the repository, test driver and application URL. Identify what will change.
-For each choice the person wants to save, explain its scope before asking
-for confirmation. A saved test driver applies across the Workspace. A saved
-application Environment applies only to this repository. New requests from
-Codex, Claude Code and GitHub use the saved choices unless the person
-specifies another target. To change the test driver, return to Kaijan setup
-in the coding agent. To change the application, open **Settings →
-Environments → Edit repositories** in Insight and use the personal selection
-for that repository. If the screen still labels it **My default**, use that
-label only to locate the control. Do not suggest saving a preference.
+The test driver belongs to the environment. To change it, edit the
+environment in Insight. Repository links determine which requests can use it.
 
 For `@kaijan test this`, check that the browser Environment is linked to
 the repository and remind the member to serve the PR changes there.
@@ -227,8 +211,8 @@ choices separate. If the person pauses, resume from a fresh setup read.
 
 To save a name and HTTP(S) address without test account credentials, use `kaijan_setup_environment` with
 expectedUserId, expectedWorkspaceId, repositoryId, a fresh requestId
-and a `choice` containing `action` set to `save`, `name` and `target.initialURL`.
-Saving leaves preferences unchanged. Reuse the returned Environment.
+and a `choice` containing `action` set to `save`, `driverId`, `name` and `target.initialURL`.
+Reuse the returned Environment.
 If given choices, ask which to select or
 link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
@@ -244,9 +228,8 @@ confirm the repository and address with the person, then use `select` or
 
 ## Confirm readiness
 
-Use `kaijan_setup_save` with `repositoryId` and only the fields the member
-wants to remember. Reread with just `repositoryId`
-after saving. Report saved readiness and any remaining action.
+Check `kaijan_setup_get` again for this repository and the chosen environment.
+Report readiness and any remaining action.
 
 For repository setup alone, finish after checking saved readiness without starting tests. Give the full repository
 name, saved test driver, application (Environment) and address when
@@ -263,7 +246,7 @@ and organization. Use **Settings → Test drivers** to check registration or
 the tool is available.
 
 For a one-time selection, check `kaijan_setup_get` again with the repository
-ID and only the explicit overrides. Report this Run’s readiness separately.
+ID and the explicitly chosen environment ID. Report this Run’s readiness separately.
 If the person asked for planning, hand the ready choices to
 [Plan tests](../plan-tests/SKILL.md) with the original objective and the
 one-time choices. For repository-free work use

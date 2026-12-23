@@ -44,10 +44,10 @@ the saved result. A selection records requested work. Report what actually
 ran from Execution evidence. If the tool lacks follow-up support, explain
 the limitation and stop before starting an ordinary selection.
 
-Pass the chosen `engineId` when starting on a selected Engine. A retained
-preparation stays on its original Engine. If a saved follow-up cannot use
-that Engine, explain the conflict and offer Replan. For ordinary selections,
-refresh the Plan on the new Engine first and recheck the selected Tests.
+Use the environment’s assigned test driver. Omit engineId for browser tests.
+If a retained preparation uses a different driver, explain the conflict and offer Replan.
+Report **Tested on** from the actual execution environment and driver when available.
+Keep private addresses and driver names out of GitHub comments.
 
 For a requested future start, resolve the time zone and set `schedule.startAt`
 to the earliest start time in UTC. Confirm the saved schedule separately
