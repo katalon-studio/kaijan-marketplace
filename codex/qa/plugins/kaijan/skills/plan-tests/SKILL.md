@@ -28,15 +28,41 @@ the current setup or issue a new request ID for a retry.
 
 ## Prepare a new Run
 
-For a new repository Run, including a direct planning request, follow
-[Setup](../setup/SKILL.md) until the repository is ready for this request.
-Carry forward its repository ID, the original objective and any one-time
-choices. If setup is incomplete, explain the next action and pause.
+For an explicit full PR test, verify the connection and match the base
+repository and PR number on GitHub. Use `kaijan_setup_get` to find the
+connected repository ID and read its setup. Respect explicit selections.
+Use the sole linked environment by default. If several are linked and
+the person has not chosen one, ask which environment to use. Never change saved settings or start a driver
+to make the request pass.
 
-When ready, call `kaijan_task_run_create` with the original `objective`, a
-fresh `requestId` UUID and the connected UUID as `setupRepositoryId`.
-Omit `engineId`. Include `environmentId` only for an explicit choice. Identify PR work with
-`pullRequest`. Use `sourceRevisions` only for supplied standalone revisions.
+When Start supports PR comments, tell the person Kaijan will post one
+comment and set `testPullRequest` to `github`. Use `private` if they decline
+or posting is unavailable. Submit the request even when the driver is
+offline or no application is linked. Never set this field for setup or
+planning alone.
+
+For other new repository Runs, including planning alone, follow
+[Setup](../setup/SKILL.md) until the repository is ready. If setup is
+incomplete, explain the next action and pause.
+
+Call `kaijan_task_run_create` with the original `objective`, a fresh
+`requestId` UUID and the connected UUID as `setupRepositoryId`. Omit
+`engineId`. Include `environmentId` only for an explicit choice. Use the
+driver assigned to that environment. Identify PR work with `pullRequest`.
+Use `sourceRevisions` only for supplied standalone revisions.
+
+If Core returns **Not started**, show the returned quality separately.
+Relay its headline, action and “No test ran.” exactly. Keep the request ID and commit. Stop without polling or
+reporting a Run. An intentional new attempt uses a fresh request ID.
+
+For an accepted full PR test, relay Core’s three-line `receipt` once,
+verbatim, without a build disclaimer. Give the Run ID separately.
+Follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+for subsequent updates. Keep the returned `requestId`, GitHub `head`, `taskId`,
+`runId` and `planId` together.
+Use the captured commit even if the branch moves. For a full test, continue
+with that Plan through execution and report the result for that Run.
+A lost reply uses the recovery steps above.
 
 For Replan after an Execution, call `kaijan_task_run_create` with its
 `taskId`, `replanFromExecutionId` set to the original Execution ID, the
