@@ -86,10 +86,10 @@ Task with `kaijan_task_history_get` and follow the selected Run and Plan.
 Reuse saved Tests when the objective, revision, Environment and action limits
 still fit. To refresh the same Run, pass its `runId`, its current `planId`
 and a fresh `requestId` to `kaijan_task_run_refresh`. Omit `testDataId` to keep the selection, pass a new
-ID to replace it or pass `null` to clear it on request. Open the returned Plan.
+ID to replace it or pass `null` to clear it on request. Read the returned Plan.
 
-Give the person the saved tests or the progress message. If Core returns
-`plan.reportId`, use it with `kaijan_report_show` to show the saved Plan.
-For a planning-only request, finish here. When testing is authorized,
+Summarize the proposed tests [in chat](../review-report/SKILL.md#results-in-chat).
+A Plan gives no verdict. Stop here for a plan-only request. For an authorized
+full run, continue without waiting for panel interaction and
 start an Execution with the saved Tests covered by the caller’s request. Ask for a selection
 when the choice falls outside that scope.

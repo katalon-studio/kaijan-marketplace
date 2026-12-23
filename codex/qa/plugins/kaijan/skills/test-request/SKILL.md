@@ -5,7 +5,8 @@ description: Help people learn what Kaijan can do and get started, or use Kaijan
 
 # Carry the testing request to its result
 
-For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
+including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.
 
 Use the [shared Product MCP guidance](../../references/local-capabilities.md).
@@ -63,7 +64,7 @@ matching records matters, ask for that decision.
   sources, including the actual frozen change when the request concerns a
   change. Planner derives scenarios from these inputs. Cover ordinary requested behavior and acceptance conditions as well
   as relevant risks. Keep assumptions distinct from supplied requirements.
-  Open the saved Test plan with [review-report](../review-report/SKILL.md).
+  Read the saved Test plan with [review-report](../review-report/SKILL.md).
   Save a Plan for a complete caller-supplied scenario before execution.
 - For authorized execution, use [run-test](../run-test/SKILL.md) with the exact
   saved Plan reference and either the follow-up action or ordinary test IDs.
@@ -72,7 +73,7 @@ matching records matters, ask for that decision.
   evidence and saves a combined report. Keep gaps for unexecuted tests visible
   and continue independent checks with sufficient inputs. Attribute any external
   observations to their source.
-- Open the actual saved result with [review-report](../review-report/SKILL.md).
+- Read the actual saved result with [review-report](../review-report/SKILL.md).
   Include the review findings and any partial preparation when requested.
   Keep execution status, actual observations, assessment and coverage distinct.
   Keep the Task, Run, selected Plan and Execution IDs together. Report the
