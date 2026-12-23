@@ -28,7 +28,8 @@ After discovery, briefly show what is ready and what still needs a decision
 for the account, repository, test driver and application. Resolve the repository
 before prompting about a test driver or reporting its offline status. Skip completed
 steps. Show only the next unresolved decision. If everything is ready,
-summarize the saved setup without asking again or rewriting it.
+summarize the saved setup without asking again or rewriting it. For a
+resumed setup, offer the saved environment review below.
 
 Reuse any sign-in completed during installation.
 Check `kaijan_connection_status` on the installed Kaijan MCP connection
@@ -87,9 +88,16 @@ from engineAction and stop. Never move a local address to a different Mac.
 
 ## Connect a test driver
 
-When configuring a new environment, list the user's test drivers with
-`kaijan_engine_list`. Ask which Mac can reach the address and record its
-driver ID with the environment. Show names and connection status.
+Use `kaijan_engine_list` to verify the registration for this Mac. Keep the
+exact engineId from the approved registration or a verified existing local
+installation. For a standard installation run `kaijan-engine status` with the
+same service profile on this Mac. Match its current driver and organization
+to a unique Online entry in this connection and verify the same ID again
+before saving. Do not read local credentials or private installation files.
+A display name, a single online driver or list position alone
+cannot identify this Mac. Do not pick another driver for a local application.
+If you cannot match this Mac, leave automatic setup pending. For an explicit
+manual change, show names and connection status and ask which Mac to use.
 
 If no test driver is available, offer to connect one here or resume later.
 If a test driver belongs to another Workspace, explain that it is unavailable
@@ -136,34 +144,62 @@ Press Control-C there to stop the test driver. Closing it may stop it too.
 
 ## Choose a browser Environment
 
-For the connected repository, check linked choices and use
-`kaijan_environment_list` to confirm the target. Preserve a saved choice even
-when unreachable. Explain the problem before offering alternatives.
+### Set up the application after driver approval
 
-If the application requires a username and password, call them the
-“test account”. Reserve “sign-in” for Kaijan. Before entry, warn the person
-never to put test account credentials in shared Variables, chat or on the test driver.
-Use only a verified private, masked field for that application in Insight.
-If private entry is unavailable or uncertain, explain what is missing
-and leave test account setup pending. Do not request the values or report
-readiness for a test that needs them.
+For first setup or resume, continue automatically as soon as the intended
+driver is Online. Say “I’ll check the running application on this Mac and
+save its environment in Kaijan. You can review it there.” Do not ask for a
+name, URL confirmation or a second save approval. Honor a request to stop
+after registration. A status check alone never creates an environment.
 
-For first-time repository setup, including resume, wait until the intended
-test driver is Online. If registration is pending or the test driver is offline,
-stop here and explain how to resume.
-
-- If a linked Environment matches, reuse it by ID. If several match, ask
-  which to use.
-- If none matches, direct the person to **Kaijan Insight → Settings →
-  Environments** in the same account and Workspace. Ask them to declare the
-  application there for this repository. For a test account, follow the private
-  entry check above. If it cannot be verified, stop before entry.
-  Pause until they return. Recheck the connection, `kaijan_setup_get` for the
-  same repository and `kaijan_environment_list`. If the link is still missing,
-  explain what remains in Insight and stop.
-
-During first setup, skip chat address collection. Report readiness from the
-fresh read. For setup alone, finish here without starting a test.
+1. Recheck `kaijan_connection_status` and `kaijan_setup_get` for this repository.
+   Use the connected context’s user.id and workspace.id for the expected IDs.
+   On resume, resolve any interrupted save first using
+   the recovery instructions below and `recentEnvironmentSaves`. Reuse a
+   matching linked environment by ID. Confirm its engineId and check its
+   target with `kaijan_environment_get`. For a verified match skip to step 4.
+   Preserve saved work even if offline.
+   Never switch an existing environment to another driver or guess between
+   matches. If a different pair is selected, stop and explain the mismatch.
+2. If no environment is linked, use the supplied running application or
+   identify one browser app from the current repository’s active development
+   server or verified preview. Check the checkout and running process on
+   this Mac. Check a known app URL with a read-only request without cookies
+   or authorization and without following redirects to another origin.
+   Never send local files or secrets. A documented port or repository homepage
+   is insufficient. Use only an unambiguous HTTP(S) address without credentials,
+   tokens, query or fragment. Do not start services or scan ports. If the
+   target is uncertain or not responding, stop before saving. Link to Get started on
+   the verified Kaijan origin. Resume when the app is running. Never invent a URL.
+3. Generate the name from the repository short name, a hyphen and the first
+   hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
+   Recheck the same connection and online driver immediately before saving.
+   Call `kaijan_setup_environment` with expectedUserId, expectedWorkspaceId,
+   repositoryId, a fresh UUID requestId and choice containing action `save`,
+   driverId (the verified engineId), name and target.initialURL. This links
+   the repository and requests the driver’s address check. Send no test
+   account data. Keep the returned environmentId. If choices are returned,
+   do not auto-link or overwrite them. Follow the explicit selection flow
+   below only after the person requests it. Stop here without a saved ID.
+4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
+   Match the saved ID, assigned driver and workspace. Verify the saved
+   address and revision against `kaijan_environment_get`. Stop on any
+   mismatch or driver error. Report the repository, driver, environment name
+   and address. Keep private addresses out of shared messages.
+   A saved environment does not establish successful access or sign-in.
+5. Open the returned `environmentUrl` in the user’s browser and include a
+   **Review environment** link to it. Use only the exact /environments link
+   on the verified Kaijan service origin. Do not put login details in a URL.
+   If opening is unavailable, give
+   the link without claiming it opened. If the service lacks a link, direct
+   the person to Settings → Environments → Edit for the saved name. Never
+   recreate the environment to obtain a link. Leave the page with the user.
+   Say “If your application needs sign-in, enter a test username and password
+   under Test account for the application in Kaijan, then save.” Explain that
+   organization members can see the username. Passwords are masked and tests
+   cannot use the saved password yet. Never request, inspect or fill these
+   values in chat, tools, shared Variables or on the test driver.
+   For setup alone, finish here without starting a test.
 
 ### Explicit address changes after setup
 
@@ -183,8 +219,7 @@ such as “Preview · Access unverified”. Offer a custom URL. Include a sugges
 review before saving. If no candidate is supported, ask for the running app URL.
 If the person needs to come back later,
 keep the repository ID, objective and completed steps. Resume with a fresh
-setup read when the person supplies the URL. Apply the same private entry check
-before directing the person to enter test account credentials.
+setup read when the person supplies the URL. Keep all test account entry in Kaijan as described above.
 
 Check `recentEnvironmentSaves` on the repository setup read before any new
 save on resume. Reuse a confirmed result.
@@ -192,9 +227,9 @@ If the request is unclear or the result changed, review the list and ask
 for a choice. A missing receipt does not prove failure. Keep Environment
 requests separate from Run requests.
 
-## Review proposed changes
+## Review explicit changes after setup
 
-Before creating or linking an Environment or saving choices, summarize
+Only for explicit changes after setup, before saving, summarize
 the repository, test driver and application URL. Identify what will change.
 The test driver belongs to the environment. To change it, edit the
 environment in Insight. Repository links determine which requests can use it.
@@ -234,7 +269,7 @@ Report readiness and any remaining action.
 For repository setup alone, finish after checking saved readiness without starting tests. Give the full repository
 name, saved test driver, application (Environment) and address when
 known. Distinguish saved readiness from verified access to the app.
-Point to **Insight → Settings → Repository setup** in the same Workspace.
+For a status check, point to **Kaijan → Settings → Repository setup** in the same Workspace.
 When the service’s Insight origin is known, link to
 `/settings?setupRepository=<repositoryId>` there. If sign-in drops the selection,
 choose the same full repository name in Repository setup. Explain which
