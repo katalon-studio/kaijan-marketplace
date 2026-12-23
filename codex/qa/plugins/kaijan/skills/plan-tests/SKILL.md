@@ -18,26 +18,24 @@ server lists just the older name. Reuse the authorized session. Repeat the origi
 call with the same `requestId`, arguments and omissions. Preserve the
 objective, repository ID, explicit choices, PR or source, test data and
 instructions exactly. Core returns an accepted request before resolving
-defaults. If it never committed, omitted choices resolve at admission.
+the current setup. If it never committed, omitted choices resolve at admission.
 
 Compare returned Task, Run and Plan IDs and the Engine with any prior
 evidence. Check `kaijan_task_history_get` for the original Run. If the
 identity or arguments are unavailable, report the uncertain outcome and
-offer to inspect identifiable saved history. Do not guess from current
-defaults or issue a new request ID for a retry.
+offer to inspect identifiable saved history. Do not infer a prior selection from
+the current setup or issue a new request ID for a retry.
 
 ## Prepare a new Run
 
 For a new repository Run, including a direct planning request, follow
 [Setup](../setup/SKILL.md) until the repository is ready for this request.
-Use the member’s **My default** from setup, including for a PR. Never infer a shared target from another request.
 Carry forward its repository ID, the original objective and any one-time
 choices. If setup is incomplete, explain the next action and pause.
 
 When ready, call `kaijan_task_run_create` with the original `objective`, a
 fresh `requestId` UUID and the connected UUID as `setupRepositoryId`.
-Omit each defaulted field independently. Include `engineId` or
-`environmentId` only for a one-time override. Identify PR work with
+Omit `engineId`. Include `environmentId` only for an explicit choice. Identify PR work with
 `pullRequest`. Use `sourceRevisions` only for supplied standalone revisions.
 
 For Replan after an Execution, call `kaijan_task_run_create` with its
@@ -51,7 +49,7 @@ the `replan` action.
 For an existing standalone Task, pass `taskId` and its selected
 `environmentId` without `setupRepositoryId` or a PR. For unrelated work
 without a repository, omit both IDs and use a saved Environment from
-`kaijan_environment_list`. Include the selected Engine for these requests.
+`kaijan_environment_list`. Use the assigned driver for browser environments.
 Use a fresh UUID for each new Run. Carry any selected `testDataId` and
 include `taskInstructions` only for the person's directions or limits.
 
@@ -61,8 +59,7 @@ Task with `kaijan_task_history_get` and follow the selected Run and Plan.
 
 Reuse saved Tests when the objective, revision, Environment and action limits
 still fit. To refresh the same Run, pass its `runId`, its current `planId`
-and a fresh `requestId` to `kaijan_task_run_refresh`. Pass `engineId` to change
-the preparation Engine. Omit `testDataId` to keep the selection, pass a new
+and a fresh `requestId` to `kaijan_task_run_refresh`. Omit `testDataId` to keep the selection, pass a new
 ID to replace it or pass `null` to clear it on request. Open the returned Plan.
 
 Give the person the saved tests or the progress message. If Core returns
