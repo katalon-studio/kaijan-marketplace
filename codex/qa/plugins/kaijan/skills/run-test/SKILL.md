@@ -5,7 +5,8 @@ description: Run the requested tests from a saved Kaijan Plan. Match a request f
 
 # Run saved Plan tests
 
-For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
+including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.
 
 Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
@@ -23,7 +24,7 @@ only when the person has authorized all its tests.
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions. Keep the returned
-`executionId`. Use it with `kaijan_execution_get` or `kaijan_ui_show_report`.
+`executionId`. Follow that same Execution with `kaijan_execution_get`.
 
 For repair follow-ups, omit `testIds`. Send `followUp` with the original
 `executionId` and `action`.
