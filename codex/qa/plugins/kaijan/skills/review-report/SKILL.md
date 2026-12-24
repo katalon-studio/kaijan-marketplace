@@ -156,7 +156,20 @@ In the single end message, keep the Run outcome and recovery action even
 when the PR has failed tests. Use `kaijan_execution_get.prQuality` for the
 current PR. Give its `label` and `counts` before the group line:
 
-> PR quality: {label} · {failed} failed · {passed} of {planned} passed · {blocked} blocked · {notRun} not run
+> PR quality: {score} · {label} · {failed} failed · {passed} of {planned} passed · {blocked} blocked · {notRun} not run
+
+Use `prQuality.score` exactly as returned (1–5). For explicit null show
+“No score”. If the field is absent, say the score is unavailable.
+
+For every finished PR result, including a partial Retest or a reopened
+result, add this separate line using `prQuality.otherFindings` (including
+zero) and the exact Kaijan PR page address from `prQuality.prUrl`:
+
+> Other findings: {count}, information only. See {prUrl}.
+
+If the count is null or missing, say it is unavailable. If the PR link is
+missing, omit the See sentence. Keep the Execution’s `insightUrl` separate.
+Never list these observations in the failure report or suggest fixing them.
 
 For example, **Not completed** can appear with **Tests failed**. Keep the
 counts even if an assertion, screenshot or whole failure report is missing.
