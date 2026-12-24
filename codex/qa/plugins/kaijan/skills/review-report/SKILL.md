@@ -110,6 +110,12 @@ background notification after the conversation stops.
    completion, the PR groups below and the Insight link. Include the
    Tested on line below. Never count a retry, repeated read or final report as another test. Stop polling.
 
+If either the Plan or Execution returns `state: "canceled"` with
+`reason: "head_changed"`, end polling and tell the original conversation
+**Canceled** — A newer commit replaced this run. Keep the original commit,
+saved results and any Insight link together. The new commit is unverified.
+Do not start an Execution or retry automatically.
+
 ### Tested on
 
 In that final message, after the result and applicable group counts,
