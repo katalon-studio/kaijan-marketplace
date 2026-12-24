@@ -56,34 +56,50 @@ checking readiness, changing setup or starting another Run.
 
 ## Check a connected repository
 
-For new repository work and resumed setup, call `kaijan_setup_get` without
-arguments. Match the full owner/repository from the name or GitHub URL
-against `fullName` in this Workspace. Never match by short name alone.
-If no repository was named for repository setup, suggest the current
-checkout’s full GitHub name when available and let the person confirm or
-choose another. Label options with full names and verified context such as
-“Current checkout” or “Connected”. If ambiguous, ask which connection to use.
+After sign-in and on resume, call `kaijan_setup_get` without arguments.
+Use the requested full GitHub owner/repository or URL. Otherwise resolve
+the current checkout’s GitHub fetch remote with `git remote get-url origin`.
+Extract owner/repository from HTTPS or SSH, dropping a trailing `.git`.
+Never display raw remote URLs or credentials. If the target is unclear
+(missing remote, conflicting fork and upstream, or short name), ask for
+the full name or GitHub URL. Keep the original target on resume.
 
-If the full name is missing, check the GitHub owner before suggesting access.
-Use the Workspace’s verified GitHub owner or compare read-only GitHub owner
-IDs and types for the requested repository and a connected one. Never infer
-ownership from the Workspace name or its internal ID.
+Match both parts of `fullName` case-insensitively in the current list.
+For a unique match, skip connection and use its current `repositoryId`
+below. Ask about ambiguous matches. A failed read is not an empty list.
 
-- **Same owner.** Explain that the repository isn’t selected. Offer to guide
-  a maintainer through **Settings → Repositories**. Search, refresh the list
-  if needed and check the current GitHub installation’s access only if it’s
-  still missing. Select the repository and choose **Save selection**. Other
-  members can ask a maintainer. Recheck the list with `kaijan_setup_get`.
-- **Different owner.** Explain that this Workspace cannot add the requested
-  repository. Skip access and installation instructions. Suggest a relevant
-  connected repository by full name and wait for confirmation, or finish later.
-- **Owner unknown.** Ask for the full GitHub URL if it would help, or offer
-  to check **Settings → Repositories** together. Leave setup pending if unsure.
+### Connect a missing repository
 
-Continue only with a confirmed match in the current list. Keep its
-`repositoryId` across steps.
+Use the verified `origin` from this connection’s status and the path
+`/repositories` for the absolute Insight link. Never substitute another
+instance. If the origin is unavailable, point to **Settings → Repositories**
+in this instance. A checkout or saved selection does not prove GitHub access.
+Use current authorized GitHub metadata when available. Compare owner IDs
+and types with the Workspace’s verified GitHub owner or a connected
+repository. Never infer ownership from Workspace names or internal IDs.
 
-Call `kaijan_setup_get` with the repository ID. Use the requested linked
+- **Different owner.** Explain the mismatch. Offer a connected alternative
+  by full name for confirmation or finish later. Skip connection instructions.
+- **Access denied.** Explain that the signed-in member needs GitHub read
+  access. Leave setup pending. Never change permissions or installations.
+- **Same owner and readable.** Say “This repository is not connected to Kaijan yet. Connect it here, then ask me to continue: {link}”
+  Replace {link} with the actual Insight link.
+- **Owner or access unknown**, including an empty first selection. Give the
+  same link to check whether Insight offers the full name to this member.
+  Explain what is unverified. Don’t promise eligibility or diagnose a denial.
+
+Leave selection and confirmation to the member in Insight. Pause before
+driver setup. Keep the target, testing goal and completed approvals.
+On “continue”, recheck the connection, member and Workspace and repeat
+`kaijan_setup_get` without arguments. If the target is still missing,
+remain at this step. A click or a different selection cannot confirm it.
+After an account or Workspace change, reassess setup in the new context
+without carrying over approvals.
+
+### Read the connected repository
+
+Call `kaijan_setup_get` with the matched `repositoryId`. Resume at the first
+missing step without repeating completed approvals. Use the requested linked
 environment, or the only one returned. If several match, ask which one
 and check again with its environmentId. Never choose the first.
 Use only its assigned test driver. If it is offline, report the next action
