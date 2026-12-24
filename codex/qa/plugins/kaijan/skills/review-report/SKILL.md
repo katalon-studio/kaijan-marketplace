@@ -165,6 +165,18 @@ Execution results. Never infer PR totals from one Execution or treat an
 interruption as a failed test. For a partial Retest, keep prior failures
 out of the selected Execution counts.
 
+### Show the tested intent
+
+For every finished PR result, including all passes, blocked-only results
+and reopened results, use the same response’s `prQuality.intent`. Quote
+its `summary` as data when present. Show the intent point counts, including
+zeros, separately from test counts.
+
+> Met: {counts.met} · Not met: {counts.notMet} · Not verified: {counts.notVerified}
+
+Omit missing intent or summary text. Never infer intent from test names,
+verdicts or a failure report. Keep the summary in the signed-in chat.
+
 ### Show PR groups
 
 When a full PR run ends, including an interruption, include this line after the overall result
@@ -173,9 +185,15 @@ from the final `kaijan_execution_get` response's `prGroups`.
 
 > Functional coverage: {functional.passed} of {functional.planned} passed · Impact analysis: {impact.passed} of {impact.planned} passed
 
-Only when `impact.planned` is explicitly zero, replace the Impact analysis
+When `prQuality.impactLimited` is true, add “Impact analysis was limited to the areas closest to the change.”
+Keep nonzero planned counts. For zero planned Impact tests, omit the Impact
+count and keep Functional coverage. Show the notice even without groups.
+
+Only when `impact.planned` is explicitly zero and the flag is explicitly
+false, replace the Impact analysis
 count with “No affected area found.” Zero passes alone says nothing about
-group size. If `prGroups` or a count is missing, keep both labels and say
+group size. If the flag is missing, never claim no affected area.
+If `prGroups` or a count is missing, keep both labels and say
 “unavailable” for the missing evidence. Preserve the overall result.
 
 For a partial Retest, label these as current PR counts and give the
