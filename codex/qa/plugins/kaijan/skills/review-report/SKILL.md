@@ -78,7 +78,7 @@ background notification after the conversation stops.
    and GitHub head, then copy the returned headline, action and footer once.
    End with “No test ran.” Stop without polling or changing PR quality.
    A lost reply, a scheduled start or a plan alone cannot prove acceptance.
-2. Keep the accepted `requestId`, `head`, `taskId`, `runId`, `planId` and
+2. Keep the accepted `receipt`, `requestId`, `head`, `taskId`, `runId`, `planId` and
    selected `engineId` together. Skip messages already given during admission.
 3. Report Initiating on confirmed initiation. Read `kaijan_plan_get` for
    this Plan. Report Designing tests once when preparation is running.
@@ -99,8 +99,29 @@ background notification after the conversation stops.
    execution, test and occurrence. Continue following the remaining tests.
 6. On a confirmed end, reconcile the final results with the boundaries by
    test ID. Send one final message including any failures first seen at
-   completion, the tested commit, the PR groups below and the Insight link. Never count a retry,
-   repeated read or final report as another test. Stop polling.
+   completion, the PR groups below and the Insight link. Include the
+   Tested on line below. Never count a retry, repeated read or final report as another test. Stop polling.
+
+### Tested on
+
+In that final message, after the result and applicable group counts,
+include this line once before failure details or the unchanged failure report:
+
+> Tested on: PR #{number} · commit {short commit} · E{environment number} · {safe environment name}. Requested by @{login}. Build not verified by Kaijan.
+
+Use the same Run’s accepted `receipt` for the target and original requester.
+Use the first seven characters of its captured GitHub `head` for the commit
+throughout. The commit identifies the PR revision, not the deployed build.
+
+When reopening a result, match the Run and Execution IDs in
+`kaijan_task_history_get`. Use the matched Execution’s `testedHead` (first
+seven characters), `environmentNumber`, `environmentName` and `requesterLogin`.
+The Run’s `environment` can reflect a later rename. Never substitute it.
+Keep known fields and say “unavailable” for each missing or withheld detail.
+Never fill gaps from the current PR, live settings, a raw address, the viewer
+or another request. Do not repeat the admission reminder or ask for confirmation.
+
+### Report failure evidence
 
 For a failure, match the saved Plan assertion and recorded observation.
 While the report is pending, list and inspect screenshots with
