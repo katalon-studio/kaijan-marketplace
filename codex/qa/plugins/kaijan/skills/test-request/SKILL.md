@@ -132,9 +132,12 @@ Unrelated edits alone do not block testing. Keep the
   Never reuse the old selection. If the person explicitly chose only Retest,
   ask before expanding scope.
 - **Same commit**, for example after correcting Environment settings:
-  use **Retest** for “test again”. Rerun only failed, blocked and unfinished
-  tests from the selected Execution on its original Plan. Exclude passes
-  and unselected tests. If none qualify, explain why and start nothing.
+  use **Retest** for “test again”. Include every Failed, Blocked or Not run
+  test on the original Plan, even those omitted from the latest Execution.
+  Each test keeps its latest result until selected again. A selection that
+  ended without a result counts as Not run. Skip passes. If the person
+  names a subset, run only those [selected tests](../run-test/SKILL.md)
+  with explicit `testIds` instead of requesting a Plan-wide Retest.
   When all planned tests passed, say “Nothing to retest: every test on this
   commit has passed.” Honor an explicit full test on this commit too.
 
