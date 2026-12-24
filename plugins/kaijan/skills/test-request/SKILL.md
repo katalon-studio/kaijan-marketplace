@@ -44,6 +44,11 @@ For “test again” or a repair after an Execution, follow [Fix and retest](#fi
 before starting a Run or Execution. A full PR test starts a new Run.
 Retest uses the saved Plan.
 
+For a new request to test a code change, [find its GitHub pull request](../plan-tests/SKILL.md#find-the-pull-request)
+before starting a Run, even if the person omitted the PR number. Never
+fall back to standalone planning when the PR is missing or uncertain.
+Keep explicit standalone requests and plan-only work on their own paths.
+
 A new testing objective starts a Run within a Kaijan Task. Its phases are
 **Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
 or named standalone effort. Give Kaijan the original objective, the change,

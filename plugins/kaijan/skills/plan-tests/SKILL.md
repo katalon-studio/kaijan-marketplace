@@ -30,9 +30,26 @@ identity or arguments are unavailable, report the uncertain outcome and
 offer to inspect identifiable saved history. Do not infer a prior selection from
 the current setup or issue a new request ID for a retry.
 
+## Find the pull request
+
+Apply this check before a new test of a code change. Skip it for
+plan-only requests and explicit standalone tests.
+
+Use the PR the person named or
+the matching PR you just opened. Otherwise check GitHub for the change
+in the intended base repository using the head repository and branch
+or the supplied commit. Check that the PR covers the requested change.
+If several PRs fit or the target is unclear, pause and ask which one to test.
+
+If you cannot verify the repository or PR, explain the access or lookup
+problem, ask for the missing access or PR link and stop without a Run.
+Only when GitHub confirms the change has no PR, start no Run and reply exactly:
+
+“Kaijan tests pull requests on GitHub. Push your change and open a pull request, then ask again.”
+
 ## Prepare a new Run
 
-For an explicit full PR test, verify the connection and match the base
+For a full PR test, verify the connection and match the base
 repository and PR number on GitHub. Use `kaijan_setup_get` to find the
 connected repository ID and read its setup. If the repository is missing,
 follow [Setup](../setup/SKILL.md) and pause. Use only the signed-in
