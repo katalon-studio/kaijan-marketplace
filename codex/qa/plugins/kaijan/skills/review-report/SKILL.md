@@ -356,7 +356,9 @@ to `selectedTestIds` and the Plan's `total`. Label a passing `subset` with
 its count. Never count historical passes toward this attempt or treat an
 `all` selection as proof that all Tests ran.
 
-`expectedTargetCommit` identifies the intended revision.
+`expectedTargetCommit` identifies the intended application revision.
+Report PR source from the saved Plan separately. A local checkout
+comparison cannot establish which build served the tests.
 `observedTargetCommit` records what the host saw before Start. State any
 difference and attribute time-of-test build evidence separately. When that
 evidence is missing, say which build ran remains unverified. Never fill the

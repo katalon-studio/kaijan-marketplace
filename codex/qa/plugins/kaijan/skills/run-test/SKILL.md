@@ -39,6 +39,10 @@ has moved, the result is out of date. A local mismatch confirmation cannot
 override that. After a Yes, recheck the PR head before Start. Keep the same
 Plan and selection. Never create a new Run for Retest.
 
+The saved Plan supplies the PR source. A Yes authorizes one Start.
+The checkout comparison alone supplies neither the intended application
+commit nor an observation of the running build.
+
 ## Start the Execution
 
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
