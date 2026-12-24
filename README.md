@@ -2,4 +2,4 @@
 
 Add https://github.com/katalon-studio/kaijan-marketplace with Git ref staging and no sparse paths. Install kaijan from kaijan-codex-staging. Confirm https://kaijan-app.staging.katalon.com before signing in.
 
-Version 2026.1223.83609 · source 6b2f1fa3c592f69a5bb2a938ae7f3b3b71502a53 · SHA-256 9d7288a9901b18e3a68c1acd5f5fc5d370afb9d88966574486d42f5608ae9875
+Version 2026.1224.12400 · source 4bad29b9ccb1a065b2cc0344184ef15d7d11915c · SHA-256 ff1fb33649005f26e62b4d97b611ff9bb65d5fa192d390846f6ebc8e15da46d6

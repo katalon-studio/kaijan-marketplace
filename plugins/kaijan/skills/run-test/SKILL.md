@@ -5,7 +5,12 @@ description: Run the requested tests from a saved Kaijan Plan. Match a request f
 
 # Run saved Plan tests
 
-For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
+
+Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
+including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.
 
 Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
@@ -23,10 +28,11 @@ only when the person has authorized all its tests.
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions. Keep the returned
-`executionId`. Use it with `kaijan_execution_get` or `kaijan_ui_show_report`.
+`executionId`. Follow that same Execution with `kaijan_execution_get`.
 
-For repair follow-ups, omit `testIds`. Send `followUp` with the original
-`executionId` and `action`.
+For a full PR test on a new commit, run the new Plan as an ordinary full
+selection without `followUp`. For saved repair follow-ups, omit `testIds`.
+Send `followUp` with the original `executionId` and `action`.
 For `retest` or `retest_all`, pass the original `planId`. For `replan`,
 pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
 If the tool supports `followUp.expectedTargetCommit`, supply the full
