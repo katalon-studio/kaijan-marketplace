@@ -75,7 +75,9 @@ or start a driver to make the request pass.
   requester and repository before resolving the reply. If the selected
   link changed or disappeared, ask again using the current choices.
 
-Before submitting a new full PR test from chat, check the checkout and
+### Check the PR checkout
+
+Before submitting a new full PR test or Retest from chat, check the checkout and
 any selected environment once for both private results and GitHub comments.
 Keep this comparison read-only. Do not check out, pull, build or deploy
 anything. Skip both checks for requests initiated by GitHub comments.
@@ -124,8 +126,13 @@ Without a linked environment, skip steps 1–3 and continue to submission.
 
    Wait for the answer. On No, send nothing, say “No test was requested.”
    and stop. On Yes, continue with the same selection and submit once.
-   A lost reply follows [recovery](#recover-an-interrupted-request) without
-   another question.
+
+For Retest, return to [Start](../run-test/SKILL.md#start-the-execution)
+with the saved Plan. For a full test, continue below. Recover a lost
+reply without another question using the original [Start](../run-test/SKILL.md#recover-an-interrupted-start)
+or [Run request](#recover-an-interrupted-request), respectively.
+
+### Submit a new Run
 
 When Start supports PR comments, tell the person Kaijan will post one
 comment and set `testPullRequest` to `github`. Use `private` if they decline
