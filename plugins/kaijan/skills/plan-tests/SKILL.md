@@ -67,7 +67,8 @@ Count all links and resolve explicit choices before filtering by driver status.
   list, even when only one environment is linked. Accept a name only if
   it identifies one entry. Use the matched entry’s `environmentId` for
   an explicit choice. Never substitute the default for an invalid choice.
-- For a sole default or unique explicit match, continue even if offline.
+- For a sole default or unique explicit match, continue even if the assigned
+  driver is offline or missing from the registered drivers.
   Core checks the assigned driver at submission and records the reason
   if the test cannot start. Never switch environments or drivers.
 
@@ -183,8 +184,9 @@ Use `sourceRevisions` only for supplied standalone revisions.
 
 If Core returns **Not started**, show the returned quality separately.
 Relay its headline, action and “No test ran.” exactly. Keep the request ID
-and commit. For an offline refusal, identify the selected environment
-by safe E number and name. Refresh setup and show any other online
+and commit. For an offline or missing assigned driver, identify the selected
+environment by safe E number and name from the original selection. Prefer
+the saved receipt if they differ. Refresh setup and show any other online
 choices as above for a new attempt. Never retry automatically. Stop
 without polling or reporting a Run. An intentional new attempt uses
 a fresh request ID.
