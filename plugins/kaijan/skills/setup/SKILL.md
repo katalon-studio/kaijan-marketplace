@@ -114,25 +114,52 @@ running process and pending approval. Continue a pending approval or reuse
 the running test driver. Start an existing stopped test driver without reinstalling.
 Keep its registration and saved name, including any rename.
 
-For a new Apple Silicon Mac that can reach the application, use the
-installer from that service’s **Downloads**. Confirm the service and
-published command first. If unavailable, report the missing command.
-Let registration assign the name. Never ask for a name or pass a name
-override, even with an older installer.
+For installation and resume use MCP and local shell commands only. Never
+use Computer Use, browser inspection, UI scripting or simulated keystrokes.
+Leave browser approval to the person. If local execution is unavailable,
+give the verified instructions for the selected Mac and wait for confirmation.
 
-Run the installer or launcher in a **new visible Terminal window on the
-selected Mac**, independent of the chat. Use Terminal’s `do script` without
-a target window via `osascript`. Pass verified paths and values as separate
-arguments and use `quoted form of` for each. Never interpolate user text
-into executable code. Use the correct service profile (`KAIJAN_PROFILE=qa`
-for QA). If automation is unavailable or the Mac is remote, give the
-safely quoted command to run in a new Terminal there.
+After consent, check the connected service’s profile on the selected Mac.
+For a managed installation use the matching `KAIJAN_PROFILE` (QA `qa`,
+staging `staging`, production `production`) with
+`"$HOME/.local/bin/kaijan-engine" --help` to verify the profile and service
+URL, then run `kaijan-engine status` separately with the same profile.
+If the installed driver matches, skip installer discovery
+and download. Reuse it or, when confirmed stopped with no pending approval,
+go directly to the Terminal launch below. If the profile or URL is
+uncertain, stop and explain. A missing installation for the intended
+profile can proceed to a new install. Never start a different service’s driver.
 
-If installation starts the test driver, leave it running. If an older installer
-finishes successfully and prints a separate start command, verify it
-against Downloads and use it only after confirming there is no process
-or pending approval. Recheck both after any interruption before retrying.
-Keep foreground mode. Do not install a service or enable automatic startup.
+Only for a new installation, call `kaijan_setup_get` with the repository ID
+and `includeInstaller: true`. Check `driverInstallation` against the connected
+service and the Mac (`uname -s` Darwin and `uname -m` arm64). Require
+`available: true`, platform `darwin-arm64`, the matching `profile`,
+`installerUrl` and `installerArgs`. QA takes no arguments. Staging requires
+`--staging`. The installer selects and verifies the release on the Mac.
+If unavailable or mismatched, give the connected service’s `/downloads`
+link and stop. Never substitute another channel, inspect the page or guess
+a command. Let registration assign the name. Never pass a name override.
+
+Download the HTTPS URL as one quoted argument with
+`/usr/bin/curl -q -fsS --proto '=https'` to a fresh private file without
+redirects. Require HTTP 200 before running the file with `/bin/bash`.
+Pass the installer arguments as separate literal arguments. Stop on any
+verification failure. Never retry with a different profile or omit a flag.
+
+Launch in a new visible Terminal on the selected Mac using macOS
+`/usr/bin/open -a Terminal` on a private executable `.command` file
+in a fresh `mktemp -d` directory. Use mode 700, remove the temporary
+file after launch from inside the script and keep the driver in the
+foreground. Use only fixed commands with verified arguments. Never
+evaluate returned text or insert user input into shell code. For an
+existing stopped driver use `"$HOME/.local/bin/kaijan-engine"` with
+the matching KAIJAN_PROFILE. Do not enable a service or automatic startup.
+
+If installation starts the driver, leave it running. After any interruption
+recheck private status, process and pending approval before retrying.
+Only launch separately after confirmed installation and confirmed absence
+of both process and pending approval. An inconclusive status is not absence.
+Never repeat an approval or installation to resolve uncertainty.
 
 Have the person approve registration for the current Workspace in the
 browser if required. Recheck `kaijan_engine_list` for the intended test driver

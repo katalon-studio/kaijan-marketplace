@@ -5,7 +5,12 @@ description: Help people learn what Kaijan can do and get started, or use Kaijan
 
 # Carry the testing request to its result
 
-For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
+
+Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
+including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 from acceptance through the confirmed end of the run.
 
 Use the [shared Product MCP guidance](../../references/local-capabilities.md).
@@ -36,8 +41,8 @@ the requested work below.
 ## Carry out the requested testing work
 
 For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
-before starting any new Run. Choose the action in this conversation. Only
-Replan needs a new Run. Send the action to Kaijan for test selection.
+before starting a Run or Execution. A full PR test starts a new Run.
+Retest uses the saved Plan.
 
 A new testing objective starts a Run within a Kaijan Task. Its phases are
 **Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
@@ -63,16 +68,16 @@ matching records matters, ask for that decision.
   sources, including the actual frozen change when the request concerns a
   change. Planner derives scenarios from these inputs. Cover ordinary requested behavior and acceptance conditions as well
   as relevant risks. Keep assumptions distinct from supplied requirements.
-  Open the saved Test plan with [review-report](../review-report/SKILL.md).
+  Read the saved Test plan with [review-report](../review-report/SKILL.md).
   Save a Plan for a complete caller-supplied scenario before execution.
 - For authorized execution, use [run-test](../run-test/SKILL.md) with the exact
   saved Plan reference and either the follow-up action or ordinary test IDs.
   The saved Plan supplies the
   target and inputs. Kaijan runs the selected tests, assesses retained
-  evidence and saves a combined report. Keep gaps for unexecuted tests visible
-  and continue independent checks with sufficient inputs. Attribute any external
-  observations to their source.
-- Open the actual saved result with [review-report](../review-report/SKILL.md).
+  evidence and saves a combined report. Identify any tests left unexecuted.
+  Only perform independent testing when the person explicitly requests it
+  separately. Label those observations separately from Kaijan’s results.
+- Read the actual saved result with [review-report](../review-report/SKILL.md).
   Include the review findings and any partial preparation when requested.
   Keep execution status, actual observations, assessment and coverage distinct.
   Keep the Task, Run, selected Plan and Execution IDs together. Report the
@@ -84,7 +89,7 @@ needed. Pass authorized related-work discovery scope to `plan-tests`.
 
 Use the caller's selected or authorized sources and reuse context already
 available. Ask a native host Question only when the task cannot be completed
-without the person's answer. Continue work that can proceed independently. When a task
+without the person's answer. When a task
 depends on the running application matching a local checkout, retain the actual
 revision and dirty content digests, how the target was started, and observations
 that connect the listener and served build to the source. Supply these as
@@ -101,6 +106,46 @@ If the Environment or saved coverage is missing, use the Execution’s
 Distinguish a product failure from a blocked test. Only the coding agent may
 edit the application or push a fix, within the person's permission for each.
 Kaijan tests the application. Verify which build the target serves after a push.
+
+### Pull request repairs
+
+Choose the action in this conversation without another model call. Explain
+the choice in one sentence. Before requesting any test, match the base
+repository and PR number. Compare the selected Execution’s tested source
+commit with GitHub’s current full `head.sha`. Check whether that head
+contains the intended repair, even for
+a remote Environment. A clean checkout can have unpushed commits and a
+different head can contain someone else’s change. If the revision or
+publication is uncertain, explain what is missing and pause before testing.
+Unrelated edits alone do not block testing. Keep the
+[ordinary local-change notice](../plan-tests/SKILL.md#prepare-a-new-run).
+
+- **Repair still local**, including uncommitted edits or an unpushed commit:
+  explain that Kaijan would test the old code and the fix needs pushing to
+  this PR. Use existing permission to commit and push only the repair to
+  the intended branch. Ask only for missing permission. Start nothing while
+  waiting. If declined, leave the fix local and stop. After a push, read
+  GitHub again. On failure or a missing repair, explain and stop.
+- **New PR head** containing the fix, however small: explain why it needs
+  **Test this pull request**. [Plan a full test](../plan-tests/SKILL.md)
+  on that head in the same Task and [run the new Plan](../run-test/SKILL.md).
+  Never reuse the old selection. If the person explicitly chose only Retest,
+  ask before expanding scope.
+- **Same commit**, for example after correcting Environment settings:
+  use **Retest** for “test again”. Rerun only failed, blocked and unfinished
+  tests from the selected Execution on its original Plan. Exclude passes
+  and unselected tests. If none qualify, explain why and start nothing.
+  When all planned tests passed, say “Nothing to retest: every test on this
+  commit has passed.” Honor an explicit full test on this commit too.
+
+Check the serving build independently. Report each previously failed test
+by name only from Kaijan’s explicit comparison with the earlier failure.
+Say “Fixed: {test name}.” for a linked pass or “Still failing: {test name}.”
+for a linked failure.
+Leave blocked, unfinished or unlinked checks unconfirmed. Never infer a
+match from similar titles, reused IDs or the overall verdict.
+
+### Non-PR repairs
 
 Identify the requested action before weighing regression risk. **Retest**,
 **Retest all** and **Replan** are explicit choices. Keep **Retest** limited
@@ -126,11 +171,14 @@ model to decide. Ask only for missing context or authority.
   Review the latest changes, refresh affected exploration as needed, generate
   a new Plan and [run its tests](../run-test/SKILL.md).
 
-For either saved choice, [run the selected tests](../run-test/SKILL.md) with
+### Run a saved selection and report results
+
+For a saved choice, [run the selected tests](../run-test/SKILL.md) with
 the original Plan, IDs and expectations. Skip exploration and planning.
 If access, results or the target prevent safe selection, describe the block.
-If the Plan is incompatible, explain why and offer Replan. Never switch
-silently or use checkpoint restart to retest a repair.
+If the Plan is incompatible, explain why and offer a full PR test or, for
+standalone work, Replan. Never switch silently or use checkpoint restart
+to retest a repair.
 
 Link the original and new results with their evidence. Report the action,
 Environment, verified build or revision (or what remains unknown), tests run
