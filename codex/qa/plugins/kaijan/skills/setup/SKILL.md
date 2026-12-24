@@ -29,7 +29,10 @@ for the account, repository, test driver and application. Resolve the repository
 before prompting about a test driver or reporting its offline status. Skip completed
 steps. Show only the next unresolved decision. If everything is ready,
 summarize the saved setup without asking again or rewriting it. For a
-resumed setup, offer the saved environment review below.
+resumed setup, offer the saved environment review below. Close every repository
+setup reply that finishes or stops (including refusal or “Finish later”) with
+[Confirm readiness](#confirm-readiness). On a stop, use only the status already
+obtained. Never continue setup just to fill in the summary.
 
 Reuse any sign-in completed during installation.
 Check `kaijan_connection_status` on the installed Kaijan MCP connection
@@ -226,7 +229,7 @@ after registration. A status check alone never creates an environment.
    organization members can see the username. Passwords are masked and tests
    cannot use the saved password yet. Never request, inspect or fill these
    values in chat, tools, shared Variables or on the test driver.
-   For setup alone, finish here without starting a test.
+   Include this review action in [Confirm readiness](#confirm-readiness).
 
 ### Explicit address changes after setup
 
@@ -290,17 +293,45 @@ confirm the repository and address with the person, then use `select` or
 
 ## Confirm readiness
 
-Check `kaijan_setup_get` again for this repository and the chosen environment.
-Report readiness and any remaining action.
+For repository setup, resume or status, use the latest connection and
+`kaijan_setup_get` results in this Workspace. Refresh after changes with
+the confirmed repository and chosen environment IDs. Never start a test
+for setup alone.
 
-For repository setup alone, finish after checking saved readiness without starting tests. Give the full repository
-name, saved test driver, application (Environment) and address when
-known. Distinguish saved readiness from verified access to the app.
-For a status check, point to **Kaijan → Settings → Repository setup** in the same Workspace.
-When the service’s Insight origin is known, link to
-`/settings?setupRepository=<repositoryId>` there. If sign-in drops the selection,
-choose the same full repository name in Repository setup. Explain which
-saved choices should match. Only claim a match after checking Insight.
+Count the Ready items below, independently of Run readiness. Show
+**Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
+Give each item its state (Ready or Missing) and the sentence below.
+
+- **Sign-in** · Signed in as {login} (verified @katalon.com email).
+  Count a confirmed cloud session. If the account details aren't verified
+  in this session, say “Signed in to Kaijan.” Never infer a login from an ID
+  or local Git settings. If signed out, give the sign-in action instead.
+- **Repository** · Kaijan reads its pull requests to decide what to test.
+  Show the actual owner/repository. Count only a confirmed connected match.
+- **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
+  Count registration if `engines` is nonempty. Use the assigned driver for
+  connection status when linked. Otherwise show the known driver or report
+  Offline if all registered drivers are offline. Include its name when known.
+  A registered offline driver counts as **Ready · Offline**. Give the reconnect
+  action before testing. No registration means Missing, even with the plugin installed.
+- **Environment** · The address of the application to test, the test driver that tests it there, and the test account if the application needs one.
+  Count a linked browser environment in this repository's `environments`
+  whose engineId matches a registered driver. A saved but unlinked environment
+  needs **Edit repositories**. A missing assignment needs a test driver.
+  Another registered driver cannot repair that link. Show the verified saved
+  name and address privately and retain **Review environment** as described above.
+
+Under the items say “Kaijan tests the application that is running at the environment's address. Deploy the pull request's code there before you ask for a test.”
+
+If a read failed or setup stopped early, mark unchecked items unconfirmed. Never say
+they're absent. Count only verified items. Explain the next unresolved action
+using engineAction or environmentAction when applicable. Saved setup doesn't prove
+the driver is Online, the address works or the application accepts sign-in.
+
+Link **Get started** on the verified Insight origin at
+`/onboarding?repository=<URL-encoded full owner/repository>`, or use
+`/onboarding` without a known repository. If the origin is unknown, point
+to **Settings → Get started**. After sign-in, check the same full name.
 
 If a setup tool is unavailable, name it and check the connected service
 and organization. Use **Settings → Test drivers** to check registration or
