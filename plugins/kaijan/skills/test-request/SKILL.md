@@ -149,7 +149,8 @@ Unrelated edits alone do not block testing. Keep the
   [PR Retest check](../run-test/SKILL.md#before-a-pr-retest) once.
 
 Check the serving build independently. Report each previously failed test
-by name only from Kaijan’s explicit comparison with the earlier failure.
+by name only from the new Execution’s `prQuality.comparisons` in
+[`kaijan_execution_get`](../review-report/SKILL.md#compare-previous-failures).
 Say “Fixed: {test name}.” for a linked pass or “Still failing: {test name}.”
 for a linked failure.
 Leave blocked, unfinished or unlinked checks unconfirmed. Never infer a
