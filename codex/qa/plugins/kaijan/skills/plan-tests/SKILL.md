@@ -34,17 +34,22 @@ the current setup or issue a new request ID for a retry.
 
 For an explicit full PR test, verify the connection and match the base
 repository and PR number on GitHub. Use `kaijan_setup_get` to find the
-connected repository ID and read its setup. Use only the signed-in
+connected repository ID and read its setup. If the repository is missing,
+follow [Setup](../setup/SKILL.md) and pause. Use only the signed-in
 requester’s `environments` for that repository. Never change saved settings
 or start a driver to make the request pass.
 
-- If none are linked, relay the setup action and stop.
 - With no explicit choice, use the sole linked environment by default.
+  If none are linked, continue to submission without `environmentId` so
+  Core can record why the test could not start.
+- If the person specified an environment but none are linked, explain
+  that the choice is unavailable and pause without submitting.
 - Match an explicit E number to exactly one `environmentNumber` in this
   list, even when only one environment is linked. Accept a name only if
   it identifies one entry. Use the matched entry’s `environmentId` for
   an explicit choice. Never substitute the default for an invalid choice.
-- If several remain possible or the choice is invalid, ask which to use.
+- With linked environments, if several remain possible or the choice is
+  invalid, ask which to use.
   List each linked environment by its saved E number and safe display
   name as `E{environmentNumber} — {name}`. Never number by position.
   Omit a missing number or unsafe name. Keep URLs, secrets and internal
@@ -53,8 +58,8 @@ or start a driver to make the request pass.
   requester and repository before resolving the reply. If the selected
   link changed or disappeared, ask again using the current choices.
 
-Before submitting a new full PR test from chat, check the selected
-environment once, whether the result will be private or posted to GitHub.
+Before submitting a new full PR test from chat, check the checkout and
+any selected environment once for both private results and GitHub comments.
 Keep this comparison read-only. Do not check out, pull, build or deploy
 anything. Skip both checks for requests initiated by GitHub comments.
 
@@ -78,8 +83,10 @@ or send file paths, contents or raw status output.
 Only on `dirty`, say once before any mismatch question or submission,
 “Kaijan uses the PR commit on GitHub. The PR diff excludes your uncommitted
 local changes.” This notice requires no reply. If status is unavailable,
-skip the notice. Either way, compare commits independently. Never infer
-which build is running from the checkout.
+skip the notice. With a selected environment, compare commits independently.
+Never infer which build is running from the checkout.
+
+Without a linked environment, skip steps 1–3 and continue to submission.
 
 1. Read `environment.target.initialURL` with `kaijan_environment_get` for
    the selected ID. Only compare for an address local to this Mac (such as
@@ -105,9 +112,8 @@ which build is running from the checkout.
 
 When Start supports PR comments, tell the person Kaijan will post one
 comment and set `testPullRequest` to `github`. Use `private` if they decline
-or posting is unavailable. Submit the request even when the driver is
-offline or no application is linked. Never set this field for setup or
-planning alone.
+or posting is unavailable. Submit even if the assigned driver is offline.
+Never set this field for setup or planning alone.
 
 For other new repository Runs, including planning alone, follow
 [Setup](../setup/SKILL.md) until the repository is ready. If setup is
