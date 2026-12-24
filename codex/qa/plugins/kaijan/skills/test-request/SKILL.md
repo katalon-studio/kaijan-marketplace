@@ -123,7 +123,7 @@ a remote Environment. A clean checkout can have unpushed commits and a
 different head can contain someone else’s change. If the revision or
 publication is uncertain, explain what is missing and pause before testing.
 Unrelated edits alone do not block testing. Keep the
-[ordinary local-change notice](../plan-tests/SKILL.md#prepare-a-new-run).
+[ordinary local-change notice](../plan-tests/SKILL.md#check-the-pr-checkout).
 
 - **Repair still local**, including uncommitted edits or an unpushed commit:
   explain that Kaijan would test the old code and the fix needs pushing to
@@ -145,6 +145,8 @@ Unrelated edits alone do not block testing. Keep the
   with explicit `testIds` instead of requesting a Plan-wide Retest.
   When all planned tests passed, say “Nothing to retest: every test on this
   commit has passed.” Honor an explicit full test on this commit too.
+  Before sending either form of Retest, follow the
+  [PR Retest check](../run-test/SKILL.md#before-a-pr-retest) once.
 
 Check the serving build independently. Report each previously failed test
 by name only from Kaijan’s explicit comparison with the earlier failure.

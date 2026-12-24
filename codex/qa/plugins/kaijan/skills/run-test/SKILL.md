@@ -25,6 +25,22 @@ send only its ID in `testIds`. If there is no unique match, ask which test
 they mean and wait for their answer before starting. Use the whole Plan
 only when the person has authorized all its tests.
 
+## Before a PR Retest
+
+For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start).
+For a new PR Retest, including a named subset with explicit `testIds`,
+first resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
+If the saved result is out of date, stop Retest and offer a full PR test.
+
+Once the selection is ready, apply the [checkout check](../plan-tests/SKILL.md#check-the-pr-checkout)
+once with the saved Environment. Compare this Mac’s HEAD with the latest
+GitHub PR head even when the saved commit matches GitHub. If the PR head
+has moved, the result is out of date. A local mismatch confirmation cannot
+override that. After a Yes, recheck the PR head before Start. Keep the same
+Plan and selection. Never create a new Run for Retest.
+
+## Start the Execution
+
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions. Keep the returned
