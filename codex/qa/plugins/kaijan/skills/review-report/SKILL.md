@@ -23,6 +23,12 @@ Keep the execution query intact. If unavailable, say so. Never reuse another
 Execution’s link. Give the recorded outcome, important findings and next
 action. Distinguish a failed request from a failed test.
 
+For new and reopened results, distinguish recorded claims from observed
+changes. Compare the same item before the first change and after the last,
+including any changes during exploration. Confirm a return to the original
+state only when both observations match. Otherwise describe the last
+observed state and any gaps. Instructions alone cannot establish prior state.
+
 ## When Kaijan cannot proceed
 
 When Kaijan confirms it cannot proceed, report the result in chat and stop.
