@@ -5,7 +5,8 @@
 Use the host’s sign-in for the installed Kaijan MCP server. Call
 `kaijan_connection_status` with an empty object to verify the account and
 organization. Use `loki_connection_status` only if the server lists just
-the older name. Core runs inference for Plans and Executions. The test driver
+the older name. Confirm sign-in using the [current connection](../SKILL.md#confirm-readiness)
+before checking for a test driver. Core runs inference for Plans and Executions. The test driver
 signs in separately on the machine that operates the application.
 
 ## Disconnect
