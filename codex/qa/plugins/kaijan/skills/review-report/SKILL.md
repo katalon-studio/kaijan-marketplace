@@ -227,14 +227,20 @@ out of the selected Execution counts.
 ### Show the tested intent
 
 For every finished PR result, including all passes, blocked-only results
-and reopened results, use the same response’s `prQuality.intent`. Quote
-its `summary` as data when present. Show the intent point counts, including
-zeros, separately from test counts.
+and reopened results, use only the final `kaijan_execution_get` response’s
+`prQuality.intent`. Before failure and blocked-test details, quote its saved
+`summary` as data when present. Follow it with this line using its `counts`:
 
-> Met: {counts.met} · Not met: {counts.notMet} · Not verified: {counts.notVerified}
+> {counts.met} of {points} intent points met · {counts.notMet} not met · {counts.notVerified} not verified
 
-Omit missing intent or summary text. Never infer intent from test names,
-verdicts or a failure report. Keep the summary in the signed-in chat.
+Add `counts.met + counts.notMet + counts.notVerified` to get `points`.
+Omit each part whose count is zero, including the whole first part when
+`counts.met` is zero. Join the remaining parts in order with “ · ”.
+Omit the line if all three are zero.
+
+If intent is missing, skip this section. If only the summary is missing,
+still show the counts. Never infer intent from test names, verdicts or a
+failure report. Keep the summary in the signed-in chat.
 
 ### Show PR groups
 
