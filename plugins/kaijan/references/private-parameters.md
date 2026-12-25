@@ -1,6 +1,11 @@
 # Private login parameters
 
-## Save an app login to Test Environment Config
+For a saved Environment’s variables or test account, use
+[Insight → Settings → Environments](../skills/configurations/SKILL.md#edit-a-saved-environment).
+The commands below manage a separate local Configuration, even when it uses
+the same Environment ID.
+
+## Save a local browser login
 
 On the execution machine, use the Environment ID returned by Core and its
 saved browser URL. Use the same Engine version and profile as the organization
