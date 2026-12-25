@@ -2,7 +2,8 @@
 
 ## Managed sign-in
 
-Use the host’s sign-in for the installed Kaijan MCP server. Call
+Follow the [Setup connection check](../SKILL.md) first. If the host reports
+sign-out, stop there for authorization. Otherwise call
 `kaijan_connection_status` with an empty object to verify the account and
 organization. Use `loki_connection_status` only if the server lists just
 the older name. Confirm sign-in using the [current connection](../SKILL.md#confirm-readiness)
