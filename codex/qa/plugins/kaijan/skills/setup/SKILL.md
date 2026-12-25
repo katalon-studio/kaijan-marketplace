@@ -137,22 +137,23 @@ from engineAction and stop. Never move a local address to a different Mac.
 
 ## Connect a test driver
 
-Use `kaijan_engine_list` to verify the registration for this Mac. Keep the
-exact engineId from the approved registration or a verified existing local
-installation. For a standard installation run `kaijan-engine status` with the
-same service profile on this Mac. Match its current driver and organization
-to a unique Online entry in this connection and verify the same ID again
-before saving. Do not read local credentials or private installation files.
-A display name, a single online driver or list position alone
-cannot identify this Mac. Do not pick another driver for a local application.
-If you cannot match this Mac, leave automatic setup pending. For an explicit
-manual change, show names and connection status and ask which Mac to use.
+Read `kaijan_engine_list` for the signed-in Workspace. A driver on another
+Mac cannot run a local application here. Check this Mac even when other
+drivers are Online. A failed list is not an empty list.
 
-If no test driver is available, offer to connect one here or resume later.
-If a test driver belongs to another Workspace, explain that it is unavailable
-for this setup and leave it alone. Ask before installing or starting a
-test driver unless already requested. Saved Plans, Executions and screenshots
-remain available offline.
+- If this Mac has no installation for the connected service, offer to
+  install and start a test driver here or resume later. No existing
+  registration is required to begin installation.
+- If installed, check its status as described below. Offer to start a
+  stopped driver. Continue a pending approval in its original Terminal.
+  Reuse an active driver without asking to install or start it again.
+- If a driver belongs to another Workspace or its identity is
+  uncertain, leave it alone and explain what remains unverified. Never
+  substitute another driver for a local application. For an explicit
+  manual change, show names and connection status and ask which Mac to use.
+
+Ask before installing or starting unless already requested. Saved Plans,
+Executions and screenshots remain available offline.
 
 ### Install or resume on this Mac
 
@@ -168,11 +169,15 @@ use Computer Use, browser inspection, UI scripting or simulated keystrokes.
 Leave browser approval to the person. If local execution is unavailable,
 give the verified instructions for the selected Mac and wait for confirmation.
 
-After consent, check the connected service’s profile on the selected Mac.
-For a managed installation use the matching `KAIJAN_PROFILE` (QA `qa`,
+After consent, recheck the connected service’s profile on the selected Mac.
+Do not read local credentials or private installation files. For a managed
+installation use the matching `KAIJAN_PROFILE` (QA `qa`,
 staging `staging`, production `production`) with
 `"$HOME/.local/bin/kaijan-engine" --help` to verify the profile and service
-URL, then run `kaijan-engine status` separately with the same profile.
+URL, then run `"$HOME/.local/bin/kaijan-engine" status` separately with
+the same profile. Use the status message to distinguish a stopped driver
+from startup or pending approval. A nonzero exit alone cannot tell them apart.
+
 If the installed driver matches, skip installer discovery
 and download. Reuse it or, when confirmed stopped with no pending approval,
 go directly to the Terminal launch below. If the profile or URL is
@@ -195,7 +200,8 @@ redirects. Require HTTP 200 before running the file with `/bin/bash`.
 Pass the installer arguments as separate literal arguments. Stop on any
 verification failure. Never retry with a different profile or omit a flag.
 
-Launch in a new visible Terminal on the selected Mac using macOS
+Run the installer itself or the existing stopped driver in a new visible
+Terminal on the selected Mac using macOS
 `/usr/bin/open -a Terminal` on a private executable `.command` file
 in a fresh `mktemp -d` directory. Use mode 700, remove the temporary
 file after launch from inside the script and keep the driver in the
@@ -211,8 +217,14 @@ of both process and pending approval. An inconclusive status is not absence.
 Never repeat an approval or installation to resolve uncertainty.
 
 Have the person approve registration for the current Workspace in the
-browser if required. Recheck `kaijan_engine_list` for the intended test driver
-in that Workspace. Report Online only on a verified match. If the match
+browser if required. After approval or on resume, recheck the current
+member and Workspace with `kaijan_connection_status` before continuing.
+Run status again and match its
+current driver and organization to a unique Online entry in
+`kaijan_engine_list` in that Workspace. A name, list position or single
+Online entry alone cannot identify this Mac. Keep the matched engineId,
+check it against any ID from the approved registration and verify the same
+ID before saving. Report Online only on a verified match. If the match
 is uncertain or offline, explain what is pending. Use the returned name
 and, when available, point to Settings for renaming. The chat can end
 while Terminal stays open. Keep the window open to receive work.
