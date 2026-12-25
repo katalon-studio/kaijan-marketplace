@@ -53,7 +53,11 @@ for the person's current limits and directions. Keep the returned
 For a full PR test on a new commit, run the new Plan as an ordinary full
 selection without `followUp`. For saved repair follow-ups, omit `testIds`.
 Send `followUp` with the original `executionId` and `action`.
-For `retest` or `retest_all`, pass the original `planId`. For `replan`,
+For `retest` or `retest_all`, pass the original `planId`. For PR `retest`,
+Kaijan resolves the current set. Use the returned Plan and Execution IDs
+for progress and evidence. If they refer to a replacement Plan, identify
+it and keep the older result separate. For an explicitly named historical
+selection, send its Plan and `testIds` without `followUp`. For `replan`,
 pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
 If the tool supports `followUp.expectedTargetCommit`, supply the full
 application commit intended for this attempt when known. Only set
