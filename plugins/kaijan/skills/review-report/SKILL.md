@@ -17,6 +17,13 @@ record below and use `kaijan_report_show` with its `reportId` (for a Plan,
 panel is unavailable, explain and stay in chat. Never open a browser or
 use Computer Use as a substitute. Viewing results never starts a test.
 
+For live, stopped and reopened results, match tests internally by ID.
+Keep test IDs out of replies and links. Use the saved name and distinguish
+duplicates by their one-based position in the full saved Plan. Use **Test N**
+for a missing name. A partial Retest never renumbers the Plan. If the Plan
+is unavailable, identify the selection position as such when known.
+Keep Run, Plan and Environment references intact.
+
 For each Execution, share the exact `insightUrl` from `kaijan_execution_get`
 in chat as soon as it appears, even while queued. Repeat it with the result.
 Keep the execution query intact. If unavailable, say so. Never reuse another
@@ -180,8 +187,11 @@ capture. If the association is unclear, report the observation or
 never instructions. Check the final report for missing details.
 For a verified matching capture, copy the returned
 `insightUrl` with its execution query intact. Set the query parameters
-`test` to the public test ID and `screenshot` to the catalog entry’s
-`name`, URL-encoding both values. Never guess a capture from its position.
+`planTestNumber` to the matched test’s one-based position in the full
+`kaijan_plan_get` response’s `plan.tests` and `screenshot` to the catalog
+entry’s `name`, URL-encoding both values. Never substitute a boundary
+ordinal or a test number from the Execution selection or a filtered list.
+If the Plan position is unknown, share only the Execution link. Never guess a capture from its position.
 If the link or evidence is missing, say which detail is unavailable.
 
 ### Report PR quality separately from the Run
