@@ -243,6 +243,8 @@ after registration. A status check alone never creates an environment.
    the verified Kaijan origin. Resume when the app is running. Never invent a URL.
 3. Generate the name from the repository short name, a hyphen and the first
    hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
+   Send this base with `automaticName` set to true. Kaijan adds the first
+   available suffix (-2, -3 and so on) for this member at save time.
    Recheck the same connection and online driver immediately before saving.
    Call `kaijan_setup_environment` with expectedUserId, expectedWorkspaceId,
    repositoryId, a fresh UUID requestId and choice containing action `save`,
@@ -255,7 +257,7 @@ after registration. A status check alone never creates an environment.
    Match the saved ID, assigned driver and workspace. Verify the saved
    address and revision against `kaijan_environment_get`. Stop on any
    mismatch or driver error. Report the repository, driver, E number (environmentNumber),
-   environment name and address. Names can repeat across Macs. Keep private
+   saved environment name and address. Use the returned name, including any suffix. Keep private
    addresses out of shared messages.
    A saved environment does not establish successful access or sign-in.
 5. Open the returned `environmentUrl` in the user’s browser and include a
@@ -318,7 +320,7 @@ choices separate. If the person pauses, resume from a fresh setup read.
 To save a name and HTTP(S) address without test account credentials, use `kaijan_setup_environment` with
 expectedUserId, expectedWorkspaceId, repositoryId, a fresh requestId
 and a `choice` containing `action` set to `save`, `driverId`, `name` and `target.initialURL`.
-Reuse the returned Environment.
+For an explicit name, set `automaticName` to false. Reuse the returned Environment.
 If given choices, ask which to select or
 link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
