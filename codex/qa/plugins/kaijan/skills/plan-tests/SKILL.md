@@ -162,10 +162,20 @@ Without a linked environment, skip steps 1–3 and continue to submission.
    “This Mac is on commit {local sha}. Pull request #{number} is at {short sha}. Test anyway?”
 
    Wait for the answer. On No, send nothing, say “No test was requested.”
-   and stop. On Yes, keep the same selection. For a full test, recheck
-   the GitHub head. If it moved, discard the answer and refresh the
-   comparison below. If unchanged or unavailable, submit once with the
-   original `comparedHead` so Core checks it at admission.
+   and stop. On Yes, keep the same selection. Before the first
+   submission for a full test or Retest, recheck both commits after
+   every Yes. Repeat step 1 in the same checkout and compare the full
+   local HEAD and GitHub head with the pair shown.
+
+   - If the GitHub head moved, discard the answer. For Retest, stop
+     and offer a full PR test. For a full test, refresh as below.
+   - If only local HEAD moved and both reads succeeded, discard the
+     answer and repeat steps 2–3 with the fresh reads.
+     A match proceeds directly. Ask again only for a new confirmed
+     local mismatch.
+   - For the same pair or an unavailable read with no known PR change,
+     submit once without asking again. For a full test keep the original
+     `comparedHead` so Core can check it at admission.
 
 For Retest, return to [Start](../run-test/SKILL.md#start-the-execution)
 with the saved Plan. For a full test, continue below. Recover a lost
@@ -192,7 +202,7 @@ Never replace it with a later lookup or drop it to bypass an error.
 Use `sourceRevisions` only for supplied standalone revisions.
 
 If Core reports `pr_head_changed` (“The pull request commit changed”)
-or the head changed after Yes, no Run started. Refresh the selection
+or the GitHub head changed after Yes, no Run started. Refresh the selection
 and [compare again](#check-the-pr-checkout) from both sources. If either
 commit or the original local target cannot be verified, stop and explain.
 Ask again only for a new local mismatch. A match proceeds directly.
