@@ -42,7 +42,12 @@ the requested work below.
 
 For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
 before starting a Run or Execution. A full PR test starts a new Run.
-Retest uses the saved Plan.
+PR Retest uses the current test set, even from an older conversation.
+
+For a new request to test a code change, [find its GitHub pull request](../plan-tests/SKILL.md#find-the-pull-request)
+before starting a Run, even if the person omitted the PR number. Never
+fall back to standalone planning when the PR is missing or uncertain.
+Keep explicit standalone requests and plan-only work on their own paths.
 
 A new testing objective starts a Run within a Kaijan Task. Its phases are
 **Explore**, **Plan**, and **Test**. Continue the same Task for the same PR
@@ -118,7 +123,7 @@ a remote Environment. A clean checkout can have unpushed commits and a
 different head can contain someone else’s change. If the revision or
 publication is uncertain, explain what is missing and pause before testing.
 Unrelated edits alone do not block testing. Keep the
-[ordinary local-change notice](../plan-tests/SKILL.md#prepare-a-new-run).
+[ordinary local-change notice](../plan-tests/SKILL.md#check-the-pr-checkout).
 
 - **Repair still local**, including uncommitted edits or an unpushed commit:
   explain that Kaijan would test the old code and the fix needs pushing to
@@ -132,14 +137,22 @@ Unrelated edits alone do not block testing. Keep the
   Never reuse the old selection. If the person explicitly chose only Retest,
   ask before expanding scope.
 - **Same commit**, for example after correcting Environment settings:
-  use **Retest** for “test again”. Rerun only failed, blocked and unfinished
-  tests from the selected Execution on its original Plan. Exclude passes
-  and unselected tests. If none qualify, explain why and start nothing.
-  When all planned tests passed, say “Nothing to retest: every test on this
+  use **Retest** for “test again”. Send the saved reference even if this
+  chat shows only passes. Kaijan uses your latest full test set for this
+  PR commit and Environment. Include every Failed, Blocked or Not run
+  test in that set, even those omitted from the latest Execution.
+  Each test keeps its latest result until selected again. A selection that
+  ended without a result counts as Not run. Skip passes. If the person
+  names a subset, run only those [selected tests](../run-test/SKILL.md)
+  with explicit `testIds` instead of requesting a Plan-wide Retest.
+  When Kaijan reports no tests to retest, say “Nothing to retest: every test on this
   commit has passed.” Honor an explicit full test on this commit too.
+  Before sending either form of Retest, follow the
+  [PR Retest check](../run-test/SKILL.md#before-a-pr-retest) once.
 
 Check the serving build independently. Report each previously failed test
-by name only from Kaijan’s explicit comparison with the earlier failure.
+by name only from the new Execution’s `prQuality.comparisons` in
+[`kaijan_execution_get`](../review-report/SKILL.md#compare-previous-failures).
 Say “Fixed: {test name}.” for a linked pass or “Still failing: {test name}.”
 for a linked failure.
 Leave blocked, unfinished or unlinked checks unconfirmed. Never infer a

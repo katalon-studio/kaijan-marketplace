@@ -25,6 +25,27 @@ send only its ID in `testIds`. If there is no unique match, ask which test
 they mean and wait for their answer before starting. Use the whole Plan
 only when the person has authorized all its tests.
 
+## Before a PR Retest
+
+For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start).
+For a new PR Retest, including a named subset with explicit `testIds`,
+first resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
+If the saved result is out of date, stop Retest and offer a full PR test.
+
+Once the selection is ready, apply the [checkout check](../plan-tests/SKILL.md#check-the-pr-checkout)
+with the saved Environment. Compare this Mac’s HEAD with the latest
+GitHub PR head even when the saved commit matches GitHub. If the PR head
+has moved, the result is out of date. A local mismatch confirmation cannot
+override that. After every Yes, repeat the shared comparison of local
+HEAD and the PR head before Start. A changed PR still stops Retest.
+Keep the same Plan and selection. Never create a new Run for Retest.
+
+The saved Plan supplies the PR source. A Yes authorizes one Start.
+The checkout comparison alone supplies neither the intended application
+commit nor an observation of the running build.
+
+## Start the Execution
+
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions. Keep the returned
@@ -33,7 +54,11 @@ for the person's current limits and directions. Keep the returned
 For a full PR test on a new commit, run the new Plan as an ordinary full
 selection without `followUp`. For saved repair follow-ups, omit `testIds`.
 Send `followUp` with the original `executionId` and `action`.
-For `retest` or `retest_all`, pass the original `planId`. For `replan`,
+For `retest` or `retest_all`, pass the original `planId`. For PR `retest`,
+Kaijan resolves the current set. Use the returned Plan and Execution IDs
+for progress and evidence. If they refer to a replacement Plan, identify
+it and keep the older result separate. For an explicitly named historical
+selection, send its Plan and `testIds` without `followUp`. For `replan`,
 pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
 If the tool supports `followUp.expectedTargetCommit`, supply the full
 application commit intended for this attempt when known. Only set

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing.
+description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
 ---
 
 # Set up Kaijan
@@ -29,20 +29,51 @@ for the account, repository, test driver and application. Resolve the repository
 before prompting about a test driver or reporting its offline status. Skip completed
 steps. Show only the next unresolved decision. If everything is ready,
 summarize the saved setup without asking again or rewriting it. For a
-resumed setup, offer the saved environment review below.
+resumed setup, offer the saved environment review below. Close every repository
+setup reply that finishes or stops (including refusal or “Finish later”) with
+[Confirm readiness](#confirm-readiness). On a stop, use only the status already
+obtained. Never continue setup just to fill in the summary.
 
-Reuse any sign-in completed during installation.
-Check `kaijan_connection_status` on the installed Kaijan MCP connection
-for the service, member and organization. If the server lists only
-`loki_connection_status`, use that name instead. Do not retry an access
-or service error under another name. Use the host’s OAuth sign-in only if
-needed. If authorization expired or refresh failed, guide the person to
-sign back in to that same connection. Keep QA on QA. Local capabilities
-cannot confirm cloud setup. If neither status tool is available,
-check the host’s registered connections. An enabled server alone does not
-prove sign-in. Give the sign-in action for that server, then ask the person
-to reopen the original prompt in a fresh chat. Do not diagnose an expired
-grant from missing tools alone. Recheck the account and Workspace on resume.
+Reuse any sign-in completed during installation. Before searching for or
+calling tools, check the installed Kaijan server’s authentication state in
+this host and profile. Get the server name from the installed plugin’s
+`.mcp.json` server keys rather than guessing from its display name.
+If the guide or manifest disappears, or its server has no matching row,
+refresh the host’s installed plugin list for the same profile and marketplace.
+Reopen Setup and `.mcp.json` from the active version and recheck the server
+list. Never infer the active server from a repository copy or an old path.
+If the active version cannot be verified or the files keep changing, stop
+with sign-in unconfirmed and ask the person to retry in a fresh chat.
+
+Use the host’s read-only MCP server list (for example,
+`<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
+Ignore results from a different or uncertain profile.
+Never print other connections, environment values or credentials.
+
+- If that enabled server explicitly says “Not logged in” (`not_logged_in`),
+  stop before tool discovery. Give the sign-in action for that server.
+  Show the command without running it
+  (where supported, `<host-cli> mcp login <server-name>` with the actual
+  executable and registered name filled in). Ask the person to approve access
+  and repeat the original prompt in a fresh chat. Keep QA on QA.
+- Suggest enabling or installing only when the current host explicitly
+  reports the intended plugin disabled or uninstalled. A missing server
+  row alone is inconclusive.
+- Otherwise, including when the list is unavailable, timed out or inconclusive,
+  check `kaijan_connection_status` with an empty object for the service,
+  member and organization. Use `loki_connection_status` only if the server
+  lists just the older name. An enabled server or OAuth label alone cannot
+  confirm sign-in. Local capabilities cannot confirm cloud setup.
+
+If authorization expired or refresh failed, give the same sign-in action.
+Do not retry an access or service error under another name. If discovery
+or the status check times out, stop without retrying. Say the connection
+check timed out and sign-in is unknown. Ask the person to retry in a fresh
+chat. Missing tools alone prove neither sign-out nor a missing connection.
+
+As soon as sign-in is confirmed, even without a test driver, give the
+[Sign-in confirmation](#confirm-readiness). After an account or Workspace
+change, check the connection again and discard the previous identity.
 
 If the connection is still unverified, stop at sign-in. A working plugin
 does not establish that a test driver is online.
@@ -53,57 +84,76 @@ checking readiness, changing setup or starting another Run.
 
 ## Check a connected repository
 
-For new repository work and resumed setup, call `kaijan_setup_get` without
-arguments. Match the full owner/repository from the name or GitHub URL
-against `fullName` in this Workspace. Never match by short name alone.
-If no repository was named for repository setup, suggest the current
-checkout’s full GitHub name when available and let the person confirm or
-choose another. Label options with full names and verified context such as
-“Current checkout” or “Connected”. If ambiguous, ask which connection to use.
+After sign-in and on resume, call `kaijan_setup_get` without arguments.
+Use the requested full GitHub owner/repository or URL. Otherwise resolve
+the current checkout’s GitHub fetch remote with `git remote get-url origin`.
+Extract owner/repository from HTTPS or SSH, dropping a trailing `.git`.
+Never display raw remote URLs or credentials. If the target is unclear
+(missing remote, conflicting fork and upstream, or short name), ask for
+the full name or GitHub URL. Keep the original target on resume.
 
-If the full name is missing, check the GitHub owner before suggesting access.
-Use the Workspace’s verified GitHub owner or compare read-only GitHub owner
-IDs and types for the requested repository and a connected one. Never infer
-ownership from the Workspace name or its internal ID.
+Match both parts of `fullName` case-insensitively in the current list.
+For a unique match, skip connection and use its current `repositoryId`
+below. Ask about ambiguous matches. A failed read is not an empty list.
 
-- **Same owner.** Explain that the repository isn’t selected. Offer to guide
-  a maintainer through **Settings → Repositories**. Search, refresh the list
-  if needed and check the current GitHub installation’s access only if it’s
-  still missing. Select the repository and choose **Save selection**. Other
-  members can ask a maintainer. Recheck the list with `kaijan_setup_get`.
-- **Different owner.** Explain that this Workspace cannot add the requested
-  repository. Skip access and installation instructions. Suggest a relevant
-  connected repository by full name and wait for confirmation, or finish later.
-- **Owner unknown.** Ask for the full GitHub URL if it would help, or offer
-  to check **Settings → Repositories** together. Leave setup pending if unsure.
+### Connect a missing repository
 
-Continue only with a confirmed match in the current list. Keep its
-`repositoryId` across steps.
+Use the verified `origin` from this connection’s status and the path
+`/repositories` for the absolute Insight link. Never substitute another
+instance. If the origin is unavailable, point to **Settings → Repositories**
+in this instance. A checkout or saved selection does not prove GitHub access.
+Use current authorized GitHub metadata when available. Compare owner IDs
+and types with the Workspace’s verified GitHub owner or a connected
+repository. Never infer ownership from Workspace names or internal IDs.
 
-Call `kaijan_setup_get` with the repository ID. Use the requested linked
-environment, or the only one returned. If several match, ask which one
-and check again with its environmentId. Never choose the first.
-Use only its assigned test driver. If it is offline, report the next action
+- **Different owner.** Explain the mismatch. Offer a connected alternative
+  by full name for confirmation or finish later. Skip connection instructions.
+- **Access denied.** Explain that the signed-in member needs GitHub read
+  access. Leave setup pending. Never change permissions or installations.
+- **Same owner and readable.** Say “This repository is not connected to Kaijan yet. Connect it here, then ask me to continue: {link}”
+  Replace {link} with the actual Insight link.
+- **Owner or access unknown**, including an empty first selection. Give the
+  same link to check whether Insight offers the full name to this member.
+  Explain what is unverified. Don’t promise eligibility or diagnose a denial.
+
+Leave selection and confirmation to the member in Insight. Pause before
+driver setup. Keep the target, testing goal and completed approvals.
+On “continue”, recheck the connection, member and Workspace and repeat
+`kaijan_setup_get` without arguments. If the target is still missing,
+remain at this step. A click or a different selection cannot confirm it.
+After an account or Workspace change, reassess setup in the new context
+without carrying over approvals.
+
+### Read the connected repository
+
+Call `kaijan_setup_get` with the matched `repositoryId`. Resume at the first
+missing step without repeating completed approvals. For automatic setup, verify this
+Mac’s driver below before choosing from `environments`. Even the only
+linked environment can belong to another Mac. If the person requested
+a specific environment, check that exact environmentId instead.
+Use only the requested environment’s assigned test driver. If it is offline,
+report the next action
 from engineAction and stop. Never move a local address to a different Mac.
 
 ## Connect a test driver
 
-Use `kaijan_engine_list` to verify the registration for this Mac. Keep the
-exact engineId from the approved registration or a verified existing local
-installation. For a standard installation run `kaijan-engine status` with the
-same service profile on this Mac. Match its current driver and organization
-to a unique Online entry in this connection and verify the same ID again
-before saving. Do not read local credentials or private installation files.
-A display name, a single online driver or list position alone
-cannot identify this Mac. Do not pick another driver for a local application.
-If you cannot match this Mac, leave automatic setup pending. For an explicit
-manual change, show names and connection status and ask which Mac to use.
+Read `kaijan_engine_list` for the signed-in Workspace. A driver on another
+Mac cannot run a local application here. Check this Mac even when other
+drivers are Online. A failed list is not an empty list.
 
-If no test driver is available, offer to connect one here or resume later.
-If a test driver belongs to another Workspace, explain that it is unavailable
-for this setup and leave it alone. Ask before installing or starting a
-test driver unless already requested. Saved Plans, Executions and screenshots
-remain available offline.
+- If this Mac has no installation for the connected service, offer to
+  install and start a test driver here or resume later. No existing
+  registration is required to begin installation.
+- If installed, check its status as described below. Offer to start a
+  stopped driver. Continue a pending approval in its original Terminal.
+  Reuse an active driver without asking to install or start it again.
+- If a driver belongs to another Workspace or its identity is
+  uncertain, leave it alone and explain what remains unverified. Never
+  substitute another driver for a local application. For an explicit
+  manual change, show names and connection status and ask which Mac to use.
+
+Ask before installing or starting unless already requested. Saved Plans,
+Executions and screenshots remain available offline.
 
 ### Install or resume on this Mac
 
@@ -119,11 +169,15 @@ use Computer Use, browser inspection, UI scripting or simulated keystrokes.
 Leave browser approval to the person. If local execution is unavailable,
 give the verified instructions for the selected Mac and wait for confirmation.
 
-After consent, check the connected service’s profile on the selected Mac.
-For a managed installation use the matching `KAIJAN_PROFILE` (QA `qa`,
+After consent, recheck the connected service’s profile on the selected Mac.
+Do not read local credentials or private installation files. For a managed
+installation use the matching `KAIJAN_PROFILE` (QA `qa`,
 staging `staging`, production `production`) with
 `"$HOME/.local/bin/kaijan-engine" --help` to verify the profile and service
-URL, then run `kaijan-engine status` separately with the same profile.
+URL, then run `"$HOME/.local/bin/kaijan-engine" status` separately with
+the same profile. Use the status message to distinguish a stopped driver
+from startup or pending approval. A nonzero exit alone cannot tell them apart.
+
 If the installed driver matches, skip installer discovery
 and download. Reuse it or, when confirmed stopped with no pending approval,
 go directly to the Terminal launch below. If the profile or URL is
@@ -146,7 +200,8 @@ redirects. Require HTTP 200 before running the file with `/bin/bash`.
 Pass the installer arguments as separate literal arguments. Stop on any
 verification failure. Never retry with a different profile or omit a flag.
 
-Launch in a new visible Terminal on the selected Mac using macOS
+Run the installer itself or the existing stopped driver in a new visible
+Terminal on the selected Mac using macOS
 `/usr/bin/open -a Terminal` on a private executable `.command` file
 in a fresh `mktemp -d` directory. Use mode 700, remove the temporary
 file after launch from inside the script and keep the driver in the
@@ -162,8 +217,14 @@ of both process and pending approval. An inconclusive status is not absence.
 Never repeat an approval or installation to resolve uncertainty.
 
 Have the person approve registration for the current Workspace in the
-browser if required. Recheck `kaijan_engine_list` for the intended test driver
-in that Workspace. Report Online only on a verified match. If the match
+browser if required. After approval or on resume, recheck the current
+member and Workspace with `kaijan_connection_status` before continuing.
+Run status again and match its
+current driver and organization to a unique Online entry in
+`kaijan_engine_list` in that Workspace. A name, list position or single
+Online entry alone cannot identify this Mac. Keep the matched engineId,
+check it against any ID from the approved registration and verify the same
+ID before saving. Report Online only on a verified match. If the match
 is uncertain or offline, explain what is pending. Use the returned name
 and, when available, point to Settings for renaming. The chat can end
 while Terminal stays open. Keep the window open to receive work.
@@ -182,14 +243,16 @@ after registration. A status check alone never creates an environment.
 1. Recheck `kaijan_connection_status` and `kaijan_setup_get` for this repository.
    Use the connected context’s user.id and workspace.id for the expected IDs.
    On resume, resolve any interrupted save first using
-   the recovery instructions below and `recentEnvironmentSaves`. Reuse a
-   matching linked environment by ID. Confirm its engineId and check its
-   target with `kaijan_environment_get`. For a verified match skip to step 4.
-   Preserve saved work even if offline.
-   Never switch an existing environment to another driver or guess between
-   matches. If a different pair is selected, stop and explain the mismatch.
-2. If no environment is linked, use the supplied running application or
-   identify one browser app from the current repository’s active development
+   the original request ID and recovery instructions below. Recent saves
+   can include other Macs. Never infer the request from recency alone.
+   Stop if a requested or recovered ID, revision, driver or target disagrees
+   with the original setup. Preserve existing links even if offline.
+   Match this Mac’s verified engineId in `environments` and check the target
+   with `kaijan_environment_get`. Stop if the saved target changed or differs
+   from the requested application. If several match, ask which to use by E
+   number. For a confirmed match keep its environmentId and skip to step 4.
+2. If only other Macs have links or there are none, use the supplied
+   running application or identify one browser app from the current repository’s active development
    server or verified preview. Check the checkout and running process on
    this Mac. Check a known app URL with a read-only request without cookies
    or authorization and without following redirects to another origin.
@@ -200,6 +263,8 @@ after registration. A status check alone never creates an environment.
    the verified Kaijan origin. Resume when the app is running. Never invent a URL.
 3. Generate the name from the repository short name, a hyphen and the first
    hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
+   Send this base with `automaticName` set to true. Kaijan adds the first
+   available suffix (-2, -3 and so on) for this member at save time.
    Recheck the same connection and online driver immediately before saving.
    Call `kaijan_setup_environment` with expectedUserId, expectedWorkspaceId,
    repositoryId, a fresh UUID requestId and choice containing action `save`,
@@ -211,8 +276,9 @@ after registration. A status check alone never creates an environment.
 4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
    Match the saved ID, assigned driver and workspace. Verify the saved
    address and revision against `kaijan_environment_get`. Stop on any
-   mismatch or driver error. Report the repository, driver, environment name
-   and address. Keep private addresses out of shared messages.
+   mismatch or driver error. Report the repository, driver, E number (environmentNumber),
+   saved environment name and address. Use the returned name, including any suffix. Keep private
+   addresses out of shared messages.
    A saved environment does not establish successful access or sign-in.
 5. Open the returned `environmentUrl` in the user’s browser and include a
    **Review environment** link to it. Use only the exact /environments link
@@ -226,12 +292,12 @@ after registration. A status check alone never creates an environment.
    organization members can see the username. Passwords are masked and tests
    cannot use the saved password yet. Never request, inspect or fill these
    values in chat, tools, shared Variables or on the test driver.
-   For setup alone, finish here without starting a test.
+   Include this review action in [Confirm readiness](#confirm-readiness).
 
 ### Explicit address changes after setup
 
 Confirm the application address in this conversation unless already
-confirmed. Reuse the matching linked Environment by ID. If several match,
+confirmed. Reuse the linked Environment matching both address and driver by ID. If several match,
 ask which to use. Do not create a copy on resume.
 
 If the address is missing, look for a running preview tied to this
@@ -274,7 +340,7 @@ choices separate. If the person pauses, resume from a fresh setup read.
 To save a name and HTTP(S) address without test account credentials, use `kaijan_setup_environment` with
 expectedUserId, expectedWorkspaceId, repositoryId, a fresh requestId
 and a `choice` containing `action` set to `save`, `driverId`, `name` and `target.initialURL`.
-Reuse the returned Environment.
+For an explicit name, set `automaticName` to false. Reuse the returned Environment.
 If given choices, ask which to select or
 link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
@@ -290,17 +356,47 @@ confirm the repository and address with the person, then use `select` or
 
 ## Confirm readiness
 
-Check `kaijan_setup_get` again for this repository and the chosen environment.
-Report readiness and any remaining action.
+For repository setup, resume or status, use the latest connection and
+`kaijan_setup_get` results in this Workspace. Refresh after changes with
+the confirmed repository and chosen environment IDs. Never start a test
+for setup alone.
 
-For repository setup alone, finish after checking saved readiness without starting tests. Give the full repository
-name, saved test driver, application (Environment) and address when
-known. Distinguish saved readiness from verified access to the app.
-For a status check, point to **Kaijan → Settings → Repository setup** in the same Workspace.
-When the service’s Insight origin is known, link to
-`/settings?setupRepository=<repositoryId>` there. If sign-in drops the selection,
-choose the same full repository name in Repository setup. Explain which
-saved choices should match. Only claim a match after checking Insight.
+Count the Ready items below, independently of Run readiness. Show
+**Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
+Give each item its state (Ready or Missing) and the sentence below.
+
+- **Sign-in** · Count a confirmed cloud session. Say “Signed in to Kaijan as
+  {githubLogin}.” Use only `githubLogin` from the latest successful connection
+  check for this account and Workspace. If absent, say “Signed in to Kaijan.”
+  Never substitute an organization, driver owner, local Git account or earlier
+  login. If signed out, give the sign-in action instead.
+- **Repository** · Kaijan reads its pull requests to decide what to test.
+  Show the actual owner/repository. Count only a confirmed connected match.
+- **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
+  Count registration if `engines` is nonempty. Use the assigned driver for
+  connection status when linked. Otherwise show the known driver or report
+  Offline if all registered drivers are offline. Include its name when known.
+  A registered offline driver counts as **Ready · Offline**. Give the reconnect
+  action before testing. No registration means Missing, even with the plugin installed.
+- **Environment** · The address of the application to test, the test driver that tests it there, and the test account if the application needs one.
+  Count a linked browser environment in this repository's `environments`
+  whose engineId matches the intended registered driver. For automatic setup
+  verify it belongs to this Mac. A saved but unlinked environment
+  needs **Edit repositories**. A missing assignment needs a test driver.
+  Another registered driver cannot repair that link. Show the verified saved
+  name and address privately and retain **Review environment** as described above.
+
+Under the items say “Kaijan tests the application that is running at the environment's address. Deploy the pull request's code there before you ask for a test.”
+
+If a read failed or setup stopped early, mark unchecked items unconfirmed. Never say
+they're absent. Count only verified items. Explain the next unresolved action
+using engineAction or environmentAction when applicable. Saved setup doesn't prove
+the driver is Online, the address works or the application accepts sign-in.
+
+Link **Get started** on the verified Insight origin at
+`/onboarding?repository=<URL-encoded full owner/repository>`, or use
+`/onboarding` without a known repository. If the origin is unknown, point
+to **Settings → Get started**. After sign-in, check the same full name.
 
 If a setup tool is unavailable, name it and check the connected service
 and organization. Use **Settings → Test drivers** to check registration or
