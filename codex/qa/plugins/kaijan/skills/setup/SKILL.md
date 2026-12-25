@@ -146,7 +146,7 @@ drivers are Online. A failed list is not an empty list.
   registration is required to begin installation.
 - If installed, check its status as described below. Offer to start a
   stopped driver. Continue a pending approval in its original Terminal.
-  Reuse an active driver without asking to install or start it again.
+  Reuse a verified active driver without asking to install or start it again.
 - If a driver belongs to another Workspace or its identity is
   uncertain, leave it alone and explain what remains unverified. Never
   substitute another driver for a local application. For an explicit
@@ -232,13 +232,43 @@ Never repeat an approval or installation to resolve uncertainty.
 Have the person approve registration for the current Workspace in the
 browser if required. After approval or on resume, recheck the current
 member and Workspace with `kaijan_connection_status` before continuing.
-Run status again and match its
-current driver and organization to a unique Online entry in
-`kaijan_engine_list` in that Workspace. A name, list position or single
-Online entry alone cannot identify this Mac. Keep the matched engineId,
-check it against any ID from the approved registration and verify the same
-ID before saving. Report Online only on a verified match. If the match
-is uncertain or offline, explain what is pending. Use the returned name
+Run status again. Before identifying a target as local to this Mac, verify
+the running registration privately. Repeat this check immediately before
+saving or linking a target based on that identification.
+
+1. Refresh `kaijan_connection_status`. With the same profile and service, run
+   `"$HOME/.local/bin/kaijan-engine" status --registration` if listed in
+   `--help`. Keep the JSON and internal IDs out of replies. Require success
+   and match `origin`, `userId` and `workspaceId` exactly to the latest
+   connection’s `origin`, `context.user.id` and `context.workspace.id`.
+2. Match its `engineId` to a unique Online entry in a fresh
+   `kaijan_engine_list` for that member and Workspace. A name, list position
+   or single Online entry alone cannot identify this Mac. Keep the matched engineId
+   and check it against any ID from approval. Recheck the same connection
+   and registration ID before saving. If either changes, discard the local
+   selection and refresh setup. Never replay a pending write in a new context.
+
+On a mismatch, stop automatic local selection and saving.
+If the Workspace differs, explain that the plugin and test driver connect
+separately. This Mac needs separate browser approval for the current
+Workspace. Leave both connections intact. Only on an explicit request
+outside setup, use `kaijan-engine workspace switch` with the same profile
+and let the person choose and approve the destination in the browser.
+Never infer it from a shared name. For a different account or service,
+ask the person to check the sign-in and profile on this Mac.
+For missing, stale or offline results, leave this Mac unverified. Check
+ordinary status and finish any pending approval. Never fall back to labels
+or another Mac.
+
+If the command, running driver or service lacks this check, keep the
+existing driver and sign-in. Only automatic identification of this Mac
+is unavailable. The person can still name a saved Environment or choose
+a driver in **Settings → Environments**. Use that explicit selection
+with its assigned driver without claiming it runs on this Mac. For
+automatic setup, check for a compatible update on the same service.
+Restart an older driver only when idle and with consent.
+
+Report this Mac Online only on a verified match. Use the returned name
 and point to **Settings → Environments → Test drivers** for renaming.
 The chat can end while Terminal stays open. Keep the window open to receive work.
 Press Control-C there to stop the test driver. Closing it may stop it too.
@@ -278,7 +308,7 @@ after registration. A status check alone never creates an environment.
    hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
    Send this base with `automaticName` set to true. Kaijan adds the first
    available suffix (-2, -3 and so on) for this member at save time.
-   Recheck the same connection and online driver immediately before saving.
+   Repeat the [registration check](#connect-a-test-driver) immediately before saving.
    Call `kaijan_setup_environment` with expectedUserId, expectedWorkspaceId,
    repositoryId, a fresh UUID requestId and choice containing action `save`,
    driverId (the verified engineId), name and target.initialURL. This links
@@ -390,8 +420,9 @@ Give each item its state (Ready or Missing) and the sentence below.
 - **Repository** · Kaijan reads its pull requests to decide what to test.
   Show the actual owner/repository. Count only a confirmed connected match.
 - **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
-  Count registration if `engines` is nonempty. Use the assigned driver for
-  connection status when linked. Otherwise show the known driver or report
+  Count registration if `engines` is nonempty. If this Mac is unverified,
+  distinguish other registered drivers from this Mac in the summary.
+  Use the assigned driver for connection status when linked. Otherwise show the known driver or report
   Offline if all registered drivers are offline. Include its name when known.
   A registered offline driver counts as **Ready · Offline**. Give the reconnect
   action before testing. No registration means Missing, even with the plugin installed.
