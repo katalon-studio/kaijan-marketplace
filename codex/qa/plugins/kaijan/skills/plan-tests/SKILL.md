@@ -20,8 +20,8 @@ member and organization with `kaijan_connection_status` before checking
 readiness or changing setup. Use `loki_connection_status` only if the
 server lists just the older name. Reuse the authorized session. Repeat the original tool
 call with the same `requestId`, arguments and omissions. Preserve the
-objective, repository ID, explicit choices, PR or source, test data and
-instructions exactly. Core returns an accepted request before resolving
+objective, repository ID, explicit choices, PR or source, `comparedHead`,
+test data and instructions exactly. Core returns an accepted request before resolving
 the current setup. If it never committed, omitted choices resolve at admission.
 
 Compare returned Task, Run and Plan IDs and the Engine with any prior
@@ -146,19 +146,26 @@ Without a linked environment, skip steps 1–3 and continue to submission.
    Different IDs alone, incomplete history or a failed check cannot
    establish that the checkout is ahead.
 3. For equal commits, a nonlocal environment or an unavailable read of
-   either commit, continue without a question. For differing commits,
-   read `environment.target.initialURL` with `kaijan_environment_get`
+   either commit, continue without a question. When both commits are
+   known, check locality even for a match on a full test. For Retest,
+   check locality only if they differ. Read `environment.target.initialURL`
+   with `kaijan_environment_get`
    for the selected ID. Only ask for a local address (localhost,
    a .localhost name, 127.0.0.0/8 or [::1]) when the assigned `engineId` matches this Mac's
    registration for the connected service and organization. Use
    [driver identification](../setup/SKILL.md#connect-a-test-driver) only.
-   If locality is uncertain, continue. For a confirmed local mismatch,
+   For a full test on this confirmed local target, keep the full GitHub
+   `head.sha` from step 1 as `comparedHead`, including for a match.
+   Otherwise omit it. For a confirmed local mismatch,
    regardless of ancestry, pause and ask once using distinct prefixes.
 
    “This Mac is on commit {local sha}. Pull request #{number} is at {short sha}. Test anyway?”
 
    Wait for the answer. On No, send nothing, say “No test was requested.”
-   and stop. On Yes, continue with the same selection and submit once.
+   and stop. On Yes, keep the same selection. For a full test, recheck
+   the GitHub head. If it moved, discard the answer and refresh the
+   comparison below. If unchanged or unavailable, submit once with the
+   original `comparedHead` so Core checks it at admission.
 
 For Retest, return to [Start](../run-test/SKILL.md#start-the-execution)
 with the saved Plan. For a full test, continue below. Recover a lost
@@ -180,7 +187,17 @@ Call `kaijan_task_run_create` with the original `objective`, a fresh
 `requestId` UUID and the connected UUID as `setupRepositoryId`. Omit
 `engineId`. Include `environmentId` only for an explicit choice. Use the
 driver assigned to that environment. Identify PR work with `pullRequest`.
+When saved in step 3, pass `comparedHead` alongside `pullRequest`.
+Never replace it with a later lookup or drop it to bypass an error.
 Use `sourceRevisions` only for supplied standalone revisions.
+
+If Core reports `pr_head_changed` (“The pull request commit changed”)
+or the head changed after Yes, no Run started. Refresh the selection
+and [compare again](#check-the-pr-checkout) from both sources. If either
+commit or the original local target cannot be verified, stop and explain.
+Ask again only for a new local mismatch. A match proceeds directly.
+Use a fresh request ID for the new comparison. For an uncertain reply,
+[recover the original request](#recover-an-interrupted-request) first.
 
 If Core returns **Not started**, show the returned quality separately.
 Relay its headline, action and “No test ran.” exactly. Keep the request ID
