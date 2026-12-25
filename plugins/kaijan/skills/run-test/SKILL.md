@@ -33,11 +33,12 @@ first resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
 If the saved result is out of date, stop Retest and offer a full PR test.
 
 Once the selection is ready, apply the [checkout check](../plan-tests/SKILL.md#check-the-pr-checkout)
-once with the saved Environment. Compare this Mac’s HEAD with the latest
+with the saved Environment. Compare this Mac’s HEAD with the latest
 GitHub PR head even when the saved commit matches GitHub. If the PR head
 has moved, the result is out of date. A local mismatch confirmation cannot
-override that. After a Yes, recheck the PR head before Start. Keep the same
-Plan and selection. Never create a new Run for Retest.
+override that. After every Yes, repeat the shared comparison of local
+HEAD and the PR head before Start. A changed PR still stops Retest.
+Keep the same Plan and selection. Never create a new Run for Retest.
 
 The saved Plan supplies the PR source. A Yes authorizes one Start.
 The checkout comparison alone supplies neither the intended application
