@@ -63,8 +63,9 @@ Count all links and resolve explicit choices before filtering by driver status.
   Core can record why the test could not start.
 - If the person specified an environment but none are linked, explain
   that the choice is unavailable and pause without submitting.
-- Match an explicit E number to exactly one `environmentNumber` in this
-  list, even when only one environment is linked. Accept a name only if
+- Match an explicit E number to exactly one `environmentNumber` or entry
+  in `previousEnvironmentNumbers` in this repository’s list, even when only
+  one environment is linked. Show the current number for an old match. Accept a name only if
   it identifies one entry. Use the matched entry’s `environmentId` for
   an explicit choice. Never substitute the default for an invalid choice.
 - For a sole default or unique explicit match, continue even if the assigned
