@@ -101,6 +101,12 @@ or no longer matches uniquely, explain and refresh the options without
 submitting, even if only one link remains. Never silently fall back to
 a default. Submit a confirmed reply as an explicit choice.
 
+Before comparing a full PR test, save `expectedTarget` from this setup.
+Copy the selected entry’s `environmentId`, `revision` and `engineId`
+(including null) together for both implicit and explicit choices. With
+zero links and no choice, save the literal `"none"` for a refusal only.
+Keep the same requester, organization and repository throughout.
+
 ### Check the PR checkout
 
 Before submitting a new full PR test or Retest from chat, check the checkout and
@@ -151,7 +157,9 @@ Without a linked environment, skip steps 1–3 and continue to submission.
    known, check locality even for a match on a full test. For Retest,
    check locality only if they differ. Read `environment.target.initialURL`
    with `kaijan_environment_get`
-   for the selected ID. Only ask for a local address (localhost,
+   for the selected ID. For a full test verify `environment.revision`
+   matches the saved revision. Use the assigned `engineId` from setup.
+   On a change, follow the target refresh below. Only ask for a local address (localhost,
    a .localhost name, 127.0.0.0/8 or [::1]) when the assigned `engineId` matches this Mac's
    registration for the connected service and organization. Use
    [driver identification](../setup/SKILL.md#connect-a-test-driver) only.
@@ -165,7 +173,10 @@ Without a linked environment, skip steps 1–3 and continue to submission.
    Wait for the answer. On No, send nothing, say “No test was requested.”
    and stop. On Yes, keep the same selection. Before the first
    submission for a full test or Retest, recheck both commits after
-   every Yes. Repeat step 1 in the same checkout and compare the full
+   every Yes. For a full test first read `kaijan_setup_get` again.
+   Require the same `expectedTarget` and, for implicit selection, still
+   exactly one link. Otherwise discard the answer and follow the target
+   refresh below. Repeat step 1 in the same checkout and compare the full
    local HEAD and GitHub head with the pair shown.
 
    - If the GitHub head moved, discard the answer. For Retest, stop
@@ -198,9 +209,23 @@ Call `kaijan_task_run_create` with the original `objective`, a fresh
 `requestId` UUID and the connected UUID as `setupRepositoryId`. Omit
 `engineId`. Include `environmentId` only for an explicit choice. Use the
 driver assigned to that environment. Identify PR work with `pullRequest`.
+For every full PR test send the saved `expectedTarget` unchanged,
+even for a match, remote driver or no links. Never replace its values
+with a later selection or omit it on retry.
 When saved in step 3, pass `comparedHead` alongside `pullRequest`.
 Never replace it with a later lookup or drop it to bypass an error.
 Use `sourceRevisions` only for supplied standalone revisions.
+
+On `environment_changed` (“Setup changed. Review your environment and
+test driver before requesting tests.”) or a changed target before submission, discard
+the answer and comparison. Refresh setup and repeat selection from the
+original request. Preserve an explicit environment ID, pausing if it is
+gone or ambiguous. Never substitute a new default for it. For an implicit
+choice count links again, including when the original list was empty.
+Explain any change. Repeat the checkout check for the refreshed target,
+using its assigned driver to identify the Mac. Never carry consent across
+Macs or assume the current checkout belongs to a different driver. Ask
+again for a confirmed local mismatch. Submit with a fresh request ID.
 
 If Core reports `pr_head_changed` (“The pull request commit changed”)
 or the GitHub head changed after Yes, no Run started. Refresh the selection
