@@ -421,12 +421,21 @@ Leave the reason for separate Executions unknown unless recorded.
 
 Use the selected Execution's per-Test assessment for each Test verdict.
 When Execution Get returns a `reportId`, read it with `kaijan_report_get`
-unless you already have that report. For an overall assessment question,
-give an overall verdict only from
-the Execution report's `testVerdict`.
-If unavailable, name the Test that received each verdict and leave the
-overall verdict unknown, even when every selected Test passed. If the
-values differ, report their scopes and leave the cause unknown unless recorded.
+unless you already have that report.
+
+For “Did the Retest pass?” or an overall question about a standalone
+Execution, lead with the number of Tests that passed and the total
+selected. Match saved judgments to this Execution’s selected IDs. Count
+each Test once. Report a pass for the selection only when it finished, at least one Test was selected and
+every selected Test has an unambiguous pass. Identify failed and incomplete
+Tests separately. Flag missing or conflicting judgments as unknown. If the
+selection is unavailable, give only confirmed results and say the total is
+unknown. Keep earlier blocked attempts and their reasons separate.
+
+The report’s `testVerdict` can remain `unverified` even when all selected
+Tests passed. Use it for questions about that field and explain any
+difference in scope. Never infer a whole Plan pass or PR quality from a
+subset. Use the supplied `prQuality` for PR questions.
 
 For a repair follow-up, read `followUp` from the report or
 `kaijan_execution_get`. The top-level `executionId` identifies this attempt.
