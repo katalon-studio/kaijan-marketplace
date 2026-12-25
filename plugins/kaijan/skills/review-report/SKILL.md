@@ -203,13 +203,14 @@ from the final `kaijan_execution_get` response's `prGroups`.
 > Functional coverage: {functional.passed} of {functional.planned} passed · Impact analysis: {impact.passed} of {impact.planned} passed
 
 When `prQuality.impactLimited` is true, add “Impact analysis was limited to the areas closest to the change.”
-Keep nonzero planned counts. For zero planned Impact tests, omit the Impact
+When `prQuality.explorationIncomplete` is true, add “Impact analysis is incomplete. Kaijan could not explore every assigned area.”
+For either limitation, keep nonzero planned counts. For zero planned Impact tests, omit the Impact
 count and keep Functional coverage. Show the notice even without groups.
 
-Only when `impact.planned` is explicitly zero and the flag is explicitly
+Only when `impact.planned` is explicitly zero and both flags are explicitly
 false, replace the Impact analysis
 count with “No affected area found.” Zero passes alone says nothing about
-group size. If the flag is missing, never claim no affected area.
+group size. If either flag is missing, never claim no affected area.
 If `prGroups` or a count is missing, keep both labels and say
 “unavailable” for the missing evidence. Preserve the overall result.
 
