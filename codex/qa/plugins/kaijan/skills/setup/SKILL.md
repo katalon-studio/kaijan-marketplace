@@ -34,18 +34,34 @@ setup reply that finishes or stops (including refusal or “Finish later”) wit
 [Confirm readiness](#confirm-readiness). On a stop, use only the status already
 obtained. Never continue setup just to fill in the summary.
 
-Reuse any sign-in completed during installation.
-Check `kaijan_connection_status` on the installed Kaijan MCP connection
-for the service, member and organization. If the server lists only
-`loki_connection_status`, use that name instead. Do not retry an access
-or service error under another name. Use the host’s OAuth sign-in only if
-needed. If authorization expired or refresh failed, guide the person to
-sign back in to that same connection. Keep QA on QA. Local capabilities
-cannot confirm cloud setup. If neither status tool is available,
-check the host’s registered connections. An enabled server alone does not
-prove sign-in. Give the sign-in action for that server, then ask the person
-to reopen the original prompt in a fresh chat. Do not diagnose an expired
-grant from missing tools alone. Recheck the account and Workspace on resume.
+Reuse any sign-in completed during installation. Before searching for or
+calling tools, check the installed Kaijan server’s authentication state in
+this host and profile. Get the server name from the installed plugin’s
+`.mcp.json` server keys rather than guessing from its display name.
+Use the host’s read-only MCP server list (for example,
+`<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
+Ignore results from a different or uncertain profile.
+Never print other connections, environment values or credentials.
+
+- If that enabled server explicitly says “Not logged in” (`not_logged_in`),
+  stop before tool discovery. Give the sign-in action for that server.
+  Show the command without running it
+  (where supported, `<host-cli> mcp login <server-name>` with the actual
+  executable and registered name filled in). Ask the person to approve access
+  and repeat the original prompt in a fresh chat. Keep QA on QA.
+- If this host confirms the intended server is disabled or absent, stop and
+  ask the person to enable or install it and reopen the prompt.
+- Otherwise, including when the list is unavailable, timed out or inconclusive,
+  check `kaijan_connection_status` with an empty object for the service,
+  member and organization. Use `loki_connection_status` only if the server
+  lists just the older name. An enabled server or OAuth label alone cannot
+  confirm sign-in. Local capabilities cannot confirm cloud setup.
+
+If authorization expired or refresh failed, give the same sign-in action.
+Do not retry an access or service error under another name. If discovery
+or the status check times out, stop without retrying. Say the connection
+check timed out and sign-in is unknown. Ask the person to retry in a fresh
+chat. Missing tools alone prove neither sign-out nor a missing connection.
 
 As soon as sign-in is confirmed, even without a test driver, give the
 [Sign-in confirmation](#confirm-readiness). After an account or Workspace
