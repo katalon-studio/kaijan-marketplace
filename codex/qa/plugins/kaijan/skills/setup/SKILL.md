@@ -99,10 +99,12 @@ without carrying over approvals.
 ### Read the connected repository
 
 Call `kaijan_setup_get` with the matched `repositoryId`. Resume at the first
-missing step without repeating completed approvals. Use the requested linked
-environment, or the only one returned. If several match, ask which one
-and check again with its environmentId. Never choose the first.
-Use only its assigned test driver. If it is offline, report the next action
+missing step without repeating completed approvals. For automatic setup, verify this
+Mac’s driver below before choosing from `environments`. Even the only
+linked environment can belong to another Mac. If the person requested
+a specific environment, check that exact environmentId instead.
+Use only the requested environment’s assigned test driver. If it is offline,
+report the next action
 from engineAction and stop. Never move a local address to a different Mac.
 
 ## Connect a test driver
@@ -201,14 +203,16 @@ after registration. A status check alone never creates an environment.
 1. Recheck `kaijan_connection_status` and `kaijan_setup_get` for this repository.
    Use the connected context’s user.id and workspace.id for the expected IDs.
    On resume, resolve any interrupted save first using
-   the recovery instructions below and `recentEnvironmentSaves`. Reuse a
-   matching linked environment by ID. Confirm its engineId and check its
-   target with `kaijan_environment_get`. For a verified match skip to step 4.
-   Preserve saved work even if offline.
-   Never switch an existing environment to another driver or guess between
-   matches. If a different pair is selected, stop and explain the mismatch.
-2. If no environment is linked, use the supplied running application or
-   identify one browser app from the current repository’s active development
+   the original request ID and recovery instructions below. Recent saves
+   can include other Macs. Never infer the request from recency alone.
+   Stop if a requested or recovered ID, revision, driver or target disagrees
+   with the original setup. Preserve existing links even if offline.
+   Match this Mac’s verified engineId in `environments` and check the target
+   with `kaijan_environment_get`. Stop if the saved target changed or differs
+   from the requested application. If several match, ask which to use by E
+   number. For a confirmed match keep its environmentId and skip to step 4.
+2. If only other Macs have links or there are none, use the supplied
+   running application or identify one browser app from the current repository’s active development
    server or verified preview. Check the checkout and running process on
    this Mac. Check a known app URL with a read-only request without cookies
    or authorization and without following redirects to another origin.
@@ -230,8 +234,9 @@ after registration. A status check alone never creates an environment.
 4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
    Match the saved ID, assigned driver and workspace. Verify the saved
    address and revision against `kaijan_environment_get`. Stop on any
-   mismatch or driver error. Report the repository, driver, environment name
-   and address. Keep private addresses out of shared messages.
+   mismatch or driver error. Report the repository, driver, E number (environmentNumber),
+   environment name and address. Names can repeat across Macs. Keep private
+   addresses out of shared messages.
    A saved environment does not establish successful access or sign-in.
 5. Open the returned `environmentUrl` in the user’s browser and include a
    **Review environment** link to it. Use only the exact /environments link
@@ -250,7 +255,7 @@ after registration. A status check alone never creates an environment.
 ### Explicit address changes after setup
 
 Confirm the application address in this conversation unless already
-confirmed. Reuse the matching linked Environment by ID. If several match,
+confirmed. Reuse the linked Environment matching both address and driver by ID. If several match,
 ask which to use. Do not create a copy on resume.
 
 If the address is missing, look for a running preview tied to this
@@ -332,7 +337,8 @@ Give each item its state (Ready or Missing) and the sentence below.
   action before testing. No registration means Missing, even with the plugin installed.
 - **Environment** · The address of the application to test, the test driver that tests it there, and the test account if the application needs one.
   Count a linked browser environment in this repository's `environments`
-  whose engineId matches a registered driver. A saved but unlinked environment
+  whose engineId matches the intended registered driver. For automatic setup
+  verify it belongs to this Mac. A saved but unlinked environment
   needs **Edit repositories**. A missing assignment needs a test driver.
   Another registered driver cannot repair that link. Show the verified saved
   name and address privately and retain **Review environment** as described above.
