@@ -11,8 +11,10 @@ The app model distinguishes what Explorer saw in this Environment from what a
 repository scan found in source.
 
 To create an Environment, pass its name and target to `kaijan_environment_create`.
-Use `target.initialURL` for a browser or `target.app` for a Mac app bundle ID.
-Include any connected repositories the person selected in `repositories`.
+For a browser, supply `target.initialURL` and the selected test driver's `driverId`.
+For a Mac app, supply the bundle ID in `target.app`.
+Include every selected connected repository in `repositories` by its full
+`owner/repository` name.
 
 ## Edit a saved Environment
 
@@ -22,9 +24,15 @@ when available. Never infer a number from the list order.
 
 Use `kaijan_environment_update` with that `environmentId` and only the requested
 `changes` to the name, target or repository links. For a browser address change,
-set `changes.target.initialURL`. Use `addRepositories` and `removeRepositories`
-to change the links. If a repository is unavailable, open **Repositories** in
-the selected Kaijan organization to check the GitHub connection and repository selection.
+set `changes.target.initialURL`. Put missing selections in
+`changes.addRepositories` and use `changes.removeRepositories` only for
+links the person asked to remove. Keep other links intact.
+
+After creating or updating links, check the returned `environment.repositories`
+against the requested changes. Confirm the saved links by full name and
+point out any missing selections. If a
+repository is unavailable, open **Repositories** in the selected Kaijan
+organization to check the GitHub connection and repository selection.
 Use the returned Environment ID for planning.
 
 The plugin cannot edit saved variables or test accounts. Direct the person
