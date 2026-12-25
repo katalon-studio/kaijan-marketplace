@@ -47,6 +47,10 @@ prove sign-in. Give the sign-in action for that server, then ask the person
 to reopen the original prompt in a fresh chat. Do not diagnose an expired
 grant from missing tools alone. Recheck the account and Workspace on resume.
 
+As soon as sign-in is confirmed, even without a test driver, give the
+[Sign-in confirmation](#confirm-readiness). After an account or Workspace
+change, check the connection again and discard the previous identity.
+
 If the connection is still unverified, stop at sign-in. A working plugin
 does not establish that a test driver is online.
 
@@ -323,10 +327,11 @@ Count the Ready items below, independently of Run readiness. Show
 **Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
 Give each item its state (Ready or Missing) and the sentence below.
 
-- **Sign-in** · Signed in as {login} (verified @katalon.com email).
-  Count a confirmed cloud session. If the account details aren't verified
-  in this session, say “Signed in to Kaijan.” Never infer a login from an ID
-  or local Git settings. If signed out, give the sign-in action instead.
+- **Sign-in** · Count a confirmed cloud session. Say “Signed in to Kaijan as
+  {githubLogin}.” Use only `githubLogin` from the latest successful connection
+  check for this account and Workspace. If absent, say “Signed in to Kaijan.”
+  Never substitute an organization, driver owner, local Git account or earlier
+  login. If signed out, give the sign-in action instead.
 - **Repository** · Kaijan reads its pull requests to decide what to test.
   Show the actual owner/repository. Count only a confirmed connected match.
 - **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
