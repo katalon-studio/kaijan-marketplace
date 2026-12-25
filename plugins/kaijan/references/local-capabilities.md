@@ -34,7 +34,9 @@ Send an update when it gives the person a result, a decision or a blocker
 they can act on. Preserve the original evidence and its attribution.
 
 Keep proprietary Kaijan engine details, model settings, provider receipts,
-token usage and cost accounting out of customer output. Explain the
-application behavior, the actual blocker and any useful recovery step.
+token usage and cost accounting out of customer output, even when usage
+data is present. Explain the application behavior, the actual blocker and
+any useful recovery step. For an explicit, authorized Kaijan team request,
+follow [Team analysis](../skills/review-report/SKILL.md#team-analysis).
 Keep original records intact and use the applicable access boundary for
 raw evidence and downloads.
