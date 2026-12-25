@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing.
+description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
 ---
 
 # Set up Kaijan
@@ -38,6 +38,13 @@ Reuse any sign-in completed during installation. Before searching for or
 calling tools, check the installed Kaijan server’s authentication state in
 this host and profile. Get the server name from the installed plugin’s
 `.mcp.json` server keys rather than guessing from its display name.
+If the guide or manifest disappears, or its server has no matching row,
+refresh the host’s installed plugin list for the same profile and marketplace.
+Reopen Setup and `.mcp.json` from the active version and recheck the server
+list. Never infer the active server from a repository copy or an old path.
+If the active version cannot be verified or the files keep changing, stop
+with sign-in unconfirmed and ask the person to retry in a fresh chat.
+
 Use the host’s read-only MCP server list (for example,
 `<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
 Ignore results from a different or uncertain profile.
@@ -49,8 +56,9 @@ Never print other connections, environment values or credentials.
   (where supported, `<host-cli> mcp login <server-name>` with the actual
   executable and registered name filled in). Ask the person to approve access
   and repeat the original prompt in a fresh chat. Keep QA on QA.
-- If this host confirms the intended server is disabled or absent, stop and
-  ask the person to enable or install it and reopen the prompt.
+- Suggest enabling or installing only when the current host explicitly
+  reports the intended plugin disabled or uninstalled. A missing server
+  row alone is inconclusive.
 - Otherwise, including when the list is unavailable, timed out or inconclusive,
   check `kaijan_connection_status` with an empty object for the service,
   member and organization. Use `loki_connection_status` only if the server
