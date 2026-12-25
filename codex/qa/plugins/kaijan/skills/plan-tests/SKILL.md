@@ -278,7 +278,10 @@ and a fresh `requestId` to `kaijan_task_run_refresh`. Omit `testDataId` to keep 
 ID to replace it or pass `null` to clear it on request. Read the returned Plan.
 
 Summarize the proposed tests [in chat](../review-report/SKILL.md#results-in-chat).
-A Plan gives no verdict. Stop here for a plan-only request. For an authorized
+If the completed Plan has an empty `tests` list, follow
+[Preparation results](../review-report/SKILL.md#preparation-results) and stop.
+Otherwise keep any failed preparation assertions separate from the tests
+still to run. Stop here for a plan-only request. For an authorized
 full run, continue without waiting for panel interaction and
 start an Execution with the saved Tests covered by the caller’s request. Ask for a selection
 when the choice falls outside that scope.
