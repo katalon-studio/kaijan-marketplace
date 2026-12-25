@@ -104,7 +104,11 @@ background notification after the conversation stops.
    and verdict. An incomplete assessment alone cannot establish Blocked.
    Update counts at most once per minute thereafter, except that each new
    failure gets immediate counts and evidence. Track reported failures by
-   execution, test and occurrence. Continue following the remaining tests.
+   execution, test and occurrence. With each live update, including the first
+   failure, add the PR quality line below using this response’s `prQuality`.
+   Its counts include results outside a partial Retest. If absent, say
+   “PR quality unavailable” and continue following the remaining tests.
+   Never carry forward a previous snapshot or repeat an unchanged update.
 6. On a confirmed end, reconcile the final results with the boundaries by
    test ID. Send one final message including any failures first seen at
    completion, the PR groups below and the Insight link. Include the
