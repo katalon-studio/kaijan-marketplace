@@ -157,9 +157,22 @@ Executions and screenshots remain available offline.
 
 ### Install or resume on this Mac
 
-If the person declines installation, startup or browser approval, stop at
-that step. Explain what remains and leave completed choices intact. On
-resume, check the selected Mac and service profile for an installation,
+If the person declines installation or startup, stop there and explain
+what remains. Keep completed choices on every interruption.
+
+For browser approval, use the person’s report or an explicit approval result.
+Never infer refusal from a closed tab, a nonzero exit or an offline driver.
+
+- If declined or cancelled, stop. Close with “Kaijan is not ready yet.
+  Step 3 (test driver registration) didn’t finish because the browser
+  request wasn’t approved. When you’re ready, ask ‘Set up Kaijan for this repository’
+  again and approve the request in your browser.”
+- If pending, ask the person to finish the existing request from the
+  original Terminal. If it expired, say so and ask them to repeat the
+  setup prompt for a fresh request. If unclear, check status again before
+  suggesting a retry.
+
+On resume, check the selected Mac and service profile for an installation,
 running process and pending approval. Continue a pending approval or reuse
 the running test driver. Start an existing stopped test driver without reinstalling.
 Keep its registration and saved name, including any rename.
@@ -226,8 +239,8 @@ Online entry alone cannot identify this Mac. Keep the matched engineId,
 check it against any ID from the approved registration and verify the same
 ID before saving. Report Online only on a verified match. If the match
 is uncertain or offline, explain what is pending. Use the returned name
-and, when available, point to Settings for renaming. The chat can end
-while Terminal stays open. Keep the window open to receive work.
+and point to **Settings → Environments → Test drivers** for renaming.
+The chat can end while Terminal stays open. Keep the window open to receive work.
 Press Control-C there to stop the test driver. Closing it may stop it too.
 
 ## Choose a browser Environment
@@ -361,6 +374,10 @@ For repository setup, resume or status, use the latest connection and
 the confirmed repository and chosen environment IDs. Never start a test
 for setup alone.
 
+If browser approval was declined or cancelled, use the step 3 closing reply above
+instead of a readiness summary. Another registered driver cannot complete
+this Mac’s registration.
+
 Count the Ready items below, independently of Run readiness. Show
 **Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
 Give each item its state (Ready or Missing) and the sentence below.
@@ -399,8 +416,8 @@ Link **Get started** on the verified Insight origin at
 to **Settings → Get started**. After sign-in, check the same full name.
 
 If a setup tool is unavailable, name it and check the connected service
-and organization. Use **Settings → Test drivers** to check registration or
-**Repositories** to check access. Resume with a fresh setup read when
+and organization. Use **Settings → Environments → Test drivers** to check
+registration or **Repositories** to check access. Resume with a fresh setup read when
 the tool is available.
 
 For a one-time selection, check `kaijan_setup_get` again with the repository
