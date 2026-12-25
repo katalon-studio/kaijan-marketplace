@@ -85,8 +85,13 @@ checking readiness, changing setup or starting another Run.
 ## Check a connected repository
 
 After sign-in and on resume, call `kaijan_setup_get` without arguments.
-Use the requested full GitHub owner/repository or URL. Otherwise resolve
-the current checkout’s GitHub fetch remote with `git remote get-url origin`.
+Keep every GitHub owner/repository or URL the person supplied. Match each
+repository separately and report readiness for each one. When asked to link
+several repositories to one Environment, use
+[Configurations](../configurations/SKILL.md) for the full selection.
+
+Only when no repository was supplied, resolve the current checkout’s GitHub
+fetch remote with `git remote get-url origin`.
 Extract owner/repository from HTTPS or SSH, dropping a trailing `.git`.
 Never display raw remote URLs or credentials. If the target is unclear
 (missing remote, conflicting fork and upstream, or short name), ask for
