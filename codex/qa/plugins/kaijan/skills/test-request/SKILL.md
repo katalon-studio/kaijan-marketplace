@@ -42,7 +42,7 @@ the requested work below.
 
 For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
 before starting a Run or Execution. A full PR test starts a new Run.
-Retest uses the saved Plan.
+PR Retest uses the current test set, even from an older conversation.
 
 For a new request to test a code change, [find its GitHub pull request](../plan-tests/SKILL.md#find-the-pull-request)
 before starting a Run, even if the person omitted the PR number. Never
@@ -137,13 +137,15 @@ Unrelated edits alone do not block testing. Keep the
   Never reuse the old selection. If the person explicitly chose only Retest,
   ask before expanding scope.
 - **Same commit**, for example after correcting Environment settings:
-  use **Retest** for “test again”. Include every Failed, Blocked or Not run
-  test on the original Plan, even those omitted from the latest Execution.
+  use **Retest** for “test again”. Send the saved reference even if this
+  chat shows only passes. Kaijan uses your latest full test set for this
+  PR commit and Environment. Include every Failed, Blocked or Not run
+  test in that set, even those omitted from the latest Execution.
   Each test keeps its latest result until selected again. A selection that
   ended without a result counts as Not run. Skip passes. If the person
   names a subset, run only those [selected tests](../run-test/SKILL.md)
   with explicit `testIds` instead of requesting a Plan-wide Retest.
-  When all planned tests passed, say “Nothing to retest: every test on this
+  When Kaijan reports no tests to retest, say “Nothing to retest: every test on this
   commit has passed.” Honor an explicit full test on this commit too.
   Before sending either form of Retest, follow the
   [PR Retest check](../run-test/SKILL.md#before-a-pr-retest) once.
