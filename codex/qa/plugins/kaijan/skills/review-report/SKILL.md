@@ -216,6 +216,11 @@ from the final `kaijan_execution_get` response's `prGroups`.
 
 When `prQuality.impactLimited` is true, add “Impact analysis was limited to the areas closest to the change.”
 When `prQuality.explorationIncomplete` is true, add “Impact analysis is incomplete. Kaijan could not explore every assigned area.”
+Use the matching `kaijan_plan_get` response to explain incomplete exploration.
+Summarize each `plan.explorationProgress.blockedAreas` feature and reason. Include
+any remaining gap from `plan.explorationProgress.reason` when present. Omit private data
+and technical details. Keep these gaps separate from blocked or failed tests.
+If no reason was saved, say so.
 For either limitation, keep nonzero planned counts. For zero planned Impact tests, omit the Impact
 count and keep Functional coverage. Show the notice even without groups.
 
