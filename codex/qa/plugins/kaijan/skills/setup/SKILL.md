@@ -18,11 +18,10 @@ Skip decisions already made. Say “test driver” throughout. On first mention,
 the Kaijan program on a Mac tests the application in a browser.
 A repository alone is enough to start. Reuse the application, repository
 and testing goal the person already supplied. Ask only for missing choices or consent.
-Use the current signed-in Workspace throughout. Never ask the person to
-choose a Workspace, suggest switching, or move the host or test driver to another
-Workspace during setup. If the account or Workspace changed outside setup,
-read the current choices again before continuing. Keep pending saves and
-recovery requests bound to their original account and Workspace.
+Stay in the signed-in Workspace throughout setup. Never ask the person to
+choose a Workspace, suggest switching, or move the host or test driver.
+After any connection change, read choices again. Keep pending saves and
+recovery requests bound to their original service, account and Workspace.
 
 After discovery, briefly show what is ready and what still needs a decision
 for the account, repository, test driver and application. Resolve the repository
@@ -85,6 +84,8 @@ checking readiness, changing setup or starting another Run.
 ## Check a connected repository
 
 After sign-in and on resume, call `kaijan_setup_get` without arguments.
+On return from Insight, use [Resume after Insight](#resume-after-insight)
+before giving any connection instructions again.
 Keep every GitHub owner/repository or URL the person supplied. Match each
 repository separately and report readiness for each one. When asked to link
 several repositories to one Environment, use
@@ -111,8 +112,9 @@ Use current authorized GitHub metadata when available. Compare owner IDs
 and types with the Workspace’s verified GitHub owner or a connected
 repository. Never infer ownership from Workspace names or internal IDs.
 
-- **Different owner.** Explain the mismatch. Offer a connected alternative
-  by full name for confirmation or finish later. Skip connection instructions.
+- **Different owner.** Explain the mismatch in this Workspace. Skip connection
+  instructions here. If returning from Insight, [check the original
+  target](#resume-after-insight). Never substitute another repository.
 - **Access denied.** Explain that the signed-in member needs GitHub read
   access. Leave setup pending. Never change permissions or installations.
 - **Same owner and readable.** Say “This repository is not connected to Kaijan yet. Connect it here, then ask me to continue: {link}”
@@ -123,11 +125,38 @@ repository. Never infer ownership from Workspace names or internal IDs.
 
 Leave selection and confirmation to the member in Insight. Pause before
 driver setup. Keep the target, testing goal and completed approvals.
-On “continue”, recheck the connection, member and Workspace and repeat
-`kaijan_setup_get` without arguments. If the target is still missing,
-remain at this step. A click or a different selection cannot confirm it.
-After an account or Workspace change, reassess setup in the new context
-without carrying over approvals.
+
+### Resume after Insight
+
+On “continue”, recheck the connection, member and Workspace. If the server,
+origin or user ID changed, stop and verify the intended sign-in with the
+person. Repeat `kaijan_setup_get` without arguments. Match every requested
+full name again. If all match uniquely, [read each connected
+repository](#read-the-connected-repository). Resolve ambiguity with the person.
+Stop on a failed read or confirmed GitHub denial. Absence alone proves neither
+a denial nor a connection elsewhere.
+
+If a requested repository is still absent, name it and the connected Workspace.
+Ask the person to compare the account, Workspace and repository selection in
+Insight with this connection. End setup here. Don’t repeat the link, discover
+memberships or offer Workspace choices. “Continue” is only a request to recheck.
+
+For a different Workspace in Insight, identify the separate `switch-workspace`
+command only if this installed plugin has that skill and the server advertises
+`kaijan_connection_status` with `includeWorkspaces`. Wait for an explicit request
+outside setup. Otherwise explain that this host cannot list Workspaces here.
+Resume after the person corrects the connection or selection.
+
+After a verified switch outside setup, keep the full repository names, application, PR and
+test objective. Use the fresh `kaijan_setup_get` list from the switch to
+rematch **all** names. Never combine lists across Workspaces. For a shared
+Environment, resolve the whole selection here before linking. If still missing,
+report which names are absent and stop for a selection check in Insight.
+Don’t cycle through Workspaces.
+
+Read each matched repository by its new ID below. Recheck driver registration
+and linked Environments. Reconfirm prior Workspace-specific choices against current
+options. Never reuse approvals or replay pending operations across connections.
 
 ### Read the connected repository
 
