@@ -46,6 +46,8 @@ with sign-in unconfirmed and ask the person to retry in a fresh chat.
 
 Use the host’s read-only MCP server list (for example,
 `<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
+Where supported, use `<host-cli> mcp list --json` in the active profile.
+Filter locally to the exact server name and read only `enabled` and `auth_status`.
 Ignore results from a different or uncertain profile.
 Never print other connections, environment values or credentials.
 
@@ -66,9 +68,22 @@ Never print other connections, environment values or credentials.
 
 If authorization expired or refresh failed, give the same sign-in action.
 Do not retry an access or service error under another name. If discovery
-or the status check times out, stop without retrying. Say the connection
-check timed out and sign-in is unknown. Ask the person to retry in a fresh
-chat. Missing tools alone prove neither sign-out nor a missing connection.
+or the status check times out, report the timeout without repeating the
+cloud request. Missing tools alone prove neither sign-out nor a missing
+connection.
+
+If the connection remains unconfirmed and the list gave no usable result,
+check the same server once more with the host’s read-only list above.
+Skip this if the profile or server is uncertain. If the enabled server
+explicitly reports `not_logged_in`, give the sign-in action above without
+running it. Keep the original repository and intended environment on resume.
+
+If sign-in is still unknown, stop without suggesting another fresh chat.
+Show how to check the named server in the same profile in Terminal
+(where supported, `<host-cli> mcp list` with the actual executable).
+Ask only for that server’s status, never the full output. Give the sign-in
+action only for an explicit “Not logged in” on that enabled server.
+If still unclear, leave setup pending and offer [Report feedback](../report-feedback/SKILL.md).
 
 As soon as sign-in is confirmed, even without a test driver, give the
 [Sign-in confirmation](#confirm-readiness). After an account or Workspace
