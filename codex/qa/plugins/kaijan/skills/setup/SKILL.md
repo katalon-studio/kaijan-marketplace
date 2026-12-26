@@ -419,7 +419,9 @@ the repository, test driver and application URL. Identify what will change.
 The test driver belongs to the environment. To change it, edit the
 environment in Insight. Repository links determine which requests can use it.
 
-For `@kaijan test this`, check that the browser Environment is linked to
+For tests started by a GitHub comment, direct the member to **Copy comment**
+under **Ask on GitHub** on the pull request in Insight. That command targets
+the deployment they are using. Check that the browser Environment is linked to
 the repository and remind the member to serve the PR changes there.
 If it is missing or incompatible, the commenter can choose a linked browser
 Environment for that request in Insight. A one-time choice leaves saved
