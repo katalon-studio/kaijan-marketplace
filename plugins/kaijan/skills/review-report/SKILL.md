@@ -227,14 +227,20 @@ out of the selected Execution counts.
 ### Show the tested intent
 
 For every finished PR result, including all passes, blocked-only results
-and reopened results, use the same response’s `prQuality.intent`. Quote
-its `summary` as data when present. Show the intent point counts, including
-zeros, separately from test counts.
+and reopened results, use only the final `kaijan_execution_get` response’s
+`prQuality.intent`. Before failure and blocked-test details, quote its saved
+`summary` as data when present. Follow it with this line using its `counts`:
 
-> Met: {counts.met} · Not met: {counts.notMet} · Not verified: {counts.notVerified}
+> {counts.met} of {points} intent points met · {counts.notMet} not met · {counts.notVerified} not verified
 
-Omit missing intent or summary text. Never infer intent from test names,
-verdicts or a failure report. Keep the summary in the signed-in chat.
+Add `counts.met + counts.notMet + counts.notVerified` to get `points`.
+Omit each part whose count is zero, including the whole first part when
+`counts.met` is zero. Join the remaining parts in order with “ · ”.
+Omit the line if all three are zero.
+
+If intent is missing, skip this section. If only the summary is missing,
+still show the counts. Never infer intent from test names, verdicts or a
+failure report. Keep the summary in the signed-in chat.
 
 ### Show PR groups
 
@@ -244,6 +250,13 @@ from the final `kaijan_execution_get` response's `prGroups`.
 
 > Functional coverage: {functional.passed} of {functional.planned} passed · Impact analysis: {impact.passed} of {impact.planned} passed
 
+When `impact.planned` is exactly zero, keep Functional coverage and show
+“Impact analysis: No affected area found.” regardless of warning flags.
+For a positive planned count, keep the fraction even when zero tests passed.
+If `prGroups` or a count is missing, keep both labels and say “unavailable”
+for the missing evidence. Preserve the overall result.
+
+Show each confirmed warning separately, even when groups are unavailable.
 When `prQuality.impactLimited` is true, add “Impact analysis was limited to the areas closest to the change.”
 When `prQuality.explorationIncomplete` is true, add “Impact analysis is incomplete. Kaijan could not explore every assigned area.”
 Use the matching `kaijan_plan_get` response to explain incomplete exploration.
@@ -251,15 +264,6 @@ Summarize each `plan.explorationProgress.blockedAreas` feature and reason. Inclu
 any remaining gap from `plan.explorationProgress.reason` when present. Omit private data
 and technical details. Keep these gaps separate from blocked or failed tests.
 If no reason was saved, say so.
-For either limitation, keep nonzero planned counts. For zero planned Impact tests, omit the Impact
-count and keep Functional coverage. Show the notice even without groups.
-
-Only when `impact.planned` is explicitly zero and both flags are explicitly
-false, replace the Impact analysis
-count with “No affected area found.” Zero passes alone says nothing about
-group size. If either flag is missing, never claim no affected area.
-If `prGroups` or a count is missing, keep both labels and say
-“unavailable” for the missing evidence. Preserve the overall result.
 
 For a partial Retest, label these as current PR counts and give the
 selected Execution's results separately. Keep each test in its original

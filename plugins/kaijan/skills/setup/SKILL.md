@@ -371,7 +371,7 @@ after registration. A status check alone never creates an environment.
    mismatch or driver error. Report the repository, driver, E number (environmentNumber),
    saved environment name and address. Use the returned name, including any suffix. Keep private
    addresses out of shared messages.
-   A saved environment does not establish successful access or sign-in.
+   Include the [address check](#report-the-address-check) in the closing reply.
 5. Open the returned `environmentUrl` in the user’s browser and include a
    **Review environment** link to it. Use only the exact /environments link
    on the verified Kaijan service origin. Do not put login details in a URL.
@@ -446,6 +446,30 @@ without creating or linking an Environment. Call `kaijan_environment_list`,
 confirm the repository and address with the person, then use `select` or
 `link` with the current ID, revision, target and a new request ID.
 
+### Report the address check
+
+In private chat, use `addressCheck` from the selected row in the latest
+`kaijan_setup_get` response. Match the same member, Workspace, repository,
+environmentId, revision and assigned engineId. Verify the address and revision
+with `kaijan_environment_get`. If anything changed or the driver needs attention,
+follow the setup recovery above and discard the previous check.
+
+- `pending` or `sent` · After a save, refresh the same setup read once before
+  closing. If still pending, say “Checking address…” and point to **Review
+  environment** for the result. Do not wait to start an authorized test.
+- `failed` · “The test driver {name} could not open {address}. Check that
+  the application is running, then save again in Settings → Environments.”
+- `unconfirmed` · “Kaijan couldn’t confirm the address check. Check that the
+  test driver is online, then save again in Settings → Environments.”
+  A timeout does not mean the application failed.
+- `opened` · Say the driver reached the address at the last check. This
+  does not verify sign-in or the deployed build.
+
+For a missing or unknown result, say the check is unverified and point to
+**Settings → Environments**. Keep the saved environment, Ready count and
+Run rules unchanged. Never create or save an environment to retry a check.
+Keep the check and private address out of GitHub.
+
 ## Confirm readiness
 
 For repository setup, resume or status, use the latest connection and
@@ -482,6 +506,8 @@ Give each item its state (Ready or Missing) and the sentence below.
   needs **Edit repositories**. A missing assignment needs a test driver.
   Another registered driver cannot repair that link. Show the verified saved
   name and address privately and retain **Review environment** as described above.
+  For a verified selection, [report the address check](#report-the-address-check)
+  separately, including on resume or status requests.
 
 Under the items say “Kaijan tests the application that is running at the environment's address. Deploy the pull request's code there before you ask for a test.”
 
