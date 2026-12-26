@@ -110,7 +110,9 @@ If the Start reply was lost, retry only as the original owner in the same
 organization. Reuse the original request ID and exact arguments to recover
 the same Execution. If ownership is uncertain, read the saved work without
 calling Start. Use `kaijan_execution_list` with the saved
-Plan ID to see its executions. When the original request ID is unavailable
+Plan ID to see its executions. If the list is interrupted,
+[recover that read](../review-report/SKILL.md#recover-an-interrupted-read).
+When the original request ID is unavailable
 and several executions fit, ask which one to open before taking further action.
 
 ## Resume an interrupted Execution

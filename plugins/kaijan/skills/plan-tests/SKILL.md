@@ -25,8 +25,9 @@ test data and instructions exactly. Core returns an accepted request before reso
 the current setup. If it never committed, omitted choices resolve at admission.
 
 Compare returned Task, Run and Plan IDs and the Engine with any prior
-evidence. Check `kaijan_task_history_get` for the original Run. If the
-identity or arguments are unavailable, report the uncertain outcome and
+evidence. Check `kaijan_task_history_get` for the original Run. If a Task
+or Plan read is interrupted, [recover that read](../review-report/SKILL.md#recover-an-interrupted-read).
+If the identity or arguments are unavailable, report the uncertain outcome and
 offer to inspect identifiable saved history. Do not infer a prior selection from
 the current setup or issue a new request ID for a retry.
 
