@@ -264,8 +264,10 @@ from the final `kaijan_execution_get` response's `prGroups`.
 
 > Functional coverage: {functional.passed} of {functional.planned} passed · Impact analysis: {impact.passed} of {impact.planned} passed
 
-When `impact.planned` is exactly zero, keep Functional coverage and show
-“Impact analysis: No affected area found.” regardless of warning flags.
+When `impact.planned` is exactly zero, keep Functional coverage. If
+`prQuality.impactLimited` or `prQuality.explorationIncomplete` is true,
+omit the Impact part of the line and show only the applicable warnings below
+for Impact analysis. Otherwise show “Impact analysis: No affected area found.”
 For a positive planned count, keep the fraction even when zero tests passed.
 If `prGroups` or a count is missing, keep both labels and say “unavailable”
 for the missing evidence. Preserve the overall result.
