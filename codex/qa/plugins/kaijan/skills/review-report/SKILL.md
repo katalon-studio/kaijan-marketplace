@@ -76,6 +76,20 @@ end state when Kaijan returned it.
 A blocked test alone does not end an active run. Keep following Kaijan
 until it reports an end state or you can no longer read its progress.
 
+### Recover an interrupted read
+
+For `kaijan_plan_get`, `kaijan_task_history_get` and `kaijan_execution_list`,
+treat a timeout, a lost reply or this message as a temporary interruption.
+
+> Kaijan couldn’t verify GitHub access. Try again shortly.
+
+Retry only that read with the same arguments and back off between attempts.
+Keep the original request and saved IDs. Never refresh a Plan or start a
+test to recover a read.
+
+If access is denied, stop and relay the access message. If the read
+remains unavailable, report **Status unknown** as above.
+
 ## Pull request progress
 
 Relay the accepted request’s `receipt` once, verbatim. Give the Run ID
