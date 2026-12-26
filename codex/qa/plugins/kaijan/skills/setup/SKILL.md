@@ -335,8 +335,8 @@ after registration. A status check alone never creates an environment.
 1. Recheck `kaijan_connection_status` and `kaijan_setup_get` for this repository.
    Use the connected context’s user.id and workspace.id for the expected IDs.
    On resume, resolve any interrupted save first using
-   the original request ID and recovery instructions below. Recent saves
-   can include other Macs. Never infer the request from recency alone.
+   the original request ID and [recovery instructions](#resume-an-interrupted-save).
+   Recent saves can include other Macs. Never infer the request from recency alone.
    Stop if a requested or recovered ID, revision, driver or target disagrees
    with the original setup. Preserve existing links even if offline.
    Match this Mac’s verified engineId in `environments` and check the target
@@ -408,9 +408,9 @@ setup read when the person supplies the URL. Keep all test account entry in Kaij
 
 Check `recentEnvironmentSaves` on the repository setup read before any new
 save on resume. Reuse a confirmed result.
-If the request is unclear or the result changed, review the list and ask
-for a choice. A missing receipt does not prove failure. Keep Environment
-requests separate from Run requests.
+If the request is unclear or the result changed, follow
+[recovery instructions](#resume-an-interrupted-save). A missing receipt does
+not prove failure. Keep Environment requests separate from Run requests.
 
 ## Review explicit changes after setup
 
@@ -440,13 +440,27 @@ link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
 `environmentId`, `revision` and `target.initialURL`. Preserve other links.
 
-Retry an uncertain save with the identical ID and arguments in the original
-connection. To recover by ID, send the same scope and request ID with
-`choice.action` set to `recover`.
-If the original reply asked for a choice, retry or recovery asks again
-without creating or linking an Environment. Call `kaijan_environment_list`,
-confirm the repository and address with the person, then use `select` or
-`link` with the current ID, revision, target and a new request ID.
+### Resume an interrupted save
+
+Verify the original connection, member, Workspace, repository and this Mac’s
+driver. If the outcome is unknown, call `kaijan_setup_environment` with the
+same scope, original request ID and `choice.action` set to `recover`. This
+read can confirm a completed save. Verify the saved ID, driver, revision and
+address as in [step 4](#set-up-the-application-after-driver-approval).
+
+If the original reply requested a choice or recovery reports
+`environment_selection_required`, retry once with the original request ID and
+identical arguments. Show only returned choices matching the original
+address and this Mac’s verified `driverId`. Ask which to use even if only
+one remains. After confirmation,
+use `select` or `link` with a new request ID and the chosen Environment’s
+current ID, revision and target. Confirm explicitly before adding a link.
+
+If the original inputs for a pending choice are missing, no match remains
+or the service cannot refresh choices, stop and point to
+**Settings → Environments**. Never choose by address alone or use
+`kaijan_environment_list` to infer the driver. Do not issue a new save
+to resolve an uncertain result.
 
 ### Report the address check
 
