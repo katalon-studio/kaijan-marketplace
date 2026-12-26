@@ -444,23 +444,30 @@ ID and a `choice` with the confirmed `select` or `link` action, exact
 
 Verify the original connection, member, Workspace, repository and this Mac’s
 driver. If the outcome is unknown, call `kaijan_setup_environment` with the
-same scope, original request ID and `choice.action` set to `recover`. This
-read can confirm a completed save. Verify the saved ID, driver, revision and
-address as in [step 4](#set-up-the-application-after-driver-approval).
+same scope, original request ID and `choice.action` set to `recover`.
 
-If the original reply requested a choice or recovery reports
-`environment_selection_required`, retry once with the original request ID and
-identical arguments. Show only returned choices matching the original
-address and this Mac’s verified `driverId`. Ask which to use even if only
-one remains. After confirmation,
-use `select` or `link` with a new request ID and the chosen Environment’s
-current ID, revision and target. Confirm explicitly before adding a link.
+- For a completed save, verify the saved ID, driver, revision and address as
+  in [step 4](#set-up-the-application-after-driver-approval). Do not replay it.
+- If recovery says “No confirmed save found.” or “The saved choice changed.”,
+  stop and review **Settings → Environments**. Do not retry the save.
+- Recovery confirms a pending choice only when it says
+  “An Environment choice is still needed. Retry with the original request ID and arguments on the same Mac, or review Environments in Settings.”
 
-If the original inputs for a pending choice are missing, no match remains
-or the service cannot refresh choices, stop and point to
+If the original inputs for a pending choice are missing, stop and point to
 **Settings → Environments**. Never choose by address alone or use
-`kaijan_environment_list` to infer the driver. Do not issue a new save
-to resolve an uncertain result.
+`kaijan_environment_list` to infer the driver.
+
+If the original reply returned choices or recovery confirmed a pending
+choice, retry once with the original request ID and identical arguments.
+Show only returned choices matching the original address and this Mac’s
+verified `driverId`. Ask which to use even if only one remains. After
+confirmation, use `select` or `link` with a new request ID and the chosen
+Environment’s current ID, revision and target. Confirm explicitly before
+adding a link.
+
+If no match remains or the service cannot refresh choices, stop and point
+to **Settings → Environments**. Do not issue a new save to resolve an
+uncertain result.
 
 ### Report the address check
 
