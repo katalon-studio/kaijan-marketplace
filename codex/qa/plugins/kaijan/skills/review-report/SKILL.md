@@ -482,14 +482,34 @@ describe planning as active or present earlier counts as this request’s result
 - `unavailable` means the Plan can no longer start this request. Direct the
   person to the latest result in Insight. Do not suggest retrying this Plan.
 
-Give the pull request, current GitHub `head`, `quality.label`, available
-`quality.counts` and exact `insightUrl`. Use `quality.score` as returned
-for a finished result. Show “No score” for null and “unavailable” if omitted.
-Never calculate a score. Separately report `progress.state`,
-its counts and reason when present. A **Not started** request ran no tests.
-Keep any earlier verdict and counts separate from that refusal. Do not infer
+Answer from this response alone. Give the pull request, current GitHub
+`head`, `quality.label`, available PR totals from `quality.counts` and the
+exact `insightUrl`. Skip scores and merge recommendations. Do not infer
 which build was served. A missing tool, failed lookup or unavailable status
 does not mean **Not tested**. Explain the limitation and stop.
+
+If `quality.source` is **Latest run**, label the counts **Latest run**. They
+cover that selection only. Do not present them as cumulative PR totals.
+
+Separately report the latest request’s `progress.state` and any reason.
+During **Initiating** or **Designing tests**, give the phase without counts
+or groups. During **Running tests**, use only the returned `progress.counts`
+for that run. A **Not started** request ran no tests. Keep any earlier
+result for the current commit separate from that refusal.
+
+For a PR result, show **Functional coverage** from `prGroups.functional`
+and **Impact analysis** from `prGroups.impact`. Give each group’s own
+`passed` of `planned`, including zero passes. Say “unavailable” for missing
+counts. When `impact.planned` is zero, replace the fraction with the
+returned `impact.summary` or omit that part if absent. Never infer that
+no area was affected.
+
+Report both warnings when applicable, even if all tests passed or groups
+are unavailable. Keep these gaps separate from failed or blocked tests.
+Do not fetch a Plan or evidence for this question.
+
+- `quality.impactLimited` is true — “Impact analysis was limited to the areas closest to the change.”
+- `quality.explorationIncomplete` is true — “Impact analysis is incomplete. Kaijan could not explore every assigned area.”
 
 ## Find saved work
 
