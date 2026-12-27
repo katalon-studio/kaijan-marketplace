@@ -228,9 +228,11 @@ missing step without repeating completed approvals. For automatic setup, verify 
 Mac’s driver below before choosing from `environments`. Even the only
 linked environment can belong to another Mac. If the person requested
 a specific environment, check that exact environmentId instead.
-Use only the requested environment’s assigned test driver. If it is offline,
-report the next action
-from engineAction and stop. Never move a local address to a different Mac.
+Use only the requested environment’s assigned test driver. If it is offline
+or its setup is incomplete, [confirm readiness](#confirm-readiness) with
+that assignment and stop. Prefer the driver's specific connection or update
+instructions to generic offline advice from `engineAction`. Never move a
+local address to a different Mac.
 
 ## Connect a test driver
 
@@ -580,33 +582,48 @@ driver owner, local Git account or earlier login.
 
 Count only the three setup steps below. Show **Set up Kaijan · {n} of 3 ready**
 or **Kaijan is ready · 3 of 3** when all three are confirmed. Give each step
-its state (Ready or Missing) and the sentence below. Report Run readiness
-separately.
+its state (Ready, Missing or unconfirmed) and the sentence below. Count
+setup for the repository. Report this Mac, any requested environment and
+Run readiness separately.
 
 - **Repository** · Kaijan reads its pull requests to decide what to test.
   Show the actual owner/repository. Count only a confirmed connected match.
 - **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
-  Count registration if `engines` is nonempty. If this Mac is unverified,
-  distinguish other registered drivers from this Mac in the summary.
-  Use the assigned driver for connection status when linked. Otherwise show the known driver or report
-  Offline if all registered drivers are offline. Include its name when known.
-  A registered offline driver counts as **Ready · Offline**. Give the reconnect
-  action before testing. No registration means Missing, even with the plugin installed.
+  Count once if any `engines` entry in `kaijan_setup_get` has
+  `setupState: "ready"`. An eligible driver with `online: false` counts
+  as **Ready · Offline**. Explain how to reconnect it before testing.
 - **Environment** · The address of the application to test, the test driver that tests it there, and the test account if the application needs one.
-  Count a linked browser environment in this repository's `environments`
-  whose engineId matches the intended registered driver. For automatic setup
-  verify it belongs to this Mac. A saved but unlinked environment
-  needs **Edit repositories**. A missing assignment needs a test driver.
-  Another registered driver cannot repair that link. Show the verified saved
-  name and address privately and retain **Review environment** as described above.
+  Count once if any browser environment in this repository’s `environments`
+  has an `engineId` matching a ready driver in the same reply. For automatic
+  setup verify the selected driver belongs to this Mac. A saved but unlinked
+  environment needs **Edit repositories**. A missing assignment needs a
+  test driver. Show the verified saved name and address privately and
+  retain **Review environment** as described above.
   For a verified selection, [report the address check](#report-the-address-check)
   separately, including on resume or status requests.
+
+Keep the saved link even when its driver is not ready. A ready driver with
+no link here counts only for the driver step. Give connection status and
+recovery advice for the exact assigned driver or this Mac’s verified driver.
+Use its name when known. Never switch targets or infer this Mac from a list.
+
+- `connect` · Approval succeeded. Ask the person to start the driver on
+  its Mac if needed and leave it running until it connects.
+- `update` · Explain that the driver needs an update and restart on its Mac.
+- `unavailable` · Point to **Settings → Environments → Test drivers** to
+  check the driver. Do not guess the cause.
+
+None of these states counts as ready. If an older reply omits `setupState`,
+mark any step that depends on that evidence unconfirmed. Registration,
+`online` and the top-level `ready` cannot prove driver setup. Recheck the
+same repository after recovery.
 
 Under the items say “Kaijan tests the application that is running at the environment's address. Deploy the pull request's code there before you ask for a test.”
 
 If a read failed or setup stopped early, mark unchecked items unconfirmed. Never say
 they're absent. Count only verified items. Explain the next unresolved action
-using engineAction or environmentAction when applicable. Saved setup doesn't prove
+using `engineAction` or `environmentAction` when no more specific recovery
+applies. Saved setup doesn't prove
 the driver is Online, the address works or the application accepts sign-in.
 
 Link **Get started** on the verified Insight origin at
