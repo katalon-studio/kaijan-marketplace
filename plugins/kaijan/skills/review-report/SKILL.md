@@ -1,6 +1,6 @@
 ---
 name: review-report
-description: Check the status of a saved Kaijan Task, Run, Plan or Execution. Explain what is waiting and whether it can be stopped. Reopen saved reports, check duration and inspect screenshots. Handle explicit team requests for AI usage or cost comparisons.
+description: Check current Kaijan pull request status by number or the status of a saved Task, Run, Plan or Execution. Explain what is waiting and whether it can be stopped. Reopen saved reports, check duration and inspect screenshots. Handle explicit team requests for AI usage or cost comparisons.
 ---
 
 # Read a saved Plan or Execution
@@ -24,11 +24,17 @@ for a missing name. A partial Retest never renumbers the Plan. If the Plan
 is unavailable, identify the selection position as such when known.
 Keep Run, Plan and Environment references intact.
 
+For a PR Plan, include the exact `plan.insightUrl` from `kaijan_plan_get` in
+progress updates as soon as available. Keep the `plan` query intact. Repeat
+the link when reporting a ready, failed, canceled or reopened Plan, even
+if no Execution started. Never substitute the latest PR link or infer a score.
+
 For each Execution, share the exact `insightUrl` from `kaijan_execution_get`
 in chat as soon as it appears, even while queued. Repeat it with the result.
-Keep the execution query intact. If unavailable, say so. Never reuse another
-Execution’s link. Give the recorded outcome, important findings and next
-action. Distinguish a failed request from a failed test.
+Keep the execution query intact. If unavailable, say so. Never substitute
+a Plan link or another Execution’s link. Give the recorded outcome,
+important findings and next action. Distinguish a failed request from a
+failed test.
 For standalone and PR results, follow [blocked tests](#explain-blocked-tests-in-chat)
 in the final reply and when reopening a saved test.
 
@@ -76,6 +82,20 @@ end state when Kaijan returned it.
 A blocked test alone does not end an active run. Keep following Kaijan
 until it reports an end state or you can no longer read its progress.
 
+### Recover an interrupted read
+
+For `kaijan_plan_get`, `kaijan_task_history_get` and `kaijan_execution_list`,
+treat a timeout, a lost reply or this message as a temporary interruption.
+
+> Kaijan couldn’t verify GitHub access. Try again shortly.
+
+Retry only that read with the same arguments and back off between attempts.
+Keep the original request and saved IDs. Never refresh a Plan or start a
+test to recover a read.
+
+If access is denied, stop and relay the access message. If the read
+remains unavailable, report **Status unknown** as above.
+
 ## Pull request progress
 
 Relay the accepted request’s `receipt` once, verbatim. Give the Run ID
@@ -106,7 +126,10 @@ status. A saved-result question needs only a snapshot. Do not promise a
 background notification after the conversation stops.
 
 1. Follow Plan Tests for admission. For **Not started**, give the request ID
-   and GitHub head, then copy the returned headline, action and footer once.
+   and GitHub head. Include the saved request number (`runNumber`) and
+   **Open PR in Insight** link (`insightUrl`) when returned, including on
+   recovery. Never construct a link or substitute an earlier report.
+   Then copy the returned headline, action and footer once.
    End with “No test ran.” Stop without polling or changing PR quality.
    A lost reply, a scheduled start or a plan alone cannot prove acceptance.
 2. Keep the accepted `receipt`, `requestId`, `head`, `taskId`, `runId`, `planId` and
@@ -250,8 +273,10 @@ from the final `kaijan_execution_get` response's `prGroups`.
 
 > Functional coverage: {functional.passed} of {functional.planned} passed · Impact analysis: {impact.passed} of {impact.planned} passed
 
-When `impact.planned` is exactly zero, keep Functional coverage and show
-“Impact analysis: No affected area found.” regardless of warning flags.
+When `impact.planned` is exactly zero, keep Functional coverage. If
+`prQuality.impactLimited` or `prQuality.explorationIncomplete` is true,
+omit the Impact part of the line and show only the applicable warnings below
+for Impact analysis. Otherwise show “Impact analysis: No affected area found.”
 For a positive planned count, keep the fraction even when zero tests passed.
 If `prGroups` or a count is missing, keep both labels and say “unavailable”
 for the missing evidence. Preserve the overall result.
@@ -436,6 +461,59 @@ and unpriced calls by stage and step. Shares are fractions. Missing values
 remain unknown. Median and p90 exclude samples with unpriced calls.
 Shared App Model builds appear only for the whole Workspace. Receipts count
 once in the selected interval, including reused Plans. Coverage is unconfirmed.
+
+## Check current pull request status
+
+For a status question about a pull request, even in a fresh chat, call
+`kaijan_pull_request_status_get` once with `repository` (the base
+`owner/name`) and `number` (the positive pull request number). Use the
+person’s link or unambiguous repository context. Ask which repository if
+several could match. A status question needs no Task, Run or Plan ID.
+Never submit or replay a test to find its status.
+
+When `expiredPlanRetest` is present, relay `progress.reason` including any
+failures during test design. None of the remaining selected tests started.
+Keep the earlier PR results separate. Offer **Retest** and wait for an explicit request.
+
+If `progress.awaitingExecutionReason` is present, it takes precedence over
+**Designing tests**. Say the Plan is ready but no tests started. Do not
+describe planning as active or present earlier counts as this request’s result.
+
+- `offline` means the assigned test driver was offline. The requester can
+  start it on that Mac and choose **Retry request** in the original tab.
+  If that tab is closed, wait for the request to expire before requesting
+  another test. Reconnecting alone never starts the saved tests.
+- `unavailable` means the Plan can no longer start this request. Direct the
+  person to the latest result in Insight. Do not suggest retrying this Plan.
+
+Answer from this response alone. Give the pull request, current GitHub
+`head`, `quality.label`, available PR totals from `quality.counts` and the
+exact `insightUrl`. Skip scores and merge recommendations. Do not infer
+which build was served. A missing tool, failed lookup or unavailable status
+does not mean **Not tested**. Explain the limitation and stop.
+
+If `quality.source` is **Latest run**, label the counts **Latest run**. They
+cover that selection only. Do not present them as cumulative PR totals.
+
+Separately report the latest request’s `progress.state` and any reason.
+During **Initiating** or **Designing tests**, give the phase without counts
+or groups. During **Running tests**, use only the returned `progress.counts`
+for that run. A **Not started** request ran no tests. Keep any earlier
+result for the current commit separate from that refusal.
+
+For a PR result, show **Functional coverage** from `prGroups.functional`
+and **Impact analysis** from `prGroups.impact`. Give each group’s own
+`passed` of `planned`, including zero passes. Say “unavailable” for missing
+counts. When `impact.planned` is zero, replace the fraction with the
+returned `impact.summary` or omit that part if absent. Never infer that
+no area was affected.
+
+Report both warnings when applicable, even if all tests passed or groups
+are unavailable. Keep these gaps separate from failed or blocked tests.
+Do not fetch a Plan or evidence for this question.
+
+- `quality.impactLimited` is true — “Impact analysis was limited to the areas closest to the change.”
+- `quality.explorationIncomplete` is true — “Impact analysis is incomplete. Kaijan could not explore every assigned area.”
 
 ## Find saved work
 

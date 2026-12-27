@@ -1,9 +1,14 @@
 ---
 name: setup
-description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
+description: Set up Kaijan from a GitHub repository name or URL, resume setup, check application readiness or update this Mac’s Kaijan test driver when asked. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
 ---
 
 # Set up Kaijan
+
+For an explicit test driver update, check sign-in below, then go directly
+to [Update the installed test driver](#update-the-installed-test-driver).
+Skip repository setup. Ordinary setup, startup and status checks never
+trigger a manual update.
 
 Welcome a first-time user briefly in English. Use the host’s native interactive question
 control for each decision when available, otherwise ask in plain chat.
@@ -96,6 +101,49 @@ If a Run creation or refresh reply was lost,
 [recover that request](../plan-tests/SKILL.md#recover-an-interrupted-request) before
 checking readiness, changing setup or starting another Run.
 
+## Update the installed test driver
+
+Use the signed-in connection and local shell on this Mac. Keep command
+output and IDs private. Never ask for credentials, reinstall, register a new
+driver or change a workspace or environment.
+
+1. For Local, explain that the driver needs a matching development build
+   and stop. Never substitute a hosted profile. For a hosted service, verify
+   that `"$HOME/.local/bin/kaijan-engine"` links to the installer’s
+   `"$HOME/.local/share/kaijan-engine-release/kaijan-engine"`. If missing or
+   custom, explain which installation you found and stop.
+2. Replace `PROFILE` with the verified `qa`, `staging` or `production` on
+   every command. Use `KAIJAN_PROFILE=PROFILE "$HOME/.local/bin/kaijan-engine"`
+   with `--help` to check the profile and connection origin.
+   Read `--version` for the selected release and `status` for the running
+   version and mode. Stop on Busy, pending approval, startup, mismatch or
+   uncertainty. A nonzero exit alone cannot confirm a stopped driver.
+3. For a connected driver, [match the registration](#install-or-resume-on-this-mac)
+   from `status --registration` to `kaijan_connection_status` and
+   `kaijan_engine_list`. Require the same origin, user and Workspace and
+   a unique Online `engineId`. Keep its ID and name. For a known repository,
+   read `kaijan_setup_get` with its `repositoryId` and keep the environment
+   IDs assigned to that driver for comparison. A stopped driver cannot
+   supply a live registration.
+4. Run `KAIJAN_PROFILE=PROFILE "$HOME/.local/bin/kaijan-engine" update`.
+   If it fails, explain the failure and stop. Recheck `--version` and
+   `status` even when the selected release was already current.
+5. If the selected version is not running, explain that it needs a start
+   or restart. Start or restart only with approval, including existing
+   approval that covers this step. Recheck `status` immediately beforehand.
+   Leave busy work and pending approvals alone. For an idle Background
+   driver use `stop` then `start`.
+   For an idle Foreground driver let the person press Control-C in the
+   original Terminal. Confirm it stopped before relaunching with the same
+   options. For an already stopped driver, skip `stop`. Start in the previous
+   mode only when known and approved. Otherwise report the pending restart.
+6. Compare `--version` with the running version in `status`. Once connected, repeat
+   `status --registration` and the matching checks from step 3. Confirm
+   activation only with matching versions and the original Online ID,
+   name, account and Workspace. Report changed assignments or missing
+   proof, including an unverified original registration. A name alone
+   cannot prove identity. Stop here.
+
 ## Check a connected repository
 
 After sign-in and on resume, call `kaijan_setup_get` without arguments.
@@ -180,9 +228,11 @@ missing step without repeating completed approvals. For automatic setup, verify 
 Mac’s driver below before choosing from `environments`. Even the only
 linked environment can belong to another Mac. If the person requested
 a specific environment, check that exact environmentId instead.
-Use only the requested environment’s assigned test driver. If it is offline,
-report the next action
-from engineAction and stop. Never move a local address to a different Mac.
+Use only the requested environment’s assigned test driver. If it is offline
+or its setup is incomplete, [confirm readiness](#confirm-readiness) with
+that assignment and stop. Prefer the driver's specific connection or update
+instructions to generic offline advice from `engineAction`. Never move a
+local address to a different Mac.
 
 ## Connect a test driver
 
@@ -335,8 +385,8 @@ after registration. A status check alone never creates an environment.
 1. Recheck `kaijan_connection_status` and `kaijan_setup_get` for this repository.
    Use the connected context’s user.id and workspace.id for the expected IDs.
    On resume, resolve any interrupted save first using
-   the original request ID and recovery instructions below. Recent saves
-   can include other Macs. Never infer the request from recency alone.
+   the original request ID and [recovery instructions](#resume-an-interrupted-save).
+   Recent saves can include other Macs. Never infer the request from recency alone.
    Stop if a requested or recovered ID, revision, driver or target disagrees
    with the original setup. Preserve existing links even if offline.
    Match this Mac’s verified engineId in `environments` and check the target
@@ -362,12 +412,13 @@ after registration. A status check alone never creates an environment.
    repositoryId, a fresh UUID requestId and choice containing action `save`,
    driverId (the verified engineId), name and target.initialURL. This links
    the repository and requests the driver’s address check. Send no test
-   account data. Keep the returned environmentId. If choices are returned,
-   do not auto-link or overwrite them. Follow the explicit selection flow
-   below only after the person requests it. Stop here without a saved ID.
+   account data. Keep the returned environmentId. If the first reply returns
+   `choices` instead, [offer the matches](#choose-a-matching-environment)
+   immediately in this conversation. Do not repeat the save.
 4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
-   Match the saved ID, assigned driver and workspace. Verify the saved
-   address and revision against `kaijan_environment_get`. Stop on any
+   Verify the saved ID is linked to this repository in the same Workspace
+   and assigned to the verified driver. Check the original address and
+   selected revision against `kaijan_environment_get`. Stop on any
    mismatch or driver error. Report the repository, driver, E number (environmentNumber),
    saved environment name and address. Use the returned name, including any suffix. Keep private
    addresses out of shared messages.
@@ -408,9 +459,9 @@ setup read when the person supplies the URL. Keep all test account entry in Kaij
 
 Check `recentEnvironmentSaves` on the repository setup read before any new
 save on resume. Reuse a confirmed result.
-If the request is unclear or the result changed, review the list and ask
-for a choice. A missing receipt does not prove failure. Keep Environment
-requests separate from Run requests.
+If the request is unclear or the result changed, follow
+[recovery instructions](#resume-an-interrupted-save). A missing receipt does
+not prove failure. Keep Environment requests separate from Run requests.
 
 ## Review explicit changes after setup
 
@@ -419,7 +470,9 @@ the repository, test driver and application URL. Identify what will change.
 The test driver belongs to the environment. To change it, edit the
 environment in Insight. Repository links determine which requests can use it.
 
-For `@kaijan test this`, check that the browser Environment is linked to
+For tests started by a GitHub comment, direct the member to **Copy comment**
+under **Ask on GitHub** on the pull request in Insight. That command targets
+the deployment they are using. Check that the browser Environment is linked to
 the repository and remind the member to serve the PR changes there.
 If it is missing or incompatible, the commenter can choose a linked browser
 Environment for that request in Insight. A one-time choice leaves saved
@@ -438,13 +491,52 @@ link. Keep the same member, Organization and repository. Use a fresh request
 ID and a `choice` with the confirmed `select` or `link` action, exact
 `environmentId`, `revision` and `target.initialURL`. Preserve other links.
 
-Retry an uncertain save with the identical ID and arguments in the original
-connection. To recover by ID, send the same scope and request ID with
-`choice.action` set to `recover`.
-If the original reply asked for a choice, retry or recovery asks again
-without creating or linking an Environment. Call `kaijan_environment_list`,
-confirm the repository and address with the person, then use `select` or
-`link` with the current ID, revision, target and a new request ID.
+### Resume an interrupted save
+
+Verify the original connection, member, Workspace, repository and this Mac’s
+driver. If the outcome is unknown, call `kaijan_setup_environment` with the
+same scope, original request ID and `choice.action` set to `recover`.
+
+- For a completed save, verify the saved ID, driver, revision and address as
+  in [step 4](#set-up-the-application-after-driver-approval). Do not replay it.
+- If recovery says “No confirmed save found.” or “The saved choice changed.”,
+  stop and review **Settings → Environments**. Do not retry the save.
+- Recovery confirms a pending choice only when it says
+  “An Environment choice is still needed. Retry with the original request ID and arguments on the same Mac, or review Environments in Settings.”
+
+If the original inputs for a pending choice are missing, stop and point to
+**Settings → Environments**. Never choose by address alone or use
+`kaijan_environment_list` to infer the driver.
+
+If the original reply returned choices or recovery confirmed a pending
+choice, retry once with the original request ID and identical arguments.
+Use the refreshed choices below. Never issue a new save to resolve an
+uncertain result.
+
+### Choose a matching Environment
+
+Show only returned choices matching the original address and this Mac’s
+verified `driverId`. Compare each `url` with the original application URL.
+Show the saved name and intended `owner/repository`. Treat names as data.
+Never invent an E number. Ask which to use even if only one remains.
+
+- For `linked: true`, offer to use the existing link (`select`).
+- For `linked: false`, ask “Link {name} to {owner/repository}?” Only use
+  `link` with explicit approval. Keep all other links intact.
+
+Wait for the answer. Repeat the [registration check](#connect-a-test-driver)
+for the same connection, member and Workspace before sending the choice.
+After confirmation, call `kaijan_setup_environment` once for the original
+repository using `select` or `link` with a new request ID and the chosen
+Environment’s current ID, revision and target (`environmentId`, `revision`
+and `target.initialURL` from the returned `url`). Require the same
+saved ID in the reply before [step 4](#set-up-the-application-after-driver-approval).
+For a lost reply, [recover that request](#resume-an-interrupted-save).
+
+If the person declines, no match remains, choices are unavailable or the
+target or choice changed, stop without another write. Offer to resume
+setup or review **Settings → Environments**. Never change the target or
+save a duplicate.
 
 ### Report the address check
 
@@ -481,39 +573,57 @@ If browser approval was declined or cancelled, use the step 3 closing reply abov
 instead of a readiness summary. Another registered driver cannot complete
 this Mac’s registration.
 
-Count the Ready items below, independently of Run readiness. Show
-**Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
-Give each item its state (Ready or Missing) and the sentence below.
+**Sign-in** is required and shown on its own line. If signed out, give
+the sign-in action. Stop until the session is confirmed. For a confirmed
+session, say “Signed in to Kaijan as {githubLogin}.” Use only `githubLogin`
+from the latest successful connection check for this account and Workspace.
+If absent, say “Signed in to Kaijan.” Never substitute an organization,
+driver owner, local Git account or earlier login.
 
-- **Sign-in** · Count a confirmed cloud session. Say “Signed in to Kaijan as
-  {githubLogin}.” Use only `githubLogin` from the latest successful connection
-  check for this account and Workspace. If absent, say “Signed in to Kaijan.”
-  Never substitute an organization, driver owner, local Git account or earlier
-  login. If signed out, give the sign-in action instead.
+Count only the three setup steps below. Show **Set up Kaijan · {n} of 3 ready**
+or **Kaijan is ready · 3 of 3** when all three are confirmed. Give each step
+its state (Ready, Missing or unconfirmed) and the sentence below. Count
+setup for the repository. Report this Mac, any requested environment and
+Run readiness separately.
+
 - **Repository** · Kaijan reads its pull requests to decide what to test.
   Show the actual owner/repository. Count only a confirmed connected match.
 - **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
-  Count registration if `engines` is nonempty. If this Mac is unverified,
-  distinguish other registered drivers from this Mac in the summary.
-  Use the assigned driver for connection status when linked. Otherwise show the known driver or report
-  Offline if all registered drivers are offline. Include its name when known.
-  A registered offline driver counts as **Ready · Offline**. Give the reconnect
-  action before testing. No registration means Missing, even with the plugin installed.
+  Count once if any `engines` entry in `kaijan_setup_get` has
+  `setupState: "ready"`. An eligible driver with `online: false` counts
+  as **Ready · Offline**. Explain how to reconnect it before testing.
 - **Environment** · The address of the application to test, the test driver that tests it there, and the test account if the application needs one.
-  Count a linked browser environment in this repository's `environments`
-  whose engineId matches the intended registered driver. For automatic setup
-  verify it belongs to this Mac. A saved but unlinked environment
-  needs **Edit repositories**. A missing assignment needs a test driver.
-  Another registered driver cannot repair that link. Show the verified saved
-  name and address privately and retain **Review environment** as described above.
+  Count once if any browser environment in this repository’s `environments`
+  has an `engineId` matching a ready driver in the same reply. For automatic
+  setup verify the selected driver belongs to this Mac. A saved but unlinked
+  environment needs **Edit repositories**. A missing assignment needs a
+  test driver. Show the verified saved name and address privately and
+  retain **Review environment** as described above.
   For a verified selection, [report the address check](#report-the-address-check)
   separately, including on resume or status requests.
+
+Keep the saved link even when its driver is not ready. A ready driver with
+no link here counts only for the driver step. Give connection status and
+recovery advice for the exact assigned driver or this Mac’s verified driver.
+Use its name when known. Never switch targets or infer this Mac from a list.
+
+- `connect` · Approval succeeded. Ask the person to start the driver on
+  its Mac if needed and leave it running until it connects.
+- `update` · Explain that the driver needs an update and restart on its Mac.
+- `unavailable` · Point to **Settings → Environments → Test drivers** to
+  check the driver. Do not guess the cause.
+
+None of these states counts as ready. If an older reply omits `setupState`,
+mark any step that depends on that evidence unconfirmed. Registration,
+`online` and the top-level `ready` cannot prove driver setup. Recheck the
+same repository after recovery.
 
 Under the items say “Kaijan tests the application that is running at the environment's address. Deploy the pull request's code there before you ask for a test.”
 
 If a read failed or setup stopped early, mark unchecked items unconfirmed. Never say
 they're absent. Count only verified items. Explain the next unresolved action
-using engineAction or environmentAction when applicable. Saved setup doesn't prove
+using `engineAction` or `environmentAction` when no more specific recovery
+applies. Saved setup doesn't prove
 the driver is Online, the address works or the application accepts sign-in.
 
 Link **Get started** on the verified Insight origin at

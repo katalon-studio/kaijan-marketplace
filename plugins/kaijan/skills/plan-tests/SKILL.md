@@ -24,9 +24,13 @@ objective, repository ID, explicit choices, PR or source, `comparedHead`,
 test data and instructions exactly. Core returns an accepted request before resolving
 the current setup. If it never committed, omitted choices resolve at admission.
 
+For a recovered **Not started** reply, [report the saved request](../review-report/SKILL.md#pull-request-progress)
+and stop. There is no Task history to fetch for that request.
+
 Compare returned Task, Run and Plan IDs and the Engine with any prior
-evidence. Check `kaijan_task_history_get` for the original Run. If the
-identity or arguments are unavailable, report the uncertain outcome and
+evidence. Check `kaijan_task_history_get` for the original Run. If a Task
+or Plan read is interrupted, [recover that read](../review-report/SKILL.md#recover-an-interrupted-read).
+If the identity or arguments are unavailable, report the uncertain outcome and
 offer to inspect identifiable saved history. Do not infer a prior selection from
 the current setup or issue a new request ID for a retry.
 
@@ -236,12 +240,16 @@ Use a fresh request ID for the new comparison. For an uncertain reply,
 [recover the original request](#recover-an-interrupted-request) first.
 
 If Core returns **Not started**, show the returned quality separately.
-Relay its headline, action and “No test ran.” exactly. Keep the request ID
-and commit. For an offline or missing assigned driver, identify the selected
+Keep the request ID and commit. On the first reply or recovery, include
+the saved `runNumber` when present. Share the exact `insightUrl` as
+**Open PR in Insight** only when Core returns it. The number identifies
+the request. It has no test report.
+Relay the headline, action and “No test ran.” exactly.
+For an offline or missing assigned driver, identify the selected
 environment by safe E number and name from the original selection. Prefer
 the saved receipt if they differ. Refresh setup and show any other online
 choices as above for a new attempt. Never retry automatically. Stop
-without polling or reporting a Run. An intentional new attempt uses
+without polling or claiming a test ran. An intentional new attempt uses
 a fresh request ID.
 
 For an accepted full PR test, relay Core’s three-line `receipt` once,
