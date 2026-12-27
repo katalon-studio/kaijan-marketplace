@@ -17,7 +17,7 @@ Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
 and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
 A planning-only request ends after Plan. Resolve “test again” with the
 [repair guidance](../test-request/SKILL.md#fix-and-retest). Ask only if
-the authorized scope or the original Execution remains unclear.
+the authorized scope or the intended run remains unclear.
 
 For an ordinary selection, match the request to the saved test titles and
 steps before announcing what will run. If the person asks for one test,
@@ -27,18 +27,34 @@ only when the person has authorized all its tests.
 
 ## Before a PR Retest
 
-For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start).
-For a new PR Retest, including a named subset with explicit `testIds`,
-first resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
+For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start)
+before checking status. For a PR-wide Retest, including “test again” on the same commit,
+call `kaijan_pull_request_status_get` once with the base `repository` and
+PR `number`. Skip this lookup for named tests or a specific prior Execution.
+
+- If the lookup fails or is unavailable, explain that Kaijan could not
+  confirm which tests remain. Stop before using an earlier Execution.
+- If Kaijan returns `expiredPlanRetest`, testing timed out after planning.
+  Use its `planId` and `environmentId` with the response’s `head` as the
+  saved PR commit. Stop if these differ from the requested target.
+  Skip the Execution lookup and continue with the checkout check below.
+- For a known timeout before testing, including one just reported in
+  `progress.reason`, if the saved target or
+  Start option is missing, explain that chat cannot Retest this Plan.
+  Share the returned `insightUrl` when available and stop. Never substitute
+  an older Execution or a full test.
+
+For other PR Retests, including a named subset with explicit `testIds`,
+resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
 If the saved result is out of date, stop Retest and offer a full PR test.
 
 Once the selection is ready, apply the [checkout check](../plan-tests/SKILL.md#check-the-pr-checkout)
-with the saved Environment. Compare this Mac’s HEAD with the latest
-GitHub PR head even when the saved commit matches GitHub. If the PR head
+with the saved Environment. Compare the saved commit and this Mac’s HEAD
+separately with GitHub’s current full `head.sha`. If the PR head
 has moved, the result is out of date. A local mismatch confirmation cannot
 override that. After every Yes, repeat the shared comparison of local
 HEAD and the PR head before Start. A changed PR still stops Retest.
-Keep the same Plan and selection. Never create a new Run for Retest.
+Keep the same Plan and selection. Never request a new Plan for Retest.
 
 The saved Plan supplies the PR source. A Yes authorizes one Start.
 The checkout comparison alone supplies neither the intended application
@@ -49,6 +65,15 @@ commit nor an observation of the running build.
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions.
+
+For `expiredPlanRetest`, use the two returned IDs and set
+`retestExpiredPlan: true`. Omit `testIds` and `followUp`. The saved tests
+get a fresh time limit. By default, leave the notification fields out.
+Kaijan posts a GitHub update only if `expiredPlanRetest.publishGithub`
+is true. Tell the person when this applies. For a private retry set
+`keepPrivate: true`. For an explicit change set `notifyOnCompletion` to
+the requested channels instead. If the Plan is no longer eligible, relay
+the reason and stop.
 
 If the first Start for a full PR test returns **Out of date**, keep the
 original Plan and its commit together. Offer a full test of the new commit
@@ -67,7 +92,7 @@ When Start returns an `executionId`, follow that same Execution with
 `kaijan_execution_get`.
 
 For a full PR test on a new commit, run the new Plan as an ordinary full
-selection without `followUp`. For saved repair follow-ups, omit `testIds`.
+selection without `followUp`. For repairs after an Execution, omit `testIds`.
 Send `followUp` with the original `executionId` and `action`.
 For `retest` or `retest_all`, pass the original `planId`. For PR `retest`,
 Kaijan resolves the current set. Use the returned Plan and Execution IDs
@@ -99,8 +124,8 @@ For a requested future start, resolve the time zone and set `schedule.startAt`
 to the earliest start time in UTC. Confirm the saved schedule separately
 from evidence that testing started.
 
-When Start says it posts progress for a connected pull request, tell the
-person about the comment and use `notifyOnCompletion` as Start directs.
+For ordinary selections and `followUp`, when Start says it posts progress for a
+connected pull request, tell the person and use `notifyOnCompletion` as Start directs.
 Respect a request to keep results private. For other tests, if the person
 requests a completion notification, set `notifyOnCompletion`
 on Start for their verified account email, the Run’s pull request, or both
