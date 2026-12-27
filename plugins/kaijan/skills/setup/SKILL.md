@@ -504,15 +504,18 @@ If browser approval was declined or cancelled, use the step 3 closing reply abov
 instead of a readiness summary. Another registered driver cannot complete
 this Mac’s registration.
 
-Count the Ready items below, independently of Run readiness. Show
-**Set up Kaijan · {n} of 4 ready** or **Kaijan is ready · 4 of 4**.
-Give each item its state (Ready or Missing) and the sentence below.
+**Sign-in** is required and shown on its own line. If signed out, give
+the sign-in action. Stop until the session is confirmed. For a confirmed
+session, say “Signed in to Kaijan as {githubLogin}.” Use only `githubLogin`
+from the latest successful connection check for this account and Workspace.
+If absent, say “Signed in to Kaijan.” Never substitute an organization,
+driver owner, local Git account or earlier login.
 
-- **Sign-in** · Count a confirmed cloud session. Say “Signed in to Kaijan as
-  {githubLogin}.” Use only `githubLogin` from the latest successful connection
-  check for this account and Workspace. If absent, say “Signed in to Kaijan.”
-  Never substitute an organization, driver owner, local Git account or earlier
-  login. If signed out, give the sign-in action instead.
+Count only the three setup steps below. Show **Set up Kaijan · {n} of 3 ready**
+or **Kaijan is ready · 3 of 3** when all three are confirmed. Give each step
+its state (Ready or Missing) and the sentence below. Report Run readiness
+separately.
+
 - **Repository** · Kaijan reads its pull requests to decide what to test.
   Show the actual owner/repository. Count only a confirmed connected match.
 - **Test driver** · The Kaijan program on a Mac that tests your application in a browser.
