@@ -471,6 +471,17 @@ person’s link or unambiguous repository context. Ask which repository if
 several could match. A status question needs no Task, Run or Plan ID.
 Never submit or replay a test to find its status.
 
+If `progress.awaitingExecutionReason` is present, it takes precedence over
+**Designing tests**. Say the Plan is ready but no tests started. Do not
+describe planning as active or present earlier counts as this request’s result.
+
+- `offline` means the assigned test driver was offline. The requester can
+  start it on that Mac and choose **Retry request** in the original tab.
+  If that tab is closed, wait for the request to expire before requesting
+  another test. Reconnecting alone never starts the saved tests.
+- `unavailable` means the Plan can no longer start this request. Direct the
+  person to the latest result in Insight. Do not suggest retrying this Plan.
+
 Give the pull request, current GitHub `head`, `quality.label`, available
 `quality.counts` and exact `insightUrl`. Use `quality.score` as returned
 for a finished result. Show “No score” for null and “unavailable” if omitted.
