@@ -48,8 +48,16 @@ commit nor an observation of the running build.
 
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
-for the person's current limits and directions. Keep the returned
-`executionId`. Follow that same Execution with `kaijan_execution_get`.
+for the person's current limits and directions.
+
+If a PR Retest, including a named selection, returns **Not started** on
+the first reply or recovery, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress).
+Include the saved `runNumber` and the exact `insightUrl` as **Open PR in Insight**
+when returned. Relay the reason and action. End with “No test ran.”
+Stop without retrying or polling. This request has no Execution.
+
+When Start returns an `executionId`, follow that same Execution with
+`kaijan_execution_get`.
 
 For a full PR test on a new commit, run the new Plan as an ordinary full
 selection without `followUp`. For saved repair follow-ups, omit `testIds`.
@@ -108,7 +116,8 @@ A stopping request does not confirm that work or cleanup has finished.
 
 If the Start reply was lost, retry only as the original owner in the same
 organization. Reuse the original request ID and exact arguments to recover
-the same Execution. If ownership is uncertain, read the saved work without
+the original reply. For **Not started**, [report the refusal and stop](#start-the-execution).
+If ownership is uncertain, read the saved work without
 calling Start. Use `kaijan_execution_list` with the saved
 Plan ID to see its executions. If the list is interrupted,
 [recover that read](../review-report/SKILL.md#recover-an-interrupted-read).
