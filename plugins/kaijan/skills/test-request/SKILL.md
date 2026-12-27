@@ -40,7 +40,7 @@ the requested work below.
 
 ## Carry out the requested testing work
 
-For “test again” or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
+For “test again”, an explicit Retest or a repair after an Execution, follow [Fix and retest](#fix-and-retest)
 before starting a Run or Execution. A full PR test starts a new Run.
 PR Retest uses the current test set, even from an older conversation.
 
@@ -76,7 +76,7 @@ matching records matters, ask for that decision.
   Read the saved Test plan with [review-report](../review-report/SKILL.md).
   Save a Plan for a complete caller-supplied scenario before execution.
 - For authorized execution, use [run-test](../run-test/SKILL.md) with the exact
-  saved Plan reference and either the follow-up action or ordinary test IDs.
+  saved Plan and the requested selection.
   The saved Plan supplies the
   target and inputs. Kaijan runs the selected tests, assesses retained
   evidence and saves a combined report. Identify any tests left unexecuted.
@@ -103,7 +103,13 @@ evidence. Refresh affected observations after a source or server change.
 
 ## Fix and retest
 
-Open the selected Execution with
+For a lost Start reply, [recover the original request](../run-test/SKILL.md#recover-an-interrupted-start)
+before checking status. For a PR Retest, including “test again” on the same commit,
+even in a fresh chat, [check for a saved Plan](../run-test/SKILL.md#before-a-pr-retest)
+before choosing an earlier Execution. A Plan that timed out before testing
+can have runnable tests even if the previous run passed.
+
+For a repair after testing, open the selected Execution with
 `kaijan_execution_get` and [review its evidence](../review-report/SKILL.md).
 Identify the expected behavior, observation, source revision and actual target.
 If the Environment or saved coverage is missing, use the Execution’s
@@ -137,8 +143,9 @@ Unrelated edits alone do not block testing. Keep the
   Never reuse the old selection. If the person explicitly chose only Retest,
   ask before expanding scope.
 - **Same commit**, for example after correcting Environment settings:
-  use **Retest** for “test again”. Send the saved reference even if this
-  chat shows only passes. Kaijan uses your latest full test set for this
+  use **Retest** for “test again”. For a PR-wide Retest, check current
+  PR status first. After a successful lookup, send the eligible saved
+  reference even if this chat shows only passes. Kaijan uses your latest full test set for this
   PR commit and Environment. Include every Failed, Blocked or Not run
   test in that set, even those omitted from the latest Execution.
   Each test keeps its latest result until selected again. A selection that

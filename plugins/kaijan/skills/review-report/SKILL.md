@@ -471,6 +471,10 @@ person’s link or unambiguous repository context. Ask which repository if
 several could match. A status question needs no Task, Run or Plan ID.
 Never submit or replay a test to find its status.
 
+When `expiredPlanRetest` is present, relay `progress.reason` including any
+failures during test design. None of the remaining selected tests started.
+Keep the earlier PR results separate. Offer **Retest** and wait for an explicit request.
+
 If `progress.awaitingExecutionReason` is present, it takes precedence over
 **Designing tests**. Say the Plan is ready but no tests started. Do not
 describe planning as active or present earlier counts as this request’s result.
