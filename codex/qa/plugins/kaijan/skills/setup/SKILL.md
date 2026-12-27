@@ -1,9 +1,14 @@
 ---
 name: setup
-description: Set up Kaijan from a GitHub repository name or URL, resume setup or check whether an application is ready for testing. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
+description: Set up Kaijan from a GitHub repository name or URL, resume setup, check application readiness or update this Mac’s Kaijan test driver when asked. If this guide moved, refresh the installed plugin list and reopen Setup from the active version. Never substitute a repository copy.
 ---
 
 # Set up Kaijan
+
+For an explicit test driver update, check sign-in below, then go directly
+to [Update the installed test driver](#update-the-installed-test-driver).
+Skip repository setup. Ordinary setup, startup and status checks never
+trigger a manual update.
 
 Welcome a first-time user briefly in English. Use the host’s native interactive question
 control for each decision when available, otherwise ask in plain chat.
@@ -95,6 +100,49 @@ does not establish that a test driver is online.
 If a Run creation or refresh reply was lost,
 [recover that request](../plan-tests/SKILL.md#recover-an-interrupted-request) before
 checking readiness, changing setup or starting another Run.
+
+## Update the installed test driver
+
+Use the signed-in connection and local shell on this Mac. Keep command
+output and IDs private. Never ask for credentials, reinstall, register a new
+driver or change a workspace or environment.
+
+1. For Local, explain that the driver needs a matching development build
+   and stop. Never substitute a hosted profile. For a hosted service, verify
+   that `"$HOME/.local/bin/kaijan-engine"` links to the installer’s
+   `"$HOME/.local/share/kaijan-engine-release/kaijan-engine"`. If missing or
+   custom, explain which installation you found and stop.
+2. Replace `PROFILE` with the verified `qa`, `staging` or `production` on
+   every command. Use `KAIJAN_PROFILE=PROFILE "$HOME/.local/bin/kaijan-engine"`
+   with `--help` to check the profile and connection origin.
+   Read `--version` for the selected release and `status` for the running
+   version and mode. Stop on Busy, pending approval, startup, mismatch or
+   uncertainty. A nonzero exit alone cannot confirm a stopped driver.
+3. For a connected driver, [match the registration](#install-or-resume-on-this-mac)
+   from `status --registration` to `kaijan_connection_status` and
+   `kaijan_engine_list`. Require the same origin, user and Workspace and
+   a unique Online `engineId`. Keep its ID and name. For a known repository,
+   read `kaijan_setup_get` with its `repositoryId` and keep the environment
+   IDs assigned to that driver for comparison. A stopped driver cannot
+   supply a live registration.
+4. Run `KAIJAN_PROFILE=PROFILE "$HOME/.local/bin/kaijan-engine" update`.
+   If it fails, explain the failure and stop. Recheck `--version` and
+   `status` even when the selected release was already current.
+5. If the selected version is not running, explain that it needs a start
+   or restart. Start or restart only with approval, including existing
+   approval that covers this step. Recheck `status` immediately beforehand.
+   Leave busy work and pending approvals alone. For an idle Background
+   driver use `stop` then `start`.
+   For an idle Foreground driver let the person press Control-C in the
+   original Terminal. Confirm it stopped before relaunching with the same
+   options. For an already stopped driver, skip `stop`. Start in the previous
+   mode only when known and approved. Otherwise report the pending restart.
+6. Compare `--version` with the running version in `status`. Once connected, repeat
+   `status --registration` and the matching checks from step 3. Confirm
+   activation only with matching versions and the original Online ID,
+   name, account and Workspace. Report changed assignments or missing
+   proof, including an unverified original registration. A name alone
+   cannot prove identity. Stop here.
 
 ## Check a connected repository
 
