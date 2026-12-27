@@ -50,6 +50,13 @@ Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
 for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
 for the person's current limits and directions.
 
+If the first Start for a full PR test returns **Out of date**, keep the
+original Plan and its commit together. Offer a full test of the new commit
+and stop. Do not retry the old Plan or start a replacement automatically.
+Report **Canceled** only when Kaijan confirms the cancellation. A temporary
+GitHub lookup failure is not proof of a changed commit. For a retry, use
+the [same Start request](#recover-an-interrupted-start).
+
 If a PR Retest, including a named selection, returns **Not started** on
 the first reply or recovery, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress).
 Include the saved `runNumber` and the exact `insightUrl` as **Open PR in Insight**
