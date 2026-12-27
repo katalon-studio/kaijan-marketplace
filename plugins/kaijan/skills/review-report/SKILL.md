@@ -479,10 +479,10 @@ If `progress.awaitingExecutionReason` is present, it takes precedence over
 **Designing tests**. Say the Plan is ready but no tests started. Do not
 describe planning as active or present earlier counts as this request’s result.
 
-- `offline` means the assigned test driver was offline. The requester can
-  start it on that Mac and choose **Retry request** in the original tab.
-  If that tab is closed, wait for the request to expire before requesting
-  another test. Reconnecting alone never starts the saved tests.
+- `offline` means the assigned test driver was offline. Tell the original
+  requester to start it on that Mac, open the pull request in Insight and
+  choose **Retry request** while the request is current. Reconnecting alone
+  never starts the saved tests.
 - `unavailable` means the Plan can no longer start this request. Direct the
   person to the latest result in Insight. Do not suggest retrying this Plan.
 
