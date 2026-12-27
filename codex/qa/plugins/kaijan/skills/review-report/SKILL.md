@@ -1,6 +1,6 @@
 ---
 name: review-report
-description: Check the status of a saved Kaijan Task, Run, Plan or Execution. Explain what is waiting and whether it can be stopped. Reopen saved reports, check duration and inspect screenshots. Handle explicit team requests for AI usage or cost comparisons.
+description: Check current Kaijan pull request status by number or the status of a saved Task, Run, Plan or Execution. Explain what is waiting and whether it can be stopped. Reopen saved reports, check duration and inspect screenshots. Handle explicit team requests for AI usage or cost comparisons.
 ---
 
 # Read a saved Plan or Execution
@@ -461,6 +461,24 @@ and unpriced calls by stage and step. Shares are fractions. Missing values
 remain unknown. Median and p90 exclude samples with unpriced calls.
 Shared App Model builds appear only for the whole Workspace. Receipts count
 once in the selected interval, including reused Plans. Coverage is unconfirmed.
+
+## Check current pull request status
+
+For a status question about a pull request, even in a fresh chat, call
+`kaijan_pull_request_status_get` once with `repository` (the base
+`owner/name`) and `number` (the positive pull request number). Use the
+person’s link or unambiguous repository context. Ask which repository if
+several could match. A status question needs no Task, Run or Plan ID.
+Never submit or replay a test to find its status.
+
+Give the pull request, current GitHub `head`, `quality.label`, available
+`quality.counts` and exact `insightUrl`. Use `quality.score` as returned
+for a finished result. Show “No score” for null and “unavailable” if omitted.
+Never calculate a score. Separately report `progress.state`,
+its counts and reason when present. A **Not started** request ran no tests.
+Keep any earlier verdict and counts separate from that refusal. Do not infer
+which build was served. A missing tool, failed lookup or unavailable status
+does not mean **Not tested**. Explain the limitation and stop.
 
 ## Find saved work
 
