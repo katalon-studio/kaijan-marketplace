@@ -126,7 +126,10 @@ status. A saved-result question needs only a snapshot. Do not promise a
 background notification after the conversation stops.
 
 1. Follow Plan Tests for admission. For **Not started**, give the request ID
-   and GitHub head, then copy the returned headline, action and footer once.
+   and GitHub head. Include the saved request number (`runNumber`) and
+   **Open PR in Insight** link (`insightUrl`) when returned, including on
+   recovery. Never construct a link or substitute an earlier report.
+   Then copy the returned headline, action and footer once.
    End with “No test ran.” Stop without polling or changing PR quality.
    A lost reply, a scheduled start or a plan alone cannot prove acceptance.
 2. Keep the accepted `receipt`, `requestId`, `head`, `taskId`, `runId`, `planId` and
