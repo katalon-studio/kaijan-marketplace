@@ -24,11 +24,17 @@ for a missing name. A partial Retest never renumbers the Plan. If the Plan
 is unavailable, identify the selection position as such when known.
 Keep Run, Plan and Environment references intact.
 
+For a PR Plan, include the exact `plan.insightUrl` from `kaijan_plan_get` in
+progress updates as soon as available. Keep the `plan` query intact. Repeat
+the link when reporting a ready, failed, canceled or reopened Plan, even
+if no Execution started. Never substitute the latest PR link or infer a score.
+
 For each Execution, share the exact `insightUrl` from `kaijan_execution_get`
 in chat as soon as it appears, even while queued. Repeat it with the result.
-Keep the execution query intact. If unavailable, say so. Never reuse another
-Execution’s link. Give the recorded outcome, important findings and next
-action. Distinguish a failed request from a failed test.
+Keep the execution query intact. If unavailable, say so. Never substitute
+a Plan link or another Execution’s link. Give the recorded outcome,
+important findings and next action. Distinguish a failed request from a
+failed test.
 For standalone and PR results, follow [blocked tests](#explain-blocked-tests-in-chat)
 in the final reply and when reopening a saved test.
 
