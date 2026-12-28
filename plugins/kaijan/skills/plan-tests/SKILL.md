@@ -218,7 +218,10 @@ even for a match, remote driver or no links. Never replace its values
 with a later selection or omit it on retry.
 When saved in step 3, pass `comparedHead` alongside `pullRequest`.
 Never replace it with a later lookup or drop it to bypass an error.
-Use `sourceRevisions` only for supplied standalone revisions.
+For both PR and standalone tests, omit `sourceRevisions` to use all linked
+repositories. Supply it only when the person selects specific linked revisions.
+A PR includes its own head automatically. Any supplied commit for that
+repository must match the PR head.
 
 On `environment_changed` (“Setup changed. Review your environment and
 test driver before requesting tests.”) or a changed target before submission, discard
@@ -265,7 +268,7 @@ For Replan after an Execution, call `kaijan_task_run_create` with its
 `taskId`, `replanFromExecutionId` set to the original Execution ID, the
 authorized Environment, updated objective and a fresh request ID. Omit
 `setupRepositoryId` and `pullRequest`. A linked Task identifies its PR.
-For standalone work, include known latest `sourceRevisions`. Once the Plan
+For an explicit selection, include the updated `sourceRevisions`. Once the Plan
 is ready, [execute it](../run-test/SKILL.md) with the same original ID and
 the `replan` action.
 
