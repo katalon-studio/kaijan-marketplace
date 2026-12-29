@@ -540,15 +540,17 @@ save a duplicate.
 
 ### Report the address check
 
-In private chat, use `addressCheck` from the selected row in the latest
-`kaijan_setup_get` response. Match the same member, Workspace, repository,
+In private chat, use `addressCheck` only from the current Save reply
+(`kaijan_setup_environment`, `kaijan_environment_create` or
+`kaijan_environment_update`). Use `kaijan_setup_get` to verify the selected
+row, not to retrieve the check. Match the same member, Workspace, repository,
 environmentId, revision and assigned engineId. Verify the address and revision
 with `kaijan_environment_get`. If anything changed or the driver needs attention,
 follow the setup recovery above and discard the previous check.
 
-- `pending` or `sent` · After a save, refresh the same setup read once before
-  closing. If still pending, say “Checking address…” and point to **Review
-  environment** for the result. Do not wait to start an authorized test.
+A later read, resume or recovered receipt has no current check. Never carry
+an earlier reply forward.
+
 - `failed` · “The test driver {name} could not open {address}. Check that
   the application is running, then save again in Settings → Environments.”
 - `unconfirmed` · “Kaijan couldn’t confirm the address check. Check that the
