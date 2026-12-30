@@ -338,8 +338,11 @@ these lines outside the unchanged failure report.
 
 Match the selected Execution’s final results and committed `testBoundaries`
 to the Plan by public test ID. Use the final verdict over an earlier boundary.
-Include a confirmed incomplete test result or the test identified by
-`interruptionSummary.blocked`. An unfinished assessment, a blocked step
+Include a confirmed incomplete test result and each test identified by
+`interruptionSummary.blockedTestIds` or `stopSummary.blockedTestIds`.
+For an older response, use `interruptionSummary.blocked`. During execution,
+`activeTestIds` can list several running tests. A committed verdict wins
+over an older start. An unfinished assessment, a blocked step
 alone or a PR count cannot identify a blocked test. Keep confirmed **Not run**
 tests separate. On partial Retest, include only the selection here.
 

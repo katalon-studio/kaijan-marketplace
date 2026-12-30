@@ -1,8 +1,8 @@
 {
   "schema": "kaijan-marketplace-channel/1",
   "profile": "staging",
-  "version": "2026.1230.75920",
-  "buildId": "ca5a395c-8081-4512-ab4d-865df228cab9-staging",
-  "sourceRevision": "6ec7ab0e5740579a0513a324553da5f2a9256590",
-  "treeDigest": "204380fee79be01b8ada188e98212c2b793bdc2dcd6bf4223bab607890cb2d4d"
+  "version": "2026.1230.113258",
+  "buildId": "d5dd699a-0a04-4f92-bdf8-3ee1254f6cc8-staging",
+  "sourceRevision": "be4ffa4c0de41e03cb4ce1cffb014a098db6549d",
+  "treeDigest": "f078ef64c7e4e4313a6e18920758a9b0abe85537e7faaa4ee2e7f3057a18b6d0"
 }
