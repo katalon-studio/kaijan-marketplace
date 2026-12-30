@@ -159,17 +159,25 @@ and several executions fit, ask which one to open before taking further action.
 ## Resume an interrupted Execution
 
 When the owner asks to continue, read the interrupted Execution and its
-evidence. Call kaijan_execution_restart in the same organization with
+evidence. If `restartAvailable` is false, keep the saved results and explain
+any uncertain effects. Do not offer checkpoint Restart. A request to resume
+does not start a separate Run. If the owner already requested a Retest or
+full test, use that request without asking again. Otherwise explain the
+choices and wait for the owner to choose.
+
+Otherwise, call kaijan_execution_restart in the same organization with
 `restartFromExecutionId` and a fresh UUID for `requestId`. Recover a lost
 reply with the same arguments. Follow the returned `executionId`. Restart
 uses the saved checkpoint and excludes Tests with finished judgments.
 
 If Restart returns `needs_continuation_review`, no new Execution has started.
 Read the saved Plan and the original evidence. Keep the saved judgments and
-leave the interrupted test unassessed. Never repeat its commands or request
-another judgment. Check each returned command against the evidence and
-current application state, including acknowledged writes. If any effect is
-uncertain, stop and explain which command needs clarification.
+leave interrupted tests unassessed. For a parallel Run, review every
+`unassessedTestIds` entry. An unconfirmed opening can cover a whole
+browser attempt. Never replay it or request a new judgment. Check each
+returned command against the evidence and current application state,
+including acknowledged writes. If any effect is uncertain, stop and explain
+which command needs clarification.
 
 For each candidate, check the setup, data, prerequisites and prior effects.
 Include only authorized tests that can start independently in an isolated
