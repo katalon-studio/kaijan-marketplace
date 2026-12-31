@@ -1,43 +1,55 @@
 ---
 name: configurations
-description: Manage personal Kaijan Configurations through MCP for reusable application URLs and other key–value settings. Use when the person asks to find, save, select or remove test settings.
+description: Find or update Test Environments, application targets and linked GitHub repositories. Guide variable and test account edits in Insight.
 ---
 
-# Personal Configurations
+# Test Environments
 
-Each Configuration is a Test Environment. Use
-`kaijan_test_inputs_read` with `autId` to find environments or
-`testEnvironmentId` to read one. Use `kaijan_test_environment_manage` for saves and
-deletes. When saving, supply the selected AUT ID and the browser
-`target.initialURL` or the Mac app's bundle identifier in `target.app`.
-Before saving a Mac environment, follow the
-[macOS target guide](../run-test/references/macos-appium-setup.md#check-xcode-and-the-target)
-to find the bundle identifier for the selected app. Ask for the identifier
-if you cannot verify it.
+Use `kaijan_environment_list` to find an existing Environment. Read it with
+`kaijan_environment_get` to see its target, linked repositories and App Model.
+The app model distinguishes what Explorer saw in this Environment from what a
+repository scan found in source.
 
-Give Plan the saved environment ID. For a first Plan without a linked Test Environment,
-save one for the selected AUT and, if it needs sign-in, use the local
-Configuration save command with that AUT ID.
+To create an Environment, pass its name and target to `kaijan_environment_create`.
+For a browser, supply `target.initialURL` and the selected test driver's `driverId`.
+For a Mac app, supply the bundle ID in `target.app`.
+Include every selected connected repository in `repositories` by its full
+`owner/repository` name.
 
-Use an exact saved ID when the person asks to edit a Test Environment. If
-several match, ask which one. Saving settings never starts a test.
+## Edit a saved Environment
 
-Configurations belong to the local person and selected Kaijan environment.
-They remain available across chats and restarts on this device. They are not
-shared with the team or copied between QA and Production.
+Match the selected Environment by its saved ID. If the choice is ambiguous,
+ask which one to edit. Show its saved name and E number (`environmentNumber`)
+when available. Never infer a number from the list order.
 
-When the person chooses to save a new or changed app login from a local
-environment file, use the [Configuration save command](../../references/private-parameters.md#save-an-app-login-to-test-environment-config).
-Save before starting Plan or Run. Keep raw secrets out of chat and tool arguments.
+Use `kaijan_environment_update` with that `environmentId` and only the requested
+`changes` to the name, target or repository links. For a browser address change,
+set `changes.target.initialURL`. Put missing selections in
+`changes.addRepositories` and use `changes.removeRepositories` only for
+links the person asked to remove. Keep other links intact.
 
-The person can save any key names. Keep their existing names and types. To
-edit ordinary values, supply the saved ID and latest revision. A new Test
-Environment uses a fresh UUID and revision `0`. The person supplies or
-approves the values. Read the current revision after a conflict. Delete only
-when requested, using the saved revision.
+After creating or updating links, check the returned `environment.repositories`
+against the requested changes. Confirm the saved links by full name and
+point out any missing selections. If a
+repository is unavailable, open **Repositories** in the selected Kaijan
+organization to check the GitHub connection and repository selection.
+Use the returned Environment ID for planning.
 
-Keep the original request key and input after an uncertain reply. The original
-Plan retains its selected settings, and Run reads them from the saved Plan.
-Read the original answer before retrying. Ask only for missing, changed or
-rejected values. Never treat a login failure as permission to replace the saved
-account or replay actions with uncertain effects.
+The plugin cannot edit saved variables or test accounts. Direct the person
+to **Insight → Settings → Environments** in the same organization and tell
+them which Environment to open by E number and name, or by name if unnumbered.
+
+- For a **Text** or **Password** variable, expand **Variables**, choose **Edit**
+  on its row, enter the replacement and choose **Save changes**.
+- For a browser test account, edit **Test account for the application** and
+  choose **Save**. Leave Password blank to keep the saved password.
+
+Keep private values out of chat. Do not suggest a local Configuration for
+these edits. Report any changes still needed in Insight separately from
+changes the plugin saved.
+
+## Local browser sessions
+
+Only for a separate local browser login, follow the
+[test driver's Configuration guide](../../references/private-parameters.md).
+Local commands cannot read or change the saved Environment’s variables or test account.

@@ -1,151 +1,215 @@
 ---
 name: run-test
-description: Run selected tests from a saved Kaijan Plan in a browser or macOS desktop app. Read the result, reopen its report, or stop the same Run.
+description: Run the requested tests from a saved Kaijan Plan. Match a request for one test to one saved test or ask which one before starting. Reopen the result.
 ---
 
 # Run saved Plan tests
 
-Use the [shared Product MCP guidance](../../references/local-capabilities.md)
-and the [Runner contract](../../references/RUNNER.md). A full caller request
-can already authorize the selected target and actions. Save the Plan with
-[test-request](../test-request/SKILL.md), including when the person supplies a
-complete scenario in chat. A plan-only request
-does not authorize execution.
+Only Kaijan executes a requested Kaijan test. If Kaijan cannot proceed,
+[report the outcome and stop](../review-report/SKILL.md#when-kaijan-cannot-proceed).
+Never take over the test with a browser, Computer Use, scripts or local commands.
 
-When the person requests one saved test, compare the requested action and
-outcome with the saved test steps and expected results. Send only the matching
-test's ID. If no single test clearly matches, ask which one to run before
-dispatch.
+Keep progress and results [in chat](../review-report/SKILL.md#results-in-chat),
+including replans and retests. For pull request test updates, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
+from acceptance through the confirmed end of the run.
 
-## Run the selected checks
+Use the [Setup skill](../setup/SKILL.md) to verify the selected organization
+and the Kaijan Engine's connection. Carry forward the Task’s saved Plan, authorized Tests and Test Environment.
+A planning-only request ends after Plan. Resolve “test again” with the
+[repair guidance](../test-request/SKILL.md#fix-and-retest). Ask only if
+the authorized scope or the intended run remains unclear.
 
-<!-- codex-only -->
+For an ordinary selection, match the request to the saved test titles and
+steps before announcing what will run. If the person asks for one test,
+send only its ID in `testIds`. If there is no unique match, ask which test
+they mean and wait for their answer before starting. Use the whole Plan
+only when the person has authorized all its tests.
 
-In Codex, use a write-capable session with workspace write or Full Access for
-execution. Have the user handle any approval requested by Codex. Keep
-application actions within the user's task. If the host refuses dispatch,
-tell the user which permission or approval blocked the Run and keep the saved Plan.
-<!-- end-codex-only -->
+## Before a PR Retest
 
-Check readiness for the selected action with `kaijan_capabilities_list`.
-Follow the installed Setup [AI access guide](../setup/references/provider-setup.md)
-for the responding package when starting AI work. Managed AI uses the Kaijan
-grant and an explicit direct-development build uses its local provider setup.
-Target application login is separate. Saved-result reads and Stop use the
-available Local tools without a new AI request.
+For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start)
+before checking status. For a PR-wide Retest, including “test again” on the same commit,
+call `kaijan_pull_request_status_get` once with the base `repository` and
+PR `number`. Skip this lookup for named tests or a specific prior Execution.
 
-Save an ordinary value through `kaijan_test_environment_manage` only if the person asks to
-save it.
+- If the lookup fails or is unavailable, explain that Kaijan could not
+  confirm which tests remain. Stop before using an earlier Execution.
+- If Kaijan returns `expiredPlanRetest`, testing timed out after planning.
+  Use its `planId` and `environmentId` with the response’s `head` as the
+  saved PR commit. Stop if these differ from the requested target.
+  Skip the Execution lookup and continue with the checkout check below.
+- For a known timeout before testing, including one just reported in
+  `progress.reason`, if the saved target or
+  Start option is missing, explain that chat cannot Retest this Plan.
+  Share the returned `insightUrl` when available and stop. Never substitute
+  an older Execution or a full test.
 
-When the person chooses to save an app login from a local file, use the
-[Configuration save command](../../references/private-parameters.md#save-an-app-login-to-test-environment-config)
-before saving the Plan.
+For other PR Retests, including a named subset with explicit `testIds`,
+resolve [PR repairs](../test-request/SKILL.md#pull-request-repairs).
+If the saved result is out of date, stop Retest and offer a full PR test.
 
-Keep raw secrets out of chat and tool arguments. Use the app login selected
-when saving the Plan. Choosing a login does not authorize execution.
+Once the selection is ready, apply the [checkout check](../plan-tests/SKILL.md#check-the-pr-checkout)
+with the saved Environment. Compare the saved commit and this Mac’s HEAD
+separately with GitHub’s current full `head.sha`. If the PR head
+has moved, the result is out of date. A local mismatch confirmation cannot
+override that. After every Yes, repeat the shared comparison of local
+HEAD and the PR head before Start. A changed PR still stops Retest.
+Keep the same Plan and selection. Never request a new Plan for Retest.
 
-<!-- codex-only -->
+The saved Plan supplies the PR source. A Yes authorizes one Start.
+The checkout comparison alone supplies neither the intended application
+commit nor an observation of the running build.
 
-Codex uses an isolated browser by default. Personal Chrome is available on
-macOS with the Local or QA Kaijan profile and its matching enabled extension.
-When the person asks about using personal Chrome, check
-`kaijan_capabilities_list` and read `personalChromeSupported`. A false value
-means personal Chrome is unavailable in the current setup. If they want to
-start a Run, ask whether to use the isolated browser. A true value means the
-current setup supports personal Chrome. The extension and tab are checked when
-the Run starts. If the field is absent, support is unverified.
+## Start the Execution
 
-When personal Chrome is available and the person requests it, use
-`chrome-new-tab` for their signed-in Chrome at the saved URL or
-`chrome-shared-tab` for the current contents of a tab they already have open.
-Use the person's request in Codex to authorize this Run. The enabled Kaijan
-extension connects automatically. Skip instructions to choose or approve a tab
-in the extension. Screenshots from personal Chrome can include visible signed-in
-content. A sign-in requirement alone keeps the isolated default. Keep the same
-browser choice when recovering the original Run. If the Chrome connection is
-unavailable, ask whether to use the isolated browser before starting a different
-Run.
-<!-- end-codex-only -->
+Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
+for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
+for the person's current limits and directions.
 
-Use `kaijan_run_start` for the normal combined run, assessment and report.
-Supply the exact `planId` returned by Plan, the selected `testIds`, and a
-fresh UUID as `requestKey`. Kaijan loads the
-target, test data and private configuration references from the saved Plan.
-Put the person's current Run instructions and limits in `runInstructions`.
-If the person changes the target or test data, save a Plan using those inputs
-before running it. For an interrupted request, reuse the same key.
+For `expiredPlanRetest`, use the two returned IDs and set
+`retestExpiredPlan: true`. Omit `testIds` and `followUp`. The saved tests
+get a fresh time limit. By default, leave the notification fields out.
+Kaijan posts a GitHub update only if `expiredPlanRetest.publishGithub`
+is true. Tell the person when this applies. For a private retry set
+`keepPrivate: true`. For an explicit change set `notifyOnCompletion` to
+the requested channels instead. If the Plan is no longer eligible, relay
+the reason and stop.
 
-Keep requested in-app cleanup in the Plan's test steps. App sign-out requires an
-explicit request. Runner records cleanup of its own browser. The host owns
-cleanup of test processes it started and revocation of a temporary private
-login binding when the task no longer needs it. Verify that cleanup separately
-from the test outcome.
+If the first Start for a full PR test returns **Out of date**, keep the
+original Plan and its commit together. Offer a full test of the new commit
+and stop. Do not retry the old Plan or start a replacement automatically.
+Report **Canceled** only when Kaijan confirms the cancellation. A temporary
+GitHub lookup failure is not proof of a changed commit. For a retry, use
+the [same Start request](#recover-an-interrupted-start).
 
-## Restart after an app login change
+If a PR Retest, including a named selection, returns **Not started** on
+the first reply or recovery, follow [Pull request progress](../review-report/SKILL.md#pull-request-progress).
+Include the saved `runNumber` and the exact `insightUrl` as **Open PR in Insight**
+when returned. Relay the reason and action. End with “No test ran.”
+Stop without retrying or polling. This request has no Execution.
 
-When a Run needs a new or replacement app login, guide the person to
-save it with the [Configuration command](../../references/private-parameters.md#save-an-app-login-to-test-environment-config).
-If the person requests a restart, stop a Run that is still waiting and read
-the original result to see what already happened. When the intended checks
-are safe to repeat, prepare a fresh Plan for that scope with the updated
-Configuration and start a new Run. Keep the original Run and report. The
-earlier saved Plan retains its original login reference.
+When Start returns an `executionId`, follow that same Execution with
+`kaijan_execution_get`.
 
-## Read or stop the original test
+For a full PR test on a new commit, run the new Plan as an ordinary full
+selection without `followUp`. For repairs after an Execution, omit `testIds`.
+Send `followUp` with the original `executionId` and `action`.
+For `retest` or `retest_all`, pass the original `planId`. For PR `retest`,
+Kaijan resolves the current set. Use the returned Plan and Execution IDs
+for progress and evidence. If they refer to a replacement Plan, identify
+it and keep the older result separate. For an explicitly named historical
+selection, send its Plan and `testIds` without `followUp`. For `replan`,
+pass the new Plan from the [linked Run](../plan-tests/SKILL.md#prepare-a-new-run).
+If the tool supports `followUp.expectedTargetCommit`, supply the full
+application commit intended for this attempt when known. Only set
+`followUp.observedTargetCommit` from a direct reading of the running target
+for this attempt. A push, a person's statement and an earlier result cannot
+verify the serving commit. Omit unknown fields. Attribute reported builds
+to their source. If the target differs or is unavailable, explain what you
+found. When permission is limited to the intended build, wait for that build
+or authorization to test another. Record both commits if authorized to
+proceed on a different build. A pre-start observation alone cannot confirm
+what ran later, especially after a queue or scheduled delay.
+Check the returned `followUp.selectedTestIds`, `total` and `scope` against
+the saved result. A selection records requested work. Report what actually
+ran from Execution evidence. If the tool lacks follow-up support, explain
+the limitation and stop before starting an ordinary selection.
 
-Use `kaijan_run_get` to read the same Run until it finishes or needs an
-answer. Use `kaijan_run_stop` to stop that Run. Open its saved report with
-[report review](../review-report/SKILL.md) using the final `report.reportId`.
+Use the environment’s assigned test driver. Omit engineId for browser tests.
+If a retained preparation uses a different driver, explain the conflict and offer Replan.
+Report **Tested on** from the actual execution environment and driver when available.
+Keep private addresses and driver names out of GitHub comments.
 
-When `nextAction` asks for input, inspect the browser's retained clarification.
-Only a live clarification can resume. Use `kaijan_run_answer` with the
-original run and clarification IDs, one answer key and the available authorized
-context.
+For a requested future start, resolve the time zone and set `schedule.startAt`
+to the earliest start time in UTC. Confirm the saved schedule separately
+from evidence that testing started.
 
-For an app login that needs to be saved or changed, follow
-[Restart after an app login change](#restart-after-an-app-login-change).
+For ordinary selections and `followUp`, when Start says it posts progress for a
+connected pull request, tell the person and use `notifyOnCompletion` as Start directs.
+Respect a request to keep results private. For other tests, if the person
+requests a completion notification, set `notifyOnCompletion`
+on Start for their verified account email, the Run’s pull request, or both
+as requested. Omit it when they ask for neither. If the tool lacks this
+option or a requested channel is unavailable, tell the person before starting.
+Let them choose whether to change the request.
+The selection returned by Start records what was requested. Report acceptance,
+delivery or failure only when the corresponding provider evidence is available.
 
-Match known questions when possible; partial answers and extra JSON
-context remain usable. Use available authorized context and suitable generated
-test data to answer. Mark sensitive supplied values with `sensitiveQuestionIds`.
-A missing answer does not require discarding other context or stopping
-independent work. See the [clarification contract](../../references/RUNNER.md#browser-clarification-and-recovery-contract-2334)
-for delivery and readback.
+## Stop one Execution
 
-Recover a lost reply with the same key and full original input. A new execution
-uses a fresh key only after admitted work is settled, effects are known and the
-caller scope still authorizes it. For a blocked sign-in redirect, use the
-retained blocked host and actions. If the saved target needs an updated
-sign-in setting, save a Plan with that setting before starting another Run.
-For `runner_worker_launch_failed` with `not-executed`, retain the failed receipt,
-reconnect and verify the responding package before starting a new authorized
-run. Do not replay unknown actions or effects. Stop requires original readback
-for the actual cancellation, partial evidence and cleanup.
+When asked to stop, identify the saved Execution. If several match, ask
+which one. From either signed-in host, call `kaijan_execution_stop` with its
+`executionId`. Only the owner can stop it. If the reply is uncertain,
+repeat Stop for that same ID. Read `kaijan_execution_get` until the Execution
+settles. Report the final state and any recorded cleanup separately.
+A stopping request does not confirm that work or cleanup has finished.
 
-Keep execution status, actual results, assessment and cleanup distinct.
-Runner saves a judgment for each selected test. Use ordered full-result
-reads when more evidence is needed. For customer wording, follow
-[Present assessed results](../../references/assessed-result-language.md).
-Use [the saved browser trace](../review-report/SKILL.md#view-a-saved-browser-trace)
-to inspect an existing recording.
+## Recover an interrupted Start
 
-## macOS desktop tests
+If the Start reply was lost, retry only as the original owner in the same
+organization. Reuse the original request ID and exact arguments to recover
+the original reply. For **Not started**, [report the refusal and stop](#start-the-execution).
+If ownership is uncertain, read the saved work without
+calling Start. Use `kaijan_execution_list` with the saved
+Plan ID to see its executions. If the list is interrupted,
+[recover that read](../review-report/SKILL.md#recover-an-interrupted-read).
+When the original request ID is unavailable
+and several executions fit, ask which one to open before taking further action.
 
-<!-- codex-only -->
+## Resume an interrupted Execution
 
-In Codex, save the app’s bundle ID as `target.app` in Test Environment and pass its ID to Plan.
-<!-- end-codex-only -->
+When the owner asks to continue, read the interrupted Execution and its
+evidence. If `restartAvailable` is false, keep the saved results and explain
+any uncertain effects. Do not offer checkpoint Restart. A request to resume
+does not start a separate Run. If the owner already requested a Retest or
+full test, use that request without asking again. Otherwise explain the
+choices and wait for the owner to choose.
 
-Select the Mac app when saving the Plan. If the caller supplies a `.app` path
-or needs first-time setup,
-use the [macOS setup guide](references/macos-appium-setup.md).
-Permit app launch in the Plan only when authorized. Desktop requires
-configured full Xcode, UI Automation and
-Accessibility permissions, an unlocked GUI and the app on the main display.
-Appium/Mac2 are packaged. The app keeps its state and stays open after the run.
-Browser clarification and Playwright trace do not apply to desktop.
+Otherwise, call kaijan_execution_restart in the same organization with
+`restartFromExecutionId` and a fresh UUID for `requestId`. Recover a lost
+reply with the same arguments. Follow the returned `executionId`. Restart
+uses the saved checkpoint and excludes Tests with finished judgments.
 
-## Saved terminal observations
+If Restart returns `needs_continuation_review`, no new Execution has started.
+Read the saved Plan and the original evidence. Keep the saved judgments and
+leave interrupted tests unassessed. For a parallel Run, review every
+`unassessedTestIds` entry. An unconfirmed opening can cover a whole
+browser attempt. Never replay it or request a new judgment. Check each
+returned command against the evidence and current application state,
+including acknowledged writes. If any effect is uncertain, stop and explain
+which command needs clarification.
 
-Runner saves observations and judgments with the Run. Older terminal
-verification keeps its original attribution when reopened.
+For each candidate, check the setup, data, prerequisites and prior effects.
+Include only authorized tests that can start independently in an isolated
+browser, without relying on another test or repeating a prior write. Explain
+each exclusion. Never infer independence from order. If none qualify, stop.
+Otherwise call Restart again with the original IDs and `continuation`. Use
+the returned `reviewId`, one `effects` entry per listed command (commandId,
+effect and observation) and one `independentTests` entry per chosen test
+(testId and supporting prerequisites). Omit secrets. Reopen both Executions
+and report their counts separately. If review is unavailable, do not use
+Start to bypass it.
+
+If Restart returns `needs_reconciliation`, check the saved evidence and
+current application before repeating any action. If the effect is unclear,
+ask the person. Once established, repeat Restart with `resolution` containing
+the returned `commandId`, the interrupted `action`, the observed `effect`
+(`applied` or `not_applied`) and the supporting `observation`.
+
+If all Tests finished, open the original result. If the checkpoint is
+unavailable or incompatible, review prior effects and confirm which Tests
+are authorized and safe to start again.
+
+## Continue with current preparation
+
+When continuing earlier work, read the saved Execution to see which actions already
+took effect. Use the [Plan skill](../plan-tests/SKILL.md) when the prepared
+inputs have changed or the saved Tests no longer cover the request. Continue
+with Tests from the completed Plan that the caller authorized and whose
+actions are safe to repeat.
+
+## Read the original Execution
+
+Follow [Review Report](../review-report/SKILL.md) to reopen the saved result and
+its screenshots. Core can serve saved results while the Engine is offline.
+Report execution state, recorded judgments and available evidence separately.
