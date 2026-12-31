@@ -100,16 +100,14 @@ remains unavailable, report **Status unknown** as above.
 ## Pull request progress
 
 Relay the accepted request’s `receipt` once, verbatim. Give the Run ID
-separately. Use the messages below for progress and outcomes. Fill in
+separately. Use the checklist below for live steps and the table for
+outcomes. Fill in
 only verified values. Say “unavailable” for missing evidence. For a
 saved execution, match its `taskId` and execution in `kaijan_task_history_get`
 and use the Task’s `pullRequest`. Keep the recorded commit for each run.
 
 | Moment            | Text relayed                                                                                                                                                   |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Initiating        | Kaijan is initiating the run for pull request #{number}.                                                                                                       |
-| Designing tests   | Kaijan is designing the tests for pull request #{number}.                                                                                                      |
-| Running tests     | Kaijan is running tests: {done} of {planned} done, {passed} passed, {failed} failed.                                                                           |
 | Ended, all passed | All tests passed: {passed} of {planned} on commit {commit}. Result: {result address}                                                                           |
 | Ended, failing    | Tests failed: {failed} failed, {passed} of {planned} passed on commit {commit}. The failed tests follow.                                                       |
 | Per failed test   | Failed: {test name}. Step {n} of {m}: {failed assertion}. Expected result: {expected result}. Actual result: {actual result}. Screenshot: {screenshot address} |
@@ -154,6 +152,8 @@ background notification after the conversation stops.
    A lost reply, a scheduled start or a plan alone cannot prove acceptance.
 2. Keep the accepted `receipt`, `requestId`, `head`, `taskId`, `runId`, `planId` and
    selected `engineId` together. Skip messages already given during admission.
+   If admission or recovery returns an `executionId`, including an exact replay,
+   go straight to step 4. Never call Start again or resume step 3 for that request.
 3. Report Initiating on confirmed initiation. Read `kaijan_plan_get` for
    this Plan. Report Designing tests once when preparation is running.
    While queued or running, check again after a short pause (about ten
@@ -163,17 +163,55 @@ background notification after the conversation stops.
    Run Test once for the authorized tests with a distinct execution request
    ID. Preserve the original PR request and match the returned parent IDs.
 4. Read `kaijan_execution_get` by the accepted `executionId`. For a named
-   selection or partial Retest, start here with the returned Plan and
-   Execution. While active, pass the last `progressCursor` as `after` on
+   selection or partial Retest, start here too. Match the Task, Run, Plan
+   and Execution to the request. Read the returned Plan with `kaijan_plan_get`
+   for its ordered tests if needed. This lookup never authorizes Start.
+   While active, pass the last `progressCursor` as `after` on
    the next read if supported.
    Repeat silently on an unchanged cursor, even without a link. On older versions pause
    between reads. A read error means progress is unknown. Retry transient
    errors with backoff. If access is lost, explain how to reopen this Run.
 5. While the Run is active, show **In progress** even after a failure.
-   Report Running tests on the first active test or committed test result.
+   Show all three checkboxes at each live step. Tick only finished steps.
+   Leave Initiating open until initiation succeeds and Designing tests open
+   until the Plan is ready. On the first active test or committed test result
+   show Running tests, for example
+
+   ```text
+   - [x] Initiating
+   - [x] Designing tests
+   - [ ] Running tests
+         ✓ ✓ ✓ ✓ ✓ ✓ ▶ ○
+         Reusing the test plan of Run 12.
+   ```
+
+   Only under Running tests, use the full `plan.tests` list. Show one mark
+   per test on one line in Plan order. Match each `id` to this Execution’s
+   public selection. Start empty (○). Mark `activeTestIds` (or `activeTestId`
+   when the list is absent) running (▶). A committed verdict in `testBoundaries`
+   wins over a start. Use ✓ for pass, × for fail and ! for confirmed Blocked
+   as defined below. Leave unresolved tests empty.
+
+   When the receipt confirms reuse, tick Designing tests immediately and say
+   “Reusing the test plan of Run {n}.” Use only the source number in the
+   receipt, never the new Execution’s number. Omit the line if unknown.
+   For an ordinary repeat whose receipt confirms only tests that have not
+   passed will run, require `followUp.scope` to be `subset`. Check that
+   `followUp.originalPlanId` and `followUp.total` match this Plan and that
+   `followUp.selectedTestIds` and `selectedTestIds` contain the same distinct
+   test IDs from this Plan, matching the receipt count. Only then show
+   unselected tests as passed from the start. Keep these out of this
+   Execution’s counts. When all tests run again after passing, reset every
+   mark to empty, just as on a first run. Never import earlier
+   marks for a named selection or an explicit Retest.
+
+   If identities, selection or results are missing or inconsistent, report
+   the gap. Omit an unverifiable line. Never infer a result from position,
+   PR quality or an earlier Execution.
+
    Count each public `testId` in this Execution’s `selectedTestIds` once
    when `testBoundaries` records its verdict. Keep the Plan total fixed.
-   Update counts at most once per minute, except for new failures and
+   Update Running tests and counts at most once per minute, except for new failures and
    [blocked tests](#explain-blocked-tests-in-chat). Report those immediately
    with counts and evidence in the same update. Track reported events by
    Execution, test ID and occurrence. With each live update, including the first
@@ -181,6 +219,7 @@ background notification after the conversation stops.
    Its counts include results outside a partial Retest. If absent, say
    “PR quality unavailable” and continue following the remaining tests.
    Never carry forward a previous snapshot or repeat an unchanged update.
+
 6. On a confirmed end, reconcile the final results with the boundaries by
    test ID. Send one final message including any failures first seen at
    completion, the PR groups below and the Insight link. Include the
