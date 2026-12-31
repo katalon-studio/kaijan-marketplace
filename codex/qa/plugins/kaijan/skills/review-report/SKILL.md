@@ -554,6 +554,18 @@ describe planning as active or present earlier counts as this request’s result
 - `unavailable` means the Plan can no longer start this request. Direct the
   person to the latest result in Insight. Do not suggest retrying this Plan.
 
+For **Designing tests** with no waiting reason, check `progress.planReady`.
+If true, show the finished steps and say “The plan is ready. Waiting for
+tests to start.” Leave out test marks and earlier totals. Do not start or
+retry anything.
+
+- [x] Initiating
+- [x] Designing tests
+- [ ] Running tests
+
+If false, only **Initiating** is complete. If the field is missing, report
+the phase without guessing whether design finished.
+
 Answer from this response alone. Give the pull request, current GitHub
 `head`, `quality.label`, available PR totals from `quality.counts` and the
 exact `insightUrl`. Skip scores and merge recommendations. Do not infer
