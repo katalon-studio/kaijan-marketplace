@@ -28,7 +28,7 @@ only when the person has authorized all its tests.
 ## Before a PR Retest
 
 For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start)
-before checking status. For a PR-wide Retest, including “test again” on the same commit,
+before checking status. For an explicit PR-wide Retest,
 call `kaijan_pull_request_status_get` once with the base `repository` and
 PR `number`. Skip this lookup for named tests or a specific prior Execution.
 
