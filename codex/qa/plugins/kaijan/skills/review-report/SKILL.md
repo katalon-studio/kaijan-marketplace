@@ -70,7 +70,8 @@ end state when Kaijan returned it.
 - **Not started** — relay the returned headline and action, then end with
   “No test ran.” Preserve the previous PR quality. Follow the request
   details below for a PR.
-- **Not completed** — relay Kaijan’s headline and recovery action verbatim.
+- **Not completed** — for a [PR timeout](#report-a-pr-timeout), follow the
+  timeout instructions below. Otherwise relay Kaijan’s headline and recovery action verbatim.
   Include the PR quality and counts below for a PR. Keep completed results,
   distinguish Blocked from Not run and include the
   saved Insight link when available. Wait for an explicit retest request.
@@ -114,9 +115,28 @@ and use the Task’s `pullRequest`. Keep the recorded commit for each run.
 | Per failed test   | Failed: {test name}. Step {n} of {m}: {failed assertion}. Expected result: {expected result}. Actual result: {actual result}. Screenshot: {screenshot address} |
 | Ended, incomplete | Incomplete: {passed} of {planned} passed, {blocked} blocked.                                                                                                   |
 | Not started       | {headline} {action} No test ran.                                                                                                                               |
+| PR timeout, fail  | Tests failed · {failed} failed · {ended} of {planned} run                                                                                                      |
 | Not completed     | {headline} {action}                                                                                                                                            |
 | Stopped           | The run was stopped. {done} of {planned} tests ended.                                                                                                          |
 | Canceled          | A newer commit replaced this run.                                                                                                                              |
+
+### Report a PR timeout
+
+For a finished PR Execution, including a reopened result, use this rule
+only when `interruptionSummary.cause` is `time` (older `timeLimitSummary`).
+When its `counts.failed` is positive, lead with the **PR timeout, fail**
+line above. Use that summary’s `failed`, `ended` and `planned` counts for
+the selected tests. Never substitute passes, cumulative PR totals or a
+previous Execution. Say “unavailable” for a missing count.
+
+Follow with the saved `headline` verbatim, including the actual limit and
+any warning. Without a confirmed failure, lead with **Not completed** from
+that headline. Never assume a default duration. Keep the saved recovery,
+replacing a direction to choose Retest with “On the pull request page in
+Insight, choose **Test this pull request**.” Wait for an explicit request.
+
+Include the usual PR details, `failureReport` or individual failure evidence,
+Blocked and Not run tests and this Execution’s exact `insightUrl` when supplied.
 
 ### Follow a full PR request
 
@@ -368,8 +388,8 @@ for driver availability and [Configurations](../configurations/SKILL.md#edit-a-s
 for application targets, variables and test accounts. Give the Settings
 path, field and save action for the identified setting. Never request or
 display credentials in chat. If the evidence supports no specific action,
-say what remains unknown. Offer **Retest** when available and let the
-person decide whether to run it.
+say what remains unknown. For a PR timeout, use the recovery above.
+Otherwise offer **Retest** when available and let the person decide whether to run it.
 
 For an Environment action, include the safe name and E number when known.
 Use the same Execution’s [Tested on](#tested-on) details for a PR. For a
@@ -408,8 +428,9 @@ the recorded reason if available. An empty list alone gives no verdict.
 - For Completed, use Tests failed if any test failed,
   Incomplete for blocked coverage without failures, and All tests passed
   only for a confirmed full pass of a nonempty plan.
-- Use Not completed when testing began but could not finish, even if a test
-  already failed. Preserve recorded results, the user-facing reason,
+- For [PR timeouts](#report-a-pr-timeout), follow the timeout rule above.
+  Otherwise use Not completed when testing began but could not finish.
+  Preserve recorded results, the user-facing reason,
   recovery action and any warning about uncertain effects. Omit internal
   diagnostics. Retest still requires authorization.
 - For every failed test, include the failure sentence even after an
