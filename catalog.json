@@ -9,12 +9,10 @@
       "channel": {
         "schema": "kaijan-marketplace-channel/1",
         "profile": "production",
-        "version": "2026.1126.164621",
-        "buildId": "5a41cf56-780f-41f5-bbde-ff2ebef0a219",
-        "sourceRevision": "9753ed02581315f97936ec3ab17258c1b7347a1b",
-        "treeDigest": "498a5b64b87f7d7a8581440a903eaa0cfbd6b5fcbc7281d38749ee17dcc778cd",
-        "run": "45861821972",
-        "attempt": "1"
+        "version": "2026.1231.51940",
+        "buildId": "b8a7bae8-bbeb-4294-8cfe-fcb3b0403334",
+        "sourceRevision": "e8933bbcdf6f22ceaa7507480694284ba81b19f4",
+        "treeDigest": "2125175e0a439de0263fa64fdc2d1378935b1274e43173291e04087f6df0b004"
       }
     },
     "codex/kaijan/qa": {
