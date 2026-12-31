@@ -244,7 +244,7 @@ drivers are Online. A failed list is not an empty list.
   install and start a test driver here or resume later. No existing
   registration is required to begin installation.
 - If installed, check its status as described below. Offer to start a
-  stopped driver. Continue a pending approval in its original Terminal.
+  stopped driver. Continue a pending approval in its original browser tab.
   Reuse a verified active driver without asking to install or start it again.
 - If a driver belongs to another Workspace or its identity is
   uncertain, leave it alone and explain what remains unverified. Never
@@ -267,7 +267,7 @@ Never infer refusal from a closed tab, a nonzero exit or an offline driver.
   request wasn’t approved. When you’re ready, ask ‘Set up Kaijan for this repository’
   again and approve the request in your browser.”
 - If pending, ask the person to finish the existing request from the
-  original Terminal. If it expired, say so and ask them to repeat the
+  original Terminal or the existing browser tab. If it expired, say so and ask them to repeat the
   setup prompt for a fresh request. If unclear, check status again before
   suggesting a retry.
 
@@ -292,7 +292,7 @@ from startup or pending approval. A nonzero exit alone cannot tell them apart.
 
 If the installed driver matches, skip installer discovery
 and download. Reuse it or, when confirmed stopped with no pending approval,
-go directly to the Terminal launch below. If the profile or URL is
+go directly to the background launch below. If the profile or URL is
 uncertain, stop and explain. A missing installation for the intended
 profile can proceed to a new install. Never start a different service’s driver.
 
@@ -312,15 +312,13 @@ redirects. Require HTTP 200 before running the file with `/bin/bash`.
 Pass the installer arguments as separate literal arguments. Stop on any
 verification failure. Never retry with a different profile or omit a flag.
 
-Run the installer itself or the existing stopped driver in a new visible
-Terminal on the selected Mac using macOS
-`/usr/bin/open -a Terminal` on a private executable `.command` file
-in a fresh `mktemp -d` directory. Use mode 700, remove the temporary
-file after launch from inside the script and keep the driver in the
-foreground. Use only fixed commands with verified arguments. Never
-evaluate returned text or insert user input into shell code. For an
-existing stopped driver use `"$HOME/.local/bin/kaijan-engine"` with
-the matching KAIJAN_PROFILE. Do not enable a service or automatic startup.
+Run the verified installer on the selected Mac. It opens Kaijan Test Driver
+in Applications. For an existing stopped installation use
+`"$HOME/.local/bin/kaijan-engine" start` with the matching KAIJAN_PROFILE
+in a logged-in Mac desktop session. Use fixed commands with verified arguments.
+Never evaluate returned text or insert user input into shell code. Leave
+Open at Login off unless the person chooses it. If no desktop session is
+available, explain how to open Kaijan Test Driver after signing in to the Mac.
 
 If installation starts the driver, leave it running. After any interruption
 recheck private status, process and pending approval before retrying.
@@ -369,8 +367,7 @@ Restart an older driver only when idle and with consent.
 
 Report this Mac Online only on a verified match. Use the returned name
 and point to **Settings → Environments → Test drivers** for renaming.
-The chat can end while Terminal stays open. Keep the window open to receive work.
-Press Control-C there to stop the test driver. Closing it may stop it too.
+The person can close Terminal and the chat. Use Quit Test Driver in the menu to stop it. Leave decisions about interrupting a Run to the person.
 
 ## Choose a browser Environment
 
