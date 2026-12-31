@@ -213,6 +213,9 @@ Call `kaijan_task_run_create` with the original `objective`, a fresh
 `requestId` UUID and the connected UUID as `setupRepositoryId`. Omit
 `engineId`. Include `environmentId` only for an explicit choice. Use the
 driver assigned to that environment. Identify PR work with `pullRequest`.
+For an ordinary PR test, including “test again”, set `reuseCurrentPlan: true`.
+Omit it for a changed objective, an explicit new Plan or planning alone.
+Keep named tests and explicit subsets on the [selection path](../run-test/SKILL.md).
 For every full PR test send the saved `expectedTarget` unchanged,
 even for a match, remote driver or no links. Never replace its values
 with a later selection or omit it on retry.
@@ -260,7 +263,12 @@ verbatim, without a build disclaimer. Give the Run ID separately.
 Follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 for subsequent updates. Keep the returned `requestId`, GitHub `head`, `taskId`,
 `runId` and `planId` together.
-Use the captured commit even if the branch moves. For a full test, continue
+Use the captured commit even if the branch moves.
+If this reply or recovery includes an `executionId`, Kaijan already started
+the selected tests. Keep `followUp.selectedTestIds` with the returned Plan.
+Follow that Execution with `kaijan_execution_get`. Never call
+`kaijan_execution_start` again for this request.
+Without an Execution, continue
 with that Plan through execution and report the result for that Run.
 A lost reply uses the recovery steps above.
 
