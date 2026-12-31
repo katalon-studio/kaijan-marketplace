@@ -232,7 +232,10 @@ missing step without repeating completed approvals. For automatic setup, verify 
 Mac’s driver below before choosing from `environments`. Even the only
 linked environment can belong to another Mac. If the person requested
 a specific environment, check that exact environmentId instead.
-Use only the requested environment’s assigned test driver. If it is offline
+If it has no driver, read its address with `kaijan_environment_get`, verify
+this Mac and [finish the assignment in Insight](#assign-a-driver-in-insight)
+for that exact ID. Otherwise use only the requested environment’s assigned
+test driver. If it is offline
 or its setup is incomplete, [confirm readiness](#confirm-readiness) with
 that assignment and stop. Prefer the driver's specific connection or update
 instructions to generic offline advice from `engineAction`. Never move a
@@ -391,10 +394,11 @@ after registration. A status check alone never creates an environment.
    Stop if a requested or recovered ID, revision, driver or target disagrees
    with the original setup. Preserve existing links even if offline.
    Match this Mac’s verified engineId in `environments` and check the target
-   with `kaijan_environment_get`. Stop if the saved target changed or differs
-   from the requested application. If several match, ask which to use by E
+   with `kaijan_environment_get`. Stop if a requested or recovered target changed.
+   For automatic discovery, exclude other application addresses. If several
+   match, ask which to use by E
    number. For a confirmed match keep its environmentId and skip to step 4.
-2. If only other Macs have links or there are none, use the supplied
+2. If no assigned link matches this Mac and application, use the supplied
    running application or identify one browser app from the current repository’s active development
    server or verified preview. Check the checkout and running process on
    this Mac. Check a known app URL with a read-only request without cookies
@@ -404,6 +408,10 @@ after registration. A status check alone never creates an environment.
    tokens, query or fragment. Do not start services or scan ports. If the
    target is uncertain or not responding, stop before saving. Link to Get started on
    the verified Kaijan origin. Resume when the app is running. Never invent a URL.
+   Before saving, check linked environments with a null `engineId` using
+   `kaijan_environment_get`. Compare the full normalized application URL,
+   including the path. If any match, [finish the assignment in Insight](#assign-a-driver-in-insight)
+   and stop before step 3. Stop if a saved target cannot be checked.
 3. Generate the name from the repository short name, a hyphen and the first
    hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
    Send this base with `automaticName` set to true. Kaijan adds the first
@@ -416,6 +424,9 @@ after registration. A status check alone never creates an environment.
    account data. Keep the returned environmentId. If the first reply returns
    `choices` instead, [offer the matches](#choose-a-matching-environment)
    immediately in this conversation. Do not repeat the save.
+   If Core replies “Assign a test driver to a saved environment.” refresh
+   the repository and target reads. For matching unassigned links,
+   [finish the assignment in Insight](#assign-a-driver-in-insight). Otherwise stop.
 4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
    Verify the saved ID is linked to this repository in the same Workspace
    and assigned to the verified driver. Check the original address and
@@ -437,6 +448,21 @@ after registration. A status check alone never creates an environment.
    cannot use the saved password yet. Never request, inspect or fill these
    values in chat, tools, shared Variables or on the test driver.
    Include this review action in [Confirm readiness](#confirm-readiness).
+
+### Assign a driver in Insight
+
+Show the saved name and E number when available. If several unassigned
+environments match, list them and ask which to use. Keep the chosen
+environmentId and address. Ask the person to open **Insight → Settings →
+Environments**, edit that environment, choose this Mac’s verified test
+driver and save. Stop here. Never assign a driver in chat, create a copy,
+switch Macs or report readiness while waiting.
+
+After the edit, verify this Mac again in the original account and Workspace.
+Repeat step 4 with the same environmentId and repository. Use the new
+revision from `kaijan_setup_get` and confirm it with `kaijan_environment_get`.
+Stop if the link, address or driver differs. Continue to step 5 only after
+these checks pass.
 
 ### Explicit address changes after setup
 
