@@ -80,6 +80,12 @@ end state when Kaijan returned it.
   existing execution. If status remains unavailable, give the last known
   progress, available IDs and how to reopen it. Never infer a verdict.
 
+For a stopped PR Execution, including a reopened result, use **Test this
+pull request** in Insight when the recovery calls for another run. If an
+older reply names Retest, replace only that action. Keep the precautions
+and feedback reference. A new commit or changed target may need new tests.
+If all tests passed, keep the review action alone.
+
 A blocked test alone does not end an active run. Keep following Kaijan
 until it reports an end state or you can no longer read its progress.
 
@@ -428,7 +434,7 @@ for application targets, variables and test accounts. Give the Settings
 path, field and save action for the identified setting. Never request or
 display credentials in chat. If the evidence supports no specific action,
 say what remains unknown. For a PR timeout, use the recovery above.
-Otherwise offer **Retest** when available and let the person decide whether to run it.
+For standalone tests, offer **Retest** when available and let the person decide whether to run it.
 
 For an Environment action, include the safe name and E number when known.
 Use the same Execution’s [Tested on](#tested-on) details for a PR. For a
