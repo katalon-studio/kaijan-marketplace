@@ -464,6 +464,42 @@ If the request is unclear or the result changed, follow
 [recovery instructions](#resume-an-interrupted-save). A missing receipt does
 not prove failure. Keep Environment requests separate from Run requests.
 
+## Explain how to start a test from GitHub
+
+When the member asks how to test from GitHub, keep their repository, open PR
+and any explicit Environment choice. Give instructions only. Never post the
+comment, start a Run or change saved choices. The member posts one plain
+command on its own line in a new conversation comment on the open GitHub PR.
+
+Use the verified active Kaijan service origin. Show only its command.
+
+- `https://loki-app.qa.katalon.com` → `@kaijan-qa test this`
+- `https://kaijan-app.staging.katalon.com` → `@kaijan-staging test this`
+- `https://kaijan.ai` → `@kaijan test this`
+
+Before the first test, the repository’s unfiltered PR list in Insight shows the
+command under “No pull request has been tested yet.” An untested PR may show
+**Other ways to start** → **Comment on the pull request**. With saved results
+or no PR listed, use the verified mapping above. If the origin is unknown,
+local or unlisted, or the displayed command conflicts, stop and explain that
+the receiver is unverified. Never guess a mention or default to production.
+
+Check the member’s linked browser Environments for this repository in the
+current Workspace. Count offline drivers too. Remind them to run the PR
+changes at the chosen address and have its test driver online.
+
+- None · Explain that the plain command only offers setup. The member needs
+  to link a browser Environment first, then post a new comment.
+- One · The plain command uses that Environment.
+- Several · The plain command waits for the commenter to **Choose in Kaijan
+  Insight**, even if only one driver is online. The choice is for this request.
+
+For an explicit choice, verify the link and add `on E2` after `test this`,
+replacing E2 with the actual Environment number. For example, on QA with E2
+selected, show `@kaijan-qa test this on E2`. If the link or number is uncertain,
+check **Settings → Environments** first. Never substitute another target or
+drop the selection.
+
 ## Review explicit changes after setup
 
 Only for explicit changes after setup, before saving, summarize
@@ -471,13 +507,6 @@ the repository, test driver and application URL. Identify what will change.
 The test driver belongs to the environment. To change it, edit the
 environment in Insight. Repository links determine which requests can use it.
 
-For tests started by a GitHub comment, direct the member to **Copy comment**
-under **Ask on GitHub** on the pull request in Insight. That command targets
-the deployment they are using. Check that the browser Environment is linked to
-the repository and remind the member to serve the PR changes there.
-If it is missing or incompatible, the commenter can choose a linked browser
-Environment for that request in Insight. A one-time choice leaves saved
-choices unchanged.
 Ask “Save these changes?” with “Save changes”, “Edit choices” and
 “Cancel”. Use one confirmation for the proposed
 changes. Honor explicit instructions already given and keep one-time
@@ -639,6 +668,7 @@ and organization. Use **Settings → Environments → Test drivers** to check
 registration or **Repositories** to check access. Resume with a fresh setup read when
 the tool is available.
 
+For GitHub instructions, [explain the command](#explain-how-to-start-a-test-from-github) and stop.
 For a one-time selection, check `kaijan_setup_get` again with the repository
 ID and the explicitly chosen environment ID. Report this Run’s readiness separately.
 If the person asked for planning, hand the ready choices to
