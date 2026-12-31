@@ -133,6 +133,10 @@ driver or change a workspace or environment.
    approval that covers this step. Recheck `status` immediately beforehand.
    Leave busy work and pending approvals alone. For an idle Background
    driver use `stop` then `start`.
+   If an older updater selected a release without creating the Applications
+   entry, the first approved background `start` prepares it for that profile.
+   Keep the original registration. If another app occupies the path or the
+   signature check fails, stop and report the conflict. Leave the app in place.
    For an idle Foreground driver let the person press Control-C in the
    original Terminal. Confirm it stopped before relaunching with the same
    options. For an already stopped driver, skip `stop`. Start in the previous
