@@ -42,6 +42,11 @@ Reuse any sign-in completed during installation. Before searching for or
 calling tools, check the installed Kaijan server’s authentication state in
 this host and profile. Get the server name from the installed plugin’s
 `.mcp.json` server keys rather than guessing from its display name.
+For a host that registers plugin servers as `plugin:<plugin-name>:<server-key>`,
+use the installed `plugin.json` name and that key together. On every list
+check, require one exact match for the full registered name and the HTTP
+URL in the active `.mcp.json` for the intended service. Never fall back to
+a bare key, another namespace or a similar URL.
 If the guide or manifest disappears, or its server has no matching row,
 refresh the host’s installed plugin list for the same profile and marketplace.
 Reopen Setup and `.mcp.json` from the active version and recheck the server
@@ -51,12 +56,23 @@ with sign-in unconfirmed and ask the person to retry in a fresh chat.
 
 Use the host’s read-only MCP server list (for example,
 `<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
-Where supported, use `<host-cli> mcp list --json` in the active profile.
+For plugin-prefixed entries, filter the native text listing locally.
+For bare server keys, use `<host-cli> mcp list --json` in the active profile
+where supported.
 Filter locally to the exact server name and read only `enabled` and `auth_status`.
 Ignore results from a different or uncertain profile.
-Never print other connections, environment values or credentials.
+Never print the full list, other connections, environment values or credentials.
+If the profile, service or tool namespace is ambiguous, leave sign-in
+unconfirmed. Never try another server to resolve the ambiguity.
 
-- If that enabled server explicitly says “Not logged in” (`not_logged_in`),
+- If the enabled plugin-prefixed entry says “Needs authentication”, stop
+  before tool discovery. Ask the person to open `/mcp` in this profile,
+  select that exact entry and authenticate in the browser. Never approve
+  access or change accounts or servers for them. Resume the original
+  repository and intended environment in a fresh chat after approval.
+  Verify the member through the connection status check below before
+  continuing.
+- If the enabled bare-key server explicitly says “Not logged in” (`not_logged_in`),
   stop before tool discovery. Give the sign-in action for that server.
   Show the command without running it
   (where supported, `<host-cli> mcp login <server-name>` with the actual
@@ -68,8 +84,9 @@ Never print other connections, environment values or credentials.
 - Otherwise, including when the list is unavailable, timed out or inconclusive,
   check `kaijan_connection_status` with an empty object for the service,
   member and organization. Use `loki_connection_status` only if the server
-  lists just the older name. An enabled server or OAuth label alone cannot
-  confirm sign-in. Local capabilities cannot confirm cloud setup.
+  lists just the older name. “Connected” confirms transport only.
+  An enabled server or OAuth label alone cannot confirm sign-in.
+  Local capabilities cannot confirm cloud setup.
 
 If authorization expired or refresh failed, give the same sign-in action.
 Do not retry an access or service error under another name. If discovery
@@ -79,15 +96,16 @@ connection.
 
 If the connection remains unconfirmed and the list gave no usable result,
 check the same server once more with the host’s read-only list above.
-Skip this if the profile or server is uncertain. If the enabled server
-explicitly reports `not_logged_in`, give the sign-in action above without
-running it. Keep the original repository and intended environment on resume.
+Skip this if the profile or server is uncertain. Apply the same sign-in
+action above without running it only for an enabled match reporting
+“Needs authentication” (plugin-prefixed) or `not_logged_in` (bare key).
+Keep the original repository and intended environment on resume.
 
 If sign-in is still unknown, stop without suggesting another fresh chat.
 Show how to check the named server in the same profile in Terminal
 (where supported, `<host-cli> mcp list` with the actual executable).
 Ask only for that server’s status, never the full output. Give the sign-in
-action only for an explicit “Not logged in” on that enabled server.
+action only for the same explicit signed-out state on that enabled server.
 If still unclear, leave setup pending and offer [Report feedback](../report-feedback/SKILL.md).
 
 As soon as sign-in is confirmed, even without a test driver, give the
