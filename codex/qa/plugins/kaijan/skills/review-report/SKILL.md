@@ -67,7 +67,12 @@ If the Kaijan tools are unavailable before submission, say the request
 could not be sent, explain how to reconnect and stop. Only relay a Kaijan
 end state when Kaijan returned it.
 
-- **Not started** — relay the returned headline and action, then end with
+For a full PR test, check the successful result first, including on recovery.
+If it contains only `headline` and `action`, those values are the entire reply.
+Copy each verbatim on its own line in that order, once. Add no footer,
+privacy confirmation, request details or quality. Stop without polling or retrying.
+
+- **Other Not started replies** — relay the returned headline and action, then end with
   “No test ran.” Preserve the previous PR quality. Follow the request
   details below for a PR.
 - **Not completed** — for a [PR timeout](#report-a-pr-timeout), follow the
@@ -118,7 +123,7 @@ and use the Task’s `pullRequest`. Keep the recorded commit for each run.
 | Ended, failing    | Tests failed: {failed} failed, {passed} of {planned} passed on commit {commit}. The failed tests follow.                                                       |
 | Per failed test   | Failed: {test name}. Step {n} of {m}: {failed assertion}. Expected result: {expected result}. Actual result: {actual result}. Screenshot: {screenshot address} |
 | Ended, incomplete | Incomplete: {passed} of {planned} passed, {blocked} blocked.                                                                                                   |
-| Not started       | {headline} {action} No test ran.                                                                                                                               |
+| Other Not started | {headline} {action} No test ran.                                                                                                                               |
 | PR timeout, fail  | Tests failed · {failed} failed · {ended} of {planned} run                                                                                                      |
 | Not completed     | {headline} {action}                                                                                                                                            |
 | Stopped           | The run was stopped. {done} of {planned} tests ended.                                                                                                          |
@@ -149,7 +154,9 @@ between reads and resume the same request. Never start another run to get
 status. A saved-result question needs only a snapshot. Do not promise a
 background notification after the conversation stops.
 
-1. Follow Plan Tests for admission. For **Not started**, give the request ID
+1. Follow Plan Tests for admission. On admission or recovery, stop after a
+   [two-line setup reply](../plan-tests/SKILL.md#full-pr-setup-reply).
+   For other **Not started** replies, give the request ID
    and GitHub head. Include the saved request number (`runNumber`) and
    **Open PR in Insight** link (`insightUrl`) when returned, including on
    recovery. Never construct a link or substitute an earlier report.
