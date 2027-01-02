@@ -24,7 +24,8 @@ objective, repository ID, explicit choices, PR or source, `comparedHead`,
 test data and instructions exactly. Core returns an accepted request before resolving
 the current setup. If it never committed, omitted choices resolve at admission.
 
-For a recovered **Not started** reply, [report the saved request](../review-report/SKILL.md#pull-request-progress)
+For a recovered full PR test, apply the [setup reply rule](#full-pr-setup-reply) first.
+For any other recovered **Not started** reply, [report the saved request](../review-report/SKILL.md#pull-request-progress)
 and stop. There is no Task history to fetch for that request.
 
 Compare returned Task, Run and Plan IDs and the Engine with any prior
@@ -213,6 +214,9 @@ Call `kaijan_task_run_create` with the original `objective`, a fresh
 `requestId` UUID and the connected UUID as `setupRepositoryId`. Omit
 `engineId`. Include `environmentId` only for an explicit choice. Use the
 driver assigned to that environment. Identify PR work with `pullRequest`.
+For an ordinary PR test, including “test again”, set `reuseCurrentPlan: true`.
+Omit it for a changed objective, an explicit new Plan or planning alone.
+Keep named tests and explicit subsets on the [selection path](../run-test/SKILL.md).
 For every full PR test send the saved `expectedTarget` unchanged,
 even for a match, remote driver or no links. Never replace its values
 with a later selection or omit it on retry.
@@ -242,7 +246,8 @@ Ask again only for a new local mismatch. A match proceeds directly.
 Use a fresh request ID for the new comparison. For an uncertain reply,
 [recover the original request](#recover-an-interrupted-request) first.
 
-If Core returns **Not started**, show the returned quality separately.
+Check the [setup reply rule](#full-pr-setup-reply) first.
+For any other **Not started** reply, show the returned quality separately.
 Keep the request ID and commit. On the first reply or recovery, include
 the saved `runNumber` when present. Share the exact `insightUrl` as
 **Open PR in Insight** only when Core returns it. The number identifies
@@ -260,7 +265,12 @@ verbatim, without a build disclaimer. Give the Run ID separately.
 Follow [Pull request progress](../review-report/SKILL.md#pull-request-progress)
 for subsequent updates. Keep the returned `requestId`, GitHub `head`, `taskId`,
 `runId` and `planId` together.
-Use the captured commit even if the branch moves. For a full test, continue
+Use the captured commit even if the branch moves.
+If this reply or recovery includes an `executionId`, Kaijan already started
+the selected tests. Keep `followUp.selectedTestIds` with the returned Plan.
+Follow that Execution with `kaijan_execution_get`. Never call
+`kaijan_execution_start` again for this request.
+Without an Execution, continue
 with that Plan through execution and report the result for that Run.
 A lost reply uses the recovery steps above.
 
@@ -296,3 +306,10 @@ still to run. Stop here for a plan-only request. For an authorized
 full run, continue without waiting for panel interaction and
 start an Execution with the saved Tests covered by the caller’s request. Ask for a selection
 when the choice falls outside that scope.
+
+## Full PR setup reply
+
+On admission or recovery, if the entire successful full PR test result
+contains only `headline` and `action`, reply with those values verbatim,
+once each on separate lines in that order. Add nothing, including a footer,
+privacy confirmation, request details or quality. Stop without polling or retrying.

@@ -67,10 +67,16 @@ If the Kaijan tools are unavailable before submission, say the request
 could not be sent, explain how to reconnect and stop. Only relay a Kaijan
 end state when Kaijan returned it.
 
-- **Not started** — relay the returned headline and action, then end with
+For a full PR test, check the successful result first, including on recovery.
+If it contains only `headline` and `action`, those values are the entire reply.
+Copy each verbatim on its own line in that order, once. Add no footer,
+privacy confirmation, request details or quality. Stop without polling or retrying.
+
+- **Other Not started replies** — relay the returned headline and action, then end with
   “No test ran.” Preserve the previous PR quality. Follow the request
   details below for a PR.
-- **Not completed** — relay Kaijan’s headline and recovery action verbatim.
+- **Not completed** — for a [PR timeout](#report-a-pr-timeout), follow the
+  timeout instructions below. Otherwise relay Kaijan’s headline and recovery action verbatim.
   Include the PR quality and counts below for a PR. Keep completed results,
   distinguish Blocked from Not run and include the
   saved Insight link when available. Wait for an explicit retest request.
@@ -78,6 +84,12 @@ end state when Kaijan returned it.
   does not prove the run ended. Recover the same request or follow the
   existing execution. If status remains unavailable, give the last known
   progress, available IDs and how to reopen it. Never infer a verdict.
+
+For a stopped PR Execution, including a reopened result, use **Test this
+pull request** in Insight when the recovery calls for another run. If an
+older reply names Retest, replace only that action. Keep the precautions
+and feedback reference. A new commit or changed target may need new tests.
+If all tests passed, keep the review action alone.
 
 A blocked test alone does not end an active run. Keep following Kaijan
 until it reports an end state or you can no longer read its progress.
@@ -99,24 +111,41 @@ remains unavailable, report **Status unknown** as above.
 ## Pull request progress
 
 Relay the accepted request’s `receipt` once, verbatim. Give the Run ID
-separately. Use the messages below for progress and outcomes. Fill in
+separately. Use the checklist below for live steps and the table for
+outcomes. Fill in
 only verified values. Say “unavailable” for missing evidence. For a
 saved execution, match its `taskId` and execution in `kaijan_task_history_get`
 and use the Task’s `pullRequest`. Keep the recorded commit for each run.
 
 | Moment            | Text relayed                                                                                                                                                   |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Initiating        | Kaijan is initiating the run for pull request #{number}.                                                                                                       |
-| Designing tests   | Kaijan is designing the tests for pull request #{number}.                                                                                                      |
-| Running tests     | Kaijan is running tests: {done} of {planned} done, {passed} passed, {failed} failed.                                                                           |
 | Ended, all passed | All tests passed: {passed} of {planned} on commit {commit}. Result: {result address}                                                                           |
 | Ended, failing    | Tests failed: {failed} failed, {passed} of {planned} passed on commit {commit}. The failed tests follow.                                                       |
 | Per failed test   | Failed: {test name}. Step {n} of {m}: {failed assertion}. Expected result: {expected result}. Actual result: {actual result}. Screenshot: {screenshot address} |
 | Ended, incomplete | Incomplete: {passed} of {planned} passed, {blocked} blocked.                                                                                                   |
-| Not started       | {headline} {action} No test ran.                                                                                                                               |
+| Other Not started | {headline} {action} No test ran.                                                                                                                               |
+| PR timeout, fail  | Tests failed · {failed} failed · {ended} of {planned} run                                                                                                      |
 | Not completed     | {headline} {action}                                                                                                                                            |
 | Stopped           | The run was stopped. {done} of {planned} tests ended.                                                                                                          |
 | Canceled          | A newer commit replaced this run.                                                                                                                              |
+
+### Report a PR timeout
+
+For a finished PR Execution, including a reopened result, use this rule
+only when `interruptionSummary.cause` is `time` (older `timeLimitSummary`).
+When its `counts.failed` is positive, lead with the **PR timeout, fail**
+line above. Use that summary’s `failed`, `ended` and `planned` counts for
+the selected tests. Never substitute passes, cumulative PR totals or a
+previous Execution. Say “unavailable” for a missing count.
+
+Follow with the saved `headline` verbatim, including the actual limit and
+any warning. Without a confirmed failure, lead with **Not completed** from
+that headline. Never assume a default duration. Keep the saved recovery,
+replacing a direction to choose Retest with “On the pull request page in
+Insight, choose **Test this pull request**.” Wait for an explicit request.
+
+Include the usual PR details, `failureReport` or individual failure evidence,
+Blocked and Not run tests and this Execution’s exact `insightUrl` when supplied.
 
 ### Follow a full PR request
 
@@ -125,7 +154,9 @@ between reads and resume the same request. Never start another run to get
 status. A saved-result question needs only a snapshot. Do not promise a
 background notification after the conversation stops.
 
-1. Follow Plan Tests for admission. For **Not started**, give the request ID
+1. Follow Plan Tests for admission. On admission or recovery, stop after a
+   [two-line setup reply](../plan-tests/SKILL.md#full-pr-setup-reply).
+   For other **Not started** replies, give the request ID
    and GitHub head. Include the saved request number (`runNumber`) and
    **Open PR in Insight** link (`insightUrl`) when returned, including on
    recovery. Never construct a link or substitute an earlier report.
@@ -134,6 +165,8 @@ background notification after the conversation stops.
    A lost reply, a scheduled start or a plan alone cannot prove acceptance.
 2. Keep the accepted `receipt`, `requestId`, `head`, `taskId`, `runId`, `planId` and
    selected `engineId` together. Skip messages already given during admission.
+   If admission or recovery returns an `executionId`, including an exact replay,
+   go straight to step 4. Never call Start again or resume step 3 for that request.
 3. Report Initiating on confirmed initiation. Read `kaijan_plan_get` for
    this Plan. Report Designing tests once when preparation is running.
    While queued or running, check again after a short pause (about ten
@@ -143,17 +176,55 @@ background notification after the conversation stops.
    Run Test once for the authorized tests with a distinct execution request
    ID. Preserve the original PR request and match the returned parent IDs.
 4. Read `kaijan_execution_get` by the accepted `executionId`. For a named
-   selection or partial Retest, start here with the returned Plan and
-   Execution. While active, pass the last `progressCursor` as `after` on
+   selection or partial Retest, start here too. Match the Task, Run, Plan
+   and Execution to the request. Read the returned Plan with `kaijan_plan_get`
+   for its ordered tests if needed. This lookup never authorizes Start.
+   While active, pass the last `progressCursor` as `after` on
    the next read if supported.
    Repeat silently on an unchanged cursor, even without a link. On older versions pause
    between reads. A read error means progress is unknown. Retry transient
    errors with backoff. If access is lost, explain how to reopen this Run.
 5. While the Run is active, show **In progress** even after a failure.
-   Report Running tests on the first active test or committed test result.
+   Show all three checkboxes at each live step. Tick only finished steps.
+   Leave Initiating open until initiation succeeds and Designing tests open
+   until the Plan is ready. On the first active test or committed test result
+   show Running tests, for example
+
+   ```text
+   - [x] Initiating
+   - [x] Designing tests
+   - [ ] Running tests
+         ✓ ✓ ✓ ✓ ✓ ✓ ▶ ○
+         Reusing the test plan of Run 12.
+   ```
+
+   Only under Running tests, use the full `plan.tests` list. Show one mark
+   per test on one line in Plan order. Match each `id` to this Execution’s
+   public selection. Start empty (○). Mark `activeTestIds` (or `activeTestId`
+   when the list is absent) running (▶). A committed verdict in `testBoundaries`
+   wins over a start. Use ✓ for pass, × for fail and ! for confirmed Blocked
+   as defined below. Leave unresolved tests empty.
+
+   When the receipt confirms reuse, tick Designing tests immediately and say
+   “Reusing the test plan of Run {n}.” Use only the source number in the
+   receipt, never the new Execution’s number. Omit the line if unknown.
+   For an ordinary repeat whose receipt confirms only tests that have not
+   passed will run, require `followUp.scope` to be `subset`. Check that
+   `followUp.originalPlanId` and `followUp.total` match this Plan and that
+   `followUp.selectedTestIds` and `selectedTestIds` contain the same distinct
+   test IDs from this Plan, matching the receipt count. Only then show
+   unselected tests as passed from the start. Keep these out of this
+   Execution’s counts. When all tests run again after passing, reset every
+   mark to empty, just as on a first run. Never import earlier
+   marks for a named selection or an explicit Retest.
+
+   If identities, selection or results are missing or inconsistent, report
+   the gap. Omit an unverifiable line. Never infer a result from position,
+   PR quality or an earlier Execution.
+
    Count each public `testId` in this Execution’s `selectedTestIds` once
    when `testBoundaries` records its verdict. Keep the Plan total fixed.
-   Update counts at most once per minute, except for new failures and
+   Update Running tests and counts at most once per minute, except for new failures and
    [blocked tests](#explain-blocked-tests-in-chat). Report those immediately
    with counts and evidence in the same update. Track reported events by
    Execution, test ID and occurrence. With each live update, including the first
@@ -161,6 +232,7 @@ background notification after the conversation stops.
    Its counts include results outside a partial Retest. If absent, say
    “PR quality unavailable” and continue following the remaining tests.
    Never carry forward a previous snapshot or repeat an unchanged update.
+
 6. On a confirmed end, reconcile the final results with the boundaries by
    test ID. Send one final message including any failures first seen at
    completion, the PR groups below and the Insight link. Include the
@@ -368,8 +440,8 @@ for driver availability and [Configurations](../configurations/SKILL.md#edit-a-s
 for application targets, variables and test accounts. Give the Settings
 path, field and save action for the identified setting. Never request or
 display credentials in chat. If the evidence supports no specific action,
-say what remains unknown. Offer **Retest** when available and let the
-person decide whether to run it.
+say what remains unknown. For a PR timeout, use the recovery above.
+For standalone tests, offer **Retest** when available and let the person decide whether to run it.
 
 For an Environment action, include the safe name and E number when known.
 Use the same Execution’s [Tested on](#tested-on) details for a PR. For a
@@ -408,8 +480,9 @@ the recorded reason if available. An empty list alone gives no verdict.
 - For Completed, use Tests failed if any test failed,
   Incomplete for blocked coverage without failures, and All tests passed
   only for a confirmed full pass of a nonempty plan.
-- Use Not completed when testing began but could not finish, even if a test
-  already failed. Preserve recorded results, the user-facing reason,
+- For [PR timeouts](#report-a-pr-timeout), follow the timeout rule above.
+  Otherwise use Not completed when testing began but could not finish.
+  Preserve recorded results, the user-facing reason,
   recovery action and any warning about uncertain effects. Omit internal
   diagnostics. Retest still requires authorization.
 - For every failed test, include the failure sentence even after an
@@ -487,6 +560,18 @@ describe planning as active or present earlier counts as this request’s result
   never starts the saved tests.
 - `unavailable` means the Plan can no longer start this request. Direct the
   person to the latest result in Insight. Do not suggest retrying this Plan.
+
+For **Designing tests** with no waiting reason, check `progress.planReady`.
+If true, show the finished steps and say “The plan is ready. Waiting for
+tests to start.” Leave out test marks and earlier totals. Do not start or
+retry anything.
+
+- [x] Initiating
+- [x] Designing tests
+- [ ] Running tests
+
+If false, only **Initiating** is complete. If the field is missing, report
+the phase without guessing whether design finished.
 
 Answer from this response alone. Give the pull request, current GitHub
 `head`, `quality.label`, available PR totals from `quality.counts` and the
