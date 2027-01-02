@@ -42,6 +42,11 @@ Reuse any sign-in completed during installation. Before searching for or
 calling tools, check the installed Kaijan server’s authentication state in
 this host and profile. Get the server name from the installed plugin’s
 `.mcp.json` server keys rather than guessing from its display name.
+For a host that registers plugin servers as `plugin:<plugin-name>:<server-key>`,
+use the installed `plugin.json` name and that key together. On every list
+check, require one exact match for the full registered name and the HTTP
+URL in the active `.mcp.json` for the intended service. Never fall back to
+a bare key, another namespace or a similar URL.
 If the guide or manifest disappears, or its server has no matching row,
 refresh the host’s installed plugin list for the same profile and marketplace.
 Reopen Setup and `.mcp.json` from the active version and recheck the server
@@ -51,12 +56,23 @@ with sign-in unconfirmed and ask the person to retry in a fresh chat.
 
 Use the host’s read-only MCP server list (for example,
 `<host-cli> mcp list` filtered to the exact server). Use the host’s own timeout.
-Where supported, use `<host-cli> mcp list --json` in the active profile.
+For plugin-prefixed entries, filter the native text listing locally.
+For bare server keys, use `<host-cli> mcp list --json` in the active profile
+where supported.
 Filter locally to the exact server name and read only `enabled` and `auth_status`.
 Ignore results from a different or uncertain profile.
-Never print other connections, environment values or credentials.
+Never print the full list, other connections, environment values or credentials.
+If the profile, service or tool namespace is ambiguous, leave sign-in
+unconfirmed. Never try another server to resolve the ambiguity.
 
-- If that enabled server explicitly says “Not logged in” (`not_logged_in`),
+- If the enabled plugin-prefixed entry says “Needs authentication”, stop
+  before tool discovery. Ask the person to open `/mcp` in this profile,
+  select that exact entry and authenticate in the browser. Never approve
+  access or change accounts or servers for them. Resume the original
+  repository and intended environment in a fresh chat after approval.
+  Verify the member through the connection status check below before
+  continuing.
+- If the enabled bare-key server explicitly says “Not logged in” (`not_logged_in`),
   stop before tool discovery. Give the sign-in action for that server.
   Show the command without running it
   (where supported, `<host-cli> mcp login <server-name>` with the actual
@@ -68,8 +84,9 @@ Never print other connections, environment values or credentials.
 - Otherwise, including when the list is unavailable, timed out or inconclusive,
   check `kaijan_connection_status` with an empty object for the service,
   member and organization. Use `loki_connection_status` only if the server
-  lists just the older name. An enabled server or OAuth label alone cannot
-  confirm sign-in. Local capabilities cannot confirm cloud setup.
+  lists just the older name. “Connected” confirms transport only.
+  An enabled server or OAuth label alone cannot confirm sign-in.
+  Local capabilities cannot confirm cloud setup.
 
 If authorization expired or refresh failed, give the same sign-in action.
 Do not retry an access or service error under another name. If discovery
@@ -79,15 +96,16 @@ connection.
 
 If the connection remains unconfirmed and the list gave no usable result,
 check the same server once more with the host’s read-only list above.
-Skip this if the profile or server is uncertain. If the enabled server
-explicitly reports `not_logged_in`, give the sign-in action above without
-running it. Keep the original repository and intended environment on resume.
+Skip this if the profile or server is uncertain. Apply the same sign-in
+action above without running it only for an enabled match reporting
+“Needs authentication” (plugin-prefixed) or `not_logged_in` (bare key).
+Keep the original repository and intended environment on resume.
 
 If sign-in is still unknown, stop without suggesting another fresh chat.
 Show how to check the named server in the same profile in Terminal
 (where supported, `<host-cli> mcp list` with the actual executable).
 Ask only for that server’s status, never the full output. Give the sign-in
-action only for an explicit “Not logged in” on that enabled server.
+action only for the same explicit signed-out state on that enabled server.
 If still unclear, leave setup pending and offer [Report feedback](../report-feedback/SKILL.md).
 
 As soon as sign-in is confirmed, even without a test driver, give the
@@ -133,6 +151,10 @@ driver or change a workspace or environment.
    approval that covers this step. Recheck `status` immediately beforehand.
    Leave busy work and pending approvals alone. For an idle Background
    driver use `stop` then `start`.
+   If an older updater selected a release without creating the Applications
+   entry, the first approved background `start` prepares it for that profile.
+   Keep the original registration. If another app occupies the path or the
+   signature check fails, stop and report the conflict. Leave the app in place.
    For an idle Foreground driver let the person press Control-C in the
    original Terminal. Confirm it stopped before relaunching with the same
    options. For an already stopped driver, skip `stop`. Start in the previous
@@ -228,7 +250,10 @@ missing step without repeating completed approvals. For automatic setup, verify 
 Mac’s driver below before choosing from `environments`. Even the only
 linked environment can belong to another Mac. If the person requested
 a specific environment, check that exact environmentId instead.
-Use only the requested environment’s assigned test driver. If it is offline
+If it has no driver, read its address with `kaijan_environment_get`, verify
+this Mac and [finish the assignment in Insight](#assign-a-driver-in-insight)
+for that exact ID. Otherwise use only the requested environment’s assigned
+test driver. If it is offline
 or its setup is incomplete, [confirm readiness](#confirm-readiness) with
 that assignment and stop. Prefer the driver's specific connection or update
 instructions to generic offline advice from `engineAction`. Never move a
@@ -244,7 +269,7 @@ drivers are Online. A failed list is not an empty list.
   install and start a test driver here or resume later. No existing
   registration is required to begin installation.
 - If installed, check its status as described below. Offer to start a
-  stopped driver. Continue a pending approval in its original Terminal.
+  stopped driver. Continue a pending approval in its original browser tab.
   Reuse a verified active driver without asking to install or start it again.
 - If a driver belongs to another Workspace or its identity is
   uncertain, leave it alone and explain what remains unverified. Never
@@ -267,7 +292,7 @@ Never infer refusal from a closed tab, a nonzero exit or an offline driver.
   request wasn’t approved. When you’re ready, ask ‘Set up Kaijan for this repository’
   again and approve the request in your browser.”
 - If pending, ask the person to finish the existing request from the
-  original Terminal. If it expired, say so and ask them to repeat the
+  original Terminal or the existing browser tab. If it expired, say so and ask them to repeat the
   setup prompt for a fresh request. If unclear, check status again before
   suggesting a retry.
 
@@ -292,7 +317,7 @@ from startup or pending approval. A nonzero exit alone cannot tell them apart.
 
 If the installed driver matches, skip installer discovery
 and download. Reuse it or, when confirmed stopped with no pending approval,
-go directly to the Terminal launch below. If the profile or URL is
+go directly to the background launch below. If the profile or URL is
 uncertain, stop and explain. A missing installation for the intended
 profile can proceed to a new install. Never start a different service’s driver.
 
@@ -312,15 +337,13 @@ redirects. Require HTTP 200 before running the file with `/bin/bash`.
 Pass the installer arguments as separate literal arguments. Stop on any
 verification failure. Never retry with a different profile or omit a flag.
 
-Run the installer itself or the existing stopped driver in a new visible
-Terminal on the selected Mac using macOS
-`/usr/bin/open -a Terminal` on a private executable `.command` file
-in a fresh `mktemp -d` directory. Use mode 700, remove the temporary
-file after launch from inside the script and keep the driver in the
-foreground. Use only fixed commands with verified arguments. Never
-evaluate returned text or insert user input into shell code. For an
-existing stopped driver use `"$HOME/.local/bin/kaijan-engine"` with
-the matching KAIJAN_PROFILE. Do not enable a service or automatic startup.
+Run the verified installer on the selected Mac. It opens Kaijan Test Driver
+in Applications. For an existing stopped installation use
+`"$HOME/.local/bin/kaijan-engine" start` with the matching KAIJAN_PROFILE
+in a logged-in Mac desktop session. Use fixed commands with verified arguments.
+Never evaluate returned text or insert user input into shell code. Leave
+Open at Login off unless the person chooses it. If no desktop session is
+available, explain how to open Kaijan Test Driver after signing in to the Mac.
 
 If installation starts the driver, leave it running. After any interruption
 recheck private status, process and pending approval before retrying.
@@ -369,8 +392,7 @@ Restart an older driver only when idle and with consent.
 
 Report this Mac Online only on a verified match. Use the returned name
 and point to **Settings → Environments → Test drivers** for renaming.
-The chat can end while Terminal stays open. Keep the window open to receive work.
-Press Control-C there to stop the test driver. Closing it may stop it too.
+The person can close Terminal and the chat. Use Quit Test Driver in the menu to stop it. Leave decisions about interrupting a Run to the person.
 
 ## Choose a browser Environment
 
@@ -390,10 +412,11 @@ after registration. A status check alone never creates an environment.
    Stop if a requested or recovered ID, revision, driver or target disagrees
    with the original setup. Preserve existing links even if offline.
    Match this Mac’s verified engineId in `environments` and check the target
-   with `kaijan_environment_get`. Stop if the saved target changed or differs
-   from the requested application. If several match, ask which to use by E
+   with `kaijan_environment_get`. Stop if a requested or recovered target changed.
+   For automatic discovery, exclude other application addresses. If several
+   match, ask which to use by E
    number. For a confirmed match keep its environmentId and skip to step 4.
-2. If only other Macs have links or there are none, use the supplied
+2. If no assigned link matches this Mac and application, use the supplied
    running application or identify one browser app from the current repository’s active development
    server or verified preview. Check the checkout and running process on
    this Mac. Check a known app URL with a read-only request without cookies
@@ -403,6 +426,10 @@ after registration. A status check alone never creates an environment.
    tokens, query or fragment. Do not start services or scan ports. If the
    target is uncertain or not responding, stop before saving. Link to Get started on
    the verified Kaijan origin. Resume when the app is running. Never invent a URL.
+   Before saving, check linked environments with a null `engineId` using
+   `kaijan_environment_get`. Compare the full normalized application URL,
+   including the path. If any match, [finish the assignment in Insight](#assign-a-driver-in-insight)
+   and stop before step 3. Stop if a saved target cannot be checked.
 3. Generate the name from the repository short name, a hyphen and the first
    hostname label. Use “local” for localhost, .localhost, 127/8 and [::1].
    Send this base with `automaticName` set to true. Kaijan adds the first
@@ -415,6 +442,9 @@ after registration. A status check alone never creates an environment.
    account data. Keep the returned environmentId. If the first reply returns
    `choices` instead, [offer the matches](#choose-a-matching-environment)
    immediately in this conversation. Do not repeat the save.
+   If Core replies “Assign a test driver to a saved environment.” refresh
+   the repository and target reads. For matching unassigned links,
+   [finish the assignment in Insight](#assign-a-driver-in-insight). Otherwise stop.
 4. Call `kaijan_setup_get` with repositoryId, environmentId and engineId.
    Verify the saved ID is linked to this repository in the same Workspace
    and assigned to the verified driver. Check the original address and
@@ -436,6 +466,21 @@ after registration. A status check alone never creates an environment.
    cannot use the saved password yet. Never request, inspect or fill these
    values in chat, tools, shared Variables or on the test driver.
    Include this review action in [Confirm readiness](#confirm-readiness).
+
+### Assign a driver in Insight
+
+Show the saved name and E number when available. If several unassigned
+environments match, list them and ask which to use. Keep the chosen
+environmentId and address. Ask the person to open **Insight → Settings →
+Environments**, edit that environment, choose this Mac’s verified test
+driver and save. Stop here. Never assign a driver in chat, create a copy,
+switch Macs or report readiness while waiting.
+
+After the edit, verify this Mac again in the original account and Workspace.
+Repeat step 4 with the same environmentId and repository. Use the new
+revision from `kaijan_setup_get` and confirm it with `kaijan_environment_get`.
+Stop if the link, address or driver differs. Continue to step 5 only after
+these checks pass.
 
 ### Explicit address changes after setup
 
@@ -463,6 +508,42 @@ If the request is unclear or the result changed, follow
 [recovery instructions](#resume-an-interrupted-save). A missing receipt does
 not prove failure. Keep Environment requests separate from Run requests.
 
+## Explain how to start a test from GitHub
+
+When the member asks how to test from GitHub, keep their repository, open PR
+and any explicit Environment choice. Give instructions only. Never post the
+comment, start a Run or change saved choices. The member posts one plain
+command on its own line in a new conversation comment on the open GitHub PR.
+
+Use the verified active Kaijan service origin. Show only its command.
+
+- `https://loki-app.qa.katalon.com` → `@kaijan-qa test this`
+- `https://kaijan-app.staging.katalon.com` → `@kaijan-staging test this`
+- `https://kaijan.ai` → `@kaijan test this`
+
+Before the first test, the repository’s unfiltered PR list in Insight shows the
+command under “No pull request has been tested yet.” An untested PR may show
+**Other ways to start** → **Comment on the pull request**. With saved results
+or no PR listed, use the verified mapping above. If the origin is unknown,
+local or unlisted, or the displayed command conflicts, stop and explain that
+the receiver is unverified. Never guess a mention or default to production.
+
+Check the member’s linked browser Environments for this repository in the
+current Workspace. Count offline drivers too. Remind them to run the PR
+changes at the chosen address and have its test driver online.
+
+- None · Explain that the plain command only offers setup. The member needs
+  to link a browser Environment first, then post a new comment.
+- One · The plain command uses that Environment.
+- Several · The plain command waits for the commenter to **Choose in Kaijan
+  Insight**, even if only one driver is online. The choice is for this request.
+
+For an explicit choice, verify the link and add `on E2` after `test this`,
+replacing E2 with the actual Environment number. For example, on QA with E2
+selected, show `@kaijan-qa test this on E2`. If the link or number is uncertain,
+check **Settings → Environments** first. Never substitute another target or
+drop the selection.
+
 ## Review explicit changes after setup
 
 Only for explicit changes after setup, before saving, summarize
@@ -470,13 +551,6 @@ the repository, test driver and application URL. Identify what will change.
 The test driver belongs to the environment. To change it, edit the
 environment in Insight. Repository links determine which requests can use it.
 
-For tests started by a GitHub comment, direct the member to **Copy comment**
-under **Ask on GitHub** on the pull request in Insight. That command targets
-the deployment they are using. Check that the browser Environment is linked to
-the repository and remind the member to serve the PR changes there.
-If it is missing or incompatible, the commenter can choose a linked browser
-Environment for that request in Insight. A one-time choice leaves saved
-choices unchanged.
 Ask “Save these changes?” with “Save changes”, “Edit choices” and
 “Cancel”. Use one confirmation for the proposed
 changes. Honor explicit instructions already given and keep one-time
@@ -638,6 +712,7 @@ and organization. Use **Settings → Environments → Test drivers** to check
 registration or **Repositories** to check access. Resume with a fresh setup read when
 the tool is available.
 
+For GitHub instructions, [explain the command](#explain-how-to-start-a-test-from-github) and stop.
 For a one-time selection, check `kaijan_setup_get` again with the repository
 ID and the explicitly chosen environment ID. Report this Run’s readiness separately.
 If the person asked for planning, hand the ready choices to

@@ -28,7 +28,7 @@ only when the person has authorized all its tests.
 ## Before a PR Retest
 
 For a lost Start reply, go straight to [recovery](#recover-an-interrupted-start)
-before checking status. For a PR-wide Retest, including “test again” on the same commit,
+before checking status. For an explicit PR-wide Retest,
 call `kaijan_pull_request_status_get` once with the base `repository` and
 PR `number`. Skip this lookup for named tests or a specific prior Execution.
 
@@ -63,8 +63,21 @@ commit nor an observation of the running build.
 ## Start the Execution
 
 Call `kaijan_execution_start` with `planId`, `environmentId` and a new UUID
-for `requestId`. For an ordinary selection include `testIds`. Use `runInstructions`
-for the person's current limits and directions.
+for `requestId`. Use `runInstructions` for the person's current limits and directions.
+
+For an ordinary first Start, use the completed `plan` from `kaijan_plan_get`.
+Send its `planId` and `environmentId` with a nonempty `testIds` array. For a
+full PR test authorized to run the whole Plan, copy every `plan.tests[].id`
+once, in Plan order. For a subset, copy only the authorized IDs. Omit
+`followUp` and `retestExpiredPlan`. Stop if the Plan is empty, stale or
+the selection is unclear. Never infer permission from missing IDs.
+
+If Kaijan explicitly rejects the ordinary selection before dispatch
+(`-32602`), correct the selection once using only `testIds` from the same
+Plan and authorized scope. Keep the same `requestId` and other settings.
+Do not create another Run or Plan. Stop on a second rejection. If dispatch
+is uncertain or the reply was lost, [recover the exact request](#recover-an-interrupted-start)
+without changing any arguments.
 
 For `expiredPlanRetest`, use the two returned IDs and set
 `retestExpiredPlan: true`. Omit `testIds` and `followUp`. The saved tests
